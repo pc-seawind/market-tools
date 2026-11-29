@@ -516,10 +516,24 @@ def signal_reviews(orders):
 
 def weekly(root, asof):
     cutoff=timing.instant(asof)
-    rows=[r for _,r in snapshots(root) if timing.instant(r['asof'])<=cutoff]
-    if not rows:
+    # MT13 writers register a nondecreasing observation time at commit.
+    # Read only the latest eligible observation; equal times use ledger sequence.
+    latest = None
+    candidates = []
+    for _, path, manifest in manifests(root):
+        if manifest['job'] != 'mt13-action':
+            continue
+        observed = timing.instant(manifest['execution']['started_at'])
+        if observed > cutoff:
+            continue
+        if latest is None or observed > latest:
+            latest, candidates = observed, []
+        if observed == latest:
+            candidates.append(Path(path).parent / manifest['result']['path'])
+    if not candidates:
         raise ValueError('no_observations_before_cutoff')
-    s=rows[-1]; start=cutoff-timedelta(days=7); versions={}
+    s = max((read(path) for path in candidates), key=lambda row: row['sequence'])
+    start=cutoff-timedelta(days=7); versions={}
     for version,cfg in s['policies'].items():
         orders=[o for o in s['ledger'].values() if o['version']==version]
         new=[o for o in orders if start<timing.instant(o['triggered_at'])<=cutoff]

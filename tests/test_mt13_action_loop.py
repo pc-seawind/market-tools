@@ -373,3 +373,28 @@ def test_unheld_cancelled_risk_can_start_later_new_episode(tmp_path):
     assert not s['cards'][0]['risk_active'] and s['cards'][0]['action']=='WAIT'
     assert s['states']['signal-policy-v1|SYNTH']['episode_reset_reason']=='unheld_prior_risk_cleared_new_forward_setup'
     assert next(iter(s['ledger'].values()))['execution_status']=='cancelled'
+
+
+def test_weekly_reads_only_latest_eligible_registered_results(tmp_path):
+    from unittest.mock import patch
+    from mt1 import action_loop
+
+    times = ['2026-11-27T00:00:00Z', '2026-11-28T00:00:00Z',
+             '2026-11-28T00:00:00Z', '2026-11-29T00:00:00Z']
+    records = [
+        (t, str(tmp_path / str(i) / 'manifest.json'),
+         {'job': 'mt13-action', 'execution': {'started_at': t},
+          'result': {'path': 'result.json'}})
+        for i, t in enumerate(times)
+    ]
+    for i in (1, 2):
+        write(Path(records[i][1]).with_name('result.json'),
+              {**fixture_snapshot_for_weekly(i), 'sequence': i})
+    with patch.object(action_loop, 'manifests', return_value=records), \
+         patch.object(action_loop, 'weekly_index', return_value={}):
+        result = action_loop.weekly(tmp_path, '2026-11-28T00:00:00Z')
+    assert result['scope_epoch'] == 'epoch-2'
+
+
+def fixture_snapshot_for_weekly(i):
+    return {'policies': {}, 'scope_epoch': f'epoch-{i}', 'synthetic': True}
