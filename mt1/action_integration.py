@@ -1,7 +1,7 @@
 """Fail-isolated report consumer. No scheduling, publishing or quote acquisition."""
 from pathlib import Path
-from .action_loop import snapshots,read,write,now
-from .action_report import compose,publish_weekly
+from .action_loop import read,write,now
+from .action_report import compose_with_state,publish_weekly
 from .timing_cli import file_hash
 
 
@@ -18,8 +18,8 @@ def cycle(phase,root,out,first=None,second=None,company=None,asof=None):
         if phase=='weekly':
             result['report']=publish_weekly(root,asof or now(),out/'weekly.json')
         else:
-            manifest,s=snapshots(root)[-1]
-            result['report']=compose(first,second,company,manifest,out/'daily.md')
+            manifest=read(Path(root)/'latest.json')['manifest']
+            result['report'],s=compose_with_state(first,second,company,manifest,out/'daily.md')
             result['technical_asof']=s['asof'];result['quote_dates']=sorted({c['quote_date'] for c in s['cards']})
             result['execution_model']=s.get('execution_model','strict-open-v1')
         result['status']='technical_report_ready'

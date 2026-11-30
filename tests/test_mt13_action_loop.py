@@ -398,3 +398,24 @@ def test_weekly_reads_only_latest_eligible_registered_results(tmp_path):
 
 def fixture_snapshot_for_weekly(i):
     return {'policies': {}, 'scope_epoch': f'epoch-{i}', 'synthetic': True}
+
+
+def test_daily_cycle_uses_registered_latest_without_historical_reads(tmp_path):
+    from mt1.action_integration import cycle
+
+    h = Run(tmp_path)
+    panel = fixture()
+    h.run(panel)
+    historical = Path(h.receipt['manifest']).with_name('result.json')
+    latest = h.run(append(panel, 108))
+    historical.write_text('not readable as a result')
+    paths = [tmp_path / name for name in ('one.md', 'two.md', 'company.md')]
+    for path in paths:
+        path.write_text(path.name)
+
+    result = cycle('evening', h.root, tmp_path / 'report', *paths)
+
+    assert result['status'] == 'technical_report_ready'
+    assert result['report']['technical_manifest'] == h.receipt['manifest']
+    assert result['technical_asof'] == latest['asof']
+    assert result['quote_dates'] == sorted({c['quote_date'] for c in latest['cards']})
