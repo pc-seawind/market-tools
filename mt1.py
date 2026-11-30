@@ -63,11 +63,35 @@ def main():
     p=sub.add_parser('research-status'); p.add_argument('--out',required=True); p.add_argument('--since')
     p=sub.add_parser('research-task'); p.add_argument('--input',required=True)
     p=sub.add_parser('research-inventory'); p.add_argument('--out',required=True)
+    p=sub.add_parser('research-work')
+    work=p.add_subparsers(dest='work_cmd',required=True)
+    work.add_parser('register').add_argument('--source',required=True)
+    for cmd in ('assign','record','report'):
+        w=work.add_parser(cmd); w.add_argument('--run-id',required=True)
+        if cmd=='record': w.add_argument('--input',required=True)
+        if cmd=='report': w.add_argument('--out',required=True)
     p=sub.add_parser('plans')
     args=parser.parse_args()
     import os
     os.environ['MT1_TRACKING_SCOPE'] = args.scope
     from mt1.scope import load
+    if args.cmd=='research-work':
+        from mt1 import research_work as rw
+        if args.work_cmd=='register':
+            epoch=rw.scope_epoch(Path(args.scope).read_bytes())
+            value=rw.register(args.state_dir,args.source,epoch)
+        elif args.work_cmd=='assign':
+            value=rw.assign(args.state_dir,load(),args.run_id)
+        elif args.work_cmd=='record':
+            value=rw.record(args.state_dir,args.scope,args.run_id,json.loads(Path(args.input).read_text()))
+        else:
+            value=rw.report(args.state_dir,args.scope,args.run_id)
+            atomic_json(args.out,value)
+            Path(args.out+'.md').write_text(rw.render(value))
+            print('RESULT_JSON='+args.out)
+            return
+        print(json.dumps(value,ensure_ascii=False))
+        return
     if args.cmd!='archive-evidence': load()
     if args.cmd=='research-replay':
         from mt1.research_pool import replay
