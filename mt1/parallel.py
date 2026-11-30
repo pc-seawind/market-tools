@@ -152,7 +152,7 @@ def actions(t,tm,asof,exit_basis=None):
         'horizon':'20/40/60交易日向前观察；1—3个月；尚无原始已签审持仓期限'}
 
 
-def run_parallel(state_dir,panel,out,reviews=None,decision_at=None):
+def run_parallel(state_dir,panel,out,reviews=None,decision_at=None,*,scope=None):
     root=Path(panel);out=Path(out);out.mkdir(parents=True,exist_ok=False)
     source_paths=[Path(__file__).with_name(n) for n in ('parallel.py','parallel_collect.py','parallel_bridge.py','parallel_cycle.py','review_time.py','forward.py','research_pool.py','research_performance.py','scope.py')]
     source_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths}
@@ -246,7 +246,8 @@ def run_parallel(state_dir,panel,out,reviews=None,decision_at=None):
         r['timing']['status']!='trigger',-(r['technical'] or {}).get('rs60',-999),r['code']))
     for i,r in enumerate(ranked,1):r['research_rank']=i
     from .scope import load, counts
-    scope=load()
+    if scope is None:
+        scope=load()
     from .research_pool import research_queues, review_queue
     advancing, batch, holding_review = research_queues(ranked, records, scope)
     due_reviews = review_queue(scope, records)

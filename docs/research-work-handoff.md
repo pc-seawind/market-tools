@@ -1,14 +1,20 @@
 # 持仓外研究：发现、处理与报告
 
-- `parallel-cycle` 在发现结果落盘后、计划绑定或 20/40/60 日收益前登记
-  `<state>/research-handoff/<epoch>/latest.json`。记录的是候选、数据日与原产物，
-  不是投资结论。即使后序失败，此阶段仍可消费。读登记路径，不扫历史目录。
+- `parallel-cycle` 在发现结果落盘后、计划绑定或 20/40/60 日收益前，从已冻结的全体记录
+  生成价值研究排序，登记 `<state>/research-handoff/<epoch>/value-latest.json`。
+  个股正 P/E TTM 对比相同行业正值样本中位数，辅以可比盈利同比、年报 ROE 和同一期
+  每股经营现金流对 EPS；估值单项权重最大，缺项按中性排序并明示，不用短期涨跌、
+  技术信号、板块热度或短期催化。该排序只用来分配研究，不能代替对现金流、周期利润、
+  行业领先性或实质风险的判断；原 MT11 技术队列及绩效留档不改。
 - 晚报及周日 21:00 收口用实际 cron run_id 认领。每轮最多两只：先一项旧复核，
   再一项新发现；单来源时可用两项。仍按原逾期规则让位，不自动重开旧证券。
   同一 run_id 冻结分配与六分钟的研究时限，即使后来登记了新快照；
   后续调度再消费新快照。
-- CLI 不替代研究，不改持仓、真实交易、外部自选、策略或阈值。重点研究推荐仍需原
-  估值／风险签审，正式计划仍走 `finalize`；MT13 技术信号是另一路。
+- 研究推荐看跨财报周期的长期价值，不等交易签审或价位触发。证据支持判断即可推荐；
+  缺项可公开请求信源，不因缺项自动拒绝或降级。缺项影响多大要说清，不能把缺失当优势。
+- 已入账的推荐由 `research-status` 的 `recommendation_watchlist` 和现行 `daily-track`
+  消费，逾期仅标复核，不删关注。关注不是持仓、不写外部自选、不启动 MT13 模拟交易。
+  技术策略与正式计划仍另走各自契约，不改阈值。
 
 ## 操作（工作目录任意）
 
@@ -29,13 +35,14 @@ MT=/home/emox/work/projects/market-tools/mt1.py
 |结果|字段（共用 reviewer、reviewed_at、reason）|
 |---|---|
 |watch|state、business_logic、risk、price_condition、invalidation、next_review、milestones、sources；无合理估值时价格条件写清缺口，不把观察当买入|
-|recommended|同 watch，外加 valuation、risk_signoff 和 valuation_signoff；必须真实完成|
+|recommended|state、business_logic、valuation、risk、invalidation、next_review、milestones、missing_information（具体缺什么，确认无缺项才填空数组）；建议写 growth、leadership。实际可得原文附 sources；不强制 price_condition 或交易签审|
 |rejected / exited|state、gap_or_exit_basis；rejected 另需 research_outcome=completed_not_qualified、business_logic、risk、sources；曾准入的证伪走 exited|
 |pending|state、research_outcome、gap_or_exit_basis、next_action、check_at（未来时点）；有核验材料附 sources|
 
 - `reviewed_at`、`next_review`、`check_at` 用真实带时区时间；节点为
   `{description,at}`，来源为 `{url,path,sha256,published_at,fetched_at}`，取实际原文。
-  用真实 reviewer，例如 `investment:<本轮实际 run_id>`。保留已有 episode 原期限。
+  用真实 reviewer，例如 `investment:<本轮实际 run_id>`。保留已有 episode 的原评估窗口，
+  不把近期复核期限当投资期限。推荐可看多个财报周期，再约一个近期复核日。
 - 若实质启动后需留检查点，`kind: "task"` 的 result 用原
   [任务契约](research-task-disposition.md) 的 `action:start`（具体 open_gaps、next_action、due）。
   等待/受阻/搁置用原 `wait/block/archive` 或强制复核 `review + decision`；
@@ -44,5 +51,5 @@ MT=/home/emox/work/projects/market-tools/mt1.py
   保存分配、原文、结论及原渠道投递回执。真实新观察和非证券任务处置要明确分开。
 
 一次切换可显式用 `research-work register --source <现有真实 parallel-run 路径>` 接上
-已完成批次。只在部署执行，不回溯触发，不覆盖更新的登记，不重复跑扫描。回退恢复两个
-既有 cron 的旧 prompt 即停用消费者；原始计划、研究事件、归档和回执均保留。
+已完成批次。只在部署执行，不回溯触发，不覆盖更新的登记，不重复跑扫描。回退恢复报告
+任务的原 prompt 和对应代码版本，原始计划、研究事件、归档和回执均保留。

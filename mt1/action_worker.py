@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 from . import action_execution as ex
 from .action_loop import read,write,dump,now,snapshots,save,execute,transition,TERMINAL
 from .action_recovery import ensure,renew,expire
-from .scope import load,codes,DEFAULT
+from .scope import load,simulation_items,DEFAULT
 from .timing import instant,digest
 from .timing_cli import file_hash,protected_hashes
 
@@ -96,7 +96,7 @@ def latest_panels(root):
 
 def anchors_for(scope,panels):
     result={}
-    for code,item in {**scope['candidates'],**scope['recommendations'],**scope['holdings']}.items():
+    for code in simulation_items(scope):
         p=panels.get(code)
         if not p or not p.get('bars') or p.get('adjustment')!='vendor_factor_verified':continue
         b=p['bars'][-1]
@@ -139,7 +139,7 @@ def consume(bundle_path,scope_path,root):
         for path,r in prior:
             if r['run_id']==rid:return {'manifest':path,'idempotent':True}
         s=copy.deepcopy(prior[-1][1]);asof=b['asof']
-        if b['scope_epoch']!=s['scope_epoch'] or scope['epoch']!=s['scope_epoch'] or set(b['scope_codes'])!=codes(scope):raise ValueError('execution_scope_changed')
+        if b['scope_epoch']!=s['scope_epoch'] or scope['epoch']!=s['scope_epoch'] or set(b['scope_codes'])!=set(simulation_items(scope)):raise ValueError('execution_scope_changed')
         if b['source_kind']!=('SYNTHETIC_ONLY' if s['synthetic'] else 'real_current_readonly_collection'):raise ValueError('execution_synthetic_mismatch')
         if b['execution_model']!=s.get('execution_model','strict-open-v1'):raise ValueError('execution_model_requires_separate_root')
         if instant(asof)<instant(s['asof']):raise ValueError('execution_capture_before_last_transaction')
@@ -196,7 +196,8 @@ def run_worker(scope_path,root,out,mode='probe',max_seconds=2700,poll_seconds=3,
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     started=now();t=time.monotonic();deadline=t+max_seconds;collector=Collector(out/'sources',deadline)
     scope=load(scope_path);panels=latest_panels(root);anchors=anchors_for(scope,panels)
-    items={**scope['candidates'],**scope['recommendations'],**scope['holdings']}
+    items=simulation_items(scope)
+    scope_codes=sorted(items)
     for code,item in items.items():
         item.setdefault('market','HK' if code.endswith('.HK') else 'CN')
         if item['market'] not in ('CN','HK'):raise ValueError('unsupported_capture_market')
@@ -252,7 +253,7 @@ def run_worker(scope_path,root,out,mode='probe',max_seconds=2700,poll_seconds=3,
         elif orders and not normalized:current_status='quote_transport_or_schema_failed_retry'
         elif normalized and all(q.get('reason') for q in normalized):current_status='captured_with_hard_execution_gaps'
         else:current_status='captured' if normalized else 'no_natural_signal_probe_only'
-        b={'source_kind':'real_current_readonly_collection','scope_epoch':scope['epoch'],'scope_codes':sorted(codes(scope)),
+        b={'source_kind':'real_current_readonly_collection','scope_epoch':scope['epoch'],'scope_codes':scope_codes,
            'asof':at,'execution_model':model,'capture_status':current_status,'inputs':list(pre.values())+([previous] if previous else [])+[qm],
            'capture_markets':sorted(opened),'calendars':{m:pre['calendar_'+m]['source_id'] for m in opened},'execution_quotes':normalized,
            'probe_only_not_signals':probes,'next_sessions':next_sessions,'errors':errors}

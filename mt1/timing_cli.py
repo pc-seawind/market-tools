@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from .scope import load, codes, DEFAULT
+from .scope import load, simulation_items, DEFAULT
 from .timing import contract, digest, evaluate, CONTRACT_PATH, instant
 from .timing_experiment import compare
 from .longitudinal import archive, weekly_index, manifests
@@ -74,7 +74,8 @@ def collect(scope_path, out):
         bench={'id':'000300.SH','market':'CN','price_basis':'compatible_price_return','fetched_at':datetime.now(timezone.utc).isoformat(), 'bars':[{'date':datetime.strptime(r['trade_date'],'%Y%m%d').date().isoformat(),'close':float(r['close'])} for r in raw]}
     except Exception as e: errors.append({'broad_CN':str(e)})
     panels=[]
-    for code,item in {**scope['candidates'],**scope['recommendations'],**scope['holdings']}.items():
+    items=simulation_items(scope)
+    for code,item in items.items():
         market=item.get('market') or ('HK' if code.endswith('.HK') else 'CN' if code.endswith(('.SZ','.SH','.BJ')) else 'US')
         g=gates[market]; sessions=g['sessions']
         p={'code':code,'name':item.get('name'),'market':market,'calendar_coverage_through':str(started.astimezone(ZoneInfo({'CN':'Asia/Shanghai','HK':'Asia/Hong_Kong','US':'America/New_York'}[market])).date()),'sessions':sessions,'calendar_verified':g['verified'],
@@ -107,7 +108,7 @@ def collect(scope_path, out):
             p['collection_error']=str(e); errors.append({'code':code,'error':str(e)})
         p['fetched_at']=datetime.now(timezone.utc).isoformat(); panels.append(p)
     asof=datetime.now(timezone.utc).isoformat()
-    result={'source_kind':'real_current_readonly_collection','scope_epoch':scope['epoch'],'scope_codes':sorted(codes(scope)),
+    result={'source_kind':'real_current_readonly_collection','scope_epoch':scope['epoch'],'scope_codes':sorted(items),
             'asof':asof,'started_at':started.isoformat(),'panels':panels,'inputs':inputs,'errors':errors,'markets':gates,'entry_episodes':[],
             'contract_hash':digest(contract()),'protected_before':before,'protected_after':protected_hashes(scope_path)}
     result['protected_unchanged']=result['protected_before']==result['protected_after']
@@ -152,9 +153,11 @@ def report(result):
 
 def _observe(bundle_path, scope_path, root, previous=None):
     scope=load(scope_path); raw=Path(bundle_path).read_bytes(); bundle=json.loads(raw)
-    if bundle['scope_epoch']!=scope['epoch'] or set(bundle['scope_codes'])!=codes(scope):
+    items=simulation_items(scope)
+    expected_codes=set(items)
+    if bundle['scope_epoch']!=scope['epoch'] or set(bundle['scope_codes'])!=expected_codes:
         raise ValueError('scope_epoch_or_codes_changed_recollect_no_legacy_fallback')
-    if len(bundle['panels'])!=len(codes(scope)) or {p['code'] for p in bundle['panels']}!=codes(scope):
+    if len(bundle['panels'])!=len(expected_codes) or {p['code'] for p in bundle['panels']}!=expected_codes:
         raise ValueError('missing_duplicate_or_foreign_panel')
     if bundle.get('contract_hash')!=digest(contract()): raise ValueError('collection_contract_mismatch')
     before=protected_hashes(scope_path)
@@ -181,7 +184,6 @@ def _observe(bundle_path, scope_path, root, previous=None):
         raise ValueError('previous_manifest_required_to_continue_existing_episode')
     now=datetime.now(timezone.utc).isoformat()
     cards=[]; events=[]
-    items={**scope['candidates'],**scope['recommendations'],**scope['holdings']}
     for p in bundle['panels']:
         r=evaluate(p,asof=now,previous=prev.get(p['code']),channel=p.get('channel','TREND'))
         r.update(name=items[p['code']].get('name'),holding_status='confirmed' if p['code'] in scope['holdings'] else 'not_held',source_files=bundle.get('inputs',[]))

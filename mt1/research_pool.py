@@ -13,7 +13,8 @@ from .store import Store, digest
 
 ACTIVE = {'watch', 'recommended'}
 STATES = ACTIVE | {'pending', 'rejected', 'exited'}
-LIMITS = {'watch': 50, 'recommended': 10}
+LIMITS = {'watch': 50}
+RECOMMENDATION_HORIZON_DAYS = 365
 
 
 def instant(s):
@@ -78,9 +79,12 @@ def snapshot(scope_path, epoch, now=None):
     latest = {r['code']: r for r in events}
     rows = []
     for r in latest.values():
-        expired = r['state'] in ACTIVE and instant(r['next_review']) <= now
+        overdue = bool(r.get('next_review') and instant(r['next_review']) <= now)
+        # A value conclusion stays visible until an explicit decision changes it.
+        # Missing a review date reopens work, not the investment conclusion.
+        expired = r['state'] == 'watch' and overdue
         rows.append({**r, 'effective_state': 'pending' if expired else r['state'],
-                     'review_overdue': bool(r.get('next_review') and instant(r['next_review']) <= now),
+                     'review_overdue': overdue,
                      'method_status': 'shadow', 'final_buy': False})
     # Formal admission may fail closed, but a data gap is not a monitoring exit.
     open_ids = {ep['code']: ep for ep in episodes if ep['exit'] is None}
@@ -112,6 +116,7 @@ def project(scope, path, now=None):
             key = 'recommendations' if r['effective_state'] == 'recommended' else 'candidates'
             scope[key][code] = {**r, 'admitted_at': r['episode_admitted_at'],
                                 'research_event_id': r['request_id']}
+    snap['recommendation_watchlist'] = list(scope['recommendations'].values())
     from .research_performance import evaluate, read_bundle
     snap['performance'] = evaluate(snap, read_bundle(path), now)
     snap['review_queue'] = review_queue({'research_pool': snap, 'holdings': scope['holdings']})
@@ -168,40 +173,42 @@ def apply(scope_path, event, now=None):
             if reviewed <= instant(old['reviewed_at']):
                 raise ValueError('re-entry requires new research')
         if target in ACTIVE:
-            for field in ('business_logic', 'risk', 'next_review', 'sources', 'milestones'):
+            required = ('business_logic', 'risk', 'next_review', 'milestones')
+            for field in required + (('sources',) if target == 'watch' else ()):
                 if not patch.get(field):
                     raise ValueError('admission missing ' + field)
             due = instant(patch['next_review'])
             if not now < due <= reviewed + timedelta(days=93):
                 raise ValueError('invalid next review')
             # Investment horizon and near-term verification dates are distinct.
+            max_days = RECOMMENDATION_HORIZON_DAYS if target == 'recommended' else 93
             if episode_new:
-                horizon = instant(patch['research_horizon_end']) if patch.get('research_horizon_end') else reviewed + timedelta(days=93)
-                if not reviewed + timedelta(days=28) <= horizon <= reviewed + timedelta(days=93):
-                    raise ValueError('research horizon must be 1-3 months')
+                horizon = instant(patch['research_horizon_end']) if patch.get('research_horizon_end') else reviewed + timedelta(days=max_days)
+                if not reviewed + timedelta(days=28) <= horizon <= reviewed + timedelta(days=max_days):
+                    raise ValueError('research horizon outside allowed period')
             else:
                 horizon = instant(old['research_horizon_end']) if old.get('research_horizon_end') else instant(old['episode_admitted_at']) + timedelta(days=93)
                 if patch.get('research_horizon_end') and instant(patch['research_horizon_end']) != horizon:
                     raise ValueError('original episode horizon cannot be silently changed')
-            if due > horizon: raise ValueError('next review outside episode horizon')
+            # Do not rewrite the original measurement window when upgrading or
+            # refreshing a value thesis. Its future review nodes have their own window.
+            review_window = reviewed + timedelta(days=max_days) if target == 'recommended' else horizon
+            if due > review_window: raise ValueError('next review outside episode horizon')
             for milestone in patch['milestones']:
-                if not milestone.get('description') or not reviewed < instant(milestone['at']) <= horizon:
+                if not milestone.get('description') or not reviewed < instant(milestone['at']) <= review_window:
                     raise ValueError('future milestone within research horizon required')
-            for src in patch['sources']:
+            for src in patch.get('sources', []):
                 if not src['url'].startswith(('https://', 'http://')):
                     raise ValueError('verifiable source URL required')
                 if not instant(src['published_at']) <= instant(src['fetched_at']) <= reviewed:
                     raise ValueError('source time invalid')
-                if hashlib.sha256(Path(src['path']).read_bytes()).hexdigest() != src['sha256']:
-                    raise ValueError('source hash mismatch')
             if target == 'recommended':
-                for field in ('valuation', 'risk_signoff', 'valuation_signoff'):
+                for field in ('valuation', 'invalidation'):
                     if not patch.get(field):
                         raise ValueError('recommendation missing ' + field)
-                for key in ('risk_signoff', 'valuation_signoff'):
-                    sig = patch[key]
-                    if not sig.get('reviewer') or sig.get('status') != 'pass' or not reviewed <= instant(sig['at']) <= now:
-                        raise ValueError('invalid signoff')
+                gaps = patch.get('missing_information')
+                if not isinstance(gaps, list) or not all(isinstance(gap, str) and gap.strip() for gap in gaps):
+                    raise ValueError('recommendation requires explicit missing_information list')
         else:
             if not patch.get('gap_or_exit_basis'):
                 raise ValueError('pending/reject/exit basis required; unknown is not rejection')
@@ -216,19 +223,20 @@ def apply(scope_path, event, now=None):
                 if not src['url'].startswith(('https://', 'http://')) or not instant(src['published_at']) <= instant(src['fetched_at']) <= reviewed:
                     raise ValueError('rejection source invalid')
         # Caps are evaluated while Store holds BEGIN IMMEDIATE.
-        current = {r['code']: r for r in read_events(path, epoch)}
-        if target in LIMITS and sum(r['state'] == target and c != code and (target not in ACTIVE or instant(r['next_review']) > now) for c, r in current.items()) >= LIMITS[target]:
-            raise ValueError('pool capacity reached')
+        if target in LIMITS:
+            current = {r['code']: r for r in read_events(path, epoch)}
+            if sum(r['state'] == target and c != code and instant(r['next_review']) > now for c, r in current.items()) >= LIMITS[target]:
+                raise ValueError('pool capacity reached')
         if path.read_bytes() != raw:
             raise ValueError('scope changed during validation')
-        original = ({'reason': patch['reason'], 'milestones': patch['milestones'], 'sources': patch['sources'],
+        original = ({'reason': patch['reason'], 'milestones': patch['milestones'], 'sources': patch.get('sources', []),
                      'next_review': patch['next_review'], 'research_horizon_end': horizon.isoformat()} if episode_new else (old or {}).get('original'))
         # Freeze evidence by content address before event commit. A crash can
         # leave an unused blob, never a committed event with mutable evidence.
         for src in patch.get('sources', []):
             source_raw = Path(src['path']).read_bytes()
             if hashlib.sha256(source_raw).hexdigest() != src['sha256']:
-                raise ValueError('source changed')
+                raise ValueError('source hash mismatch')
             dest = Path(str(path) + '.research-sources') / src['sha256']
             dest.parent.mkdir(exist_ok=True)
             if dest.exists():
@@ -312,6 +320,15 @@ def report(scope, coverage=None, since=None):
              '**实际持仓复核**', '|代码|状态|', '|---|---|']
     for c in sorted(scope['holdings'] if scope else []):
         lines.append(f'|{c}|用户持仓不变；公司复核及收益证据待独立核验|')
+    lines += ['**推荐关注｜中长期价值**']
+    recommendations = snap.get('recommendation_watchlist', [])
+    if not recommendations:
+        lines.append('暂无已记录的价值研究推荐。')
+    for r in recommendations:
+        status = '（待复核）' if r.get('review_overdue') else ''
+        lines.append(f"- {r.get('name') or r['code']}（{r['code']}）{status}：{r.get('valuation') or r['reason']}")
+        if r.get('missing_information'):
+            lines.append('  - 待补信息：' + '；'.join(r['missing_information']))
     lines += ['**持仓外机会与重点研究推荐**', '|代码|池状态|理由/缺口|下次复核|', '|---|---|---|---|']
     for r in snap['rows']:
         lines.append(f"|{r['code']}|{r['effective_state']}|{r['reason']}；{r.get('research_outcome', '已核验准入材料' if r['state'] in ACTIVE else '见退出证据')}|{r.get('next_review', '待核验')}|")
@@ -321,8 +338,8 @@ def report(scope, coverage=None, since=None):
     for r in snap['events'][-100:]:
         lines.append(f"|{r['code']}|{r['change_type']} {r['previous_state']}→{r['state']}|v{r['version']} {r['reason']}|{r['recorded_at']}|")
     if not snap['events']:
-        lines.append('|无|无变更|未发生已签审研究事件|本次读取|')
-    lines += ['退出记录保留，收益/原判断兑现待后续可核验行情，不填造收益；过期研究回到待核验，不自动续期。',
+        lines.append('|无|无变更|未发生研究事件|本次读取|')
+    lines += ['退出记录保留，收益/原判断兑现待后续可核验行情，不填造收益；观察逾期回到待核验，价值推荐逾期标记待复核。',
               '方法仍为 shadow；重点研究推荐不是 BUY，正式计划仍需独立签审。']
     lines += ['', '**旧任务优先队列（独立十项；逾期积压可借新研究预算，等待/受阻到触发再入）**']
     for r in snap.get('review_queue', []):

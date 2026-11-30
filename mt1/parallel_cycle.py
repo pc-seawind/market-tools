@@ -8,6 +8,7 @@ from .parallel_collect import collect
 from .parallel import run_parallel
 from .parallel_bridge import close_review
 from .research_work import register
+from .scope import load
 
 
 def cycle(state_dir,phase,panel=None,reviews=None):
@@ -26,8 +27,9 @@ def cycle(state_dir,phase,panel=None,reviews=None):
         stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
         out=state/'parallel-runs'/f'{stamp}-{phase}'
         inbox=Path(reviews) if reviews else state/'parallel-review-inbox.json'
-        result=run_parallel(state,panel,out,inbox if inbox.exists() else None)
-        ready = register(state, out)
+        scope=load()
+        result=run_parallel(state,panel,out,inbox if inbox.exists() else None,scope=scope)
+        ready = register(state, out, scope)
         if ready and ready['source_run_id'] == out.name:
             print('RESEARCH_READY=' + ready['batch'], flush=True)
         result['binding']=close_review(out,state/'plans.db')

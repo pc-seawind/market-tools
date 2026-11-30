@@ -9,7 +9,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from unittest.mock import patch
 from mt1.research_pool import apply, snapshot, db_path, research_queues, project, report
-from mt1.scope import load, filter_plans
+from mt1.scope import load, filter_plans, simulation_items
 
 
 class ResearchPool(unittest.TestCase):
@@ -62,8 +62,8 @@ class ResearchPool(unittest.TestCase):
 
     def test_upgrade_downgrade_exit_reentry_and_old_plan(self):
         self.put()
-        sig = {'status': 'pass', 'reviewer': 'synthetic', 'at': self.now.isoformat()}
-        self.put(request_id='up', expected_version=1, state='recommended', valuation='scenario', risk_signoff=sig, valuation_signoff=sig)
+        self.put(request_id='up', expected_version=1, state='recommended', valuation='scenario',
+                 invalidation='core earnings weaken', missing_information=['market share'])
         self.assertIn(self.e['code'], load(self.scope)['recommendations'])
         self.put(request_id='down', expected_version=2)
         self.assertIn(self.e['code'], load(self.scope)['candidates'])
@@ -88,13 +88,38 @@ class ResearchPool(unittest.TestCase):
         self.assertEqual(len(snapshot(self.scope, 'synthetic-reset')['events']), 1)
         with self.assertRaises(ValueError): self.put()
 
-    def test_missing_stale_future_bad_hash_and_recommendation_signoff(self):
+    def test_missing_reasoning_stale_future_bad_hash_and_recommendation_contract(self):
         for update in ({'sources': []}, {'business_logic': ''}, {'milestones': []},
                        {'state': 'recommended'}, {'reviewed_at': (self.now+timedelta(days=1)).isoformat()},
                        {'reviewed_at': (self.now-timedelta(days=8)).isoformat()}, {'scope_epoch': 'old'}):
             with self.subTest(update=update), self.assertRaises(ValueError): self.put(**update)
         e = copy.deepcopy(self.e); e['sources'][0]['sha256'] = 'wrong'
         with self.assertRaises(ValueError): apply(self.scope, e, self.now)
+
+    def test_recommendation_is_tracked_until_explicit_change_not_trade_simulation(self):
+        from mt1.daily_tracking import track
+        code = self.e['code']
+        before = simulation_items(load(self.scope))
+        recommendation = self.put(state='recommended', name='Test Co', valuation='scenario',
+                                  invalidation='cash conversion declines', missing_information=['market share'],
+                                  sources=[])
+        self.assertGreater(datetime.fromisoformat(recommendation['research_horizon_end']), self.now+timedelta(days=90))
+        after = load(self.scope)
+        self.assertEqual(before, simulation_items(after))
+        self.assertEqual([r['code'] for r in after['research_pool']['recommendation_watchlist']], [code])
+        markdown = report(after)
+        self.assertIn('推荐关注｜中长期价值', markdown)
+        self.assertIn('待补信息：market share', markdown)
+        later = project(after, self.scope, self.now+timedelta(days=3))
+        self.assertTrue(later['recommendations'][code]['review_overdue'])
+        self.assertIn(code, later['recommendations'])
+        day = '2026-11-30'
+        quotes = track(self.scope, self.now, lambda _: [{'date': day, 'close': 20}],
+                       {'CN': {'expected_date': day}})
+        monitored = next(r for r in quotes['rows'] if r['code']==code)
+        self.assertEqual((monitored['holding_status'], monitored['research_pool_state']), ('not_held', 'recommended'))
+        self.assertEqual(monitored['close'], 20)
+        self.assertEqual(self.scope.read_bytes(), self.before)
 
     def test_unknown_not_rejected_and_pending_explicit(self):
         with self.assertRaises(ValueError): self.put(state='rejected', gap_or_exit_basis='source blocked')

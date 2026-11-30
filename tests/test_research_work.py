@@ -1,4 +1,5 @@
 """Synthetic sources only; no provider, model, publication or production state."""
+import gzip
 import hashlib
 import json
 import unittest
@@ -9,7 +10,7 @@ from unittest.mock import patch
 
 from mt1 import research_work as rw
 from mt1.scope import load
-from scripts.prepare_investment_cron import RESEARCH_WORK, wire_research
+from scripts.prepare_investment_cron import REPORTS, RESEARCH_WORK, wire_research
 
 
 class ResearchWork(unittest.TestCase):
@@ -40,13 +41,13 @@ class ResearchWork(unittest.TestCase):
             'decision_at': self.at(), 'research_coverage': {
                 'scope_epoch': 'epoch', 'asof': asof, 'universe': 5000,
                 'outside_backlog': 4000, 'outside_batch': len(codes)}}))
-        (source / 'research-batch.jsonl').write_text(''.join(
-            json.dumps({'code': c, 'name': 'fixture ' + c, 'channels': ['TREND']}) + '\n'
-            for c in codes))
+        from test_value_research import stock
+        with gzip.open(source / 'funnel.json.gz', 'wt') as fp:
+            json.dump([stock(c, pe=5 + i * 3, asof=asof) for i, c in enumerate(codes)], fp)
         return source
 
     def register(self, **kw):
-        return rw.register(self.state, self.create_scan(self.root / 'first-discovery', **kw))
+        return rw.register(self.state, self.create_scan(self.root / 'first-discovery', **kw), load(self.scope))
 
     def assign(self, run='weekly'):
         return rw.assign(self.state, load(self.scope), run)
@@ -74,26 +75,28 @@ class ResearchWork(unittest.TestCase):
         sweep.mkdir(parents=True)
         (sweep / 'daily_basic.json').write_text('[]')
 
-        def parallel(state, panel, out, inbox):
+        def parallel(state, panel, out, inbox, *, scope):
             self.create_scan(out)
             return {}
 
         with patch.object(parallel_cycle, 'collect'), patch.object(parallel_cycle, 'run_parallel', parallel), \
-                patch.object(parallel_cycle, 'close_review'), \
+                patch.object(parallel_cycle, 'close_review'), patch.object(parallel_cycle, 'load', return_value=load(self.scope)), \
                 patch('mt1.forward.run', side_effect=RuntimeError('forward failed')):
             with self.assertRaisesRegex(RuntimeError, 'forward failed'):
                 parallel_cycle.cycle(self.state, 'sunday', panel)
         plan = self.assign()
         self.assertEqual([i['code'] for i in plan['items']], [self.first, self.second])
-        self.assertFalse(Path(plan['registered_scan']['batch']).with_name('cycle.json').exists())
+        ready = plan['registered_scan']
+        self.assertEqual(ready['ranking'], 'long_term_value_v1')
+        self.assertFalse((self.state / 'parallel-runs' / ready['source_run_id'] / 'cycle.json').exists())
 
     def test_latest_pointer_and_occurrence_are_independent(self):
         ready = self.register()
         first = self.assign()
         older = self.create_scan(self.root / 'older', '20261126', [self.second])
-        self.assertEqual(rw.register(self.state, older), ready)
+        self.assertEqual(rw.register(self.state, older, load(self.scope)), ready)
         source = self.create_scan(self.root / 'newer', '20261130', [self.second])
-        rw.register(self.state, source)
+        rw.register(self.state, source, load(self.scope))
         self.assertEqual(first, self.assign())
         self.assertEqual(self.assign('tomorrow')['registered_scan']['source_run_id'], 'newer')
         self.data['scope_epoch'] = 'new'
@@ -108,7 +111,7 @@ class ResearchWork(unittest.TestCase):
         self.assertEqual((pending['completed'], pending['unrecorded']), (0, 2))
         with self.assertRaisesRegex(ValueError, 'not assigned'):
             self.record('000001.SZ', self.watch())
-        with self.assertRaisesRegex(ValueError, 'signoff'):
+        with self.assertRaisesRegex(ValueError, 'missing_information'):
             self.record(self.first, self.watch(state='recommended', valuation='fixture'))
         result = self.watch()
         event = self.record(self.first, result)
@@ -123,6 +126,20 @@ class ResearchWork(unittest.TestCase):
         self.assertEqual(self.scope.read_bytes(), self.raw)
         self.assertFalse(event['final_buy'])
         self.assertEqual([r['code'] for r in self.assign('next')['items']], [self.second])
+
+    def test_recommend_without_trade_signoff_or_complete_sources(self):
+        self.register()
+        self.assign()
+        result = self.watch(state='recommended', valuation='discount to comparable issuers',
+                            growth='core recurring earnings increased', leadership='leading in segment',
+                            sources=[], missing_information=['segment share'])
+        del result['price_condition']
+        event = self.record(self.first, result)
+        self.assertEqual(event['state'], 'recommended')
+        value = rw.report(self.state, self.scope, 'weekly')
+        self.assertIn('segment share', rw.render(value))
+        self.assertIn('加入报告的推荐关注列表', rw.render(value))
+        self.assertNotIn('价格条件', rw.render(value))
 
     def test_pending_and_parked_are_not_rejections_or_completed(self):
         self.register()
@@ -161,13 +178,17 @@ class ResearchWork(unittest.TestCase):
         self.assertIn('暂无已登记的发现批次', rw.render(rw.report(self.state, self.scope, 'weekly')))
 
     def test_only_current_consumers_are_wired_idempotently(self):
-        for name in sorted(RESEARCH_WORK):
-            body = wire_research(name, 'existing prompt')
+        old = '[RESEARCH_WORK_V1]\nold rule\n[/RESEARCH_WORK_V1]\n\nexisting prompt'
+        for name in sorted(REPORTS):
+            body = wire_research(name, old if name in RESEARCH_WORK else 'existing prompt')
             self.assertEqual(wire_research(name, body), body)
             self.assertTrue(body.endswith('existing prompt'))
+            self.assertEqual(body.count('[RESEARCH_VALUE_V2]'), 1)
+            self.assertNotIn('old rule', body)
+            self.assertIn('recommendation_watchlist', body)
             for required in ('research-work assign', 'research-work record', 'research-work report'):
-                self.assertIn(required, body)
-        self.assertEqual(wire_research('morning-market-brief', 'not touched'), 'not touched')
+                self.assertEqual(required in body, name in RESEARCH_WORK)
+        self.assertEqual(wire_research('narrative-radar-daily', 'not touched'), 'not touched')
 
 
 if __name__ == '__main__':

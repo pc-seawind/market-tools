@@ -22,7 +22,7 @@ REPORTS = {
 }
 BLOCKS = ("EXPECTED_REVISION_3", "R3_EXPECTED_EXECUTIONS", "DURABLE_ARCHIVE_CLI_V1",
           "LONGITUDINAL_EVIDENCE_V1", "TRACKING_SCOPE_RESET_V1", "WEEKEND_LOOP_V1",
-          "RESEARCH_POOL_LIFECYCLE_V1", "RESEARCH_WORK_V1")
+          "RESEARCH_POOL_LIFECYCLE_V1", "RESEARCH_WORK_V1", "RESEARCH_VALUE_V2")
 RESEARCH_WORK = {"evening-market-recap", "weekend-sunday-closeout"}
 BASE = f"""在既有 home-ubuntu 路由运行。持仓、候选与推荐以当前 {SCOPE} 为准，不写回 scope，不把持仓外研究当正式准入。沿用当前任务的实盘/自选禁写边界。
 只记录本轮真实日期、来源及产物，缺失写明；不重跑成功产物，不查历史部署目录、--help、SHA/mtime 或重复校验已登记输入。"""
@@ -32,16 +32,25 @@ RESEARCH = """研究状态：读本轮 research-status 和已分配任务，旧�
 ROUTE = """先完成正式正文再工程注记；沿用已登记飞书群与文档入口、留实际发送回执，不伪造链接。"""
 
 
-def strip_blocks(prompt):
-    for block in BLOCKS:
+def strip_blocks(prompt, blocks=BLOCKS):
+    for block in blocks:
         prompt = re.sub(r"^\[" + block + r"\]\n.*?^\[/" + block + r"\]\s*",
                         "", prompt, flags=re.M | re.S)
     return prompt.strip()
 
 
 def wire_research(name, prompt):
-    if name not in RESEARCH_WORK or '[RESEARCH_WORK_V1]' in prompt:
+    if name not in REPORTS:
         return prompt
+    body = strip_blocks(prompt, ("RESEARCH_WORK_V1", "RESEARCH_VALUE_V2"))
+    status_cli = f"/usr/bin/python3 {HERE}/mt1.py research-status"
+    value = f"""[RESEARCH_VALUE_V2]
+荐股按中长期价值：看个股对自身历史与可比同行的估值（市盈率不适用时说明替代口径）、盈利与现金流成长、细分竞争地位及逻辑失效条件，优先研究有低估依据的公司。不因当日涨跌、量价、技术信号、板块热度或短期催化决定推荐。技术卡原样分栏，与价值推荐、真实持仓互不替代。
+现有证据有具体的低估逻辑，就可给价值研究推荐；逐条写清缺什么、为什么重要、什么信源能补。不因缺项或未完成正式交易签审自动降级或拒绝；不能编造数据，也不为凑数给无依据的推荐。
+用 `{status_cli} --out <本轮目录/research-status.json>` 的 recommendation_watchlist 作为推荐关注列表：推荐入账即进入；列新增、结论变化和待复核，价值逻辑及缺口优先，短期行情只作独立记录。研究推荐不触发模拟或真实交易，不改真实持仓和外部自选；正式计划另走 finalize。本段覆盖旧文中与之冲突的推荐期限、技术门槛、签审及列表口径。
+[/RESEARCH_VALUE_V2]"""
+    if name not in RESEARCH_WORK:
+        return value + "\n\n" + body
     work_cli = f"/usr/bin/python3 {HERE}/mt1.py research-work"
     publish = (
         "将结果 Markdown 原样纳入晚报第三部分，主群摘要提炼新结论，不另发重复日报。"
@@ -50,13 +59,13 @@ def wire_research(name, prompt):
         "沿用原群只发本轮结论短报，不另发完整周报；分配后全未执行时按异常短报，"
         "无新变化正常静默。"
     )
-    return f"""[RESEARCH_WORK_V1]
-本任务负责处理持仓外逐股研究，不只是读状态。开场即运行 `{work_cli} assign --run-id <本 cron 的实际 run_id>`，按返回的固定批次处理最多两只：先旧任务，再新发现。直接消费已登记候选，不等 MT11 收益核验、不遍历旧目录、不重算已完成扫描；数据日期按登记原样。
-在返回的 research_deadline_at 前先做能完成的一只，不被非必要工程检查挤掉、不在续接时重置时限。使用已存原文和定向补证，给经营推演、反证、价格条件（未定说明原因）、1–3 月验证节点及复核时间。以 {HERE}/docs/research-work-handoff.md 的短模板调用 `{work_cli} record --run-id <同一 run_id> --input <单股结果 JSON>`；实际研究才写，证据不足记具体缺口、下一动作、检查时点或按原任务契约处置，不能反复只汇总待办。续接先读已写结果，不重复研究。禁止机器 shadow 直接晋级、虚构估值/来源或写交易/自选。
-发布前运行 `{work_cli} report --run-id <同一 run_id> --out <本轮目录/research-outcomes.json>`，按实际写入展示结案、受阻和未执行；命令失败明确写原因，不写“无合格股”。{publish} 留存本轮分配、结论 JSON/Markdown、原投递回执。本段覆盖旧说明中把持仓外工作只作状态汇总的做法，其余报告职责不变。
+    return value + "\n\n" + f"""[RESEARCH_WORK_V1]
+开场即运行 `{work_cli} assign --run-id <本 cron 的实际 run_id>`。最多两只，先旧任务再新发现；新候选用已登记价值排序、数据日按原样，不读短线排序，不等 MT11 收益核验或重算扫描。
+在固定的 research_deadline_at 前优先完成能给出价值判断的一只。用已存原文和定向补证，写估值、成长、细分领先性、风险、缺项和跨财报验证节点，近期复核不等于投资期限。按 {HERE}/docs/research-work-handoff.md 用 `{work_cli} record --run-id <同一 run_id> --input <单股结果 JSON>` 入账。价值理由成立用 recommended（列 missing_information，不需要交易签审）；相反证据充分才记不合格/退出；不能形成判断才记待补研究、下一步与检查时点。续接复用实录，不重复研究；机器排序本身不是推荐。
+发布前运行 `{work_cli} report --run-id <同一 run_id> --out <本轮目录/research-outcomes.json>`，如实写已记录结论、受阻和未执行；推荐落盘后读本轮 research-status 更新关注列表，不用“无合格股”掩盖故障。{publish} 留存分配、结论 JSON/Markdown 和投递回执。
 [/RESEARCH_WORK_V1]
 
-""" + prompt
+""" + body
 
 
 def compact(name, old):

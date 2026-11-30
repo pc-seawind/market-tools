@@ -61,20 +61,22 @@ def test_pending_new_review_and_watch_transition_are_uncapped_and_idempotent(cas
     assert snapshot(case.scope, case.e['scope_epoch'], case.now)['events'] == after['events']
 
 
-@pytest.mark.parametrize('state,limit', [('watch', 50), ('recommended', 10)])
-def test_active_capacity_remains_enforced(case, state, limit):
-    assert LIMITS[state] == limit
-    extra = {}
-    if state == 'recommended':
-        sig = {'status': 'pass', 'reviewer': 'synthetic', 'at': case.now.isoformat()}
-        extra = dict(valuation='synthetic scenario', risk_signoff=sig, valuation_signoff=sig)
-    for n in range(limit):
-        case.put(code=f'active-{n}', request_id=f'active-{n}', state=state, **extra)
+def test_observation_capacity_remains_enforced(case):
+    for n in range(LIMITS['watch']):
+        case.put(code=f'active-{n}', request_id=f'active-{n}')
     with pytest.raises(ValueError, match='pool capacity reached'):
-        case.put(code='over-capacity', request_id='over-capacity', state=state, **extra)
+        case.put(code='over-capacity', request_id='over-capacity')
     # Maintaining the same member does not consume another active slot.
-    case.put(code='active-0', request_id='maintain', expected_version=1, state=state, **extra)
-    assert snapshot(case.scope, case.e['scope_epoch'], case.now)['counts'][state] == limit
+    case.put(code='active-0', request_id='maintain', expected_version=1)
+    assert snapshot(case.scope, case.e['scope_epoch'], case.now)['counts']['watch'] == LIMITS['watch']
+
+
+def test_formal_research_recommendations_are_not_refused_by_old_ten_name_cap(case):
+    for n in range(11):
+        case.put(code=f'recommended-{n}', request_id=f'recommended-{n}', state='recommended',
+                 valuation='synthetic scenario', invalidation='synthetic invalidation',
+                 missing_information=['an industry split'])
+    assert len(load(case.scope)['research_pool']['recommendation_watchlist']) == 11
 
 
 def test_large_pending_history_keeps_independent_round_budgets(case):

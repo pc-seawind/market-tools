@@ -13,8 +13,10 @@
   跳过已成功的 pair。无异常不发消息；原静默任务的异常发送到原群，保留回执。
 - 三个脚本任务的 `registered/YYYY-MM-DD.json` 是当日运行终态；
   结果目录按 job 和发生时点唯一，不补跑既有生产结果。
-- MT11 发现批次在排名完成时独立登记，晚报和周日收口消费
+- 价值研究从已登记的发现输入独立排序，晚报和周日收口消费
   [逐股研究交接](research-work-handoff.md)，不等后续绩效核验，不把扫描当完成。
+  五份日报/周报从 `research-status.recommendation_watchlist` 展示研究推荐，回复缺口，
+  与技术卡、既有交易门槛、实际持仓及外部券商自选分开。
 - 前瞻清单在配置发布时集中生成并登记到
   `investment/reference/operations/investment-cron/expected-executions.json`。
   仅覆盖登记的窗口；排程/scope epoch 变更或期满在部署侧更新，不追认历史。

@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 from . import timing
 from .longitudinal import archive, manifests, weekly_index
-from .scope import DEFAULT, load, codes
+from .scope import DEFAULT, load, simulation_items
 from .timing_cli import file_hash, protected_hashes
 
 POLICY = Path(__file__).resolve().parents[1] / 'docs/mt13/signal-policy-v1.json'
@@ -348,10 +348,12 @@ def _observe(bundle_path, scope_path, root, policy_path, execution_model="strict
     asof=bundle['asof']; timing.instant(asof)
     if timing.instant(asof)<timing.instant(cfg['effective_at']):
         raise ValueError('policy_not_effective_no_retroactive_version')
-    if bundle['scope_epoch']!=scope['epoch'] or set(bundle['scope_codes'])!=codes(scope):
+    items=simulation_items(scope)
+    expected_codes=set(items)
+    if bundle['scope_epoch']!=scope['epoch'] or set(bundle['scope_codes'])!=expected_codes:
         raise ValueError('scope_changed_recollect')
     panels=bundle['panels']
-    if len(panels)!=len(codes(scope)) or {p['code'] for p in panels}!=codes(scope):
+    if len(panels)!=len(expected_codes) or {p['code'] for p in panels}!=expected_codes:
         raise ValueError('scope_panel_missing_duplicate_or_foreign')
     if bundle.get('contract_hash') not in (timing.digest(cfg['timing']),timing.digest(read(POLICY)['timing'])):
         raise ValueError('bundle_timing_contract_mismatch')
@@ -398,7 +400,6 @@ def _observe(bundle_path, scope_path, root, policy_path, execution_model="strict
     before=protected_hashes(scope_path)
     old_cards={c['version']+'|'+c['code']:c for c in s['cards']}
     s.update(asof=asof,scope_epoch=scope['epoch'],synthetic=synthetic,cards=[],transitions=[])
-    items={**scope['candidates'],**scope['recommendations'],**scope['holdings']}
     for panel in panels:
         code=panel['code']; key=version+'|'+code
         real_held=code in scope['holdings']; held=real_held or key in s['positions']

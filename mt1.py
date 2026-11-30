@@ -78,8 +78,7 @@ def main():
     if args.cmd=='research-work':
         from mt1 import research_work as rw
         if args.work_cmd=='register':
-            epoch=rw.scope_epoch(Path(args.scope).read_bytes())
-            value=rw.register(args.state_dir,args.source,epoch)
+            value=rw.register(args.state_dir,args.source,load())
         elif args.work_cmd=='assign':
             value=rw.assign(args.state_dir,load(),args.run_id)
         elif args.work_cmd=='record':
@@ -92,7 +91,7 @@ def main():
             return
         print(json.dumps(value,ensure_ascii=False))
         return
-    if args.cmd!='archive-evidence': load()
+    if args.cmd not in ('archive-evidence', 'research-status'): load()
     if args.cmd=='research-replay':
         from mt1.research_pool import replay
         print(json.dumps(replay(args.source,args.out,args.scope),ensure_ascii=False)); return

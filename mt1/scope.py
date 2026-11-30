@@ -51,6 +51,11 @@ def codes(scope):
     return set(scope['holdings']) | set(scope['candidates']) | set(scope['recommendations'])
 
 
+def simulation_items(scope):
+    """Research recommendations alone do not enroll a stock in technical simulation."""
+    return {**scope['candidates'], **scope['holdings']}
+
+
 def filter_plans(plans, scope=None):
     scope = scope if scope is not None else load()
     if scope is None:

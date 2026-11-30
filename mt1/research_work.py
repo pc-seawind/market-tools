@@ -1,5 +1,6 @@
 """Registered discovery handoff and bounded investment work, not trade signals."""
 import fcntl
+import gzip
 import hashlib
 import json
 import re
@@ -25,24 +26,23 @@ def read(path):
 
 
 def pointer(state, epoch):
-    return Path(state) / 'research-handoff' / epoch / 'latest.json'
+    return Path(state) / 'research-handoff' / epoch / 'value-latest.json'
 
 
-def register(state, source, expected_epoch=None):
-    """Publish the completed discovery stage, independent of forward returns."""
+def register(state, source, scope):
+    """Publish a value-first batch from the already frozen discovery input."""
+    if scope is None:  # Library mode without a tracking scope.
+        return None
     source = Path(source).resolve()
     data = read(source / 'summary.json')
     coverage = data['research_coverage']
     epoch = coverage['scope_epoch']
-    if epoch is None and expected_epoch is None:  # Library mode without a tracking scope.
-        return None
-    if expected_epoch is not None and epoch != expected_epoch:
+    if epoch != scope['epoch']:
         raise ValueError('research handoff outside current scope epoch')
     ready = {
         'scope_epoch': epoch, 'price_asof': coverage['asof'], 'source_run_id': source.name,
-        'decision_at': data['decision_at'], 'batch': str(source / 'research-batch.jsonl'),
-        'universe': coverage['universe'], 'outside_backlog': coverage['outside_backlog'],
-        'batch_size': coverage['outside_batch'],
+        'decision_at': data['decision_at'], 'universe': coverage['universe'],
+        'ranking': 'long_term_value_v1',
     }
     path = pointer(state, epoch)
     with lock(path.parent):
@@ -53,6 +53,12 @@ def register(state, source, expected_epoch=None):
         if prior and (prior['price_asof'], instant(prior['decision_at'])) >= (
                 ready['price_asof'], instant(ready['decision_at'])):
             return prior
+        from .value_research import value_batch
+        with gzip.open(source / 'funnel.json.gz', 'rt') as fp:
+            batch, outside = value_batch(json.load(fp), scope)
+        batch_path = path.parent / 'value-batches' / (source.name + '.json')
+        atomic_json(batch_path, batch)
+        ready.update(batch=str(batch_path.resolve()), batch_size=len(batch), outside_backlog=outside)
         atomic_json(path, ready)
     return ready
 
@@ -87,8 +93,7 @@ def assign(state, scope, run_id, now=None):
             known = (set(held) | set(scope['candidates']) | set(scope['recommendations'])
                      | {r['code'] for r in scope['research_pool']['rows']}
                      | {t['code'] for t in tasks})
-            for line in Path(ready['batch']).read_text().splitlines():
-                row = json.loads(line)
+            for row in read(Path(ready['batch'])):
                 if row['code'] not in known:
                     new.append(row)
         names = [old[0], new[0]] if old and new else (old or new)[:2]
@@ -102,10 +107,11 @@ def assign(state, scope, run_id, now=None):
                 'code': code, 'name': row.get('name') or prior.get('name') or code,
                 'kind': 'review' if review else 'new', 'channels': row['channels'],
                 'prior': ({k: prior[k] for k in ('state', 'reason', 'sources', 'source_archive',
-                                                'business_logic', 'risk', 'next_review') if k in prior}),
+                                                'business_logic', 'risk', 'next_review', 'valuation',
+                                                'missing_information') if k in prior}),
                 'task': {k: row[k] for k in ('task_status', 'open_gaps', 'original_due', 'due',
                                             'next_action', 'review_reason') if k in row},
-                'discovery': {k: row[k] for k in ('daily', 'technical', 'channel_risk') if k in row},
+                'discovery': {k: row[k] for k in ('industry', 'value_inputs') if k in row},
                 'research_version': row['expected_version'] if review else 0,
                 'task_version': row['expected_task_version'] if review else 0,
             })
@@ -156,9 +162,9 @@ def record(state, scope_path, run_id, verdict):
     version = item['research_version']
     if kind == 'research':
         from .research_pool import apply
-        if payload.get('state') in {'watch', 'recommended'} and not (
+        if payload.get('state') == 'watch' and not (
                 payload.get('price_condition') and payload.get('invalidation')):
-            raise ValueError('new observation/recommendation requires price condition and invalidation')
+            raise ValueError('new observation requires price condition and invalidation')
         if payload.get('state') == 'pending' and not (
                 payload.get('next_action') and instant(payload['check_at']) > instant(payload['reviewed_at'])):
             raise ValueError('pending research requires next action and future check_at')
@@ -209,6 +215,9 @@ def report(state, scope_path, run_id):
             'next_action': task.get('next_action') or result.get('next_action'),
             'check_at': task.get('check_at') or result.get('check_at') or result.get('next_review'),
             'price_condition': result.get('price_condition'), 'invalidation': result.get('invalidation'),
+            'valuation': result.get('valuation'), 'missing_information': result.get('missing_information'),
+            'growth': result.get('growth'), 'leadership': result.get('leadership'),
+            'value_risk': result.get('risk') if result.get('state') == 'recommended' else None,
             'milestones': result.get('milestones', []),
             'source_urls': list(dict.fromkeys(s['url'] for event in (result, task)
                                             for s in event.get('sources', [])))[:3],
@@ -230,6 +239,8 @@ def render(value):
         lines.append(f"- **{row['name']}（{row['code']}）｜{LABELS[row['status']]}**"
                      + (f"：{row['reason']}" if row['reason'] else ''))
         for key, label in (('price_condition', '价格条件'), ('invalidation', '失效条件'),
+                           ('valuation', '估值判断'), ('growth', '成长性'), ('leadership', '行业地位'),
+                           ('value_risk', '主要风险'),
                            ('next_action', '下一步'), ('check_at', '复核时间')):
             if row[key]:
                 lines.append(f"  - {label}：{row[key]}")
@@ -237,4 +248,8 @@ def render(value):
             lines.append(f"  - 验证节点：{node['description']}（{node['at']}）")
         if row['source_urls']:
             lines.append('  - 原文：' + '、'.join(row['source_urls']))
+        if row['missing_information']:
+            lines.append('  - 待补信息（可提供信源）：' + '；'.join(row['missing_information']))
+        if row['status'] == 'recommended':
+            lines.append('  - 入账后加入报告的推荐关注列表，不等同持仓或买入。')
     return '\n'.join(lines) + '\n'
