@@ -108,7 +108,7 @@ def assign(state, scope, run_id, now=None):
                 'kind': 'review' if review else 'new', 'channels': row['channels'],
                 'prior': ({k: prior[k] for k in ('state', 'reason', 'sources', 'source_archive',
                                                 'business_logic', 'risk', 'next_review', 'valuation',
-                                                'missing_information') if k in prior}),
+                                                'mispricing_case', 'missing_information') if k in prior}),
                 'task': {k: row[k] for k in ('task_status', 'open_gaps', 'original_due', 'due',
                                             'next_action', 'review_reason') if k in row},
                 'discovery': {k: row[k] for k in ('industry', 'value_inputs') if k in row},
@@ -215,6 +215,7 @@ def report(state, scope_path, run_id):
             'next_action': task.get('next_action') or result.get('next_action'),
             'check_at': task.get('check_at') or result.get('check_at') or result.get('next_review'),
             'price_condition': result.get('price_condition'), 'invalidation': result.get('invalidation'),
+            'mispricing_case': result.get('mispricing_case'), 'business_logic': result.get('business_logic'),
             'valuation': result.get('valuation'), 'missing_information': result.get('missing_information'),
             'growth': result.get('growth'), 'leadership': result.get('leadership'),
             'value_risk': result.get('risk') if result.get('state') == 'recommended' else None,
@@ -238,8 +239,9 @@ def render(value):
     for row in items:
         lines.append(f"- **{row['name']}（{row['code']}）｜{LABELS[row['status']]}**"
                      + (f"：{row['reason']}" if row['reason'] else ''))
-        for key, label in (('price_condition', '价格条件'), ('invalidation', '失效条件'),
-                           ('valuation', '估值判断'), ('growth', '成长性'), ('leadership', '行业地位'),
+        for key, label in (('mispricing_case', '为什么低估'), ('business_logic', '盈利逻辑'),
+                           ('valuation', '估值证据'), ('growth', '成长性'), ('leadership', '行业地位'),
+                           ('price_condition', '价格条件'), ('invalidation', '什么会推翻判断'),
                            ('value_risk', '主要风险'),
                            ('next_action', '下一步'), ('check_at', '复核时间')):
             if row[key]:

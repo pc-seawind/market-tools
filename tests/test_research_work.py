@@ -112,7 +112,7 @@ class ResearchWork(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'not assigned'):
             self.record('000001.SZ', self.watch())
         with self.assertRaisesRegex(ValueError, 'missing_information'):
-            self.record(self.first, self.watch(state='recommended', valuation='fixture'))
+            self.record(self.first, self.watch(state='recommended', valuation='fixture', mispricing_case='fixture thesis'))
         result = self.watch()
         event = self.record(self.first, result)
         self.assertEqual(self.record(self.first, result), event)
@@ -131,14 +131,20 @@ class ResearchWork(unittest.TestCase):
         self.register()
         self.assign()
         result = self.watch(state='recommended', valuation='discount to comparable issuers',
+                            mispricing_case='Recurring product earnings are not reflected at the current valuation',
                             growth='core recurring earnings increased', leadership='leading in segment',
                             sources=[], missing_information=['segment share'])
         del result['price_condition']
+        with self.assertRaisesRegex(ValueError, 'mispricing_case'):
+            self.record(self.first, {k:v for k,v in result.items() if k != 'mispricing_case'})
         event = self.record(self.first, result)
         self.assertEqual(event['state'], 'recommended')
         value = rw.report(self.state, self.scope, 'weekly')
         self.assertIn('segment share', rw.render(value))
         self.assertIn('加入报告的推荐关注列表', rw.render(value))
+        lines = rw.render(value)
+        self.assertIn(result['mispricing_case'], lines)
+        self.assertLess(lines.index('为什么低估'), lines.index('估值证据'))
         self.assertNotIn('价格条件', rw.render(value))
 
     def test_pending_and_parked_are_not_rejections_or_completed(self):
@@ -186,6 +192,7 @@ class ResearchWork(unittest.TestCase):
             self.assertEqual(body.count('[RESEARCH_VALUE_V2]'), 1)
             self.assertNotIn('old rule', body)
             self.assertIn('recommendation_watchlist', body)
+            self.assertIn('不能单独作理由', body)
             for required in ('research-work assign', 'research-work record', 'research-work report'):
                 self.assertEqual(required in body, name in RESEARCH_WORK)
         self.assertEqual(wire_research('narrative-radar-daily', 'not touched'), 'not touched')

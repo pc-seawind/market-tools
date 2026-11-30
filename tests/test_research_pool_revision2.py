@@ -124,6 +124,7 @@ def test_real_cli_event_to_readonly_performance_with_isolated_synthetic_sources(
               'fee_scenario':'synthetic 10bps','fees':{'entry_bps':10,'exit_bps':10}}
     e=copy.deepcopy(case.e)
     e.update(state='recommended',reviewed_at=earlier.isoformat(),valuation='synthetic scenario',
+             mispricing_case='synthetic earnings available above priced base case',
              invalidation='synthetic invalidation', missing_information=[], performance_contract=contract)
     e['sources'][0]['published_at']=(earlier-timedelta(days=1)).isoformat();e['sources'][0]['fetched_at']=earlier.isoformat()
     apply(case.scope,e,earlier)

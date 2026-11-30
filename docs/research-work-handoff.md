@@ -12,6 +12,8 @@
   后续调度再消费新快照。
 - 研究推荐看跨财报周期的长期价值，不等交易签审或价位触发。证据支持判断即可推荐；
   缺项可公开请求信源，不因缺项自动拒绝或降级。缺项影响多大要说清，不能把缺失当优势。
+- 新推荐先讲明哪块业务赚钱、价格可能低估哪项经营价值（或高估哪项风险）、证据及反证。
+  估值倍数、历史中位数和单季增速只作证据，不能替代这一判断。估值场景是明示假设，不冒充已证实的市场共识。
 - 已入账的推荐由 `research-status` 的 `recommendation_watchlist` 和现行 `daily-track`
   消费，逾期仅标复核，不删关注。关注不是持仓、不写外部自选、不启动 MT13 模拟交易。
   技术策略与正式计划仍另走各自契约，不改阈值。
@@ -35,7 +37,7 @@ MT=/home/emox/work/projects/market-tools/mt1.py
 |结果|字段（共用 reviewer、reviewed_at、reason）|
 |---|---|
 |watch|state、business_logic、risk、price_condition、invalidation、next_review、milestones、sources；无合理估值时价格条件写清缺口，不把观察当买入|
-|recommended|state、business_logic、valuation、risk、invalidation、next_review、milestones、missing_information（具体缺什么，确认无缺项才填空数组）；建议写 growth、leadership。实际可得原文附 sources；不强制 price_condition 或交易签审|
+|recommended|state、business_logic、mispricing_case（可验证的低估理由）、valuation、risk、invalidation、next_review、milestones、missing_information（具体缺什么，确认无缺项才填空数组）；建议写 growth、leadership。实际可得原文附 sources；不强制 price_condition 或交易签审|
 |rejected / exited|state、gap_or_exit_basis；rejected 另需 research_outcome=completed_not_qualified、business_logic、risk、sources；曾准入的证伪走 exited|
 |pending|state、research_outcome、gap_or_exit_basis、next_action、check_at（未来时点）；有核验材料附 sources|
 

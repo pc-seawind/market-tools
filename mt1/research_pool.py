@@ -203,8 +203,8 @@ def apply(scope_path, event, now=None):
                 if not instant(src['published_at']) <= instant(src['fetched_at']) <= reviewed:
                     raise ValueError('source time invalid')
             if target == 'recommended':
-                for field in ('valuation', 'invalidation'):
-                    if not patch.get(field):
+                for field in ('mispricing_case', 'valuation', 'invalidation'):
+                    if not isinstance(patch.get(field), str) or not patch[field].strip():
                         raise ValueError('recommendation missing ' + field)
                 gaps = patch.get('missing_information')
                 if not isinstance(gaps, list) or not all(isinstance(gap, str) and gap.strip() for gap in gaps):
@@ -326,7 +326,11 @@ def report(scope, coverage=None, since=None):
         lines.append('暂无已记录的价值研究推荐。')
     for r in recommendations:
         status = '（待复核）' if r.get('review_overdue') else ''
-        lines.append(f"- {r.get('name') or r['code']}（{r['code']}）{status}：{r.get('valuation') or r['reason']}")
+        lines.append(f"- {r.get('name') or r['code']}（{r['code']}）{status}：{r['reason']}")
+        for key, label in (('mispricing_case', '为什么低估'), ('business_logic', '盈利逻辑'),
+                           ('valuation', '估值证据'), ('invalidation', '什么会推翻判断')):
+            if r.get(key):
+                lines.append(f"  - {label}：{r[key]}")
         if r.get('missing_information'):
             lines.append('  - 待补信息：' + '；'.join(r['missing_information']))
     lines += ['**持仓外机会与重点研究推荐**', '|代码|池状态|理由/缺口|下次复核|', '|---|---|---|---|']

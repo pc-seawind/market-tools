@@ -63,6 +63,7 @@ class ResearchPool(unittest.TestCase):
     def test_upgrade_downgrade_exit_reentry_and_old_plan(self):
         self.put()
         self.put(request_id='up', expected_version=1, state='recommended', valuation='scenario',
+                 mispricing_case='stable product cash flow above priced scenario',
                  invalidation='core earnings weaken', missing_information=['market share'])
         self.assertIn(self.e['code'], load(self.scope)['recommendations'])
         self.put(request_id='down', expected_version=2)
@@ -101,6 +102,7 @@ class ResearchPool(unittest.TestCase):
         code = self.e['code']
         before = simulation_items(load(self.scope))
         recommendation = self.put(state='recommended', name='Test Co', valuation='scenario',
+                                  mispricing_case='stable product cash flow above priced scenario',
                                   invalidation='cash conversion declines', missing_information=['market share'],
                                   sources=[])
         self.assertGreater(datetime.fromisoformat(recommendation['research_horizon_end']), self.now+timedelta(days=90))
@@ -109,6 +111,7 @@ class ResearchPool(unittest.TestCase):
         self.assertEqual([r['code'] for r in after['research_pool']['recommendation_watchlist']], [code])
         markdown = report(after)
         self.assertIn('推荐关注｜中长期价值', markdown)
+        self.assertIn('为什么低估：stable product cash flow above priced scenario', markdown)
         self.assertIn('待补信息：market share', markdown)
         later = project(after, self.scope, self.now+timedelta(days=3))
         self.assertTrue(later['recommendations'][code]['review_overdue'])

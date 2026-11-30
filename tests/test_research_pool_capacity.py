@@ -74,7 +74,8 @@ def test_observation_capacity_remains_enforced(case):
 def test_formal_research_recommendations_are_not_refused_by_old_ten_name_cap(case):
     for n in range(11):
         case.put(code=f'recommended-{n}', request_id=f'recommended-{n}', state='recommended',
-                 valuation='synthetic scenario', invalidation='synthetic invalidation',
+                 valuation='synthetic scenario', mispricing_case='synthetic product earnings',
+                 invalidation='synthetic invalidation',
                  missing_information=['an industry split'])
     assert len(load(case.scope)['research_pool']['recommendation_watchlist']) == 11
 
