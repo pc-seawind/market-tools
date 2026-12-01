@@ -75,32 +75,41 @@ def test_corruption_and_pending_visible(tmp_path):
 
 @pytest.mark.parametrize('phase',['morning','evening'])
 @pytest.mark.parametrize('technical_ok',[True,False])
-def test_actual_consumer_preserves_sections_and_hash(tmp_path,monkeypatch,phase,technical_ok):
-    from mt1 import action_integration as ai
-    from mt1 import ta_pipeline,ta_workflow
+def test_daily_release_preserves_sections_without_provider_dump(tmp_path,monkeypatch,phase,technical_ok):
+    from mt1 import action_integration as ai, huatai_view, ta_consumer, ta_pipeline, ta_workflow
     base=tmp_path/'huatai'; h.prepare(base,phase,scope(tmp_path))
-    h.collect(base,lambda _: ({'ok':True,'data':{'answer':'# 华泰\n全文\n'}},'{}'))
+    h.collect(base,lambda _: ({'ok':True,'data':{'answer':'本文只留档，不应出现在日报'}},'{}'))
     monkeypatch.setenv('HUATAI_REPORT_BASE',str(base))
+    monkeypatch.setattr(huatai_view,'REGISTRY',tmp_path/'registry/latest.json')
     monkeypatch.setattr(ta_pipeline,'request_refresh',lambda *a: {})
     monkeypatch.setattr(ta_workflow,'report_inbox',lambda *a: {})
-    monkeypatch.setattr(ai,'snapshots',lambda *a: [('manifest',{'asof':'2026-09-18','cards':[]})] if technical_ok else [])
+    monkeypatch.setattr(ta_consumer,'consume',lambda *a: {'markdown':'工程诊断不要上正文'})
+    root=tmp_path/'root';root.mkdir()
+    if technical_ok:
+        h.save(root/'latest.json',{'manifest':str(root/'manifest.json')})
+        h.save(root/'manifest.json',{'result':{'path':'result.json'}})
+        h.save(root/'result.json',{'asof':'2026-12-01','cards':[],'synthetic':False})
     paths=[]
     for name in ('first','second','company'):
         p=tmp_path/(name+'.md');p.write_text('本方'+name);paths.append(p)
-    def compose(first,second,company,manifest,out):
-        out.write_text('\n\n'.join(p.read_text() for p in (first,second,company))+'\n技术')
-        h.save(Path(str(out)+'.receipt.json'),{})
-        return {'out':str(out),'sha256':h.sha(out.read_bytes())}
-    monkeypatch.setattr(ai,'compose',compose)
-    out=tmp_path/'out';r=ai.cycle(phase,tmp_path/'root',out,*paths)
-    p=out/('daily.md' if technical_ok else 'base-report-with-warning.md')
-    assert all(x.read_text() in p.read_text() for x in paths)
-    assert p.read_text().count('# 华泰\n全文\n')==2
-    assert r['huatai']['report_sha256']==h.sha(p.read_bytes())
-    assert r['huatai']['success']==2
-    assert len(r['publication']['parts'])==1
-    assert Path(r['publication']['parts'][0]['path']).read_bytes()==p.read_bytes()
-
+    if phase=='morning':
+        paths[2]=tmp_path/'company.json'
+        h.save(paths[2],[{'code':'001309.SZ','name':'个股甲','direction':'震荡','basis':'依据甲'},
+                         {'code':'00700.HK','name':'个股乙','direction':'待判断','basis':'暂无独立方向'}])
+    out=tmp_path/'out';r=ai.cycle(phase,root,out,*paths)
+    base=out/('daily.md' if technical_ok else 'base-report-with-warning.md')
+    md=Path(r['publication']['parts'][0]['path']).read_text()
+    assert all(p.read_text() in md for p in paths[:2])
+    assert '工程诊断' not in md and '本文只留档' not in md
+    assert base.read_text()==md
+    if phase=='morning':
+        assert 'huatai' not in r
+        assert md.count('**个股涨跌预判**')==1 and md.count('001309.SZ')==md.count('00700.HK')==1
+        assert '个股甲（001309.SZ）|震荡|依据甲' in md and paths[2].read_text() not in md
+    else:
+        assert paths[2].read_text() in md
+        assert r['huatai']['success']==2
+        assert Path(r['huatai']['context']).is_file()
 
 def test_publication_lossless_over_document_limit(tmp_path):
     text='# 原日报\n\n' + '|甲|乙|\n' * 20000 + '\n\n' + '正文🙂' * 40000 + '\n链接 https://example.com\n'
@@ -125,11 +134,13 @@ def test_launcher_uses_independent_budget_and_no_secret_argv(tmp_path,monkeypatc
     original=h.prepare
     monkeypatch.setattr(h,'prepare',lambda b,p:original(b,p,s))
     monkeypatch.setenv('HT_APIKEY','DO_NOT_LOG_THIS_TEST_KEY')
+    monkeypatch.setenv('PYTHONPATH',str(Path(__file__).resolve().parents[1]))
     calls=[]
     def run(cmd,**kwargs):
         calls.append(cmd)
         assert '--property=RuntimeMaxSec=1950' in cmd
         assert '--setenv=HT_APIKEY' in cmd
+        assert '--setenv=PYTHONPATH' in cmd
         assert not any('DO_NOT_LOG_THIS_TEST_KEY' in x for x in cmd)
         assert kwargs['timeout']==1980
         return type('Result',(),{'returncode':0})()
@@ -184,25 +195,3 @@ def test_no_heading_heuristics_or_stale_spans(tmp_path):
     assert plan['lossless'] and not plan['omitted'] and plan['fallback_reason']
     with pytest.raises(ValueError):
         h.publication_parts(p,tmp_path,optional_spans=[dict(category='hash',start=0,end=3,sha256='wrong')])
-
-
-def test_real_cycle_passes_optional_spans_after_huatai_prefix(tmp_path, monkeypatch):
-    from mt1 import action_integration as ai, ta_pipeline, ta_workflow
-    monkeypatch.setattr(ta_pipeline,'request_refresh',lambda *a: {})
-    monkeypatch.setattr(ta_workflow,'report_inbox',lambda *a: {})
-    monkeypatch.setattr(ai,'snapshots',lambda *a: [('manifest',{'asof':'2026-09-21','cards':[]})])
-    monkeypatch.setenv('HUATAI_REPORT_BASE','unused-no-request')
-    ht='\n\n# 华泰服务独立咨询全文\n预测/出处/限定条件/失败状态'
-    monkeypatch.setattr(h,'render',lambda *a: (ht,{'success':1}))
-    keep='本方九股风险🙂'+'x'*102200
-    extra='执行日志'*100
-    def compose(first,second,company,manifest,out):
-        out.write_text(keep+extra)
-        a=len(keep.encode());b=len((keep+extra).encode())
-        return {'out':str(out),'publication_optional_spans':[
-            dict(category='execution_log',start=a,end=b,sha256=h.sha(extra))]}
-    monkeypatch.setattr(ai,'compose',compose)
-    r=ai.cycle('morning',tmp_path,tmp_path/'out',tmp_path/'first',tmp_path/'second',tmp_path/'company')
-    plan=r['publication']
-    assert len(plan['parts'])==1 and plan['omitted']
-    assert Path(plan['parts'][0]['path']).read_text()=='# 本方日报判断与 TA/MT13\n\n'+keep+ht

@@ -16,33 +16,69 @@ def compose(first,second,company,manifest,out):
     return receipt
 
 
-def compose_with_state(first,second,company,manifest,out):
+def major_signals(s):
+    """Render decisions, not the archived signal-card implementation."""
+    reasons = {
+        'frozen_breakout_trigger': '收盘确认了突破',
+        'frozen_pullback_trigger': '回调后重新企稳',
+        'initial_structure_invalidated': '收盘跌破此前支撑',
+        'registered_breakout_failed': '此前突破失效',
+        'ATR_trailing_close_breach': '收盘跌破移动保护线',
+        'ATR_trailing_close_breach_frozen_previous_line': '收盘跌破已登记保护线',
+    }
+    signals = {'BUY': '触发模拟买入信号', 'SELL': '触发模拟卖出信号'}
+    lines = []
+    for card in s['cards']:
+        action = card['action']
+        if action not in signals or (card.get('change') or {}).get('from') == action:
+            continue
+        label = card.get('name') or card['code']
+        explanation = '、'.join(dict.fromkeys(reasons[key] for key in card['reasons'] if key in reasons))
+        date = f"（{card['quote_date']}）" if card.get('quote_date') else ''
+        lines.append(f"- {label}{date}：{signals[action]}" + (f'，{explanation}。' if explanation else '。'))
+    if not lines:
+        return ''
+    title = '**技术策略新增信号（模拟，不是实盘）**'
+    if s['synthetic']:
+        title = '**技术策略新增信号（合成演示，非真实行情）**'
+    return title + '\n' + '\n'.join(lines) + '\n'
+
+
+def report_sections(first, second, company, *, morning=False):
+    third = Path(company).read_text()
+    if morning:
+        from json import loads
+        stocks = loads(third)
+        rows = ['**个股涨跌预判**', '|个股|方向|一句依据|', '|---|---|---|']
+        seen = set()
+        for stock in stocks:
+            code = stock['code']
+            if code in seen:
+                raise ValueError('早报预判表重复标的：' + code)
+            seen.add(code)
+            cells = [f"{stock['name']}（{code}）", stock['direction'], stock['basis']]
+            rows.append('|' + '|'.join(' '.join(value.split()).replace('|', '／') for value in cells) + '|')
+        third = '\n'.join(rows) + '\n'
+    return '\n\n'.join((Path(first).read_text(), Path(second).read_text(), third))
+
+
+def compose_with_state(first,second,company,manifest,out,*,sections=None):
     m=read(manifest);base=Path(manifest).parent
     result_path=base/m['result']['path']
     r=read(result_path)
-    part=next(x for x in m['materials'] if x['name']=='daily-third-section.md')
-    tech=base/part['blob']
-    # Preserve each of the caller's three sections byte-for-byte, append only
-    # the independent technical sub-section to section 3. Never regenerate 1/2.
-    prefix='\n\n'.join(Path(p).read_text() for p in (first,second,company))+'\n\n'
-    technical_text=tech.read_text()
-    text=prefix+technical_text
-    # Only known machine hash fields in the generated technical material; never
-    # scan caller research or discard the JSON's uncertainty/failure/risk fields.
-    import re
-    from .huatai_daily import sha
-    optional=[]
-    for match in re.finditer(r'"source_sha256": "[0-9a-f]{64}", ', technical_text):
-        start=len((prefix+technical_text[:match.start()]).encode('utf-8'))
-        content=match.group().encode('utf-8')
-        optional.append({'category':'hash','start':start,'end':start+len(content),
-                         'sha256':sha(content),'producer':'mt13-source-hash'})
+    text=report_sections(first,second,company) if sections is None else sections
+    signals=major_signals(r)
+    if signals:
+        text+='\n\n'+signals
     from .ta_consumer import consume
     from .action_loop import now
     research=consume(now())
-    text+='\n\n'+research['markdown']
+    # Keep the TA audit artifact, not a second stock table in the user report.
+    review_path=Path(out).with_suffix('.research.md')
+    idempotent_write(review_path,research['markdown'])
     idempotent_write(out,text)
-    receipt={'publication_optional_spans':optional,'research':{k:v for k,v in research.items() if k!='markdown'},'out':str(out),'sha256':file_hash(out),'technical_manifest':str(manifest),
+    receipt={'publication_optional_spans':[],'research':{k:v for k,v in research.items() if k!='markdown'},
+             'research_archive':str(review_path),'out':str(out),'sha256':file_hash(out),'technical_manifest':str(manifest),
              'manifest_sha256':file_hash(manifest),'source_sections':{str(p):file_hash(p) for p in (first,second,company)},
              'source_kind':'SYNTHETIC_ONLY' if r['synthetic'] else 'real_current_readonly_collection',
              'not_published':True}
@@ -52,22 +88,16 @@ def compose_with_state(first,second,company,manifest,out):
 
 
 def weekly_markdown(w):
-    lines=['**技术信号模拟周报｜不是个人盈亏或策略有效性认证**',
-           '合成演示，所有行情/成交均非真实。' if w['synthetic'] else '真实数据前向观察；未接实盘。',
-           '|版本|本周BUY/SELL|跨周未执行|模拟持仓/退出|有效往返样本|净价格收益|',
+    lines=['**技术信号模拟周报**',
+           '合成演示，所有行情/成交均非真实。' if w['synthetic'] else '以下为模拟，不是实盘或个人盈亏。',
+           '|规则版本|本周买入／卖出信号|未执行信号|模拟持仓／退出|完成往返样本|已完成样本的模拟净收益范围|',
            '|---|---|---|---|---|---|']
     for v,r in w['versions'].items():
-        lines.append(f"|{v}|{r['BUY']}/{r['SELL']}|{len(r['cross_week_pending'])}|{len(r['positions'])}/{len(r['exits'])}|{r['effective_round_trips']}|{r['net_returns'] or '未成熟/无成交'}|")
-        lines+=['',f"**{v}｜未执行与限制**",
-                str(r['cross_week_pending']) if r['cross_week_pending'] else '无待执行订单。',
-                '取消='+str(r['cancelled'])+'；过期='+str(r['expired'])+'；路径回撤='+str(r['path_drawdowns']),
-                '假突破='+str(r['false_breakouts'])+'；退出后反弹/卖飞观察='+str(r['post_exit_rally']),
-                '20/40/60信号复盘（价格观察，不是个人盈亏）='+str(r['signal_reviews']),
-                '有效性/费用/路径限制='+str(r['gaps']),
-                '无交易时逐卡区分硬数据缺口、规则未满足、执行证据不足；不因低置信度封口。']
-    lines+=['',w['comparison'],w['next_iteration'],'不自动调参；对新版本只作生效日之后的独立模拟。']
+        returns=r['net_returns']
+        observed=f'{min(returns):.1%} 至 {max(returns):.1%}' if returns else '无已完成样本'
+        lines.append(f"|{v}|{r['BUY']}/{r['SELL']}|{len(r['cross_week_pending'])}|{len(r['positions'])}/{len(r['exits'])}|{r['effective_round_trips']}|{observed}|")
+    lines+=['','以上不代表策略有效性。逐笔记录、费用假设和未执行原因留档。']
     return '\n'.join(lines)+'\n'
-
 
 def publish_weekly(root,asof,out):
     from .action_loop import dump
@@ -76,5 +106,6 @@ def publish_weekly(root,asof,out):
     research=consume(asof)
     from .action_loop import dump
     idempotent_write(str(out)+'.research-receipt.json',dump({k:v for k,v in research.items() if k!='markdown'})+'\n')
-    md=str(out)+'.md';idempotent_write(md,weekly_markdown(w)+'\n'+research['markdown'])
+    idempotent_write(str(out)+'.research.md',research['markdown'])
+    md=str(out)+'.md';idempotent_write(md,weekly_markdown(w))
     return {'json':str(out),'json_sha256':file_hash(out),'markdown':md,'markdown_sha256':file_hash(md),'not_published':True}

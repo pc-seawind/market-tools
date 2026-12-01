@@ -199,11 +199,15 @@ def test_all_report_consumers_fail_isolated(tmp_path,phase):
     paths=[]
     for name in ('one','two','company'):
         p=tmp_path/(name+'.md');p.write_text('SYNTHETIC original '+name);paths.append(p)
+    if phase=='morning':
+        paths[2]=tmp_path/'company.json'
+        write(paths[2],[{'code':'001309.SZ','name':'测试公司','direction':'震荡','basis':'测试依据'}])
     r=cycle(phase,tmp_path/'missing-root',tmp_path/'out',*paths)
     assert r['status']=='technical_failed_base_report_unblocked' and r['not_published']
     if phase!='weekly':
         text=Path(r['fallback']['path']).read_text()
-        assert text.startswith('\n\n'.join(p.read_text() for p in paths))
+        assert text.startswith('\n\n'.join(p.read_text() for p in paths[:2]))
+        assert ('|测试公司（001309.SZ）|震荡|测试依据|' if phase=='morning' else paths[2].read_text()) in text
 
 
 def test_real_raw_protocol_fixture_readable():

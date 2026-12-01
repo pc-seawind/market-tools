@@ -17,6 +17,11 @@
   [逐股研究交接](research-work-handoff.md)，不等后续绩效核验，不把扫描当完成。
   五份日报/周报从 `research-status.recommendation_watchlist` 展示研究推荐，回复缺口，
   与技术卡、既有交易门槛、实际持仓及外部券商自选分开。
+- 早报正文只发布隔夜外盘、大盘判断、重大信号，以及一张逐股预判表。不另发逐股华泰详报。
+  早晚报的技术亮点从 MT13 已登记结果用中文提炼，技术原卡、TA 明细及回执只留档。
+  晚报消费者登记华泰本次原结果并提供上一份晚间分析指针；作者比较真实结论后用
+  docs/mt13/deployment/report-consumers.sh 的 evening-view 子命令生成发布包。
+  判断未变只留一句简析和日期，有变只详述差异；前日缺失不假称维持，不重发咨询。
 - 前瞻清单在配置发布时集中生成并登记到
   `investment/reference/operations/investment-cron/expected-executions.json`。
   仅覆盖登记的窗口；排程/scope epoch 变更或期满在部署侧更新，不追认历史。

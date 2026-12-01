@@ -1,7 +1,7 @@
 """Fail-isolated report consumer. No scheduling, publishing or quote acquisition."""
 from pathlib import Path
 from .action_loop import read,write,now
-from .action_report import compose_with_state,publish_weekly
+from .action_report import compose_with_state,publish_weekly,report_sections
 from .timing_cli import file_hash
 
 
@@ -10,6 +10,7 @@ def cycle(phase,root,out,first=None,second=None,company=None,asof=None):
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     result={'phase':phase,'not_published':True,'collection_role':'separate run/execution-worker',
             'production_schedule_unchanged':True,'started_at':now()}
+    sections = report_sections(first,second,company,morning=phase=='morning') if phase!='weekly' else None
     # Research refresh is bounded and asynchronous; failure cannot block MT13.
     if phase!='weekly' and company:
         from .ta_pipeline import request_refresh
@@ -19,7 +20,7 @@ def cycle(phase,root,out,first=None,second=None,company=None,asof=None):
             result['report']=publish_weekly(root,asof or now(),out/'weekly.json')
         else:
             manifest=read(Path(root)/'latest.json')['manifest']
-            result['report'],s=compose_with_state(first,second,company,manifest,out/'daily.md')
+            result['report'],s=compose_with_state(first,second,company,manifest,out/'daily.md',sections=sections)
             result['technical_asof']=s['asof'];result['quote_dates']=sorted({c['quote_date'] for c in s['cards']})
             result['execution_model']=s.get('execution_model','strict-open-v1')
         result['status']='technical_report_ready'
@@ -28,8 +29,7 @@ def cycle(phase,root,out,first=None,second=None,company=None,asof=None):
         if phase!='weekly':
             # A technical failure never suppresses the caller's already built
             # three sections. Do not fabricate missing market/research sections.
-            sections=[Path(p).read_text() for p in (first,second,company)]
-            text='\n\n'.join(sections)+'\n\n**技术模块本轮未完成，原行情与研究照常保留；不是无风险或无信号。**\n'
+            text=sections+'\n\n本轮未取得技术信号，以上行情与判断不受影响。\n'
             target=out/'base-report-with-warning.md';write(target,text)
             result['fallback']={'path':str(target),'sha256':file_hash(target)}
         else:
@@ -41,44 +41,22 @@ def cycle(phase,root,out,first=None,second=None,company=None,asof=None):
     except Exception as e:
         result['research_workflow']={'status':'inbox_failed','owner':'investment-agent:existing-daily-and-weekend','reason':type(e).__name__,'base_report_unblocked':True}
     if phase != 'weekly':
-        publication_prefix_bytes = 0
-        import os
-        base = os.environ.get('HUATAI_REPORT_BASE')
-        if base:
-            try:
-                from .huatai_daily import render, save as replace_own_output
-                text, receipt = render(base)
-                target = out / 'daily.md' if (out / 'daily.md').exists() else out / 'base-report-with-warning.md'
-                original = target.read_text()
-                # Preserve the independent original judgment and every successful API answer.
-                replace_own_output(target, '# 本方日报判断与 TA/MT13\n\n' + original + text)
-                publication_prefix_bytes = len('# 本方日报判断与 TA/MT13\n\n'.encode('utf-8'))
-                receipt['report_sha256'] = file_hash(target)
-                result['huatai'] = receipt
-                slot = 'report' if 'report' in result else 'fallback'
-                result[slot]['sha256'] = file_hash(target)
-                if slot == 'report':
-                    replace_own_output(Path(str(target) + '.receipt.json'), result['report'])
-                write(out / 'huatai-consumer-receipt.json', receipt)
-            except Exception as e:
-                result['huatai'] = {'status': 'failed', 'reason': type(e).__name__}
-                target = out / 'daily.md' if (out / 'daily.md').exists() else out / 'base-report-with-warning.md'
-                warning = '\n\n**华泰咨询模块失败：' + type(e).__name__ + '；原日报保留。本轮未取得完整逐股全文，请勿宣称全部咨询成功。**\n'
-                try:
-                    from .huatai_daily import stocks, read as ht_read, SCOPE
-                    warning += '\n'.join('- ' + s['name'] + ' ' + s['code'] + '：本轮咨询不可用，模块错误 ' + type(e).__name__ for s in stocks(ht_read(SCOPE)))
-                except Exception:
-                    warning += '\n真实scope也无法读取，无法声称逐股覆盖。'
-                replace_own_output(target, target.read_text() + warning)
-                slot = 'report' if 'report' in result else 'fallback'
-                result[slot]['sha256'] = file_hash(target)
-                if slot == 'report': replace_own_output(Path(str(target) + '.receipt.json'), result['report'])
         from .huatai_daily import publication_parts
-        target = out / 'daily.md' if (out / 'daily.md').exists() else out / 'base-report-with-warning.md'
-        spans = [dict(s, start=s['start'] + publication_prefix_bytes,
-                      end=s['end'] + publication_prefix_bytes)
-                 for s in result.get('report', {}).get('publication_optional_spans', [])]
-        result['publication'] = publication_parts(target, out, optional_spans=spans)
+        target = out / 'daily.md' if 'report' in result else out / 'base-report-with-warning.md'
+        if phase == 'evening':
+            import os
+            base = os.environ.get('HUATAI_REPORT_BASE')
+            if base:
+                from .huatai_view import comparison
+                try:
+                    review = comparison(base)
+                    context = out / 'huatai-comparison.json'
+                    write(context, review)
+                    result['huatai'] = {'status': 'comparison_ready', 'context': str(context),
+                        'coverage': len(review['stocks']), 'success': sum(bool(s['today']) for s in review['stocks'])}
+                except (OSError, ValueError, KeyError) as e:
+                    result['huatai'] = {'status': 'comparison_failed', 'reason': str(e)}
+        result['publication'] = publication_parts(target, out)
     result['finished_at']=now();write(out/'consumer-receipt.json',result)
     return result
 

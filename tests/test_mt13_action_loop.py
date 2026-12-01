@@ -322,13 +322,35 @@ def test_compose_preserves_three_source_sections_and_receipt(tmp_path):
     assert compose(*paths,h.receipt['manifest'],out)==r
     from mt1.huatai_daily import publication_parts
     spans=r['publication_optional_spans']
-    assert spans and all(x['category']=='hash' for x in spans)
+    assert spans == []
     raw=out.read_bytes()
-    plan=publication_parts(out,tmp_path,limit=len(raw)-1,optional_spans=spans)
-    assert plan['omitted'] and len(plan['parts'])==1
+    plan=publication_parts(out,tmp_path,limit=len(raw),optional_spans=spans)
+    assert not plan['omitted'] and len(plan['parts'])==1
     published=Path(plan['parts'][0]['path']).read_text()
     assert all(p.read_text() in published for p in paths)
-    assert 'unknown' in published and 'source_sha256' not in published
+    assert 'unknown' not in published and 'source_sha256' not in published
+    assert Path(r['research_archive']).is_file()
+    manifest=read(h.receipt['manifest'])
+    original=next(x['blob'] for x in manifest['materials'] if x['name']=='daily-third-section.md')
+    assert 'source_sha256' in (Path(h.receipt['manifest']).parent/original).read_text()
+
+
+def test_major_signals_only_translate_actual_changes():
+    from mt1.action_report import major_signals
+    cards=[
+        {'code':'A','name':'甲','action':'BUY','change':{'from':'WAIT'},'quote_date':'2026-12-01',
+         'reasons':['frozen_breakout_trigger','untranslated_internal_tag']},
+        {'code':'B','name':'乙','action':'SELL','change':{'from':'HOLD'},'quote_date':'2026-12-01',
+         'reasons':['ATR_trailing_close_breach']},
+        {'code':'C','name':'丙','action':'DATA_BLOCKED','hard_gaps':{'debug':1}},
+        {'code':'D','name':'丁','action':'WAIT','change':{'from':'WAIT'}},
+        {'code':'E','name':'戊','action':'BUY','change':{'from':'BUY'}},
+    ]
+    md=major_signals({'synthetic':False,'cards':cards})
+    assert '甲（2026-12-01）：触发模拟买入信号，收盘确认了突破' in md
+    assert '乙（2026-12-01）：触发模拟卖出信号，收盘跌破移动保护线' in md
+    assert not any(word in md for word in ('DATA_BLOCKED','WAIT','丙','丁','戊','untranslated_internal_tag'))
+    assert major_signals({'synthetic':False,'cards':cards[2:]})==''
 
 
 

@@ -22,7 +22,7 @@ REPORTS = {
 }
 BLOCKS = ("EXPECTED_REVISION_3", "R3_EXPECTED_EXECUTIONS", "DURABLE_ARCHIVE_CLI_V1",
           "LONGITUDINAL_EVIDENCE_V1", "TRACKING_SCOPE_RESET_V1", "WEEKEND_LOOP_V1",
-          "RESEARCH_POOL_LIFECYCLE_V1", "RESEARCH_WORK_V1", "RESEARCH_VALUE_V2")
+          "RESEARCH_POOL_LIFECYCLE_V1", "RESEARCH_WORK_V1", "RESEARCH_VALUE_V2", "REPORT_BRIEF_V1")
 RESEARCH_WORK = {"evening-market-recap", "weekend-sunday-closeout"}
 BASE = f"""在既有 home-ubuntu 路由运行。持仓、候选与推荐以当前 {SCOPE} 为准，不写回 scope，不把持仓外研究当正式准入。沿用当前任务的实盘/自选禁写边界。
 只记录本轮真实日期、来源及产物，缺失写明；不重跑成功产物，不查历史部署目录、--help、SHA/mtime 或重复校验已登记输入。"""
@@ -69,6 +69,43 @@ def wire_research(name, prompt):
 """ + body
 
 
+def wire_brief(name, prompt):
+    if name not in REPORTS:
+        return prompt
+    body = strip_blocks(prompt, ("REPORT_BRIEF_V1",))
+    body = body.replace("技术卡原样分栏", "重大技术信号用自然语言另列")
+    body = body.replace("展示原技术信号，不因置信度降级；", "")
+    body = body.replace("最终正文展示任务出入账和逾期；", "任务出入账和逾期留档；")
+    body = body.replace("将结果 Markdown 原样纳入晚报第三部分", "晚报第三部分只取新结论、实质变化和影响判断的缺口，原文留档")
+    base = ("正文与群摘要不贴技术/TA JSON、WAIT 等内部状态、原始规则参数、hash、回执或逐股诊断表。"
+            "已登记结果原样留档。重大且有用的信号只用自然中文说对象、发生了什么、影响；没有就省略。"
+            "不把缺数据写成无风险，不把技术模拟写成实盘。此段优先于旧合同的全文附录、信号原样呈现及逐股展开要求。")
+    phase = REPORTS[name]
+    phase_rule = ""
+    if phase == "morning":
+        body = body.replace("三表和产物结构", "产物结构")
+        body = body.replace(
+            "必须先交付原三部分：三地指数和关注股行情、趋势预测与外部观点对照、公司研究与逐只走势跟踪；工程状态只能末尾注记。",
+            "按本段的三类早报正文交付，不追加个股详解和工程状态。"
+        ).replace("真实first.md/second.md/company.md", "真实first.md/second.md/company.json")
+        phase_rule = (
+            "\n早报三段：first.md 只写昨晚至早盘新增外盘要点；second.md 写今早大盘方向和重大信号；"
+            "第三个输入是 company.json（每股一个对象：code、name、direction、basis；JSON 数组，覆盖现行跟踪股），"
+            "由发布器生成一张表（名称/代码｜方向｜一句依据，每股一行），不要再写 company.md 或附加个股详解。"
+            "仅确有直接影响某只股的重大新信号才在重大信号处展开一次；不逐只写长预测、技术卡或华泰全文。"
+            "方向没有依据就据实写待判断，不用指数观点代填个股；预判输入失败时不把 JSON 原样当正文。")
+    elif phase == "evening":
+        consumer = HERE / 'docs/mt13/deployment/report-consumers.sh'
+        phase_rule = (
+            "\n晚报华泰：在正常消费者生成后，读其 huatai-comparison.json 指向的本轮与上一份晚间原文。"
+            "逐股比较短中期主要方向、核心驱动和风险条件；仅字句改写或常规行情变化不是结论改变。"
+            "一致只写一两句原因加“维持该日晚间判断”；有变才解释变了什么及原因，不重贴原文。"
+            "没有有效前日判断或本轮失败不能写维持。按现行 REPORT-CONTRACT 生成逐股结论 JSON，再运行 "
+            f"bash {consumer} evening-view <消费者目录> <结论JSON> <唯一发布包目录>。"
+            "用该发布包 publication-parts.json 发布；如未能完成比较，发简短缺口，不以全文填补，不重发华泰请求。")
+    return f"[REPORT_BRIEF_V1]\n{base}{phase_rule}\n[/REPORT_BRIEF_V1]\n\n{body}"
+
+
 def compact(name, old):
     if name in SLOTS:
         return ("改由 home-ubuntu 的 investment-cron systemd timer 在原时点执行。"
@@ -98,13 +135,13 @@ def compact(name, old):
             body = body.replace("完整检查scope与技术卡覆盖、日期和模型，核对日评timer/journal/最新manifest；",
                                 "直接读取已登记的技术卡和后台产物，标明真实覆盖缺口；")
         if phase in ("evening", "morning"):
-            prefix += (" 正式报告保留三部分与 MT13 原消费者（如实展示技术动作）；沿用 MT13 REPORT-CONTRACT 的输出契约，"
+            prefix += (" 正式报告保留三部分与 MT13 原消费者；沿用 MT13 REPORT-CONTRACT 的现行简报契约，"
                        "不重复核验已登记配置。")
         parts = [BASE, prefix, body, RESEARCH]
         if phase in ("saturday", "closeout"):
             parts.append(WEEKLY)
         parts.extend([EVIDENCE, ROUTE])
-        return wire_research(name, "\n\n".join(parts))
+        return wire_brief(name, wire_research(name, "\n\n".join(parts)))
     if name == "thesis-enrich-daily":
         body = re.sub(r"(?m)^2\. 检查 .*$",
                       "2. 使用下面已登记的入口，仅 --dry-run，不写回真实 thesis。", body)

@@ -298,7 +298,7 @@ def start(base, phase):
     # Pass environment variable NAMES only; systemd-run obtains their values itself.
     # File configuration remains the installed skill's fallback. Never put keys in argv/logs.
     insertion = cmd.index(sys.executable)
-    names = ('HT_APIKEY', 'FINANCIAL_ANALYSIS_SERVICE_URL', 'FINANCIAL_ANALYSIS_BASE_URL',
+    names = ('PYTHONPATH', 'HT_APIKEY', 'FINANCIAL_ANALYSIS_SERVICE_URL', 'FINANCIAL_ANALYSIS_BASE_URL',
              'HTTP_PROXY', 'HTTPS_PROXY', 'NO_PROXY')
     cmd[insertion:insertion] = ['--setenv=' + name for name in names if name in os.environ]
     p = subprocess.run(cmd, timeout=budget + 30, capture_output=True, text=True)
