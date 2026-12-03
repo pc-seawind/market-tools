@@ -1,10 +1,23 @@
 from datetime import datetime
 import json
+import os
+import subprocess
+import sys
 import pytest
 from pathlib import Path
 
 import investment_cron as cron
 from scripts.prepare_investment_cron import compact, prepare, units
+
+
+def test_cli_imports_sibling_package_with_safe_path(tmp_path):
+    env = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
+    result = subprocess.run(
+        [sys.executable, "-P", str(cron.HERE / "investment_cron.py"), "--help"],
+        cwd=tmp_path, env=env, capture_output=True, text=True, timeout=10,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "usage:" in result.stdout
 
 
 def test_prospective_plan_moves_only_direct_slots():

@@ -11,10 +11,12 @@ import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
+HERE = Path(__file__).resolve().parent
+if __name__ == "__main__" and sys.flags.safe_path:
+    sys.path.insert(0, str(HERE))
+
 from mt1.data import atomic_json
 from mt1.longitudinal import archive
-
-HERE = Path(__file__).resolve().parent
 WORK = Path.home() / "work/investment"
 ROOT = WORK / "reference/background-runs"
 SCOPE = WORK / "reference/tracking-scope.json"
