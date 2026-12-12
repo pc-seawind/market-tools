@@ -1,0 +1,76 @@
+"""Optional analyst-supplied operating bridge; no research-event or cohort writes."""
+from pathlib import Path
+
+from .research_work import read
+
+
+def scenario(facts, assumptions, close):
+    """Calendar-year YTD actuals + independently modelled remainder, CNY."""
+    ytd, driver = facts['ytd'], facts['driver']
+    drag = assumptions['gross_to_parent_drag']
+    shares = facts['shares']['count'] + assumptions['incremental_shares']
+    payout = assumptions['distributable_fraction']
+    discount = assumptions['cost_of_equity'] - assumptions['growth']
+    if discount <= 0 or not 0 < payout <= 1 or shares <= 0:
+        raise ValueError('权益折现率须高于永续增长率，可分配比例须在 (0,1]，稀释后股数须为正')
+    implied = close * shares * discount / payout
+    needed = implied - ytd['n_income_attr_p']
+    if driver['kind'] == 'units':
+        units = driver['units'] * assumptions['volume_factor']
+        asp = driver['sales'] / driver['units'] * assumptions['price_factor']
+        cost = driver['cost'] / driver['units'] * assumptions['unit_cost_factor']
+        other_sales, other_gross = assumptions['other_sales'], assumptions['other_gross']
+        sales = units * asp + other_sales
+        gross = units * (asp - cost) + other_gross
+        contribution = asp * (1 - drag) - cost
+        quantity = (needed - other_gross + drag * other_sales) / contribution if contribution > 0 else None
+        detail = {'units': units, 'asp': asp, 'unit_cost': cost, 'implied_units': quantity}
+    elif driver['kind'] == 'projects':
+        pool = driver['orders_cny']
+        sales = pool * assumptions['recognition_factor']
+        gross = sales * assumptions['gross_margin']
+        margin = assumptions['gross_margin'] - drag
+        required = needed / (pool * margin) if margin > 0 else None
+        detail = {'implied_recognition_factor': required}
+    else:
+        raise ValueError('未知经营驱动：' + driver['kind'])
+    remaining_profit = gross - sales * drag
+    annual_profit = ytd['n_income_attr_p'] + remaining_profit
+    equity = annual_profit * payout / discount if annual_profit > 0 else None
+    price = equity / shares if equity is not None else None
+    return {
+        'assumptions': assumptions,
+        'remaining': {**detail, 'sales': sales, 'gross': gross,
+                      'n_income_attr_p': remaining_profit, 'required_n_income_attr_p': needed},
+        'annual': {'revenue': ytd['revenue'] + sales, 'n_income_attr_p': annual_profit,
+                   'implied_n_income_attr_p': implied, 'profit_gap_vs_implied': annual_profit - implied},
+        'diluted_shares': shares, 'equity': equity, 'price': price,
+        'safety_margin': 1 - close / price if price is not None else None,
+        'status': 'scenario' if price is not None else 'nonpositive_profit_not_capitalized',
+    }
+
+
+def operating_case(root, epoch, asof, code, current):
+    """A dated working paper is optional. Never use a later vintage or a seller estimate."""
+    path = Path(root) / 'business' / epoch / asof / (code + '.json')
+    try:
+        note = read(path)
+    except FileNotFoundError:
+        return {'status': 'not_registered', 'gap': '未登记该截面经营底稿；历史敏感性不能代替经营测算'}
+    facts = note['facts']
+    price = current.get('close')
+    output = {
+        'path': str(path), 'research_only': True,
+        'source_material': note, 'price_asof': asof, 'close': price,
+        'year_end': facts['ytd']['end_date'][:4] + '1231',
+        'basis': '人民币元；累计实绩＋余期毛利减营业收入×毛利至归母扣减率。'
+                 '此年归母利润作为正常年度代理，权益值＝正常年度归母×可分配比例÷（股权成本−永续增速）；'
+                 '直接计股东价值不再扣债，不含独立非经营资产溢价。'
+                 '反推量或验收系数固定其余假设，非正边际贡献留空；安全边际＝1−现价/正情景价。',
+    }
+    if price is None or price <= 0:
+        return {**output, 'status': 'missing_price'}
+    scenarios = {case: scenario(facts, note['scenarios'][case], price) for case in ('bear', 'base', 'bull')}
+    prices = [s['price'] for s in scenarios.values() if s['price'] is not None]
+    return {**output, 'status': 'modelled', 'scenarios': scenarios,
+            'range': [min(prices), max(prices)] if len(prices) == 3 else None}

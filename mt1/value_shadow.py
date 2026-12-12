@@ -286,6 +286,7 @@ def freeze(root, ready, evidence, *, now=None, reconstructed=False):
 
 def company_pack(root, ready, item):
     """Attach to a research-work assignment; never overwrite a research event."""
+    from .value_business import operating_case
     code = item['code']
     directory = _dir(root, ready)
     prior = item.get('prior', {})
@@ -313,6 +314,8 @@ def company_pack(root, ready, item):
         'competitive_advantage': prior.get('leadership'),
         'mispricing_case': prior.get('mispricing_case'), 'valuation_model': result.get('valuation'),
         'prior_valuation': prior.get('valuation'), 'code': code,
+        'operating_case': operating_case(root, ready['scope_epoch'], directory.name, code,
+                                         snapshot.get('current', {})),
         'asof': day(ready['price_asof']).isoformat(), 'routes': result['routes'],
         'not_a_recommendation': True, 'risk': result['risk'], 'prior_risk': prior.get('risk'),
         'invalidation': prior.get('invalidation'), 'next_review': prior.get('next_review') or prior.get('check_at'),
