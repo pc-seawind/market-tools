@@ -279,3 +279,80 @@ def test_new_vintage_freezes_three_metrics_and_keeps_disclosed_quarters():
     assert annual['metrics']['n_cashflow_act']['difference'] == 0
     assert annual['metrics']['n_income']['difference'] == 1e6
     assert q1['status'] == 'awaiting_disclosure_or_evidence'
+
+
+@pytest.mark.parametrize('stamp', ['2026-12-30', '2026-12-31', '2027-01-05'])
+def test_frozen_fy_crosses_year_until_each_statement_is_disclosed(tmp_path, stamp):
+    """A completed fiscal year is not the same thing as a published annual report."""
+    ready, scope = setup(tmp_path)
+    data = sample()
+    for r in data['annual'] + data['periods']:
+        r['n_cashflow_act'] = r['revenue'] / 2
+    clock = datetime.fromisoformat(stamp + 'T20:30:00+08:00')
+    cohort = freeze(tmp_path, ready, {'A': data}, now=clock)
+    receipt = Path(cohort['path']) / 'receipt.json'
+    original = read(receipt)
+    assert len(original['estimates']['A']['forecasts']) == 2
+    data['periods'].extend([
+        dict(end_date='20261231', ann_date='20270402', n_income=5e6, revenue=34e6, n_cashflow_act=18e6,
+             disclosures={'income': '20270329', 'cashflow': '20270402'}),
+        dict(end_date='20270331', ann_date='20270429', n_income=3e6, revenue=20e6, n_cashflow_act=2e6)])
+
+    def quarters(asof):
+        result = update(tmp_path, scope, asof, {'A': data})
+        return result['cohorts']['2026-12-11']['rows']['A']['quarters']
+
+    pending = quarters('2027-01-06')[0]
+    assert pending['period'] == '2026-12-31' and pending['status'] == 'awaiting_disclosure_or_evidence'
+    assert all(m['difference'] is None for m in quarters('2027-03-29')[0]['metrics'].values())
+    income = quarters('2027-04-02')[0]['metrics']
+    assert income['revenue']['difference'] == 2e6 and income['n_income']['difference'] == 1e6
+    assert income['n_cashflow_act']['actual'] is None and income['n_cashflow_act']['disclosed'] is None
+    annual, q1 = quarters('2027-05-05')
+    assert annual['metrics']['n_cashflow_act']['difference'] == 2e6
+    assert all(m['forecast']['frozen_at'] == clock.isoformat() for m in annual['metrics'].values())
+    assert q1['period'] == '2027-03-31' and all(m['difference'] is None for m in q1['metrics'].values())
+    assert read(receipt) == original
+
+
+def test_only_unpublished_metrics_are_eligible_for_the_elapsed_period():
+    from mt1.value_forward import _realization
+
+    def forecast(field):
+        return dict(end_date='20261231', unit='CNY', basis='consolidated_ytd', metric=field, value=1)
+
+    estimate = {'fiscal_year': 2026, 'independent': 1,
+                'forecasts': [forecast('revenue'), forecast('n_cashflow_act')]}
+    evidence = {'periods': [dict(end_date='20261231', ann_date='20270405', revenue=2, n_income=2,
+                                disclosures={'income': '20270329', 'cashflow': '20270405'}, n_cashflow_act=1)]}
+    for date in ('2027-03-29', '2027-03-30'):
+        annual = _realization(date+'T22:00:00+08:00', '2027-05-05', evidence, estimate)[0]
+        assert annual['period'] == '2026-12-31'
+        for field in ('revenue', 'n_income'):
+            metric = annual['metrics'][field]
+            assert metric['actual'] == 2 and metric['difference'] is metric['frozen_estimate'] is None
+            assert 'not_pre_disclosure' in metric['gaps']
+        assert annual['metrics']['n_cashflow_act']['difference'] == 0
+    after = _realization('2027-04-06T10:00:00+08:00', '2027-05-05', evidence, estimate)
+    assert all(q['period'] != '2026-12-31' for q in after)
+    assert all(q['period'] != '2026-12-31' for q in _realization(
+        '2027-01-05T11:00:00+08:00', '2027-05-05', evidence, {}))
+
+
+def test_ended_target_keeps_original_clock_and_never_attaches_late_forecasts():
+    from mt1.value_forward import _realization
+    at = '2027-01-05T12:00:00+08:00'
+    original = '2026-12-31T17:00:00+08:00'
+    late = '2027-01-05T12:00:01+08:00'
+    prediction = dict(end_date='20261231', unit='CNY', basis='consolidated_ytd', frozen_at=original,
+                      metric='n_cashflow_act', value=0)
+    estimate = {'forecasts': [prediction, dict(prediction, metric='revenue', first_seen_at=late)],
+                'fiscal_year': 2026, 'independent': 40, 'frozen_at': late}
+    reports = {'periods': [dict(end_date='20261231', ann_date='20270329', n_income=41,
+                                revenue=39, n_cashflow_act=3)]}
+    q = _realization(at, '2027-05-05', reports, estimate)[0]
+    assert q['period'] == '2026-12-31'
+    metrics = q['metrics']
+    assert metrics['n_cashflow_act']['forecast']['frozen_at'] == original
+    assert metrics['n_cashflow_act']['difference'] == 3
+    assert all(metrics[k]['difference'] is None for k in ('n_income', 'revenue'))

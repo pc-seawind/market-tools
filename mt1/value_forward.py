@@ -220,9 +220,26 @@ def observe(code, at, asof, sessions, *, sw=None, peers=(), peer_since=None, con
 METRICS = {'revenue': 'income', 'n_income': 'income', 'n_cashflow_act': 'cashflow'}
 
 
+def _quarter_ends(baseline, cutoff, targets):
+    """Keep earlier forecast targets separate from the ordinary forward calendar."""
+    yield from sorted(d for d in targets if d <= baseline)
+    year, month = baseline.year, ((baseline.month - 1) // 3 + 1) * 3
+    while True:
+        end = date(year, month, monthrange(year, month)[1])
+        if end > baseline:
+            yield end
+            if end >= cutoff:
+                return
+        if month == 12:
+            year, month = year + 1, 3
+        else:
+            month += 3
+
+
 def _realization(at, asof, evidence, estimate):
-    """All quarter ends since discovery. Compare only a matching, pre-frozen YTD measure."""
-    baseline = instant(at).astimezone(CN).date()
+    """Observe future quarters and already ended targets not published at freeze."""
+    frozen = instant(at)
+    baseline = frozen.astimezone(CN).date()
     cutoff = day(asof)
     reports = {}
     for r in evidence.get('periods', []):
@@ -236,7 +253,7 @@ def _realization(at, asof, evidence, estimate):
             continue
         report = dict(r, disclosures=visible, ann_date=max(visible.values(), default=r['ann_date']))
         for field, api in (*METRICS.items(), ('profit_dedt', 'fina_indicator')):
-            if day(clocks.get(api, r['ann_date'])) >= cutoff:
+            if clocks and api not in visible:
                 report[field] = None
         reports[end] = report
 
@@ -247,56 +264,61 @@ def _realization(at, asof, evidence, estimate):
         predictions.append({'end_date': f"{estimate['fiscal_year']}1231", 'metric': 'n_income',
                             'value': estimate['independent'], 'basis': 'consolidated_ytd',
                             'unit': 'CNY', 'method': estimate.get('method')})
+    targets = {}
+    for p in predictions:
+        if p.get('end_date') and p['metric'] in METRICS:
+            stamp = p.get('frozen_at', estimate.get('frozen_at', at))
+            forecast = dict(p, frozen_at=stamp.isoformat() if isinstance(stamp, datetime) else stamp)
+            targets.setdefault(day(p['end_date']), {}).setdefault(p['metric'], []).append(forecast)
     results = []
-    year, month = baseline.year, ((baseline.month - 1) // 3 + 1) * 3
-    while True:
-        end = date(year, month, monthrange(year, month)[1])
-        if end > baseline:
-            if results and end >= cutoff:
-                break
-            actual = reports.get(end, {})
-            prior = reports.get(end.replace(year=end.year - 1), {})
-            if (prior.get('basis', 'consolidated_ytd') != actual.get('basis', 'consolidated_ytd')
-                    or prior.get('unit', 'CNY') != actual.get('unit', 'CNY')):
-                prior = {}
-            record = {'period': end.isoformat(), 'basis': actual.get('basis', 'consolidated_ytd'),
-                      'unit': actual.get('unit', 'CNY'),
-                      'status': ('not_matured' if cutoff <= end else
-                                 'disclosed' if actual else 'awaiting_disclosure_or_evidence'),
-                      'ann_date': actual.get('ann_date'), 'disclosures': actual.get('disclosures', {}),
-                      'observed_asof': actual.get('observed_asof'),
-                      'sources': actual.get('sources', evidence.get('sources', [])) if actual else [], 'metrics': {}}
-            for field, api in METRICS.items():
-                value = actual.get(field)
-                metric = {'actual': value, 'prior_year': prior.get(field),
-                          'disclosed': record['disclosures'].get(api, actual.get('ann_date') if value is not None else None),
-                          'frozen_estimate': None, 'difference': None, 'gaps': []}
-                if value is None:
-                    metric['gaps'].append('actual_missing')
-                forecasts = [p for p in predictions if p['metric'] == field and p.get('end_date')
-                             and day(p['end_date']) == end]
-                matched = [p for p in forecasts if p['basis'] == record['basis'] and p['unit'] == record['unit']
-                           and p['value'] is not None and instant(p.get('frozen_at', at)) <= instant(at)
-                           and instant(p.get('first_seen_at', at)) <= instant(at)]
-                if len(matched) == 1:
-                    metric.update(frozen_estimate=matched[0]['value'], forecast=matched[0])
-                    if value is not None:
-                        metric['difference'] = value - matched[0]['value']
-                else:
-                    metric['gaps'].append('no_frozen_forecast' if not forecasts else
-                                          'incomparable_forecast' if not matched else 'ambiguous_forecast')
+    for end in _quarter_ends(baseline, cutoff, targets):
+        if results and end > cutoff:
+            break
+        actual = reports.get(end, {})
+        prior = reports.get(end.replace(year=end.year - 1), {})
+        if (prior.get('basis', 'consolidated_ytd') != actual.get('basis', 'consolidated_ytd')
+                or prior.get('unit', 'CNY') != actual.get('unit', 'CNY')):
+            prior = {}
+        record = {'period': end.isoformat(), 'basis': actual.get('basis', 'consolidated_ytd'),
+                  'unit': actual.get('unit', 'CNY'),
+                  'status': ('not_matured' if cutoff < end else
+                             'disclosed' if actual else 'awaiting_disclosure_or_evidence'),
+                  'ann_date': actual.get('ann_date'), 'disclosures': actual.get('disclosures', {}),
+                  'observed_asof': actual.get('observed_asof'),
+                  'sources': actual.get('sources', evidence.get('sources', [])) if actual else [], 'metrics': {}}
+        for field, api in METRICS.items():
+            value = actual.get(field)
+            metric = {'actual': value, 'prior_year': prior.get(field),
+                      'disclosed': record['disclosures'].get(api, actual.get('ann_date') if value is not None else None),
+                      'frozen_estimate': None, 'difference': None, 'gaps': []}
+            if value is None:
+                metric['gaps'].append('actual_missing')
+            forecasts = targets.get(end, {}).get(field, [])
+            # Date-only actuals become readable the following day, but a
+            # forecast made on the publication date cannot prove precedence.
+            if forecasts and metric['disclosed'] and day(metric['disclosed']) <= baseline:
+                metric['gaps'].append('not_pre_disclosure')
                 record['metrics'][field] = metric
-            profit = record['metrics']['n_income']
-            record.update(cumulative_net_income=profit['actual'], prior_year_cumulative=profit['prior_year'],
-                          profit_dedt=actual.get('profit_dedt'), frozen_estimate=profit['frozen_estimate'],
-                          difference=profit['difference'])
-            results.append(record)
-            if end >= cutoff:
-                break
-        if month == 12:
-            year, month = year + 1, 3
-        else:
-            month += 3
+                continue
+            matched = [p for p in forecasts if p['basis'] == record['basis'] and p['unit'] == record['unit']
+                       and p['value'] is not None
+                       and instant(p['frozen_at']) <= frozen
+                       and instant(p.get('first_seen_at', estimate.get('first_seen_at', at))) <= frozen]
+            if len(matched) == 1:
+                metric.update(frozen_estimate=matched[0]['value'], forecast=matched[0])
+                if value is not None:
+                    metric['difference'] = value - matched[0]['value']
+            else:
+                metric['gaps'].append('no_frozen_forecast' if not forecasts else
+                                      'incomparable_forecast' if not matched else 'ambiguous_forecast')
+            record['metrics'][field] = metric
+        if end <= baseline and not any(m['frozen_estimate'] is not None for m in record['metrics'].values()):
+            continue
+        profit = record['metrics']['n_income']
+        record.update(cumulative_net_income=profit['actual'], prior_year_cumulative=profit['prior_year'],
+                      profit_dedt=actual.get('profit_dedt'), frozen_estimate=profit['frozen_estimate'],
+                      difference=profit['difference'])
+        results.append(record)
     return results
 
 
