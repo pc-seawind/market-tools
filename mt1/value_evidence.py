@@ -2,7 +2,7 @@
 
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
-from contextlib import closing, contextmanager
+from contextlib import closing, contextmanager, nullcontext
 from datetime import date, datetime, timedelta
 from statistics import median
 import fcntl
@@ -440,7 +440,7 @@ def seller_codes(root, asof):
         ]
 
 
-def collect(root, asof, codes, *, sweep=None, raw=fetch, output=None, refresh=()):
+def collect(root, asof, codes, *, sweep=None, raw=fetch, output=None, refresh=(), commit=nullcontext):
     """独立于技术窗口和每日交接锁；每股断点只写本目录。供应商失败单列，绝不编造一致预期。"""
     day = date.fromisoformat(asof)
     root = Path(root)
@@ -450,7 +450,7 @@ def collect(root, asof, codes, *, sweep=None, raw=fetch, output=None, refresh=()
     if not codes:
         raise ValueError('研究证据采集名单为空')
     results = {}
-    with _lock(root), closing(sqlite3.connect(root / 'forecasts.db')) as db:
+    with _lock(output or root), closing(sqlite3.connect(root / 'forecasts.db')) as db:
         pending = []
         for code in codes:
             path = (output or root / asof) / f'{code}.json'
@@ -460,8 +460,10 @@ def collect(root, asof, codes, *, sweep=None, raw=fetch, output=None, refresh=()
                 pending.append(code)
         if not pending:
             return results
-        rc = _sync_seller(root, asof, raw)
-        common_sources = [str(base / 'report-status.json')]
+        # The idle path must never reserve a report_rc attempt, even on a missing page.
+        status = base / 'report-status.json'
+        rc = json.loads(status.read_text()) if output else _sync_seller(root, asof, raw)
+        common_sources = [str(status)]
         common_gaps, common_errors = list(rc['gaps']), list(rc['errors'])
         prices, sessions, members, companies = market_inputs(
             base, day, raw, common_sources, common_gaps, common_errors, sweep
@@ -522,7 +524,8 @@ def collect(root, asof, codes, *, sweep=None, raw=fetch, output=None, refresh=()
                 errors=errors,
                 status='provider_error' if errors else 'available_with_gaps' if gaps else 'available',
             )
-            atomic_json(pointer, dict(asof=asof, history=saved, **cache))
-            atomic_json((output or root / asof) / f'{code}.json', row)
+            with commit():
+                atomic_json(pointer, dict(asof=asof, history=saved, **cache))
+                atomic_json((output or root / asof) / f'{code}.json', row)
             results[code] = row
     return results

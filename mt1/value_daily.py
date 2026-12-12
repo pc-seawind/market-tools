@@ -99,7 +99,7 @@ def run(state, scope_path, *, now=None, provider=fetch):
         return result
 
 
-def rotation(base, asof, ranked, priority):
+def rotation(base, asof, ranked, priority, resume=()):
     """FIFO by code, with first attempts ahead of repeats. Consume only frozen days."""
     registry = base / 'registry.json'
     dates = read(registry) if registry.exists() else []
@@ -116,7 +116,7 @@ def rotation(base, asof, ranked, priority):
     # Preserve wait order through listing, removal, ranking and sector changes.
     # A failed attempt joins the tail too; it cannot consume all the next slots.
     active = set(ranked) - priority
-    pending = [code for code in pending if code in active]
+    pending = list(dict.fromkeys(code for code in (*resume, *pending) if code in active))
     pending.extend(sorted(active.difference(pending, served)))
     selected = (pending + [code for code in served if code in active])[:24]
     attempted = priority.union(selected)
@@ -166,6 +166,7 @@ def shadow(result, state, scope_path, *, root=ROOT, seed=None):
     with lock(base / 'acquisition'), lock(directory):
         if receipt.exists():
             return read(receipt)
+        resume = value_inventory.recover(base, asof)
         entries = value_inventory.inventory(base)
         changes = set(result['sweep'].get('actual_disclosure_codes', []))
         for code in changes.intersection(entries):
@@ -192,7 +193,7 @@ def shadow(result, state, scope_path, *, root=ROOT, seed=None):
             if origin.exists():
                 selection['supplement'] = read(origin)
             priority = {c for group in selection.values() for c in group if c in listed}
-            selection['rotation'], queue = rotation(base, asof, [c for c in ranked if c not in entries], priority)
+            selection['rotation'], queue = rotation(base, asof, [c for c in ranked if c not in entries], priority, resume)
             codes = list(dict.fromkeys(c for group in selection.values() for c in group if c in listed))
             reuse = [c for c in ranked if c in entries and c not in priority]
             atomic_json(inputs, {'groups': selection, 'codes': codes, 'selected_at': stamp(),
@@ -201,7 +202,7 @@ def shadow(result, state, scope_path, *, root=ROOT, seed=None):
         selected = read(inputs)
         codes = list(dict.fromkeys(selected['codes'] + selected['reuse']))
         rows = collect(evidence, asof, codes, sweep=Path(state) / 'sweeps' / asof,
-                       refresh={c for c in codes if entries.get(c, {}).get('refresh')})
+                       refresh=changes | {c for c in codes if entries.get(c, {}).get('refresh')})
         for code in rows:
             # Missing API paths are retried independently on the next session.
             if code in entries:

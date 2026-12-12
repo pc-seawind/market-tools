@@ -1,13 +1,16 @@
 """Acquisition ledger separate from immutable trading-session decisions."""
 from collections import Counter, defaultdict
+from contextlib import contextmanager
+import subprocess
+import sys
 from datetime import datetime
 from pathlib import Path
 from time import monotonic
 
-from .data import atomic_json
+from .data import HERE, atomic_json
 from .research_work import lock, read
 from .review_time import CN
-from .value_evidence import collect, fetch
+from .value_evidence import FINANCE, PROVIDER_ERRORS, _lock, collect, fetch
 
 
 def register(entries, rows, groups, directory):
@@ -73,40 +76,155 @@ def publish(base, entries, cohort, new, *, idle=False):
     return summary
 
 
-def idle(root, epoch, asof):
-    """One bounded extra slice per completed batch. Never call sweep, freeze or research."""
-    base = root / 'forward' / epoch
-    directory = base / asof
+def launch(root, result, scope):
+    """After successful tracking only. Never wait for the collector or restart V1 on launch failure."""
+    asof = result['asof']
+    shadow = result['shadow']
+    base = root / 'forward' / result['scan']['scope_epoch']
+    if shadow['provider_errors'] or not shadow['observation'] or not shadow.get('inventory', {}).get('remaining'):
+        return 'not_eligible'
+    if (base / 'idle' / asof / 'receipt.json').exists():
+        return 'already_closed'
+    cmd = ['systemd-run', '--user', '--no-block', '--collect', '--unit=mt1-value-idle-' + asof,
+           '--property=RuntimeMaxSec=330', '--property=Nice=10', '--property=UMask=0077',
+           '--working-directory=' + str(HERE), sys.executable, str(HERE / 'mt1_job.py'),
+           '--scope', str(Path(scope).resolve()), 'value-idle', '--asof', asof]
+    try:
+        subprocess.run(cmd, check=True, timeout=5, capture_output=True, text=True)
+    except subprocess.CalledProcessError as exc:
+        return 'not_started: ' + exc.stderr[-300:]
+    except (FileNotFoundError, subprocess.TimeoutExpired) as exc:
+        return 'dispatch_error: ' + str(exc)
+    return 'submitted'
+
+
+class BudgetEnd(Exception):
+    pass
+
+
+def _finish(base, asof, reason):
+    """Called under acquisition ownership, including after a killed idle process."""
     target = base / 'idle' / asof
+    codes = read(target / 'selection.json')
+    output = target / 'rows'
+    rows = {c: read(output / (c + '.json')) for c in codes if (output / (c + '.json')).exists()}
+    remaining = [c for c in codes if c not in rows]
+    progress = target / 'progress.json'
+    stats = read(progress) if progress.exists() else {'calls': {}, 'errors': {}}
+    # A stop between two requests can leave one symbol without a row. Carry
+    # successfully written pages forward even if tomorrow's FIFO selects it.
+    if remaining and stats.get('code') == remaining[0]:
+        code = remaining[0]
+        evidence = base.parents[1] / 'evidence'
+        raw = evidence / 'raw' / asof
+        history = raw / f'history-{code}.json'
+        pointer = evidence / 'rolling' / (code + '.json')
+        saved = read(pointer) if pointer.exists() else {}
+        if history.exists():
+            saved['history'] = dict(through=asof.replace('-', ''), rows=read(history)['rows'],
+                                    sources=[str(history)])
+        statements = saved.setdefault('statements', {})
+        for api in FINANCE:
+            page = raw / f'{api}-{code}.json'
+            if page.exists():
+                statements[api] = str(page)
+        if statements or saved.get('history'):
+            saved.update(asof=asof, announcement=stats['announcement'])
+            atomic_json(pointer, saved)
+    entries = inventory(base)
+    register(entries, rows, {'idle': codes}, output)
+    summary = publish(base, entries, read(base / asof / 'receipt.json'), rows, idle=True)
+    result = dict(summary=summary, reason=reason, completed=list(rows), remaining=remaining,
+                  failures={c: r['errors'] for c, r in rows.items() if r['errors']}, **stats)
+    atomic_json(target / 'receipt.json', result)
+    return result
+
+
+def recover(base, asof):
+    """Before selecting today's FIFO, seal the preceding idle slice once."""
+    registry = base / 'registry.json'
+    if not registry.exists():
+        return []
+    prior = read(registry)[-1]
+    target = base / 'idle' / prior
+    if prior >= asof or not (target / 'selection.json').exists():
+        return []
     receipt = target / 'receipt.json'
-    with lock(base / 'acquisition'), lock(directory):
+    result = read(receipt) if receipt.exists() else _finish(base, prior, 'interrupted')
+    return result.get('remaining', [])
+
+
+def idle(root, epoch, asof):
+    base = root / 'forward' / epoch
+    target = base / 'idle' / asof
+    try:
+        with _lock(target):
+            return _idle(root, base, target, asof)
+    except BlockingIOError:
+        # The main writer never waits on network IO. It consumes open checkpoints.
+        return {'reason': 'busy', 'asof': asof}
+
+
+def _idle(root, base, target, asof):
+    directory = base / asof
+    receipt = target / 'receipt.json'
+    selection = target / 'selection.json'
+    with lock(base / 'acquisition', blocking=False):
         if receipt.exists():
             return read(receipt)
         if read(base / 'registry.json')[-1] != asof or not (directory / 'daily.json').exists():
             raise ValueError('只允许最新已完成交易批次的空闲采集')
         cohort = read(directory / 'receipt.json')
-        entries = inventory(base)
-        selection = target / 'selection.json'
         if not selection.exists():
-            codes = sorted(set(read(directory / 'long_term_value_v1.json')['ranking']) - entries.keys())
-            atomic_json(selection, codes[:30])
+            candidates = set(read(directory / 'long_term_value_v1.json')['ranking']) - inventory(base).keys()
+            atomic_json(selection, sorted(candidates)[:30])
         codes = read(selection)
-        start = monotonic()
-        calls = Counter()
 
-        def raw(path, endpoint, **params):
-            if not path.exists():
-                # No seller quota, shared-market refill or spill into the next batch.
-                if 'ts_code' not in params or monotonic() - start >= 300:
-                    raise TimeoutError('空闲预算结束，保留已采集逐股断点')
-                calls[endpoint] += 1
+    @contextmanager
+    def ownership():
+        with lock(base / 'acquisition', blocking=False):
+            if receipt.exists() or read(base / 'registry.json')[-1] != asof:
+                raise BlockingIOError('idle handed off')
+            yield
+
+    sweep = Path(cohort['registered']['source'])
+    progress = target / 'progress.json'
+    stats = read(progress) if progress.exists() else dict(calls={}, errors={}, elapsed=0)
+    calls = Counter(stats['calls'])
+    start = monotonic()
+    spent = stats['elapsed']
+
+    def raw(path, endpoint, **params):
+        if path.exists():
             return fetch(path, endpoint, **params)
+        with ownership():
+            code = params.get('ts_code')
+            # Reserve the last 26s for fetch's 0.8s pacing and 25s subprocess timeout.
+            if not code or spent + monotonic() - start >= 300 - 26 or sum(calls.values()) >= 150:
+                raise BudgetEnd
+            if stats.get('code') != code:
+                source = sweep / f'financial-{code}.json'
+                seeded = read(source) if source.exists() else []
+                stats.update(code=code, announcement=max((r['ann_date'] for r in seeded
+                                                          if r.get('ann_date')), default=None))
+            calls[endpoint] += 1
+            stats.update(calls=calls, elapsed=spent + monotonic() - start)
+            atomic_json(progress, stats)
+        try:
+            return fetch(path, endpoint, **params)
+        except PROVIDER_ERRORS as exc:
+            stats['errors'].setdefault(code, []).append(str(exc))
+            atomic_json(progress, stats)
+            raise
 
-        output = target / 'rows'
-        rows = collect(root / 'evidence', asof, codes, output=output, raw=raw,
-                       sweep=Path(cohort['registered']['source'])) if codes else {}
-        register(entries, rows, {'idle': codes}, output)
-        summary = publish(base, entries, cohort, codes, idle=True)
-        result = dict(summary=summary, calls=calls, elapsed=monotonic()-start)
-        atomic_json(receipt, result)
-        return result
+    reason = 'complete'
+    try:
+        if codes:
+            collect(root / 'evidence', asof, codes, output=target / 'rows', raw=raw,
+                    sweep=sweep, commit=ownership)
+    except BudgetEnd:
+        reason = 'budget'
+    with ownership():
+        stats['elapsed'] = spent + monotonic() - start
+        atomic_json(progress, stats)
+        return _finish(base, asof, reason)

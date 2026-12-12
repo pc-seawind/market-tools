@@ -90,8 +90,10 @@ def main():
         from mt1.value_daily import run as value_daily
         result=value_daily(args.state_dir,args.scope)
         if args.with_shadow:
-            from mt1.value_daily import shadow
+            from mt1.value_daily import ROOT, shadow
+            from mt1.value_inventory import launch
             result['shadow']=shadow(result,args.state_dir,args.scope,seed=args.seed)
+            result['idle_dispatch']=launch(ROOT,result,args.scope)
         print(json.dumps(result, ensure_ascii=False))
         if result.get('shadow',{}).get('provider_errors'):
             raise SystemExit(75)

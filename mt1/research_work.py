@@ -14,10 +14,10 @@ from .research_pool import db_path, instant, review_queue
 
 
 @contextmanager
-def lock(directory):
+def lock(directory, *, blocking=True):
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / '.lock').open('a') as fp:
-        fcntl.flock(fp, fcntl.LOCK_EX)
+        fcntl.flock(fp, fcntl.LOCK_EX if blocking else fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield
 
 
