@@ -264,7 +264,14 @@ def valuation(base, code, day, previous, current, sessions, raw, sources, gaps, 
     }
 
 
-def market_inputs(base, day, raw, sources, gaps, errors):
+def listed_membership(membership, sweep):
+    stock = Path(sweep) / 'stock_basic.json'
+    listed = {r['ts_code'] for r in json.loads(stock.read_text())}
+    return {**membership, 'members': {c: v for c, v in membership['members'].items() if c in listed},
+            'sources': [*membership['sources'], str(stock)]}
+
+
+def market_inputs(base, day, raw, sources, gaps, errors, sweep):
     key = day.strftime('%Y%m%d')
 
     def get(name, api, **params):
@@ -294,7 +301,7 @@ def market_inputs(base, day, raw, sources, gaps, errors):
     days = sorted(r['cal_date'] for r in sessions['rows'] if r['is_open'] == 1)
     if not days or days[-1] != key or sessions['has_more'] or not prices:
         raise RuntimeError('估值截面或交易日历缺少当日记录')
-    members = {}
+    members, membership, pages, clocks = {}, {}, [], []
     offset = 0
     try:
         while True:
@@ -308,6 +315,10 @@ def market_inputs(base, day, raw, sources, gaps, errors):
             )
             if not sw['rows']:
                 raise RuntimeError('申万成分返回空页')
+            pages.append(str(base / f'sw-{offset}.json'))
+            clocks.append(sw['fetched_at'])
+            membership.update({r['ts_code']: [r['l3_code'], r['l3_name']] for r in sw['rows']
+                               if r['in_date'] and r['in_date'] <= key})
             members.update(
                 {
                     r['ts_code']: r
@@ -321,6 +332,11 @@ def market_inputs(base, day, raw, sources, gaps, errors):
     except PROVIDER_ERRORS as exc:
         errors.append(str(exc))
         members.clear()
+    else:
+        # Include suspended listed peers even if today's price is missing.
+        data = {'asof': day.isoformat(), 'members': membership, 'visible_at': max(clocks), 'sources': pages}
+        if not (base / 'membership.json').exists():
+            atomic_json(base / 'membership.json', listed_membership(data, sweep))
     companies = {}
     for exchange in ('SSE', 'SZSE', 'BSE'):
         try:
@@ -439,7 +455,7 @@ def collect(root, asof, codes, *, sweep=None, raw=fetch):
         common_sources = [str(base / 'report-status.json')]
         common_gaps, common_errors = list(rc['gaps']), list(rc['errors'])
         prices, sessions, members, companies = market_inputs(
-            base, day, raw, common_sources, common_gaps, common_errors
+            base, day, raw, common_sources, common_gaps, common_errors, sweep
         )
         for code in pending:
             pointer = root / 'rolling' / f'{code}.json'

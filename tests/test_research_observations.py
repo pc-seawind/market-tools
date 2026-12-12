@@ -144,3 +144,114 @@ def test_report_materials_and_single_morning_table(tmp_path, monkeypatch):
     assert text.count(CODE) == 1 and text.count('|---') == 3
     assert '12/14 18:00 复核（已到期）' in text and '研究观察' in text
     assert '价值研究复核' in report_sections(section, section, section, tracking=material)
+
+
+def membership():
+    return {'visible_at': '2026-12-03T16:00:00+08:00', 'asof': '2026-12-03',
+            'sources': ['membership'], 'members': {
+                CODE: ['S', '同行'], 'B': ['S', '同行'], 'C': ['S', '同行'], 'D': ['T', '其他']}}
+
+
+def clearance(**options):
+    return {'code': CODE, 'actions_status': 'none_verified', 'listing_status': 'listed',
+            'suspension_status': 'none_verified', 'start_date': '20261202', 'end_date': '20261210',
+            'sources': ['test'], 'checked_at': '2026-12-10T16:00:00+08:00', **options}
+
+
+@pytest.fixture
+def review_clock(monkeypatch):
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz):
+            return datetime(2027, 2, 1, tzinfo=tz)
+    monkeypatch.setattr(obs, 'datetime', Clock)
+
+
+def test_late_peers_and_dated_clearance_through_withdrawal_reentry_exit(tmp_path, review_clock):
+    from mt1.research_performance import render
+    path = tmp_path / 'scope'
+    data = pool(event('r1', 'recommended'), event('pull', 'pending', 5), event('r2', 'recommended', 6),
+                event('exit', 'exited', 8))
+    obs.append(path, data, [session(2, 1), session(3, 2)], {'rows': []}, reconstructed=True)
+    rows = [session(i, i) for i in range(4, 11)]
+    for i, s in enumerate(rows, 4):
+        s['closes'].update(B=i, C=4, D=12)
+    result = obs.append(path, data, rows, {'rows': []}, membership=membership(), reconstructed=True,
+                        clearances={CODE: clearance()})
+    assert result['peer_origins'] == 4 and result['action_reviews'] == 1
+    newer = membership()
+    newer['members']['B'][0] = 'T'
+    assert obs.append(path, data, rows, {'rows': []}, membership=newer,
+                      clearances={CODE: clearance()})['inserted'] == 0
+    obs.project(data, path)
+    a, pulled, b, post = data['value_observations']
+    assert a['anchor_close'] == 1 and a['sw'] is None and a['peer_origin']['after_event']
+    assert a['peer_origin']['reconstructed'] and a['peer_origin']['registered_at'] == result['at']
+    assert a['latest']['index_return']['industry'] is None
+    assert a['latest']['peer_group']['start'] == '2026-12-04'
+    assert a['latest']['peer_group']['price_return'] == pytest.approx(.125)
+    assert a['latest']['peer_group']['excess'] == pytest.approx(.125)
+    assert a['latest']['net_return'] == pytest.approx(5*.999/1.001-1)
+    assert [r['latest']['peer_group']['start'] for r in (pulled, b, post)] == [
+        '2026-12-06', '2026-12-07', '2026-12-09']
+    assert all(r['latest']['peer_group']['paired'] == 2 for r in (pulled, b, post))
+    assert not data['recommendation_watchlist']
+    text = render({'definition': '测试', 'results': [], 'value_observations': data['value_observations']})
+    assert '2/2' in text and '退出后反事实' in text and 'none_verified' in text
+    changed = clearance(checked_at='2026-12-10T20:00:00+08:00', actions_status='unresolved')
+    obs.append(path, data, [], {'rows': []}, clearances={CODE: changed})
+    obs.project(data, path)
+    assert all(r['latest']['net_return'] is None for r in data['value_observations'])
+    assert a['latest']['action_review']['actions_status'] == 'none_verified'
+    assert data['value_observations'][0]['latest']['action_review']['actions_status'] == 'unresolved'
+
+
+@pytest.mark.parametrize('change,missing', [
+    ({'sources': []}, None), ({'start_date': '20261204'}, None),
+    ({'end_date': '20261209'}, None), ({'checked_at': '2026-12-10T14:00:00+08:00'}, None),
+    ({'listing_status': 'unknown'}, None), ({'suspension_status': 'unknown'}, None),
+    ({}, 'factor'), ({}, 'price'), ({}, 'end')])
+def test_net_requires_complete_verified_window(tmp_path, review_clock, change, missing):
+    path = tmp_path / 'scope'
+    data = pool(event('a', 'recommended'))
+    rows = [session(i, i) for i in range(2, 11)]
+    if missing == 'factor':
+        rows[1]['factors'].clear()
+    if missing == 'price':
+        rows[1]['closes'].clear()
+    if missing == 'end':
+        rows[-1]['closes'].clear()
+    obs.append(path, data, rows, {'rows': []}, clearances={CODE: clearance(**change)})
+    obs.project(data, path)
+    latest = data['value_observations'][0]['latest']
+    assert latest['price_return_after_fees'] is latest['net_return'] is None
+
+
+def test_daily_chain_keeps_full_denominator_horizons_and_real_gap(tmp_path, review_clock):
+    from mt1.data import atomic_json
+    from mt1.value_evidence import listed_membership
+    atomic_json(tmp_path/'stock_basic.json', [{'ts_code': c} for c in [CODE, 'B', 'C']])
+    listed = listed_membership(membership(), tmp_path)
+    assert set(listed['members']) == {CODE, 'B', 'C'}
+    rows = [session(i, i) for i in range(2, 23)]
+    for r in rows:
+        r['closes'].update(B=12, C=15)
+    rows[-1]['closes'].pop('C')
+    path = tmp_path / 'scope'
+    data = pool(event('a', 'recommended'))
+    obs.append(path, data, rows[:-1], {'rows': []}, membership=listed)
+    day = rows[-1]['date']
+    atomic_json(tmp_path/'sessions'/f'{day}.json', rows[-1])
+    atomic_json(tmp_path/'forward/issuer-clearances.json',
+                {CODE: clearance(end_date='20261222', checked_at='2026-12-22T15:01:00+08:00')})
+    daily = {'rows': [], 'markets': {'CN': {'expected_date': day, 'allowed': True}}, 'research_pool': data}
+    obs.attach_daily(path, daily, tmp_path/'out', root=tmp_path, state=tmp_path)
+    (value,) = daily['research_performance']['value_observations']
+    h = value['horizons']['20d']
+    assert h['peer_group']['paired'] == 1 and h['peer_group']['members'] == 2
+    assert h['peer_group']['price_return'] is None and h['peer_group']['status'] == 'peer_missing'
+    assert h['net_return'] == pytest.approx(22*.999/(2*1.001)-1)
+    assert value['horizons']['40d']['status'] == 'not_matured'
+    with pytest.raises(ValueError, match='时点'):
+        obs.append(path, data, [], {'rows': []}, clearances={
+            CODE: clearance(checked_at='2027-03-01T00:00:00Z')})

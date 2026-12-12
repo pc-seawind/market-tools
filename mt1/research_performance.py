@@ -268,6 +268,26 @@ def render(value):
             mode = '历史重建' if r['reconstructed'] else '前瞻' if r['registered_at'] else '待登记'
             anchor = f"{r['anchor_date']} / {r['anchor_close']}" if r['anchor_date'] else '—'
             duration = r['completed_intervals']
-            windows = '；'.join(f"{h} {v['status']}" for h, v in r['horizons'].items())
+            windows = '；'.join(
+                f"{h} {v['status']}" if v.get('end') is None else
+                f"{h} {v['status']}，同业 {pct(v.get('peer_group', {}).get('price_return'))}，"
+                f"公司行动 {v.get('corporate_actions','—')}，费用后净情景 {pct(v.get('net_return'))}"
+                for h, v in r['horizons'].items())
             lines.append(f"|{r['code']}|{kind}|{mode} {r['registered_at'] or '—'}|{anchor}|{duration if duration is not None else '—'}|{windows}|")
+        lines.extend(['', '**同业对照与公司行动｜不回填原事件**',
+                      '首见后与个股同日起算，等权、不复权、剔除自身。配对数/冻结数不足时不报同业变动；不代替官方申万指数。',
+                      '|代码/阶段|同业与首次可见|附加登记|对照起点|覆盖|同业变动 / 超额|申万指数|公司行动 / 费用后净情景|',
+                      '|---|---|---|---|---|---|---|---|'])
+        for r in observations:
+            group = r.get('peer_origin') or {}
+            latest = r.get('latest') or {}
+            peer = latest.get('peer_group', {})
+            industry = pct(latest.get('index_return', {}).get('industry')) if r.get('sw') else '原时点无成分'
+            registration = ('重建 ' if group.get('reconstructed') else '') + group.get('registered_at', '—')
+            coverage = f"{peer.get('paired', 0)}/{len(group['peers'])}" if group else '—'
+            lines.append(f"|{r['code']} / {labels[r['kind']]}|{group.get('name','—')} {group.get('visible_at','—')}|"
+                         f"{registration}|{peer.get('start') or '—'}|{coverage}|"
+                         f"{pct(peer.get('price_return'))} / {pct(peer.get('excess'))}|"
+                         f"{industry}|"
+                         f"{latest.get('corporate_actions','—')} / {pct(latest.get('net_return'))}|")
     return '\n'.join(lines)+'\n'

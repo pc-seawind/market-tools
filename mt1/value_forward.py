@@ -93,15 +93,38 @@ def _month(d, n):
     return date(year, m + 1, min(d.day, monthrange(year, m + 1)[1])).isoformat()
 
 
-def interval(code, sw, rows, contract, clearance):
+def interval(code, sw, rows, contract, clearance, *, peers=(), peer_since=None):
     first, last = rows[0], rows[-1]
     start, end = first['date'], last['date']
     prices = [r['closes'].get(code) for r in rows]
     factors = [r['factors'].get(code) for r in rows]
     result = {'end': end, 'end_close': prices[-1], 'price_return': None, 'net_return': None,
               'max_drawdown': None, 'index_return': {}, 'price_excess': {}}
+    if peers:
+        # An event predating the first visible membership keeps its own anchor.
+        # Only compare the overlapping period, including for withdrawal and exit.
+        eligible = [r for r in rows if (not peer_since or
+                    instant(r['date'] + 'T15:00:00+08:00') >= instant(peer_since))]
+        start_row = next((r for r in eligible if code in r['closes']), None)
+        comparison = {'members': len(peers), 'paired': 0, 'price_return': None,
+                      'excess': None, 'visible_at': peer_since, 'start': None,
+                      'end': end, 'status': 'awaiting_visible_close'}
+        if start_row:
+            a = start_row['closes']
+            comparison.update(start=start_row['date'], status='anchor_only',
+                              paired=sum(c in a and c in last['closes'] for c in peers))
+            if start_row['date'] < end:
+                stock = prices[-1] / a[code] - 1 if prices[-1] is not None else None
+                comparison.update(peer_comparison(peers, a, last['closes'], stock))
+                comparison.update(stock_price_return=stock, status=(
+                    'stock_missing' if stock is None else
+                    'peer_missing' if comparison['price_return'] is None else 'observed'))
+        result['peer_group'] = comparison
+    result['price_return_after_fees'] = None
     if prices[-1] is None:
-        return {**result, 'status': 'end_price_missing'}
+        return {**result, 'status': 'end_price_missing', 'corporate_actions': 'incomplete_price_window'}
+    if start == end:
+        return {**result, 'status': 'anchor_only', 'corporate_actions': 'not_verified'}
     price_return = prices[-1] / prices[0] - 1
     result.update(status='observed_raw', price_return=price_return,
                   missing_prices=[r['date'] for r, p in zip(rows, prices) if p is None])
@@ -115,19 +138,35 @@ def interval(code, sw, rows, contract, clearance):
         a, b = first['indices'].get(index), last['indices'].get(index)
         result['index_return'][key] = b / a - 1 if a and b else None
         result['price_excess'][key] = price_return - (b / a - 1) if a and b else None
-    result['price_return_after_fees'] = prices[-1] * (1 - contract['exit_bps']/10000) / (
-        prices[0] * (1 + contract['entry_bps']/10000)) - 1
+    # Appended reviews are newest first. An unresolved overlapping review
+    # cannot be bypassed by an older clearance.
+    if isinstance(clearance, (list, tuple)):
+        clearance = next((r for r in clearance if day(r['end_date']) >= day(start)
+                          and day(r['start_date']) <= day(end)), None)
+    if clearance:
+        # Preserve the finding even when this interval cannot use it for net performance.
+        result['action_review'] = clearance
     action = 'not_verified'
     if len(set(factors) - {None}) > 1:
         action = 'adjustment_changed'
     elif None in factors:
         action = 'missing_factor'
+    elif result['missing_prices']:
+        action = 'incomplete_price_window'
     elif (clearance and clearance['actions_status'] == 'none_verified'
+          and clearance.get('code') == code
+          and clearance.get('listing_status') == 'listed'
+          and clearance.get('suspension_status') == 'none_verified'
+          and clearance.get('checked_at')
+          and instant(clearance['checked_at']) >= instant(end + 'T15:00:00+08:00')
           and day(clearance['start_date']) <= day(start) and day(clearance['end_date']) >= day(end)
           and clearance['sources']):
         action = 'none_verified'
+        result['price_return_after_fees'] = prices[-1] * (1 - contract['exit_bps']/10000) / (
+            prices[0] * (1 + contract['entry_bps']/10000)) - 1
         result['net_return'] = result['price_return_after_fees']
         result['action_sources'] = clearance['sources']
+        result['checked_at'] = clearance.get('checked_at')
     result['corporate_actions'] = action
     return result
 
@@ -136,12 +175,12 @@ def peer_comparison(peers, first, last, stock_return):
     """Separate from the SW index. Do not drop suspended peers from the denominator."""
     changes = [last[c] / first[c] - 1 for c in peers if first.get(c) and last.get(c)]
     value = sum(changes) / len(peers) if peers and len(changes) == len(peers) else None
-    return {'basis': '发现时申万三级同业（剔除自身），等权不复权价格变动，非申万指数',
+    return {'basis': '冻结的申万三级同业（剔除自身），等权不复权价格变动，非申万指数',
             'members': len(peers), 'paired': len(changes), 'price_return': value,
             'excess': stock_return - value if stock_return is not None and value is not None else None}
 
 
-def observe(code, at, asof, sessions, *, sw=None, peers=(), contract=CONTRACT, clearance=None):
+def observe(code, at, asof, sessions, *, sw=None, peers=(), peer_since=None, contract=CONTRACT, clearance=None):
     """Only use ordered SSE trading sessions already observed by asof."""
     since = instant(at).astimezone(CN).date().isoformat()
     result = {'observed_from': at, 'sw': sw, 'anchor_date': None,
@@ -169,11 +208,8 @@ def observe(code, at, asof, sessions, *, sw=None, peers=(), contract=CONTRACT, c
                 boundary = _month(day(anchor), n)
                 n = next((i for i, s in enumerate(rows) if s['date'] >= boundary), len(rows))
             if n < len(rows):
-                outcome = interval(code, sw, rows[:n+1], contract, clearance)
-                if peers:
-                    outcome['peer_group'] = peer_comparison(
-                        peers, rows[0]['closes'], rows[n]['closes'], outcome['price_return'])
-                result['horizons'][h] = outcome
+                result['horizons'][h] = interval(code, sw, rows[:n+1], contract, clearance,
+                                                 peers=peers, peer_since=peer_since)
     if result.get('missing_session') or (not rows and result['missing_before_anchor']):
         for r in result['horizons'].values():
             if r['status'] == 'not_matured':
@@ -261,7 +297,8 @@ def update(root, scope_path, asof, evidence, *, state=None):
         if state is not None:
             source = Path(state) / 'forward' / 'issuer-clearances.json'
             if source.exists():
-                clearances = read(source)
+                clearances = {code: entry for code, entry in read(source).items()
+                              if entry.get('checked_at') and instant(entry['checked_at']) <= datetime.now(timezone.utc)}
         sessions, cursor = [], asof
         while cursor > first:
             path = Path(root) / 'sessions' / (cursor + '.json')

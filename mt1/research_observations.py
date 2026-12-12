@@ -7,6 +7,7 @@ from pathlib import Path
 import sqlite3
 
 from .data import atomic_json
+from . import value_supplements
 from .review_time import instant, CN
 from .value_forward import CONTRACT, CSI, interval, observe, session_from_panel
 
@@ -43,7 +44,7 @@ def legs(events):
     return result
 
 
-def append(path, pool, sessions, daily, *, references=None, reconstructed=False):
+def append(path, pool, sessions, daily, *, references=None, reconstructed=False, membership=None, clearances=None):
     """One transaction. No replaces, no changes to a successful session or original event."""
     stamp = datetime.now(timezone.utc).isoformat()
     epoch = pool['scope_epoch']
@@ -59,12 +60,17 @@ def append(path, pool, sessions, daily, *, references=None, reconstructed=False)
     with closing(sqlite3.connect(ledger(path))) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS sessions(epoch TEXT, day TEXT, payload TEXT, PRIMARY KEY(epoch,day))')
         db.execute('CREATE TABLE IF NOT EXISTS origins(epoch TEXT, event TEXT, payload TEXT, PRIMARY KEY(epoch,event))')
+        value_supplements.schema(db)
         db.execute('BEGIN IMMEDIATE')
+        registered = value_supplements.register(db, epoch, observed, stamp, membership=membership,
+                                                clearances=clearances, reconstructed=reconstructed)
+        groups, _ = value_supplements.read(db, epoch)
+        peers = {c for group in groups.values() for c in group['peers']}
         for session in sessions:
             payload = {**session, 'registered_at': stamp, 'reconstructed': reconstructed}
             payload.pop('sw', None)  # original classification lives on the event, not the day
-            for name in ('closes', 'factors'):
-                payload[name] = {c: v for c, v in session[name].items() if c in codes}
+            for name, required in (('closes', codes | peers), ('factors', codes)):
+                payload[name] = {c: v for c, v in session[name].items() if c in required}
             if session['date'] == sessions[-1]['date']:
                 payload['quotes'] = quotes
             db.execute('INSERT INTO sessions VALUES (?,?,?) ON CONFLICT DO NOTHING',
@@ -77,25 +83,26 @@ def append(path, pool, sessions, daily, *, references=None, reconstructed=False)
                 raise ValueError(f'原事件没有所附参考价摘录：{key}')
             origin = {'registered_at': stamp, 'reconstructed': reconstructed,
                       'reference': ref, 'contract': CONTRACT,
-                      'sw': sessions[-1].get('sw', {}).get(event['code'])}
+                      'sw': groups[key]['sw'] if key in groups and not groups[key]['after_event'] else None}
             db.execute('INSERT INTO origins VALUES (?,?,?) ON CONFLICT DO NOTHING',
                        (epoch, key, json.dumps(origin, ensure_ascii=False, allow_nan=False)))
-        return {'path': str(ledger(path)), 'inserted': db.total_changes, 'at': stamp}
+        return {'path': str(ledger(path)), 'inserted': db.total_changes, 'at': stamp, **registered}
 
 
 def _read(path, epoch):
     p = ledger(path)
     if not p.exists():
-        return [], {}
+        return [], {}, {}, {}
     with closing(sqlite3.connect(p.resolve().as_uri() + '?mode=ro', uri=True)) as db:
         sessions = [json.loads(raw) for raw, in db.execute(
             'SELECT payload FROM sessions WHERE epoch=? ORDER BY day', (epoch,))]
         origins = {k: json.loads(raw) for k, raw in db.execute(
             'SELECT event,payload FROM origins WHERE epoch=?', (epoch,))}
-    return sessions, origins
+        groups, actions = value_supplements.read(db, epoch)
+    return sessions, origins, groups, actions
 
 
-def _measure(leg, sessions, origin):
+def _measure(leg, sessions, origin, group=None, actions=()):
     event, stop = leg['start'], leg['stop']
     code = event['code']
     # Never infer an exit price from a withdrawal. Stop inclusion on its actual
@@ -107,7 +114,11 @@ def _measure(leg, sessions, origin):
     end = available[-1]['date'] if available else local_day(event['recorded_at'])
     contract = origin.get('contract', CONTRACT)
     sw = origin.get('sw')
-    result = observe(code, event['recorded_at'], end, available, sw=sw, contract=contract)
+    peers = {'peers': group['peers'], 'peer_since': group['visible_at']} if group else {}
+    result = observe(code, event['recorded_at'], end, available, sw=sw, contract=contract,
+                     clearance=actions, **peers)
+    result['peer_origin'] = group
+    result['official_industry_status'] = 'missing_at_event' if not sw else 'registered'
     result.update(code=code, name=event.get('name'), kind=leg['kind'],
                   event_id=event['request_id'], recorded_at=event['recorded_at'],
                   episode_id=event.get('episode_id'), stop_event_id=stop and stop['request_id'],
@@ -124,7 +135,7 @@ def _measure(leg, sessions, origin):
         result['anchor_factor'] = window[0]['factors'].get(code)
         if not result.get('missing_session'):
             result['completed_intervals'] = len(window) - 1
-            result['latest'] = interval(code, sw, window, contract, None)
+            result['latest'] = interval(code, sw, window, contract, actions, **peers)
             result['latest_sources'] = window[-1]['sources']
     if stop:
         for h in result['horizons'].values():
@@ -134,11 +145,12 @@ def _measure(leg, sessions, origin):
 
 
 def project(pool, path):
-    sessions, origins = _read(path, pool['scope_epoch'])
+    sessions, origins, groups, actions = _read(path, pool['scope_epoch'])
     latest = sessions[-1] if sessions else {}
     quotes = latest.get('quotes', [])
     prices = {q['code']: q for q in quotes}
-    observations = [_measure(leg, sessions, origins.get(leg['start']['request_id'], {}))
+    observations = [_measure(leg, sessions, origins.get(leg['start']['request_id'], {}),
+                             groups.get(leg['start']['request_id']), actions.get(leg['start']['code'], ()))
                     for leg in legs(pool['events']) if leg['start']['code'].endswith(('.SH', '.SZ', '.BJ'))]
     pool['value_observations'] = observations
     active = {v['code']: v for v in observations if v['kind'] == 'recommendation' and not v['stop_event_id']}
@@ -169,7 +181,7 @@ def project(pool, path):
         for r in pool['recommendation_watchlist']]
 
 
-def attach_daily(path, daily, out, root=ROOT):
+def attach_daily(path, daily, out, root=ROOT, *, state=None):
     """Daily-track CLI writer. A missing sidecar does not block the daily price."""
     cn = daily.get('markets', {}).get('CN')
     if not cn or not cn['allowed']:
@@ -186,10 +198,12 @@ def attach_daily(path, daily, out, root=ROOT):
                   and daily['inputs'][r['code']]['provider_parsed_bars'][-1]['vol'] > 0}
         session = {'date': day, 'previous': previous, 'closes': closes, 'factors': {}, 'indices': {},
                    'sources': [str(out)], 'gaps': ['无当日市场快照，仅使用 daily-track 实际成交收盘']}
-    receipt = root / 'forward' / pool['scope_epoch'] / day / 'receipt.json'
-    if receipt.exists():
-        session['sw'] = json.loads(receipt.read_text())['sw']
-    daily['value_registration'] = append(path, pool, [session], daily)
+    members = root / 'evidence' / 'raw' / day / 'membership.json'
+    source = Path(state) / 'forward' / 'issuer-clearances.json' if state else None
+    daily['value_registration'] = append(
+        path, pool, [session], daily,
+        membership=json.loads(members.read_text()) if members.exists() else None,
+        clearances=json.loads(source.read_text()) if source and source.exists() else None)
     daily['read_only'] = False  # observation append only, never holdings/recommendations
     project(pool, path)
     pool['performance']['value_observations'] = pool['value_observations']
@@ -233,6 +247,14 @@ def render_summary(summary):
     for key, label in [('withdrawn', '撤回推荐后观察（非退出）'), ('exited', '明确退出后观察')]:
         for item in summary[key]:
             lines.append(f"- {item.get('name') or item['code']}：{label}，{local_day(item['recorded_at'])} 起单列。")
+    intervals = [r['observation'] for r in summary['recommendation_watchlist'] if 'observation' in r]
+    intervals += summary['withdrawn'] + summary['exited']
+    if intervals:
+        covered = sum(bool((r.get('peer_origin') or {}).get('peers')) for r in intervals)
+        matched = sum(((r.get('latest') or {}).get('peer_group') or {}).get('status') == 'observed'
+                      for r in intervals)
+        lines.append(f"- 同业成员已登记 {covered}/{len(intervals)} 段，首见后有完整两端对照 {matched} 段；"
+                     "同业与官方申万指数、公司行动与费用后情景分别见 research-performance。")
     for key, label in [('pending_checks', '待核验检查点'), ('task_checks', '等待／受阻任务检查点')]:
         if summary[key]:
             ordered = sorted(summary[key], key=lambda r: instant(r['check_at']))

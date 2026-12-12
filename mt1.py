@@ -171,7 +171,7 @@ def main():
         from mt1.daily_tracking import track
         result=track(args.scope)
         from mt1.research_observations import attach_daily
-        attach_daily(args.scope,result,args.out)
+        attach_daily(args.scope,result,args.out,state=args.state_dir)
         from mt1.longitudinal import archive, DEFAULT_ROOT
         from zoneinfo import ZoneInfo
         day=datetime.now(ZoneInfo('Asia/Shanghai')).date().isoformat()

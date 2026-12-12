@@ -121,7 +121,9 @@ def test_forward_next_available_drawdown_costs_actions_benchmarks_and_sessions()
     assert h['20d']['max_drawdown'] == pytest.approx(8/13 - 1)
     assert h['20d']['net_return'] is None
     assert h['6m']['end'] == '2027-06-15' and h['12m']['end'] == '2027-12-15'
-    clear = {'start_date': '2026-12-15', 'end_date': '2027-12-15',
+    clear = {'start_date': '2026-12-15', 'end_date': '2027-12-15', 'code': 'A',
+             'checked_at': '2027-12-15T18:00:00+08:00', 'listing_status': 'listed',
+             'suspension_status': 'none_verified',
              'actions_status': 'none_verified', 'sources': ['a']}
     assert run(clearance=clear)['horizons']['20d']['net_return'] == pytest.approx(31*.999/(11*1.001)-1)
     rows[3]['factors']['A'] = 1.05
@@ -159,7 +161,13 @@ def test_session_keeps_missing_index_and_is_reentrant(tmp_path, monkeypatch):
     assert len(calls) == 4
 
 
-def test_forward_quarter_disclosure_and_fee_scenario_are_separate(tmp_path):
+def test_forward_quarter_disclosure_and_fee_scenario_are_separate(tmp_path, monkeypatch):
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz):
+            return datetime(2027, 6, 1, tzinfo=tz)
+
+    monkeypatch.setattr('mt1.value_forward.datetime', Clock)
     ready, scope = setup(tmp_path)
     data = sample()
     freeze(tmp_path, ready, {'A': data}, now=NOW)
@@ -169,16 +177,20 @@ def test_forward_quarter_disclosure_and_fee_scenario_are_separate(tmp_path):
     result = update(tmp_path, scope, rows[21]['date'], {'A': data}, state=tmp_path)
     a = result['cohorts']['2026-12-11']['rows']['A']
     assert a['quarter']['status'] == 'awaiting_disclosure_or_evidence'
-    assert a['horizons']['20d']['price_return_after_fees'] is not None
+    assert a['horizons']['20d']['price_return'] is not None
+    assert a['horizons']['20d']['price_return_after_fees'] is None
     assert a['horizons']['20d']['net_return'] is None
 
     atomic_json(tmp_path / 'forward' / 'issuer-clearances.json',
                 {'A': {'start_date': '20261215', 'end_date': rows[-1]['date'],
+                       'code': 'A', 'checked_at': '2027-05-01T18:00:00+08:00',
+                       'listing_status': 'listed', 'suspension_status': 'none_verified',
                        'actions_status': 'none_verified', 'sources': ['test']}})
     data['periods'].append({'end_date': '20261231', 'ann_date': '20270310', 'n_income': 4.5e6})
     result = update(tmp_path, scope, rows[-1]['date'], {'A': data}, state=tmp_path)
     a = result['cohorts']['2026-12-11']['rows']['A']
     assert a['quarter']['difference'] == 500000
+    assert a['horizons']['20d']['net_return'] == pytest.approx(31*.999/(11*1.001)-1)
     assert a['horizons']['20d']['net_return'] == a['horizons']['20d']['price_return_after_fees']
     assert result['cohorts']['2026-12-11']['summary']['v1']['20d']['net_return'] is None
 

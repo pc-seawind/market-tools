@@ -243,3 +243,25 @@ def test_incremental_valuation_only_requests_gap_not_asof_or_prior_day(tmp_path)
     )
     assert result['3y']['pe_ttm']['median'] == 15 and saved['through'] == '20261211'
     assert any('短缺' in x for x in gaps)
+
+
+def test_membership_includes_suspended_listed_peers_at_last_page_clock(tmp_path):
+    base = tmp_path / 'evidence/raw/2026-12-03'
+    atomic_json(tmp_path / 'stock_basic.json', [{'ts_code': 'A'}, {'ts_code': 'B'}])
+    def page(path, api, **params):
+        rows = {'daily_basic': [dict(ts_code='A', trade_date='20261203')],
+                'trade_cal': [dict(cal_date='20261203', is_open=1)],
+                'stock_company': [dict(ts_code='A', main_business='公开披露')]}
+        clock = '2026-12-03T16:45:00+08:00'
+        if api != 'index_member_all':
+            return dict(has_more=False, rows=rows[api], fetched_at=clock)
+        offset = params['offset']
+        members = [dict(ts_code=c, l3_code='S', l3_name='行业', in_date='20200101')
+                   for c in ('A' if not offset else 'BC')]
+        return dict(has_more=not offset, rows=members,
+                    fetched_at='2026-12-03T16:46:00+08:00' if offset else clock)
+    data.market_inputs(base, date(2026, 12, 3), page, [], [], [], tmp_path)
+    result = json.loads((base/'membership.json').read_text())
+    assert result['members'] == {'A': ['S', '行业'], 'B': ['S', '行业']}
+    assert result['visible_at'] == '2026-12-03T16:46:00+08:00'
+    assert len(result['sources']) == 3
