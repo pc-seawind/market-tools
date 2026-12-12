@@ -194,3 +194,21 @@ def test_balanced_observation_not_automatic_promotion(tmp_path):
     pack = company_pack(tmp_path, ready, {'code': 'A'})
     assert pack['forecast_coverage'][2026]['institutions'] == 1
     assert pack['forecast_coverage'][2026]['range'] is None and pack['not_a_recommendation']
+
+
+def test_peer_prices_are_not_an_official_sw_index_or_a_survivor_sample():
+    rows = sessions()
+    for i, row in enumerate(rows):
+        row['indices'].pop('a.SI')
+        row['closes'].update(B=10+i, C=20)
+    def measure():
+        result = observe('A', NOW.isoformat(), rows[-1]['date'], rows, sw='a.SI', peers=['B','C'])
+        return result['horizons']['20d']
+    item = measure()
+    assert item['index_return']['industry'] is None
+    assert item['peer_group']['price_return'] == pytest.approx((31 / 11 - 1) / 2)
+    assert item['peer_group']['excess'] == pytest.approx(item['price_return']-item['peer_group']['price_return'])
+    del rows[21]['closes']['C']
+    item = measure()
+    assert item['peer_group']['members'] == 2 and item['peer_group']['paired'] == 1
+    assert item['peer_group']['price_return'] is None and item['peer_group']['excess'] is None

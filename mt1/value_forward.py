@@ -132,7 +132,16 @@ def interval(code, sw, rows, contract, clearance):
     return result
 
 
-def observe(code, at, asof, sessions, *, sw=None, contract=CONTRACT, clearance=None):
+def peer_comparison(peers, first, last, stock_return):
+    """Separate from the SW index. Do not drop suspended peers from the denominator."""
+    changes = [last[c] / first[c] - 1 for c in peers if first.get(c) and last.get(c)]
+    value = sum(changes) / len(peers) if peers and len(changes) == len(peers) else None
+    return {'basis': '发现时申万三级同业（剔除自身），等权不复权价格变动，非申万指数',
+            'members': len(peers), 'paired': len(changes), 'price_return': value,
+            'excess': stock_return - value if stock_return is not None and value is not None else None}
+
+
+def observe(code, at, asof, sessions, *, sw=None, peers=(), contract=CONTRACT, clearance=None):
     """Only use ordered SSE trading sessions already observed by asof."""
     since = instant(at).astimezone(CN).date().isoformat()
     result = {'observed_from': at, 'sw': sw, 'anchor_date': None,
@@ -160,7 +169,11 @@ def observe(code, at, asof, sessions, *, sw=None, contract=CONTRACT, clearance=N
                 boundary = _month(day(anchor), n)
                 n = next((i for i, s in enumerate(rows) if s['date'] >= boundary), len(rows))
             if n < len(rows):
-                result['horizons'][h] = interval(code, sw, rows[:n+1], contract, clearance)
+                outcome = interval(code, sw, rows[:n+1], contract, clearance)
+                if peers:
+                    outcome['peer_group'] = peer_comparison(
+                        peers, rows[0]['closes'], rows[n]['closes'], outcome['price_return'])
+                result['horizons'][h] = outcome
     if result.get('missing_session') or (not rows and result['missing_before_anchor']):
         for r in result['horizons'].values():
             if r['status'] == 'not_matured':
@@ -234,6 +247,16 @@ def update(root, scope_path, asof, evidence, *, state=None):
         cohorts = [read(base / d / 'receipt.json') for d in index if d <= asof]
         first = min(r['price_asof'] for r in cohorts)
         members = {code for r in cohorts for code in r['v1'] + r['v2']}
+        # Use the original vintage, not whatever is classified in the same sector today.
+        groups_by_date = {}
+        prices_needed = members.copy()
+        for cohort in cohorts:
+            original = read(Path(cohort['path']) / 'evidence.json')
+            groups = {code: original[code].get('sw', {}).get('peer_codes', [])
+                      for code in set(cohort['v1'] + cohort['v2']) if code in original}
+            groups_by_date[cohort['price_asof']] = groups
+            for peers in groups.values():
+                prices_needed.update(peers)
         clearances = {}
         if state is not None:
             source = Path(state) / 'forward' / 'issuer-clearances.json'
@@ -245,8 +268,8 @@ def update(root, scope_path, asof, evidence, *, state=None):
             if not path.exists():
                 break
             session = read(path)
-            for key in ('closes', 'factors'):
-                session[key] = {c: v for c, v in session[key].items() if c in members}
+            for key, required in (('closes', prices_needed), ('factors', members)):
+                session[key] = {c: v for c, v in session[key].items() if c in required}
             sessions.append(session)
             cursor = session['previous']
         sessions.reverse()
@@ -259,8 +282,9 @@ def update(root, scope_path, asof, evidence, *, state=None):
             rows = {}
             for code in dict.fromkeys(cohort['v1'] + cohort['v2']):
                 sw = cohort['sw'].get(code)
+                peers = groups_by_date[stamp].get(code, ())
                 clearance = clearances.get(code)
-                row = observe(code, at, asof, sessions, sw=sw, contract=contract, clearance=clearance)
+                row = observe(code, at, asof, sessions, sw=sw, peers=peers, contract=contract, clearance=clearance)
                 row['stage'] = 'discovery'
                 row['quarter'] = _realization(at, asof, evidence.get(code, {}), cohort['estimates'].get(code, {}))
                 row['events'] = []
@@ -273,7 +297,7 @@ def update(root, scope_path, asof, evidence, *, state=None):
                         through = next((s['date'] for s in reversed(sessions)
                                         if instant(s['date'] + 'T15:00:00+08:00') <= instant(stop)),
                                        instant(event['at']).astimezone(CN).date().isoformat())
-                    performance = observe(code, event['at'], through, sessions, sw=sw,
+                    performance = observe(code, event['at'], through, sessions, sw=sw, peers=peers,
                                           contract=contract, clearance=clearance)
                     if stop:
                         for horizon in performance['horizons'].values():
