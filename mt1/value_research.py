@@ -43,6 +43,8 @@ def value_batch(records, scope, limit=10):
         if cash_conversion is None:
             notes.append('同期每股经营现金流与每股收益的比较')
         inputs = {'pe_ttm': pe, 'price_asof': daily.get('trade_date'),
+                  'pb': number(daily.get('pb')), 'total_mv': number(daily.get('total_mv')),
+                  'debt_to_assets': number(current.get('debt_to_assets')),
                   'industry_peer_pe_ttm_median': peer_pe, 'industry_pe_sample_count': peer_count,
                   'discount_to_peer_median': discount,
                   'comparable_profit_yoy_pct': growth, 'financial_period': current.get('end_date'),

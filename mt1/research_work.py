@@ -44,21 +44,45 @@ def register(state, source, scope):
         'decision_at': data['decision_at'], 'universe': coverage['universe'],
         'ranking': 'long_term_value_v1',
     }
-    path = pointer(state, epoch)
-    with lock(path.parent):
-        try:
-            prior = read(path)
-        except FileNotFoundError:
-            prior = None
-        if prior and (prior['price_asof'], instant(prior['decision_at'])) >= (
-                ready['price_asof'], instant(ready['decision_at'])):
-            return prior
-        from .value_research import value_batch
+
+    def records():
+        from .candidates import day
+        summary = Path(state) / 'sweeps' / str(day(ready['price_asof'])) / 'summary.json'
+        if summary.exists():
+            progress = read(summary)
+            if not progress['complete'] or progress['unavailable_reasons'].get('provider_error'):
+                raise ValueError('parallel discovery cannot publish an incomplete sweep')
         with gzip.open(source / 'funnel.json.gz', 'rt') as fp:
-            batch, outside = value_batch(json.load(fp), scope)
-        batch_path = path.parent / 'value-batches' / (source.name + '.json')
-        atomic_json(batch_path, batch)
-        ready.update(batch=str(batch_path.resolve()), batch_size=len(batch), outside_backlog=outside)
+            return json.load(fp)
+
+    return publish(state, scope, ready, records)
+
+
+def publish(state, scope, ready, records):
+    """One completed V1 vintage per session. Never replace a successful batch."""
+    from .value_research import value_batch
+    path = pointer(state, scope['epoch'])
+    with lock(path.parent):
+        if path.exists():
+            prior = read(path)
+            if prior['price_asof'] >= ready['price_asof']:
+                return prior
+        batch_path = path.parent / 'value-batches' / (ready['source_run_id'] + '.json')
+        if batch_path.exists():  # interrupted after the immutable batch, before pointer
+            batch = read(batch_path)
+        else:
+            frozen = records()
+            if not frozen:
+                raise ValueError('empty value snapshot')
+            batch, _ = value_batch(frozen, scope, limit=None)
+            # Preserve the formal V1 order. The risk record travels with research,
+            # never as a filter, score or technical eligibility requirement.
+            risks = {r['code']: r['risk'] for r in frozen if 'risk' in r}
+            for row in batch:
+                if row['code'] in risks:
+                    row['risk'] = risks[row['code']]
+            atomic_json(batch_path, batch)
+        ready.update(batch=str(batch_path.resolve()), batch_size=len(batch), outside_backlog=len(batch))
         atomic_json(path, ready)
     return ready
 
@@ -96,6 +120,8 @@ def assign(state, scope, run_id, now=None):
             for row in read(Path(ready['batch'])):
                 if row['code'] not in known:
                     new.append(row)
+                    if len(new) == 2:
+                        break
         names = [old[0], new[0]] if old and new else (old or new)[:2]
         by_code = {r['code']: r for r in scope['research_pool']['rows']}
         items = []
@@ -108,10 +134,11 @@ def assign(state, scope, run_id, now=None):
                 'kind': 'review' if review else 'new', 'channels': row['channels'],
                 'prior': ({k: prior[k] for k in ('state', 'reason', 'sources', 'source_archive',
                                                 'business_logic', 'risk', 'next_review', 'valuation',
-                                                'mispricing_case', 'missing_information') if k in prior}),
+                                                'mispricing_case', 'missing_information', 'leadership',
+                                                'invalidation', 'check_at') if k in prior}),
                 'task': {k: row[k] for k in ('task_status', 'open_gaps', 'original_due', 'due',
                                             'next_action', 'review_reason') if k in row},
-                'discovery': {k: row[k] for k in ('industry', 'value_inputs') if k in row},
+                'discovery': {k: row[k] for k in ('industry', 'value_inputs', 'risk') if k in row},
                 'research_version': row['expected_version'] if review else 0,
                 'task_version': row['expected_task_version'] if review else 0,
             })

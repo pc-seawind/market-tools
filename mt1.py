@@ -37,6 +37,7 @@ def main():
     p=sub.add_parser('finalize'); p.add_argument('--input',required=True); p.add_argument('--investment-dir',default='/home/emox/work/investment')
     p=sub.add_parser('register-existing-method'); p.add_argument('--reviewer',required=True)
     p=sub.add_parser('verify'); p.add_argument('--asof')
+    sub.add_parser('value-daily')
     p=sub.add_parser('sweep')
     p.add_argument('--asof',required=True)
     p.add_argument('--batch-size',type=int,default=100)
@@ -75,6 +76,10 @@ def main():
     import os
     os.environ['MT1_TRACKING_SCOPE'] = args.scope
     from mt1.scope import load
+    if args.cmd=='value-daily':
+        from mt1.value_daily import run as value_daily
+        print(json.dumps(value_daily(args.state_dir,args.scope), ensure_ascii=False))
+        return
     if args.cmd=='research-work':
         from mt1 import research_work as rw
         if args.work_cmd=='register':

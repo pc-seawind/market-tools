@@ -11,14 +11,14 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from collections import Counter
 from .data import HERE, atomic_json
 from .store import digest
 from .candidates import screen
 
-FIELDS='ts_code,ann_date,end_date,roe,netprofit_yoy,ocfps,eps,debt_to_assets'
+FIELDS='ts_code,ann_date,end_date,roe,netprofit_yoy,ocfps,eps,debt_to_assets,profit_dedt,inv_turn,roic,grossprofit_margin,netprofit_margin'
 
 
 def fetch(name, **params):
@@ -36,13 +36,36 @@ def stamp():return datetime.now(timezone.utc).isoformat()
 
 def outcome(stock, basic, rows, asof):
     if not rows:return {'status':'unavailable','reasons':['empty_financial_response']}
-    rows=[r for r in rows if r.get('ts_code')==stock['ts_code']]
-    if not rows:return {'status':'unavailable','reasons':['financial_symbol_mismatch']}
+    if any(r.get('ts_code')!=stock['ts_code'] for r in rows):return {'status':'unavailable','reasons':['financial_symbol_mismatch']}
     result=screen({'asof':asof,'universe_size':1,'data_version':digest(rows),
         'observations':[{'stock':stock,'daily':basic,'financials':rows}]})
     return {'status':'usable' if result['complete_data_count'] else 'unavailable',
         'reasons':result['excluded'][0]['reasons'] if result['excluded'] else [],
         'shadow_candidate':bool(result['candidates'])}
+
+
+def _disclosures(root, previous, asof, provider, delay):
+    """V1 accepts ann_date < asof. Include intervening holidays, not today's plans."""
+    updates = {}
+    cursor = date.fromisoformat(previous)
+    while cursor < date.fromisoformat(asof):
+        actual = cursor.strftime('%Y%m%d')
+        path = root / ('disclosed-' + actual + '.json')
+        if not path.exists():
+            rows = provider('disclosure_date', actual_date=actual,
+                            fields='ts_code,ann_date,end_date,actual_date')
+            if len(rows) >= 6000 or any(r['actual_date'] != actual for r in rows):
+                raise ValueError('incomplete disclosure_date: ' + actual)
+            atomic_json(path, {'fetched_at': stamp(), 'rows': rows})
+            time.sleep(delay)
+        for r in json.loads(path.read_text())['rows']:
+            updates.setdefault(r['ts_code'], []).append(r)
+        cursor += timedelta(days=1)
+    return updates
+
+
+def _retryable(row):
+    return 'provider_error' in row['reasons']
 
 
 def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
@@ -75,9 +98,20 @@ def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
         for stock in universe:
             code=stock['ts_code'];path=records/(code+'.json')
             if path.exists():states[code]=json.loads(path.read_text())
+        if len(states) == len(universe) and (root/'summary.json').exists():
+            prior_summary = json.loads((root/'summary.json').read_text())
+            if prior_summary['complete'] and not prior_summary['unavailable_reasons'].get('provider_error'):
+                return prior_summary
+        prior_path = root.parent / 'financial-latest.json'
+        reuse, updates = {}, {}
+        if prior_path.exists():
+            last = json.loads(prior_path.read_text())
+            if last['asof'] < asof:
+                updates = _disclosures(root, last['asof'], asof, provider, 1/calls_per_second)
+                reuse = {code: meta for code, meta in last['symbols'].items() if code not in updates}
         started=time.monotonic();batch_n=0
         def summary():
-            closed=[r for r in states.values() if r['status']=='usable' or r['attempts']>=attempts]
+            closed=[r for r in states.values() if not _retryable(r) or r['attempts']>=attempts]
             counts=Counter(r['status'] for r in states.values())
             reasons=Counter(k for r in states.values() if r['status']=='unavailable' for k in r['reasons'])
             result={'asof':asof,'updated_at':stamp(),'universe_size':len(universe),
@@ -87,7 +121,10 @@ def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
                 'current_date_attempt_coverage':len(states)/len(universe),
                 'current_date_usable_coverage':counts['usable']/len(universe),
                 'unavailable_reasons':dict(reasons),'attempt_limit':attempts,
-                'total_requests':sum(r['attempts'] for r in states.values()),
+                'total_requests':sum(r['attempts'] for r in states.values() if 'reused_from' not in r),
+                'financial_reused':sum('reused_from' in r for r in states.values()),
+                'actual_disclosure_symbols':len(updates),
+                'provider_failures':[c for c,r in states.items() if _retryable(r)],
                 'data_date_not_wall_date':True,'fresh_api':provider is fetch,
                 'classification':'current_snapshot_shadow_not_historical_PIT',
                 'symbols_dir':str(records),'universe_hash':digest(universe)}
@@ -96,21 +133,40 @@ def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
             code=stock['ts_code'];prior=states.get(code,{})
             record={'code':code,'asof':asof,'attempts':prior.get('attempts',0)+1,
                 'history':prior.get('history',[]),'fetched_at':stamp()}
-            try:
-                rows=provider('fina_indicator',ts_code=code,fields=FIELDS)
-                record.update(outcome(stock,basic_by.get(code,{}),rows,asof))
-                atomic_json(root/('financial-'+code+'.json'),rows)
-                record['data_hash']=digest(rows)
-            except Exception as e:record.update(status='unavailable',reasons=['provider_error'],error=str(e))
+            dest = root / ('financial-' + code + '.json')
+            if code in reuse:
+                source = reuse[code]
+                rows = json.loads(Path(source['path']).read_text())
+                if not dest.exists():
+                    os.link(source['path'], dest)
+                record.update(outcome(stock, basic_by.get(code, {}), rows, asof),
+                              reused_from=source['path'], fetched_at=source['fetched_at'],
+                              data_hash=source['data_hash'])
+            else:
+                try:
+                    rows=provider('fina_indicator',ts_code=code,fields=FIELDS)
+                except (RuntimeError, subprocess.TimeoutExpired) as e:
+                    record.update(status='unavailable',reasons=['provider_error'],error=str(e))
+                else:
+                    record.update(outcome(stock,basic_by.get(code,{}),rows,asof))
+                    expected = {r['end_date'] for r in updates.get(code, [])}
+                    missing = expected - {r['end_date'] for r in rows if r['ts_code'] == code}
+                    if missing or 'financial_symbol_mismatch' in record['reasons']:
+                        record.update(status='unavailable', reasons=['provider_error'],
+                                      error=f'financial report missing or mismatched: {sorted(missing)}')
+                    else:
+                        atomic_json(dest,rows)
+                        record['data_hash']=digest(rows)
             record['history'].append({k:record[k] for k in ('attempts','fetched_at','status','reasons')})
             if 'error' in record:record['history'][-1]['error']=record['error']
             atomic_json(records/(code+'.json'),record)
             return code,record
-        summary()
+        if not states:
+            summary()
         while time.monotonic()-started<max_seconds and (not max_batches or batch_n<max_batches):
             # Finish the first pass across ALL symbols before retries.
             pending=[s for s in universe if s['ts_code'] not in states or
-                (states[s['ts_code']]['status']!='usable' and states[s['ts_code']]['attempts']<attempts)]
+                (_retryable(states[s['ts_code']]) and states[s['ts_code']]['attempts']<attempts)]
             if not pending:break
             pending.sort(key=lambda s:(states.get(s['ts_code'],{}).get('attempts',0),s['ts_code']))
             selected=pending[:batch_size];batch_n+=1;batch_start=stamp()
@@ -118,7 +174,9 @@ def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
                 futures=[]
                 for stock in selected:
                     if time.monotonic()-started>=max_seconds:break
-                    futures.append(pool.submit(one,stock));time.sleep(1/calls_per_second)
+                    futures.append(pool.submit(one,stock))
+                    if stock['ts_code'] not in reuse:
+                        time.sleep(1/calls_per_second)
                 for f in as_completed(futures):
                     code,r=f.result();states[code]=r
             report=summary()
@@ -126,6 +184,10 @@ def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
                 out.write(json.dumps({'started_at':batch_start,'ended_at':stamp(),
                     'codes':[s['ts_code'] for s in selected[:len(futures)]],
                     'summary':report},ensure_ascii=False)+'\n');out.flush();os.fsync(out.fileno())
+        if batch_n == 0 and (root/'summary.json').exists():
+            last_summary = json.loads((root/'summary.json').read_text())
+            if last_summary['complete']:
+                return last_summary
         return summary()
 
 
