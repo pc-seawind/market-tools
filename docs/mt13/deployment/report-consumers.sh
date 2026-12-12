@@ -6,6 +6,7 @@ set -uo pipefail
 HERE="$(cd "$(dirname "$0")/../../.." && pwd)"
 cd "$HERE"
 export PYTHONPATH="$HERE"
+export MT1_TRACKING_SCOPE="${MT1_TRACKING_SCOPE:-$HOME/work/investment/reference/tracking-scope.json}"
 PHASE="${1:?phase required}"; shift
 if [ "$PHASE" = evening-view ]; then
   exec python3 -m mt1.huatai_view publish --consumer "$1" --input "$2" --out "$3"

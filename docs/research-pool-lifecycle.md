@@ -195,3 +195,36 @@ anchor_date 不能早于该事件实际研究日期（北京时间），target_d
 
 不声称含分红总回报或个人盈亏。split/dividend 等尚未有适配器时明确 blocked 属于
 核验器的 fail-closed 边界，不是把行情列表称作核算器。
+
+## 2026-12：价值研究追加观察与复核
+
+原事件、原始合同和原始参考价不回写。早晚报及周末沿用
+`mt1.py research-status --out <新文件>` 的 `value_tracking` 和对应 Markdown 摘要。
+`recommendation_watchlist` 只列在列推荐，`watch` 是观察而非推荐；
+`pending_checks` 保留研究 `check_at`，`task_checks` 单列等待/受阻任务检查点。
+原 due、当前 due、检查时点分列：旧期限不会因再次等待而自动延期。
+到期的推荐与观察优先使用既有旧复核名额，不挤占新研究名额以外的预算。
+推荐到期不摘除，过期 watch 的交易准入投影仍按原规则处理。
+
+- `daily-track` 只在中国交易日收盘后追加到
+  `<scope>.value-v2.sqlite3`。按 epoch + 交易日、epoch + 原事件 ID 分别幂等。
+  有同期收盘面板则复用；无面板只记当日真实有成交的 A 股日线，明确缺基准/因子。
+  只读报告不会补跑行情或更改研究事件。持仓、外部自选和交易入口均不在写入范围内。
+- `mt1.py research-performance --out <新目录>` 的 `results` 继续独立核验原合同；
+  原合同缺失仍为 unknown。`value_observations` 按实际入账北京时间所在日之后
+  第一个有成交的交易日不复权收盘建立观察点，记录此前缺报价、缺交易日及区间缺口。
+  20、40、60 交易日从观察起点后计数；半年、一年按自然月到期后的首个交易日。
+  原参考价来自原事件字段或有原文字段和摘录的人工补充，不从行情回填。
+  沪深300、可用的冻结行业基准与个股价格变动分列。费用沿用 MT11 情景；
+  仅有复权因子不能证明公司行动已核清，净收益留空。
+- 维持推荐保留首次起点；撤回至 pending/watch 后另算观察，不等同已明确退出；
+  仅 `exited` 产生退出后观察。再次推荐使用新事件独立起点，不覆盖旧段。
+- KDJ 复用 `thesis_enrich_daily.fetch_daily_bars` 最新最多 120 根完整日线，
+  9 日 RSV，首个完整窗口前 K=D=50，K=(2K+RSV)/3，D=(2D+新K)/3，
+  J=3K−2D，不裁切。缺 OHLC、少于 9 根或区间极差为零单列状态。
+  A 股 Tushare daily 不复权；港股记录腾讯实际 day 或 qfqday 分支。
+  仅作择时材料，不改变交易逻辑或价值研究排序。
+- 历史追加仅在明确授权时运行一次：
+  `python3 -m mt1.research_observations --scope <scope> --daily <已归档 daily-track.json> --panel <已有面板> --since YYYY-MM-DD --references <原事件摘录.json> --out <回执.json>`。
+  摘录以原 request_id 为键，值含 date、price、currency、field、quote。缺失项留空。
+  实际写入时点记为 registered_at，历史样本 reconstructed=true，不充当前瞻。

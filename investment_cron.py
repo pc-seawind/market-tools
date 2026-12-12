@@ -217,11 +217,15 @@ def brief(day):
             # Only send the decision-ready view; raw bars and evidence stay at the source.
             fields = ("code", "ticker", "name", "market", "holding_status", "research_pool_state",
                       "quote_date", "close", "pct_today", "day_pct", "kdj", "kdj_status",
+                      "kdj_basis", "kdj_period", "kdj_bars", "research_monitor_episodes", "review_due", "observation",
+                      "original_reference_price", "original_recommendation_date",
                       "condition_status", "technical_status", "pillar_status", "company_review",
                       "source", "fetched_at", "status", "quote_status", "error", "errors")
             rows = data["rows"] if "artifact" in reg else []
             result[job] = {"registration": reg, "rows": [
                 {k: r[k] for k in fields if k in r} for r in rows]}
+            if job == "daily-rec-verify" and "value_tracking" in data.get("research_pool", {}):
+                result[job]["value_tracking"] = data["research_pool"]["value_tracking"]
         except FileNotFoundError as exc:
             result[job] = {"status": "missing", "error": str(exc)}
     print(json.dumps(result, ensure_ascii=False))

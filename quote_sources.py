@@ -367,7 +367,8 @@ def _tencent_daily_kline(code: str, days: int = 20) -> List[Dict]:
         print(f"[quote_sources] tencent kline unsupported response for {tc_code}", file=sys.stderr)
         return []
     inner = data.get("data", {}).get(tc_code, {})
-    day_data = inner.get("qfqday") or inner.get("day")
+    series = "qfqday" if inner.get("qfqday") else "day"
+    day_data = inner.get(series)
     if not day_data:
         return []
 
@@ -384,6 +385,7 @@ def _tencent_daily_kline(code: str, days: int = 20) -> List[Dict]:
             "high": float(bar[3]) if bar[3] else 0,
             "low": float(bar[4]) if bar[4] else 0,
             "volume": int(float(bar[5])) if bar[5] else 0,
+            "series": series,
         })
     return results
 

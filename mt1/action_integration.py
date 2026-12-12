@@ -5,12 +5,33 @@ from .action_report import compose_with_state,publish_weekly,report_sections
 from .timing_cli import file_hash
 
 
+def value_material(out):
+    """Collect the actual research projection, never request or assign research."""
+    from .scope import load
+    from .research_observations import render_summary
+    from .research_performance import render
+    scope = load()
+    if scope is None:
+        return None
+    pool = scope['research_pool']
+    summary = pool['value_tracking']
+    write(out/'value-tracking.json', summary)
+    write(out/'value-tracking.md', render_summary(summary))
+    write(out/'research-performance.json', pool['performance'])
+    write(out/'research-performance.md', render(pool['performance']))
+    return summary
+
+
 def cycle(phase,root,out,first=None,second=None,company=None,asof=None):
     if phase not in ('morning','evening','weekly'):raise ValueError('unsupported_report_phase')
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     result={'phase':phase,'not_published':True,'collection_role':'separate run/execution-worker',
             'production_schedule_unchanged':True,'started_at':now()}
-    sections = report_sections(first,second,company,morning=phase=='morning') if phase!='weekly' else None
+    tracking = value_material(out)
+    if tracking is not None:
+        result['value_tracking'] = {'asof': tracking['asof'], 'material': str(out/'value-tracking.json'),
+                                    'performance': str(out/'research-performance.json')}
+    sections = report_sections(first,second,company,morning=phase=='morning', tracking=tracking) if phase!='weekly' else None
     # Research refresh is bounded and asynchronous; failure cannot block MT13.
     if phase!='weekly' and company:
         from .ta_pipeline import request_refresh

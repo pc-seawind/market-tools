@@ -123,3 +123,16 @@ def test_daily_track_preserves_actual_coverage_and_archive(tmp_path, monkeypatch
     r, _, _ = cron.daily_track(tmp_path, '2026-11-20', 'run', 'id')
     assert r['status'] == 'partial' and r['archive']['manifest'] == 'actual'
     assert r['errors'] == ['X: timeout']
+
+
+def test_value_observations_reach_evening(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cron, 'ROOT', tmp_path)
+    raw = tmp_path / 'track.json'
+    raw.write_text(json.dumps({'rows':[{'code':'synthetic','kdj_basis':'daily','kdj_period':'9,3,3',
+        'observation':{'anchor_close':4}, 'original_reference_price':3, 'review_due':'time'}],
+        'research_pool':{'value_tracking':{'pending_checks':[{'code':'synthetic'}]}}}))
+    cron.atomic_json(cron.handoff('daily-rec-verify', '2026-12-11'), {'artifact':str(raw)})
+    cron.brief('2026-12-11')
+    result = json.loads(capsys.readouterr().out)['daily-rec-verify']
+    assert result['value_tracking']['pending_checks'] and result['rows'][0]['observation']['anchor_close']==4
+    assert result['rows'][0]['kdj_period']=='9,3,3'

@@ -26,6 +26,8 @@ def finite(value, positive=False):
 
 
 def validate_contract(c, reviewed=None):
+    if c is None:
+        raise ValueError('原事件未附绩效契约，追加观察另列')
     if c.get('basis') != 'unadjusted_close' or c.get('anchor_policy') != 'close_observation_not_execution':
         raise ValueError('explicit unadjusted close observation basis required')
     start = day(c['anchor_date'])
@@ -229,6 +231,7 @@ def evaluate(pool, bundle=None, now=None):
             observation(ep, exit_, 'performance_exit', 'post_exit_counterfactual')
     return {'schema_version': 1, 'scope_epoch': pool['scope_epoch'], 'evaluated_at': now.isoformat(),
             'price_asof': bundle.get('asof') if isinstance(bundle, dict) else None, 'results': results,
+            'value_observations': pool.get('value_observations', []),
             'sources': list({(m['path'], m['sha256']): m for m in manifest}.values()),
             'episode_count': len(pool.get('episodes', [])), 'input_error': bundle_error,
             'definition': '未复权收盘价情景；显式双边费用同样作用于股票与基准；非总回报、非真实成交/个人盈亏；退出后为继续持有反事实而非持仓。',
@@ -252,4 +255,19 @@ def render(value):
     if not value['results']:
         lines.append('|无已签审推荐/退出episode|无样本|—|不借用发现cohort|待核验|待核验|')
     lines += ['', *dict.fromkeys(contracts)]
+    observations = value.get('value_observations', [])
+    if observations:
+        lines += ['', '**追加收盘观察｜与原事件合同分列**',
+                  '按入账日后首个有成交的交易日不复权收盘；未核清公司行动不报净收益。重建不计入实时样本。',
+                  '|标的|阶段|登记口径与时间|起点|经过交易日|窗口状态|', '|---|---|---|---|---|---|']
+        labels = {'recommendation': '推荐', 'post_withdrawal': '撤回后观察', 'post_exit': '退出后反事实'}
+        for r in observations:
+            kind = labels[r['kind']]
+            if r['stop_event_id']:
+                kind += '（已结束）'
+            mode = '历史重建' if r['reconstructed'] else '前瞻' if r['registered_at'] else '待登记'
+            anchor = f"{r['anchor_date']} / {r['anchor_close']}" if r['anchor_date'] else '—'
+            duration = r['completed_intervals']
+            windows = '；'.join(f"{h} {v['status']}" for h, v in r['horizons'].items())
+            lines.append(f"|{r['code']}|{kind}|{mode} {r['registered_at'] or '—'}|{anchor}|{duration if duration is not None else '—'}|{windows}|")
     return '\n'.join(lines)+'\n'

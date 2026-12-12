@@ -34,9 +34,10 @@ def _hashes(r):
 
 
 def _seed(r, status):
+    due = r.get('next_review') or r.get('check_at')
     return {'code': r['code'], 'status': status, 'owner': 'investment', 'version': 0,
             'created_at': r['recorded_at'], 'last_attempt_at': r['reviewed_at'],
-            'original_due': r.get('next_review'), 'due': r.get('next_review'),
+            'original_due': due, 'due': due,
             'open_gaps': [], 'legacy_gap': r.get('gap_or_exit_basis'),
             'next_action': None, 'no_progress': 0, 'attempts': 0, 'seen_hashes': [],
             'resolved_gaps': [], 'reopen_hashes': [], 'extensions': [], 'generation': 1}
@@ -88,8 +89,14 @@ def fold(entries, now):
             if t['status'] in LIVE - {'review_required'} and t['no_progress'] >= 2:
                 t.update(status='review_required', disposition_review_event_id=r['request_id'])
             # Old pending due remains the first known due, not the last refresh.
-            if t['original_due'] is None and r.get('next_review'):
-                t.update(original_due=r['next_review'], due=r['next_review'])
+            due = r.get('next_review') or r.get('check_at')
+            if t['original_due'] is None and due:
+                t.update(original_due=due, due=due)
+            if t['status'] in LIVE:
+                if r.get('check_at'):
+                    t['check_at'] = r['check_at']
+                if r.get('next_action'):
+                    t['next_action'] = r['next_action']
             tasks[code] = t
         else:
             if old is None:
@@ -109,7 +116,10 @@ def fold(entries, now):
         t['admission_state'] = r['state'] if r else None
         t['research_event_id'] = r['request_id'] if r else None
         t['effective_status'] = t['status']
-        t['overdue'] = bool(t.get('due') and instant(t['due']) <= now and t['status'] in LIVE)
+        # A pending check is a second deadline, never permission to move the old one.
+        check = (r or {}).get('check_at') if t['admission_state'] == 'pending' else None
+        due = min(filter(None, (t.get('due'), check)), key=instant, default=None)
+        t['overdue'] = bool(due and instant(due) <= now and t['status'] in LIVE)
     return tasks, changes
 
 
@@ -282,13 +292,16 @@ def queue(scope, records=(), limit=10):
     snap = scope['research_pool']['tasks']
     by = {r['code']: r for r in records}
     rows = [t for t in snap['rows'] if t['effective_status'] in LIVE and t['code'] not in scope['holdings']]
-    rows.sort(key=lambda t: (not t['overdue'], instant(t['last_attempt_at']),
+    # Give due named research decisions the existing old-work slot before the
+    # undifferentiated pending backlog. This never adds another slot.
+    rows.sort(key=lambda t: (not t['overdue'], {'recommended': 0, 'watch': 1}.get(t.get('admission_state'), 2),
+                             instant(t['last_attempt_at']),
                              instant(t.get('due') or t['created_at']), t['code']))
     return [{**by.get(t['code'], {'code': t['code'], 'channels': [], 'research_gap': 'outside_panel'}),
              'task_status': t['effective_status'], 'review_event_id': t['research_event_id'],
              'expected_task_version': t['version'],
              'expected_version': t['research_version'], 'original_due': t['original_due'], 'due': t['due'],
-             'last_attempt_at': t['last_attempt_at'], 'open_gaps': t['open_gaps'],
+             'last_attempt_at': t['last_attempt_at'], 'open_gaps': t['open_gaps'], 'check_at': t.get('check_at'),
              'review_reason': t.get('legacy_gap') or t.get('next_action') or '未分类待 investment 分流',
              'next_action': t.get('next_action'), 'no_progress': t['no_progress'],
              'research_only': True, 'owner': 'investment'} for t in rows[:limit]]
@@ -329,7 +342,7 @@ def inventory(path, epoch, now=None):
                                 'investment 补齐任务分类、缺口、下一动作、due/触发' if t['status'] == 'unclassified' else
                                 '按现有任务状态处理；不代替公司判断',
             'history': [{'request_id': r['request_id'], 'version': r['version'], 'reason': r['reason'],
-                         'due': r.get('next_review'), 'reviewed_at': r['reviewed_at'], 'sources': r.get('sources', [])} for r in history]})
+                         'due': r.get('next_review') or r.get('check_at'), 'check_at': r.get('check_at'), 'reviewed_at': r['reviewed_at'], 'sources': r.get('sources', [])} for r in history]})
     return {'mode': 'readonly_triage_proposal_not_company_disposition', 'scope_epoch': epoch, 'asof': now.isoformat(),
             'rows': rows, 'company_dispositions_written': 0}
 

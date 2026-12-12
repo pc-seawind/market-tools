@@ -44,8 +44,19 @@ def major_signals(s):
     return title + '\n' + '\n'.join(lines) + '\n'
 
 
-def report_sections(first, second, company, *, morning=False):
+def report_sections(first, second, company, *, morning=False, tracking=None):
     third = Path(company).read_text()
+    watched = {}
+    if tracking:
+        for r in tracking['recommendation_watchlist'] + tracking['watch']:
+            label = '推荐关注' if r['state'] == 'recommended' else '研究观察'
+            due = r['next_review']
+            if due:
+                from .review_time import CN, instant
+                label += ' · ' + instant(due).astimezone(CN).strftime('%m/%d %H:%M') + ' 复核'
+            if r['review_overdue']:
+                label += '（已到期）'
+            watched[r['code']] = (r['name'], label)
     if morning:
         from json import loads
         stocks = loads(third)
@@ -57,8 +68,17 @@ def report_sections(first, second, company, *, morning=False):
                 raise ValueError('早报预判表重复标的：' + code)
             seen.add(code)
             cells = [f"{stock['name']}（{code}）", stock['direction'], stock['basis']]
+            if code in watched:
+                cells[0] += ' · ' + watched[code][1]
             rows.append('|' + '|'.join(' '.join(value.split()).replace('|', '／') for value in cells) + '|')
+        for code, (name, label) in watched.items():
+            if code not in seen:
+                rows.append(f'|{name or code}（{code}） · {label}|待判断|—|')
         third = '\n'.join(rows) + '\n'
+    elif watched:
+        third += '\n\n**价值研究复核**\n' + '；'.join(
+            f'{name or code}：{label}' for code, (name, label) in watched.items()) + '。'
+
     return '\n\n'.join((Path(first).read_text(), Path(second).read_text(), third))
 
 

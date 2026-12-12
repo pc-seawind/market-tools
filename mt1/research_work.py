@@ -136,7 +136,7 @@ def assign(state, scope, run_id, now=None):
                                                 'business_logic', 'risk', 'next_review', 'valuation',
                                                 'mispricing_case', 'missing_information', 'leadership',
                                                 'invalidation', 'check_at') if k in prior}),
-                'task': {k: row[k] for k in ('task_status', 'open_gaps', 'original_due', 'due',
+                'task': {k: row[k] for k in ('task_status', 'open_gaps', 'original_due', 'due', 'check_at',
                                             'next_action', 'review_reason') if k in row},
                 'discovery': {k: row[k] for k in ('industry', 'value_inputs', 'risk') if k in row},
                 'research_version': row['expected_version'] if review else 0,

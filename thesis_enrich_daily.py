@@ -199,6 +199,7 @@ def fetch_daily_bars(ticker, days=150):
         for r in raw:
             result.append({
                 "date": r.get("date", "").replace("-", ""),
+                "series": r["series"],
                 "open": float(r.get("open", 0)),
                 "high": float(r.get("high", 0)),
                 "low": float(r.get("low", 0)),

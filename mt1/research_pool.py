@@ -79,7 +79,8 @@ def snapshot(scope_path, epoch, now=None):
     latest = {r['code']: r for r in events}
     rows = []
     for r in latest.values():
-        overdue = bool(r.get('next_review') and instant(r['next_review']) <= now)
+        deadlines = [d for d in (r.get('next_review'), r.get('check_at')) if d]
+        overdue = any(instant(d) <= now for d in deadlines)
         # A value conclusion stays visible until an explicit decision changes it.
         # Missing a review date reopens work, not the investment conclusion.
         expired = r['state'] == 'watch' and overdue
@@ -117,6 +118,8 @@ def project(scope, path, now=None):
             scope[key][code] = {**r, 'admitted_at': r['episode_admitted_at'],
                                 'research_event_id': r['request_id']}
     snap['recommendation_watchlist'] = list(scope['recommendations'].values())
+    from .research_observations import project as project_observations
+    project_observations(snap, path)
     from .research_performance import evaluate, read_bundle
     snap['performance'] = evaluate(snap, read_bundle(path), now)
     snap['review_queue'] = review_queue({'research_pool': snap, 'holdings': scope['holdings']})
@@ -320,6 +323,9 @@ def report(scope, coverage=None, since=None):
              '**实际持仓复核**', '|代码|状态|', '|---|---|']
     for c in sorted(scope['holdings'] if scope else []):
         lines.append(f'|{c}|用户持仓不变；公司复核及收益证据待独立核验|')
+    if 'value_tracking' in snap:
+        from .research_observations import render_summary
+        lines += ['', render_summary(snap['value_tracking']), '']
     lines += ['**推荐关注｜中长期价值**']
     recommendations = snap.get('recommendation_watchlist', [])
     if not recommendations:
@@ -335,7 +341,7 @@ def report(scope, coverage=None, since=None):
             lines.append('  - 待补信息：' + '；'.join(r['missing_information']))
     lines += ['**持仓外机会与重点研究推荐**', '|代码|池状态|理由/缺口|下次复核|', '|---|---|---|---|']
     for r in snap['rows']:
-        lines.append(f"|{r['code']}|{r['effective_state']}|{r['reason']}；{r.get('research_outcome', '已核验准入材料' if r['state'] in ACTIVE else '见退出证据')}|{r.get('next_review', '待核验')}|")
+        lines.append(f"|{r['code']}|{r['effective_state']}|{r['reason']}；{r.get('research_outcome', '已核验准入材料' if r['state'] in ACTIVE else '见退出证据')}|{r.get('next_review') or r.get('check_at') or '待核验'}|")
     if not snap['rows']:
         lines.append('|无正式入池|0|尚无新研究事件；不是研究后全部淘汰|待 investment 研究|')
     lines += ['**新增/升级/降级/退出/维持变更与退出后验证**', '|代码|原状态→新状态|版本/原理由|时间|', '|---|---|---|---|']
