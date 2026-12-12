@@ -11,6 +11,32 @@
 实际的业务判断、竞争优势、错价分析、证伪条件、复核日仍由 investment 决定；
 材料内的复核提议不登记为任务。
 
+## 显式追加
+
+在 market-tools 目录执行。以下用已获授权的两份底稿示例；登记人须明确采用这些
+演示假设作为研究资料，不将其当作投资域签审的结论。
+
+```bash
+set -e
+scope="$HOME/work/investment/reference/tracking-scope.json"
+inputs="$HOME/work/data/market-tools/value-v2/revision-2/business/isolated/business/user-reset-20260911T120928Z/2026-12-11"
+for code in 920067.BJ 002241.SZ; do
+  python3 -m mt1.value_business register --scope "$scope" --asof 2026-12-11 --input "$inputs/$code.json"
+done
+```
+
+此入口使用与分配器相同的 `value_daily.ROOT`，从 scope 读取 epoch，从底稿读取 code。
+首次写入前要求三类经营实绩均有可定位的披露日期、原链接、摘录，使用指定截面的
+`forward/<epoch>/<日期>/evidence.json` 中的实际收盘价核对三种经营假设能否计算。
+不调行情或研报接口。首次发布返回 `registered`；相同 epoch、价格日、证券再次提交
+返回 `already_registered` 和首份登记的路径与时间，**不会采用替换稿**。
+
+`value_research.operating_case.registration` 保留实际 `registered_at`、价格日、
+输入路径和研究用途，`source_material.recorded_at` 仍是原制表时间。制表和登记
+可以晚于价格日。只有新分配读取新增底稿，不更改既有分配、发现组预测或兑现差额。
+
+## 底稿字段
+
 - `recorded_at` 是真实制表时间，`sources[]` 逐项列文件名、原链接、日期、页码及摘录，
   `facts` 中的 source 为该数组从零开始的序号。所有金额为人民币元，比例用小数。
 - `facts.ytd`：合并年初至今的 end_date（YYYYMMDD）、revenue、n_income_attr_p（归母）。
@@ -35,7 +61,8 @@
 
 `~/work/data/market-tools/value-v2/revision-2/business/` 下的 `isolated/business/`
 保存两份输入，`pack-*.json`、`receipt.txt` 保存输出，`sources/` 留存披露原件。
-隔离状态目录只读使用已冻结研究池与行情，调用实际分配函数及公司包函数；无生产底稿写入。
+该轮隔离验证只读使用已冻结研究池与行情，调用实际分配函数及公司包函数；
+原验证不等于默认路径已登记，后续显式追加以独立的 `registered_at` 为准。
 
 - 歌尔股份：按[2025 年报](https://static.cninfo.com.cn/finalpage/2026-04-24/1225160177.PDF#page=15)
   的电子元器件收入、成本及混合销量建立量价基准，接[前三季合并报表](https://static.cninfo.com.cn/finalpage/2026-10-24/1225619737.PDF#page=9)

@@ -1,7 +1,52 @@
 """Optional analyst-supplied operating bridge; no research-event or cohort writes."""
+import argparse
+from datetime import date, datetime, timezone
+import json
 from pathlib import Path
+import re
 
-from .research_work import read
+from .data import atomic_json
+from .research_work import lock, read, scope_epoch
+from .review_time import CN, instant
+
+
+def register(scope, asof, source):
+    """Publish one dated research input, never a forecast or a decision."""
+    from .value_daily import ROOT
+
+    epoch = scope_epoch(scope.read_bytes())
+    note = read(source)
+    code = note['code']
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', epoch) or not re.fullmatch(r'[0-9]{6}\.(SH|SZ|BJ)', code):
+        raise ValueError('无效的研究范围或证券代码')
+    day = asof.isoformat()
+    path = ROOT / 'business' / epoch / day / (code + '.json')
+    with lock(path.parent):
+        if path.exists():
+            return {'status': 'already_registered', 'path': str(path), **read(path).get('registration', {})}
+        now = datetime.now(timezone.utc)
+        prepared = instant(note['recorded_at'])
+        if prepared > now or asof > now.astimezone(CN).date():
+            raise ValueError('底稿制表时间或价格日尚未到达')
+        sources = note['sources']
+        for key in ('shares', 'ytd', 'driver'):
+            index = note['facts'][key]['source']
+            if not 0 <= index < len(sources):
+                raise ValueError(f'{key} 无对应披露来源')
+            record = sources[index]
+            if not record['url'] or not record['excerpt'] or date.fromisoformat(record['date']) > prepared.astimezone(CN).date():
+                raise ValueError(f'{key} 缺少原文依据或来源日期晚于制表日')
+        # Reject unusable assumptions before first publication, using the actual price vintage.
+        snapshot = read(ROOT / 'forward' / epoch / day / 'evidence.json')[code]
+        for label in ('bear', 'base', 'bull'):
+            scenario(note['facts'], note['scenarios'][label], snapshot['current']['close'])
+        registration = {
+            'code': code, 'scope_epoch': epoch, 'price_asof': day, 'source': str(source.resolve()),
+            'registered_at': now.isoformat(), 'research_only': True,
+            'use': '假设情景，仅供研究；不作为事前预测、投资判断或复核任务',
+        }
+        atomic_json(path, {**note, 'registration': registration})
+        return {'status': 'registered', 'path': str(path), **registration}
 
 
 def scenario(facts, assumptions, close):
@@ -61,6 +106,7 @@ def operating_case(root, epoch, asof, code, current):
     price = current.get('close')
     output = {
         'path': str(path), 'research_only': True,
+        'registration': note.get('registration'),
         'source_material': note, 'price_asof': asof, 'close': price,
         'year_end': facts['ytd']['end_date'][:4] + '1231',
         'basis': '人民币元；累计实绩＋余期毛利减营业收入×毛利至归母扣减率。'
@@ -74,3 +120,17 @@ def operating_case(root, epoch, asof, code, current):
     prices = [s['price'] for s in scenarios.values() if s['price'] is not None]
     return {**output, 'status': 'modelled', 'scenarios': scenarios,
             'range': [min(prices), max(prices)] if len(prices) == 3 else None}
+
+
+def main(argv=None):
+    cmd = argparse.ArgumentParser(description='仅追加指定价格截面的经营假设底稿，不登记研究结论')
+    cmd.add_argument('action', choices=['register'])
+    cmd.add_argument('--scope', required=True, type=Path)
+    cmd.add_argument('--asof', required=True, type=date.fromisoformat)
+    cmd.add_argument('--input', required=True, type=Path)
+    args = cmd.parse_args(argv)
+    print(json.dumps(register(args.scope, args.asof, args.input), ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

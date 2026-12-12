@@ -1,4 +1,5 @@
 from datetime import date
+import json
 
 import pytest
 
@@ -63,3 +64,58 @@ def test_research_pack_consumes_only_registered_vintage_not_sell_side_or_old_sen
     assert case['scenarios']['base']['price'] == pytest.approx(48)
     atomic_json(directory / 'evidence.json', {'sample': {}})
     assert company_pack(tmp_path, ready, item)['operating_case']['status'] == 'missing_price'
+
+
+def test_register_default_root_only_reaches_new_assignments(tmp_path, monkeypatch, capsys):
+    from mt1 import research_work, value_daily
+    from mt1.value_business import main
+
+    root, state = tmp_path/'data', tmp_path/'state'
+    monkeypatch.setattr(value_daily, 'ROOT', root)
+    key = '920067.BJ'
+    scope_file = tmp_path/'scope.json'
+    scope = {'epoch': 'pool', 'holdings': {}, 'candidates': {}, 'recommendations': {},
+             'research_pool': {'tasks': {'rows': []}, 'rows': []}}
+    atomic_json(scope_file, scope)
+    batch = tmp_path/'batch.json'
+    atomic_json(batch, [{'code': key, 'channels': ['value']}])
+    atomic_json(research_work.pointer(state, 'pool'),
+                {'scope_epoch': 'pool', 'price_asof': '20251211', 'batch': str(batch)})
+    directory = root/'forward/pool/2025-12-11'
+    frozen = {'estimates': {key: {'independent': 10}}}
+    atomic_json(directory/'receipt.json', frozen)
+    atomic_json(directory/'evidence.json', {key: {'current': {'close': 48}}})
+    old = research_work.assign(state, scope, 'before')
+    assert old['items'][0]['value_research']['operating_case']['status'] == 'not_registered'
+
+    source = tmp_path/'paper.json'
+    facts = {k: dict(v, source=0) for k, v in FACTS.items()}
+    facts['ytd']['end_date'] = '20250930'
+    paper = {'code': key, 'recorded_at': '2025-12-15T00:00:00+08:00', 'facts': facts,
+             'sources': [{'date': '2025-10-30', 'url': 'https://example.org/report', 'excerpt': 'p.8'}],
+             'scenarios': {k: ASSUMPTIONS for k in ('bear', 'base', 'bull')}}
+    argv = ['register', '--scope', str(scope_file), '--asof', '2025-12-11', '--input', str(source)]
+    atomic_json(source, dict(paper, sources=[]))
+    with pytest.raises(ValueError, match='披露来源'):
+        main(argv)
+    atomic_json(source, dict(paper, recorded_at='2025-10-01T00:00:00Z'))
+    with pytest.raises(ValueError, match='来源日期'):
+        main(argv)
+    atomic_json(source, paper)
+    main(argv)
+    receipt = json.loads(capsys.readouterr().out)
+    assert receipt['status'] == 'registered' and receipt['research_only']
+    atomic_json(source, dict(paper, scenarios={}))
+    main(argv)
+    assert json.loads(capsys.readouterr().out) == dict(receipt, status='already_registered')
+    assert research_work.assign(state, scope, 'before') == old
+    pack = research_work.assign(state, scope, 'after')['items'][0]['value_research']
+    case = pack['operating_case']
+    assert case['status'] == 'modelled' and case['registration']['registered_at'] == receipt['registered_at']
+    assert case['source_material']['recorded_at'] == paper['recorded_at']
+    assert case['registration']['price_asof'] == '2025-12-11'
+    assert case['scenarios']['base']['price'] == pytest.approx(48)
+    assert pack['not_a_recommendation'] and pack['next_review'] is None
+    assert research_work.read(directory/'receipt.json') == frozen
+    assert research_work.read(scope_file) == scope
+    assert not research_work.db_path(scope_file).exists()
