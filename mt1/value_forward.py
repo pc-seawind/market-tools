@@ -282,6 +282,7 @@ def update(root, scope_path, asof, evidence, *, state=None):
                     row['events'].append({**event, **performance})
                 rows[code] = row
             groups = {'v1': cohort['v1'], 'v2': cohort['v2'], **cohort['routes']}
+            groups.update({'equal_' + name: cohort['comparison'][name] for name in ('v1', 'v2')})
             outcomes[stamp] = {'frozen_at': at, 'rows': rows,
                                'summary': {k: _summary(rows, members, contract) for k, members in groups.items()}}
         result = {'asof': asof, 'path': str(dest), 'cohorts': outcomes,

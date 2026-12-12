@@ -97,3 +97,45 @@ def test_no_empty_success(tmp_path, market):
     with pytest.raises(ValueError, match='no usable current'):
         vd.run(tmp_path, scope, now=now, provider=lambda api, **kw: [] if api == 'fina_indicator' else provider(api, **kw))
     assert not rw.pointer(tmp_path, 'pool').exists()
+
+
+def test_shadow_closes_once_and_attaches_to_real_assign(tmp_path, market, monkeypatch):
+    from mt1 import value_evidence as ve, value_forward as vf
+    now, scope, codes, provider, calls = market
+    result = vd.run(tmp_path, scope, now=now, provider=provider)
+    root = tmp_path / 'shadow'
+    monkeypatch.setattr(vd, 'ROOT', root)
+    monkeypatch.setattr(ve, 'seller_codes', lambda *a: codes[-1:])
+    monkeypatch.setattr(vf, 'record_session', lambda *a, **kw: {'gaps': []})
+    def sample(root, asof, codes, **kw):
+        return {c: {'business': '来源原文', 'asof': asof, 'periods': [], 'errors': []} for c in codes}
+    monkeypatch.setattr(ve, 'collect', sample)
+    out = vd.shadow(result, tmp_path, scope, root=root)
+    assert out['coverage'] == len(codes) and not out['provider_errors']
+    monkeypatch.setattr(ve, 'collect', lambda *a, **kw: pytest.fail('repeated evidence'))
+    assert vd.shadow(result, tmp_path, scope, root=root) == out
+    plan = rw.assign(tmp_path, load(scope), 'isolated')
+    assert plan['items'][0]['value_research']['main_business_original'] == '来源原文'
+    assert plan['items'][0]['value_research']['risk']['status'] == 'reject'
+    assert rw.assign(tmp_path, load(scope), 'isolated') == plan
+
+
+def test_exhausted_failure_resumes_without_repeating_other_stocks(tmp_path, market):
+    now, scope, codes, provider, calls = market
+    def fail_one(api, **kw):
+        if api == 'fina_indicator' and kw['ts_code'] == codes[0]:
+            raise RuntimeError('outage')
+        return provider(api, **kw)
+    with pytest.raises(RuntimeError, match='provider_error=1'):
+        vd.run(tmp_path, scope, now=now, provider=fail_one)
+    calls.clear()
+    result = vd.run(tmp_path, scope, now=now, provider=provider)
+    assert calls == [codes[0]]
+    assert result['sweep']['total_requests'] == len(codes) + 3
+
+
+def test_new_financial_dimensions_do_not_change_v1():
+    rows = [dict(end_date='20250930', ann_date='20251015', eps=1, roic=x) for x in (0, 20)]
+    assert vd.financial(rows, '20260101')['current']['eps'] == 1
+    rows[0]['eps'] = 3
+    assert vd.financial(rows, '20260101')['current'] is None

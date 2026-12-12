@@ -65,7 +65,7 @@ def register_day(state, scope_path, asof, provider=fetch):
     summary_path = directory / 'summary.json'
     summary = read(summary_path) if summary_path.exists() else None
     if not summary or not summary['complete'] or summary['unavailable_reasons'].get('provider_error'):
-        summary = sweep(state, asof, attempts=3, provider=provider)
+        summary = sweep(state, asof, attempts=3, provider=provider, resume_errors=True)
     if not summary['complete'] or summary['unavailable_reasons'].get('provider_error'):
         raise RuntimeError(f"sweep incomplete: remaining={summary['pending']}, "
                            f"provider_error={summary['unavailable_reasons'].get('provider_error', 0)}; {summary_path}")
@@ -97,3 +97,72 @@ def run(state, scope_path, *, now=None, provider=fetch):
         result['calendar'] = calendar
         atomic_json(receipt, result)
         return result
+
+
+def shadow(result, state, scope_path, *, root=ROOT, seed=None):
+    """Freeze real V1 first, then extend a bounded, restartable evidence slice."""
+    from .research_pool import review_queue
+    from .value_evidence import collect, seller_codes
+    from .value_forward import record_session, update
+    from .value_shadow import freeze
+
+    asof, ready = result['asof'], result['scan']
+    base = root / 'forward' / ready['scope_epoch']
+    directory = base / asof
+    receipt = directory / 'daily.json'
+    evidence = root / 'evidence'
+    with lock(directory):
+        if receipt.exists():
+            return read(receipt)
+        session = record_session(root, asof, panel=seed / 'panel' if seed else None,
+                                 calendar=result['calendar'])
+        inputs = directory / 'selection.json'
+        if not inputs.exists():
+            scope = load(scope_path)
+            listed = {r['ts_code'] for r in read(Path(state) / 'sweeps' / asof / 'stock_basic.json')}
+            ranked = [r['code'] for r in read(Path(ready['batch']))]
+            origin = evidence / asof / 'samples.json'
+            prior = base / 'observed-evidence.json'
+            tracked = read(prior) if prior.exists() else {}
+            # Calendar-day disclosures include the intervening weekend.
+            changes = set(result['sweep'].get('actual_disclosure_codes', []))
+            selection = {
+                'formal': ranked[:12],
+                'reviews': [r['code'] for r in review_queue(scope, limit=2)],
+                'monitored': [r['code'] for r in scope['research_pool']['rows']
+                              if r['state'] in ('recommended', 'watch')],
+                'disclosed': sorted(changes.intersection(tracked)),
+                'reports': seller_codes(evidence, asof)[:10],
+            }
+            if origin.exists():
+                selection['supplement'] = read(origin)
+            else:
+                # Advance independently of V1 ranking and of technical eligibility.
+                registry = base / 'registry.json'
+                n = len(read(registry)) if registry.exists() else 0
+                ordered = sorted(ranked)
+                offset = n * 24 % len(ordered)
+                selection['rotation'] = (ordered[offset:] + ordered[:offset])[:24]
+            codes = list(dict.fromkeys(c for group in selection.values() for c in group if c in listed))
+            atomic_json(inputs, {'groups': selection, 'codes': codes, 'selected_at': stamp()})
+        codes = read(inputs)['codes']
+        rows = collect(evidence, asof, codes, sweep=Path(state) / 'sweeps' / asof)
+        errors = {code: r['errors'] for code, r in rows.items() if r['errors']}
+        cohort = freeze(root, ready, rows)
+        # Preserve the most recent disclosed quarter for previous groups even
+        # on days a company is not rotated into today's research slice.
+        with lock(base):
+            history = base / 'observed-evidence.json'
+            observed = read(history) if history.exists() else {}
+            members = set(observed).union(cohort['v1'], cohort['v2'])
+            for code in members.intersection(rows):
+                if rows[code]['periods'] and asof >= observed.get(code, {}).get('asof', ''):
+                    observed[code] = {k: rows[code][k] for k in ('asof', 'periods', 'sources')}
+            atomic_json(history, observed)
+        observed_day = update(root, scope_path, asof, observed, state=state)
+        info = {'asof': asof, 'cohort': cohort['path'], 'universe': cohort['universe'],
+                'coverage': cohort['coverage'], 'routes': cohort['route_counts'],
+                'evidence_rows': len(rows), 'provider_errors': errors,
+                'session_gaps': session['gaps'], 'observation': observed_day['path']}
+        atomic_json(receipt, info)
+        return info

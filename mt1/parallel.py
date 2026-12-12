@@ -42,7 +42,9 @@ def financial(rows, asof):
         if not items:return None
         key=max((r['end_date'],r['ann_date']) for r in items)
         selected=[r for r in items if (r['end_date'],r['ann_date'])==key]
-        if len({json.dumps(r,sort_keys=True) for r in selected})!=1:return None
+        # Extra V2 fields must not alter the formal V1 duplicate rule.
+        keys=('ts_code','ann_date','end_date','roe','netprofit_yoy','ocfps','eps','debt_to_assets')
+        if len({tuple(r.get(k) for k in keys) for r in selected})!=1:return None
         return selected[0]
     current=latest(eligible)
     annual=latest([r for r in eligible if r['end_date'].endswith('1231')])

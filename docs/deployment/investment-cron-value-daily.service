@@ -8,7 +8,7 @@ Type=oneshot
 WorkingDirectory=%h/work/projects/market-tools
 Environment=TZ=Asia/Shanghai
 UMask=0077
-ExecStart=/usr/bin/python3 %h/work/projects/market-tools/mt1_job.py value-daily
+ExecStart=/usr/bin/python3 %h/work/projects/market-tools/mt1_job.py value-daily --with-shadow
 TimeoutStartSec=7200
 Restart=on-failure
 RestartSec=180

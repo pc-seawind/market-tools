@@ -37,7 +37,9 @@ def main():
     p=sub.add_parser('finalize'); p.add_argument('--input',required=True); p.add_argument('--investment-dir',default='/home/emox/work/investment')
     p=sub.add_parser('register-existing-method'); p.add_argument('--reviewer',required=True)
     p=sub.add_parser('verify'); p.add_argument('--asof')
-    sub.add_parser('value-daily')
+    p=sub.add_parser('value-daily')
+    p.add_argument('--with-shadow',action='store_true')
+    p.add_argument('--seed',type=Path,help='已有 seed 的 panel 目录的上级路径')
     p=sub.add_parser('sweep')
     p.add_argument('--asof',required=True)
     p.add_argument('--batch-size',type=int,default=100)
@@ -78,7 +80,13 @@ def main():
     from mt1.scope import load
     if args.cmd=='value-daily':
         from mt1.value_daily import run as value_daily
-        print(json.dumps(value_daily(args.state_dir,args.scope), ensure_ascii=False))
+        result=value_daily(args.state_dir,args.scope)
+        if args.with_shadow:
+            from mt1.value_daily import shadow
+            result['shadow']=shadow(result,args.state_dir,args.scope,seed=args.seed)
+        print(json.dumps(result, ensure_ascii=False))
+        if result.get('shadow',{}).get('provider_errors'):
+            raise SystemExit(75)
         return
     if args.cmd=='research-work':
         from mt1 import research_work as rw

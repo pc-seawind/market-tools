@@ -23,7 +23,7 @@ FIELDS='ts_code,ann_date,end_date,roe,netprofit_yoy,ocfps,eps,debt_to_assets,pro
 
 def fetch(name, **params):
     # Bypass long-lived financial caches and shared Parquet read-modify-write.
-    env={**os.environ,'TUSHARE_NO_CACHE':'1','TUSHARE_NO_PARQUET':'1'}
+    env={**os.environ,'TUSHARE_NO_CACHE':'1','TUSHARE_NO_PARQUET':'1','TUSHARE_NO_RETRY':'1'}
     cp=subprocess.run([sys.executable,str(HERE/'tushare.py'),name,'--csv',
         *[f'--fields={v}' if k=='fields' else f'{k}={v}' for k,v in params.items()]],
         env=env,capture_output=True,text=True,timeout=25)
@@ -69,7 +69,7 @@ def _retryable(row):
 
 
 def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
-          calls_per_second=3, max_seconds=6600, max_batches=0, provider=fetch):
+          calls_per_second=3, max_seconds=6600, max_batches=0, provider=fetch, *, resume_errors=False):
     date.fromisoformat(asof)
     if date.fromisoformat(asof)>date.today():raise ValueError('future snapshot')
     if not (1<=batch_size<=500 and 1<=workers<=8 and 1<=attempts<=3
@@ -109,9 +109,11 @@ def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
             if last['asof'] < asof:
                 updates = _disclosures(root, last['asof'], asof, provider, 1/calls_per_second)
                 reuse = {code: meta for code, meta in last['symbols'].items() if code not in updates}
+        # A fresh bounded invocation can repair an exhausted provider failure.
+        limits = {c: max(attempts, r['attempts'] + 1) for c, r in states.items() if resume_errors and _retryable(r)}
         started=time.monotonic();batch_n=0
         def summary():
-            closed=[r for r in states.values() if not _retryable(r) or r['attempts']>=attempts]
+            closed=[r for r in states.values() if not _retryable(r) or r['attempts']>=limits.get(r['code'], attempts)]
             counts=Counter(r['status'] for r in states.values())
             reasons=Counter(k for r in states.values() if r['status']=='unavailable' for k in r['reasons'])
             result={'asof':asof,'updated_at':stamp(),'universe_size':len(universe),
@@ -123,7 +125,7 @@ def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
                 'unavailable_reasons':dict(reasons),'attempt_limit':attempts,
                 'total_requests':sum(r['attempts'] for r in states.values() if 'reused_from' not in r),
                 'financial_reused':sum('reused_from' in r for r in states.values()),
-                'actual_disclosure_symbols':len(updates),
+                'actual_disclosure_symbols':len(updates), 'actual_disclosure_codes':sorted(updates),
                 'provider_failures':[c for c,r in states.items() if _retryable(r)],
                 'data_date_not_wall_date':True,'fresh_api':provider is fetch,
                 'classification':'current_snapshot_shadow_not_historical_PIT',
@@ -166,7 +168,7 @@ def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
         while time.monotonic()-started<max_seconds and (not max_batches or batch_n<max_batches):
             # Finish the first pass across ALL symbols before retries.
             pending=[s for s in universe if s['ts_code'] not in states or
-                (_retryable(states[s['ts_code']]) and states[s['ts_code']]['attempts']<attempts)]
+                (_retryable(states[s['ts_code']]) and states[s['ts_code']]['attempts']<limits.get(s['ts_code'], attempts))]
             if not pending:break
             pending.sort(key=lambda s:(states.get(s['ts_code'],{}).get('attempts',0),s['ts_code']))
             selected=pending[:batch_size];batch_n+=1;batch_start=stamp()

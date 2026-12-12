@@ -142,6 +142,11 @@ def assign(state, scope, run_id, now=None):
                 'research_version': row['expected_version'] if review else 0,
                 'task_version': row['expected_task_version'] if review else 0,
             })
+        if ready:
+            from .value_daily import ROOT
+            from .value_shadow import company_pack
+            for item in items:
+                item['value_research'] = company_pack(ROOT, ready, item)
         assigned_at = now or datetime.now(timezone.utc)
         plan = {'run_id': run_id, 'scope_epoch': epoch, 'registered_scan': ready, 'items': items,
                 'assigned_at': assigned_at.isoformat(),

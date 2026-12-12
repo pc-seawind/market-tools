@@ -237,7 +237,12 @@ def valuation(base, code, day, previous, current, sessions, raw, sources, gaps, 
             values = distribution(sample, current)
         days = [d for d in sessions if since <= d < key]
         n = len(sample)
+        for metric in METRICS:
+            raw_values = [number(r.get(metric)) for r in sample]
+            values[metric].update(missing=raw_values.count(None),
+                                  nonpositive=sum(v is not None and v <= 0 for v in raw_values))
         values.update(
+            latest=max((r['trade_date'] for r in sample), default=None),
             n_prior=n,
             earliest=min((r['trade_date'] for r in sample), default=None),
             start=since,

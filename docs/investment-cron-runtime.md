@@ -30,3 +30,33 @@
 - 切换/回退：留存完整 Gateway 前态、计划及回执；仅在不临近触发的时段，
   用 Gateway cron lock 比对前态再切换。回退先确认三个本机 timer 停止且没有
   同名运行，再按记录恢复对应 Gateway 定义；不删已有结果，不补跑历史。
+
+## 中长期价值生产与影子观察（2026-12-13）
+
+上述原 16 项时刻、消息和预算不变。home-ubuntu 另接本机无投递的上游
+`investment-cron-value-daily.timer`（工作日上海时间 16:45、Persistent），执行
+`/usr/bin/python3 mt1_job.py value-daily --with-shadow`。仅本机使用原有行情权限。
+安装文件在 docs/deployment/；用 systemctl --user 查看 timer 下个窗口和 service 终态。
+只回退新增任务时停用此 timer，保留注册、输入、观察和正式研究历史。
+
+1. SSE 日历取最新收盘日，休市复用该日回执。按日锁和每股断点续跑；
+   每秒至多启动 3 个财务请求、并发 4、首轮最多 3 次；此前耗尽的失败项下次只追加
+   1 次。常规 sweep 保留原尝试上限。服务上限 7200 秒，3 小时内至多两次启动。
+   `sweeps/<日>/summary.json`、`symbols/<代码>.json` 保留旧筛查分母、结构性缺失与失败历史。
+   缺 PE 不等于接口失败。实际披露日期区间为 [上个成功交易日, 本次交易日)，含节假日；
+   新上市、披露变更才取新财务。数据源失败、截面空、未收齐时不推进指针。
+2. 先发布 V1 至 `.cron_state/mt1/research-handoff/<epoch>/value-latest.json`，
+   并登记 daily/<日>.json。完整未研究队列保留原顺序。新指针和成功批次不被旧任务覆盖。
+   不等技术面板、V2 或晚报。生产者不调用 assign/record，实际的晚报和周日运行才认领。
+3. V2 仅在 `~/work/data/market-tools/value-v2`：按日登记 sessions；先冻结
+   forward/<epoch>/<日>/selection.json，再分股取证。增强范围：V1 前 12、旧复核前 2、
+   推荐及观察、旧组新披露、近七日研报机构覆盖前 10、按代码每日轮转 24。
+   初次已有 samples.json 时用既有样本替代轮转；可传 `--seed <已有seed目录>` 复用对应
+   panel。详见 [数据说明](value-evidence.md)。部分失败逐股存档并非零退出，不影响 V1。
+4. receipt.json 以真实冻结时点登记同一候选范围：V1 正式前十、V2 独立四路全集和等预算
+   轮取子集。未增强公司保留在分母中，不视为已研究失败。observations/<日>.json 单列
+   发现、启动、推荐、撤回和退出；市场缺日、未到期、未核公司行动均保留缺口。
+   reconstruction 命名空间不进入前瞻统计。不会自动发布、晋级或写交易。
+5. `python3 -m mt1.value_public --through YYYY-MM-DD --out <独立目录>` 仅试探
+   EDGAR 美股 10-K/10-Q 与 USD 事实、HKEXnews 港股公告标题，保留来源和访问失败。
+   不混入 A 股。失败非零退出；不增加定时任务。
