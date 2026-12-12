@@ -217,30 +217,91 @@ def observe(code, at, asof, sessions, *, sw=None, peers=(), peer_since=None, con
     return result
 
 
+METRICS = {'revenue': 'income', 'n_income': 'income', 'n_cashflow_act': 'cashflow'}
+
+
 def _realization(at, asof, evidence, estimate):
-    """First subsequent disclosed quarter: actual, not annualised or backfilled."""
+    """All quarter ends since discovery. Compare only a matching, pre-frozen YTD measure."""
     baseline = instant(at).astimezone(CN).date()
-    year, quarter = baseline.year, (baseline.month - 1) // 3
-    end = date(year, quarter * 3 + 3, (31, 30, 30, 31)[quarter])
-    if end <= baseline:
-        end = day(_month(end, 3))
-        end = end.replace(day=monthrange(end.year, end.month)[1])
-    result = {'period': end.isoformat(), 'status': 'not_matured'}
-    if day(asof) <= end:
-        return result
-    reports = {day(r['end_date']): r for r in evidence.get('periods', []) if day(r['ann_date']) <= day(asof)}
-    if end not in reports:
-        return {**result, 'status': 'awaiting_disclosure_or_evidence'}
-    actual = reports[end]
-    prior = reports.get(end.replace(year=end.year-1), {})
-    result.update(status='disclosed', ann_date=actual['ann_date'], cumulative_net_income=actual.get('n_income'),
-                  prior_year_cumulative=prior.get('n_income'), profit_dedt=actual.get('profit_dedt'),
-                  sources=evidence['sources'])
-    if end.month == 12 and estimate.get('fiscal_year') == end.year:
-        result['frozen_estimate'] = estimate['independent']
-        if actual.get('n_income') is not None:
-            result['difference'] = actual['n_income'] - estimate['independent']
-    return result
+    cutoff = day(asof)
+    reports = {}
+    for r in evidence.get('periods', []):
+        end = day(r['end_date'])
+        if end >= cutoff:
+            continue
+        # The income statement and cash flow statement can arrive on different dates.
+        clocks = r.get('disclosures', {})
+        visible = {k: v for k, v in clocks.items() if day(v) < cutoff}
+        if not visible and day(r['ann_date']) >= cutoff:
+            continue
+        report = dict(r, disclosures=visible, ann_date=max(visible.values(), default=r['ann_date']))
+        for field, api in (*METRICS.items(), ('profit_dedt', 'fina_indicator')):
+            if day(clocks.get(api, r['ann_date'])) >= cutoff:
+                report[field] = None
+        reports[end] = report
+
+    # The first production vintage froze only the full-year net income proxy.
+    # Never refit the other two measures to an old cohort.
+    predictions = list(estimate.get('forecasts', []))
+    if estimate.get('independent') is not None:
+        predictions.append({'end_date': f"{estimate['fiscal_year']}1231", 'metric': 'n_income',
+                            'value': estimate['independent'], 'basis': 'consolidated_ytd',
+                            'unit': 'CNY', 'method': estimate.get('method')})
+    results = []
+    year, month = baseline.year, ((baseline.month - 1) // 3 + 1) * 3
+    while True:
+        end = date(year, month, monthrange(year, month)[1])
+        if end > baseline:
+            if results and end >= cutoff:
+                break
+            actual = reports.get(end, {})
+            prior = reports.get(end.replace(year=end.year - 1), {})
+            if (prior.get('basis', 'consolidated_ytd') != actual.get('basis', 'consolidated_ytd')
+                    or prior.get('unit', 'CNY') != actual.get('unit', 'CNY')):
+                prior = {}
+            record = {'period': end.isoformat(), 'basis': actual.get('basis', 'consolidated_ytd'),
+                      'unit': actual.get('unit', 'CNY'),
+                      'status': ('not_matured' if cutoff <= end else
+                                 'disclosed' if actual else 'awaiting_disclosure_or_evidence'),
+                      'ann_date': actual.get('ann_date'), 'disclosures': actual.get('disclosures', {}),
+                      'observed_asof': actual.get('observed_asof'),
+                      'sources': actual.get('sources', evidence.get('sources', [])) if actual else [], 'metrics': {}}
+            for field, api in METRICS.items():
+                value = actual.get(field)
+                metric = {'actual': value, 'prior_year': prior.get(field),
+                          'disclosed': record['disclosures'].get(api, actual.get('ann_date') if value is not None else None),
+                          'frozen_estimate': None, 'difference': None, 'gaps': []}
+                if value is None:
+                    metric['gaps'].append('actual_missing')
+                forecasts = [p for p in predictions if p['metric'] == field and p.get('end_date')
+                             and day(p['end_date']) == end]
+                matched = [p for p in forecasts if p['basis'] == record['basis'] and p['unit'] == record['unit']
+                           and p['value'] is not None and instant(p.get('frozen_at', at)) <= instant(at)
+                           and instant(p.get('first_seen_at', at)) <= instant(at)]
+                if len(matched) == 1:
+                    metric.update(frozen_estimate=matched[0]['value'], forecast=matched[0])
+                    if value is not None:
+                        metric['difference'] = value - matched[0]['value']
+                else:
+                    metric['gaps'].append('no_frozen_forecast' if not forecasts else
+                                          'incomparable_forecast' if not matched else 'ambiguous_forecast')
+                record['metrics'][field] = metric
+            profit = record['metrics']['n_income']
+            record.update(cumulative_net_income=profit['actual'], prior_year_cumulative=profit['prior_year'],
+                          profit_dedt=actual.get('profit_dedt'), frozen_estimate=profit['frozen_estimate'],
+                          difference=profit['difference'])
+            results.append(record)
+            if end >= cutoff:
+                break
+        if month == 12:
+            year, month = year + 1, 3
+        else:
+            month += 3
+    return results
+
+
+def _members(cohort):
+    return dict.fromkeys(cohort['v1'] + cohort['v2'] + cohort.get('common_comparison', {}).get('v1', []))
 
 
 def _events(entries):
@@ -282,14 +343,14 @@ def update(root, scope_path, asof, evidence, *, state=None):
         index = read(base / 'registry.json')
         cohorts = [read(base / d / 'receipt.json') for d in index if d <= asof]
         first = min(r['price_asof'] for r in cohorts)
-        members = {code for r in cohorts for code in r['v1'] + r['v2']}
+        members = {code for r in cohorts for code in _members(r)}
         # Use the original vintage, not whatever is classified in the same sector today.
         groups_by_date = {}
         prices_needed = members.copy()
         for cohort in cohorts:
             original = read(Path(cohort['path']) / 'evidence.json')
             groups = {code: original[code].get('sw', {}).get('peer_codes', [])
-                      for code in set(cohort['v1'] + cohort['v2']) if code in original}
+                      for code in _members(cohort) if code in original}
             groups_by_date[cohort['price_asof']] = groups
             for peers in groups.values():
                 prices_needed.update(peers)
@@ -317,13 +378,14 @@ def update(root, scope_path, asof, evidence, *, state=None):
             stamp, at = cohort['price_asof'], cohort['frozen_at']
             contract = cohort['contract']
             rows = {}
-            for code in dict.fromkeys(cohort['v1'] + cohort['v2']):
+            for code in _members(cohort):
                 sw = cohort['sw'].get(code)
                 peers = groups_by_date[stamp].get(code, ())
                 clearance = clearances.get(code)
                 row = observe(code, at, asof, sessions, sw=sw, peers=peers, contract=contract, clearance=clearance)
                 row['stage'] = 'discovery'
-                row['quarter'] = _realization(at, asof, evidence.get(code, {}), cohort['estimates'].get(code, {}))
+                row['quarters'] = _realization(at, asof, evidence.get(code, {}), cohort['estimates'].get(code, {}))
+                row['quarter'] = next((q for q in reversed(row['quarters']) if q['status'] == 'disclosed'), row['quarters'][-1])
                 row['events'] = []
                 for event in events:
                     if event['code'] != code or instant(event['at']) <= instant(at):
@@ -344,6 +406,8 @@ def update(root, scope_path, asof, evidence, *, state=None):
                 rows[code] = row
             groups = {'v1': cohort['v1'], 'v2': cohort['v2'], **cohort['routes']}
             groups.update({'equal_' + name: cohort['comparison'][name] for name in ('v1', 'v2')})
+            if 'common_comparison' in cohort:
+                groups.update({'common_' + name: cohort['common_comparison'][name] for name in ('v1', 'v2')})
             outcomes[stamp] = {'frozen_at': at, 'rows': rows,
                                'summary': {k: _summary(rows, members, contract) for k, members in groups.items()}}
         result = {'asof': asof, 'path': str(dest), 'cohorts': outcomes,

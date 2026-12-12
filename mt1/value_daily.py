@@ -99,6 +99,57 @@ def run(state, scope_path, *, now=None, provider=fetch):
         return result
 
 
+def rotation(base, asof, ranked, priority):
+    """FIFO by code, with first attempts ahead of repeats. Consume only frozen days."""
+    registry = base / 'registry.json'
+    dates = read(registry) if registry.exists() else []
+    prior = next((d for d in reversed(dates) if d < asof), None)
+    pending, served = [], []
+    if prior:
+        last = read(base / prior / 'selection.json')
+        if 'rotation_state' in last:
+            pending = last['rotation_state']['pending']
+            served = last['rotation_state']['served']
+        else:
+            # The original 12/11 selection was frozen before the FIFO existed.
+            served = last['codes']
+    # Preserve wait order through listing, removal, ranking and sector changes.
+    # A failed attempt joins the tail too; it cannot consume all the next slots.
+    active = set(ranked) - priority
+    pending = [code for code in pending if code in active]
+    pending.extend(sorted(active.difference(pending, served)))
+    selected = (pending + [code for code in served if code in active])[:24]
+    attempted = priority.union(selected)
+    state = {'prior': prior,
+             'pending': pending[len(selected):],
+             'served': [c for c in served if c not in attempted] + sorted(attempted)}
+    return selected, state
+
+
+def merge_disclosures(previous, row):
+    """Keep first disclosed statements as the vendor window rolls or an API fails."""
+    from .value_forward import METRICS
+    periods = {r['end_date']: r for r in previous.get('periods', [])}
+    for r in row['periods']:
+        end = r['end_date']
+        if end not in periods:
+            periods[end] = dict(r, sources=row['sources'], observed_asof=row['asof'])
+            continue
+        prior = periods[end]
+        additions = {k: v for k, v in r['disclosures'].items() if k not in prior['disclosures']}
+        if additions:
+            merged = dict(prior, disclosures={**prior['disclosures'], **additions},
+                          ann_date=max(prior['ann_date'], *additions.values()),
+                          sources=list(dict.fromkeys(prior.get('sources', previous['sources']) + row['sources'])),
+                          observed_asof=row['asof'])
+            for field, api in (*METRICS.items(), ('profit_dedt', 'fina_indicator')):
+                if api in additions:
+                    merged[field] = r.get(field)
+            periods[end] = merged
+    return {'asof': row['asof'], 'periods': [periods[d] for d in sorted(periods)],
+            'sources': previous.get('sources', [])}
+
+
 def shadow(result, state, scope_path, *, root=ROOT, seed=None):
     """Freeze real V1 first, then extend a bounded, restartable evidence slice."""
     from .research_pool import review_queue
@@ -136,32 +187,32 @@ def shadow(result, state, scope_path, *, root=ROOT, seed=None):
             }
             if origin.exists():
                 selection['supplement'] = read(origin)
-            else:
-                # Advance independently of V1 ranking and of technical eligibility.
-                registry = base / 'registry.json'
-                n = len(read(registry)) if registry.exists() else 0
-                ordered = sorted(ranked)
-                offset = n * 24 % len(ordered)
-                selection['rotation'] = (ordered[offset:] + ordered[:offset])[:24]
+            priority = {c for group in selection.values() for c in group if c in listed}
+            selection['rotation'], queue = rotation(base, asof, ranked, priority)
             codes = list(dict.fromkeys(c for group in selection.values() for c in group if c in listed))
-            atomic_json(inputs, {'groups': selection, 'codes': codes, 'selected_at': stamp()})
-        codes = read(inputs)['codes']
-        rows = collect(evidence, asof, codes, sweep=Path(state) / 'sweeps' / asof)
+            atomic_json(inputs, {'groups': selection, 'codes': codes, 'selected_at': stamp(),
+                                 'rotation_state': queue})
+        selected = read(inputs)
+        rows = collect(evidence, asof, selected['codes'], sweep=Path(state) / 'sweeps' / asof)
         errors = {code: r['errors'] for code, r in rows.items() if r['errors']}
-        cohort = freeze(root, ready, rows)
-        # Preserve the most recent disclosed quarter for previous groups even
-        # on days a company is not rotated into today's research slice.
+        cohort = freeze(root, ready, rows, groups=selected['groups'])
+        # Keep all disclosed quarters; even a member without initial statements
+        # needs to be eligible when a subsequent disclosure arrives.
         with lock(base):
             history = base / 'observed-evidence.json'
             observed = read(history) if history.exists() else {}
-            members = set(observed).union(cohort['v1'], cohort['v2'])
+            members = set(observed).union(cohort['v1'], cohort['v2'], cohort['common_comparison']['v1'])
             for code in members.intersection(rows):
-                if rows[code]['periods'] and asof >= observed.get(code, {}).get('asof', ''):
-                    observed[code] = {k: rows[code][k] for k in ('asof', 'periods', 'sources')}
+                previous = observed.get(code, {})
+                if asof >= previous.get('asof', ''):
+                    observed[code] = merge_disclosures(previous, rows[code])
+            for code in members.difference(observed):
+                observed[code] = {'asof': asof, 'periods': [], 'sources': []}
             atomic_json(history, observed)
         observed_day = update(root, scope_path, asof, observed, state=state)
         info = {'asof': asof, 'cohort': cohort['path'], 'universe': cohort['universe'],
                 'coverage': cohort['coverage'], 'routes': cohort['route_counts'],
+                'denominator': cohort['denominator'], 'common_comparison': cohort['common_comparison'],
                 'evidence_rows': len(rows), 'provider_errors': errors,
                 'session_gaps': session['gaps'], 'observation': observed_day['path']}
         atomic_json(receipt, info)

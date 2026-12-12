@@ -50,8 +50,8 @@
    不等技术面板、V2 或晚报。生产者不调用 assign/record，实际的晚报和周日运行才认领。
 3. V2 仅在 `~/work/data/market-tools/value-v2`：按日登记 sessions；先冻结
    forward/<epoch>/<日>/selection.json，再分股取证。增强范围：V1 前 12、旧复核前 2、
-   推荐及观察、旧组新披露、近七日研报机构覆盖前 10、按代码每日轮转 24。
-   初次已有 samples.json 时用既有样本替代轮转；可传 `--seed <已有seed目录>` 复用对应
+   推荐及观察、旧组新披露、近七日研报机构覆盖前 10、[FIFO 每批最多轮转 24](value-coverage.md)，
+   优先组不占轮转名额。12/11 首批指定样本不回改；可传 `--seed <已有seed目录>` 复用对应
    panel。详见 [数据说明](value-evidence.md)。部分失败逐股存档并非零退出，不影响 V1。
 4. receipt.json 以真实冻结时点登记同一候选范围：V1 正式前十、V2 独立四路全集和等预算
    轮取子集。未增强公司保留在分母中，不视为已研究失败。observations/<日>.json 单列
@@ -60,3 +60,30 @@
 5. `python3 -m mt1.value_public --through YYYY-MM-DD --out <独立目录>` 仅试探
    EDGAR 美股 10-K/10-Q 与 USD 事实、HKEXnews 港股公告标题，保留来源和访问失败。
    不混入 A 股。失败非零退出；不增加定时任务。
+
+**12/13 追加修订（原调度不变）**
+
+- 16:45 新批次另存 `coverage.json`，分母、选样偏差和等预算交集见
+  [轮转说明](value-coverage.md)。旧冻结批不写回；`observations/<日>.json` 按发现日和证券
+  记录 `quarters[]`，`quarter` 指最近已披露期（无披露则为待观察期）。从冻结日后首个季末开始，
+  逐期列合并累计收入、净利润（非归母）、经营现金流。按各表实际公告日次日可见，保留最早
+  取得的报表，缺表按后续披露补入。冻结时已有且期间、指标、单位、口径相同的唯一预测才能相减。
+  原 12/11 批仅有部分公司全年利润估算，不反填其他两项，不用全年数抵下一年一季度。
+  以后冻结时可用本年已披露累计＋上年剩余期间实际数，逐项留存输入；这是机械参照，
+  与分配时的[独立经营情景](value-business.md)及卖方研报分列。
+- 18:00 原 `daily-track` 消费同日 `evidence/raw/<日>/membership.json`（成分最后一页可见时点、
+  当日上市池，不按是否有价筛选），并读取原 `.cron_state/mt1/forward/issuer-clearances.json`。
+  以原事件 ID 登记 `peer_origins`，按证券及核查时间登记 `action_reviews`；
+  只向 scope 旁的 `.value-v2.sqlite3` 追加，不修改事件、旧 origins、旧 sessions。
+  早、晚、周报沿用 report-cycle 下的 `value-tracking` 和 `research-performance` 两组材料。
+- 一次性补录入口：`python3 -m mt1.value_supplements --scope <已登记scope> --membership <上市成分JSON> --out <新回执路径>`。
+  无需采集行情、注册研究或重跑跟踪。已有的冻结分组不会更新。按真实登记时间标记重建；
+  晚于事件才可见的同业，只以首见后的实际个股可用收盘起算，并保留原事件自己的观察起点。
+  撤回与退出分别单列。计算剔除自身的等权不复权两端变动，缺任一成员价格只列覆盖，
+  不冒充官方指数；还没到收盘不填零。
+- 可改用 `--clearances <文件>` 附加有来源的核查。沿用 MT11 证券→核查记录，要求 code、
+  start_date、end_date、checked_at、sources、listing_status=listed、
+  suspension_status=none_verified、actions_status=none_verified。只取最新相交记录，
+  须覆盖完整区间且核查不早于终点收盘。价格或因子缺口、因子变化、核查不全不计费用后净情景。
+  仅按冻结费用契约估算，不等于实盘成交或含红利总收益。
+- 港美已存标题到年报、发行人原件、SEC 访问限制及提取命令见[独立试点](value-public.md)。

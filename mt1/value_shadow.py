@@ -63,6 +63,17 @@ def _estimate(periods, years, forecasts):
                     basis='事后重建：上两年同期累计净利润线性外推，非事先预测')
     fy = int(last['end_date'][:4])
     annual = next((r for r in years if int(r['end_date'][:4]) == fy-1), {})
+    if not last['end_date'].endswith('1231'):
+        data['forecasts'] = []
+        for metric in ('revenue', 'n_cashflow_act'):
+            ytd, full, prior_ytd = (r.get(metric) for r in (last, annual, base))
+            if None not in (ytd, full, prior_ytd):
+                data['forecasts'].append({
+                    'metric': metric, 'value': ytd + full - prior_ytd,
+                    'end_date': f'{fy}1231', 'unit': 'CNY', 'basis': 'consolidated_ytd',
+                    'method': '冻结时已披露累计值 + 上年全年值 − 上年同期累计值',
+                    'inputs': [dict(period=r['end_date'], disclosed=r['ann_date'], value=r[metric])
+                               for r in (last, annual, base)]})
     previous = annual.get('n_income')
     if None not in (current, prior, previous) and not last['end_date'].endswith('1231'):
         estimate = current + previous - prior
@@ -222,7 +233,55 @@ def _dir(root, ready, reconstructed=False):
     return Path(root) / mode / ready['scope_epoch'] / day(ready['price_asof']).isoformat()
 
 
-def freeze(root, ready, evidence, *, now=None, reconstructed=False):
+def _comparison(ranking, routes):
+    # Round-robin across independent routes, not a second weighted score.
+    balanced = list(dict.fromkeys(c for group in zip_longest(
+        *(sorted(routes[k]) for k in ROUTES)) for c in group if c))[:10]
+    v1 = ranking[:len(balanced)]
+    return {'budget': 10, 'v1': v1, 'v2': balanced,
+            'overlap': sorted(set(v1) & set(balanced)),
+            'only_v1': sorted(set(v1) - set(balanced)),
+            'only_v2': sorted(set(balanced) - set(v1)),
+            'selection': '四路按证券代码轮取并去重，不足十只则同比缩小，仅用于观察'}
+
+
+def coverage_report(ranking, evidence, findings, groups):
+    """Use recorded decisions only, including for the original immutable cohort."""
+    status, common = {}, []
+    routes = {key: [] for key in ROUTES}
+    for code in ranking:
+        data, result = evidence.get(code), findings[code]
+        if not data:
+            status[code] = 'uncovered'
+        elif data.get('errors') or data.get('status') == 'provider_error':
+            status[code] = 'provider_error'
+        elif result['routes']:
+            status[code] = 'hit'
+            for key in result['routes']:
+                routes[key].append(code)
+        elif {'quality', 'history'}.issubset(result['questions']):
+            # A company description alone is not a negative investment finding.
+            status[code] = 'uncovered'
+        else:
+            status[code] = 'evaluated_miss'
+        if status[code] in ('hit', 'evaluated_miss'):
+            common.append(code)
+
+    def counts(codes):
+        totals = Counter(status[c] for c in codes if c in status)
+        return {k: totals[k] for k in ('uncovered', 'evaluated_miss', 'hit', 'provider_error')}
+
+    comparison = _comparison(common, routes)
+    comparison.update(eligible=len(common), matched_budget=len(comparison['v2']),
+                      route_counts={k: len(v) for k, v in routes.items()},
+                      bias='仅共同可评子样本；V1 前排、研报覆盖、指定样本与轮转并非随机抽样，'
+                           '各来源有重合，不能外推全池。V1 沿用登记实序，不改正式前十。')
+    return {'universe': len(ranking), 'denominator': counts(ranking), 'status': status,
+            'common_codes': common, 'common_comparison': comparison, 'routes': routes,
+            'groups': {k: counts(set(v)) for k, v in groups.items()}}
+
+
+def freeze(root, ready, evidence, *, now=None, reconstructed=False, groups=None):
     """First publication wins; both cohorts refer to one actual registered input."""
     directory = _dir(root, ready, reconstructed)
     dest = directory / 'receipt.json'
@@ -237,8 +296,7 @@ def freeze(root, ready, evidence, *, now=None, reconstructed=False):
         if not ranked:
             raise ValueError('cannot freeze empty research universe')
         frozen_at = (now or datetime.now(timezone.utc)).isoformat()
-        v1, v2 = [], []
-        routes = {key: [] for key in ROUTES}
+        v1 = []
         findings, coverage, risks, missing = {}, 0, Counter(), Counter()
         for row in ranked:
             code = row['code']
@@ -249,22 +307,12 @@ def freeze(root, ready, evidence, *, now=None, reconstructed=False):
             findings[code] = result
             risks[result['risk']['status']] += 1
             missing.update(result['questions'])
-            if result['routes']:
-                v2.append(code)
-                for key in result['routes']:
-                    routes[key].append(code)
-        # Exact V1 order, no reconstruction of the V1 ranking; the original
-        # ten-name research shortlist is our predeclared comparison group.
-        # A mechanical, reproducible equal-budget comparison, not another
-        # score: take turns across routes; never fill empty slots with non-hits.
-        balanced = list(dict.fromkeys(c for group in zip_longest(
-            *(sorted(routes[k]) for k in ROUTES)) for c in group if c))[:10]
-        v1_sample = v1[:len(balanced)]
-        comparison = {'budget': 10, 'v1': v1_sample, 'v2': balanced,
-                      'overlap': sorted(set(v1_sample) & set(balanced)),
-                      'only_v1': sorted(set(v1_sample) - set(balanced)),
-                      'only_v2': sorted(set(balanced) - set(v1_sample)),
-                      'selection': '四路按证券代码轮取并去重，不足十只则同比缩小，仅用于观察'}
+        report = coverage_report(v1, evidence, findings, groups or {})
+        v2 = [code for code in v1 if report['status'][code] == 'hit']
+        routes = report['routes']
+        comparison = _comparison(v1, routes)
+        common = report['common_comparison']
+        atomic_json(directory / 'coverage.json', report)
         atomic_json(directory / 'long_term_value_v1.json', {'ranking': v1, 'members': v1[:10]})
         atomic_json(directory / 'value_v2_shadow.json',
                     {'members': v2, 'routes': routes, 'findings': findings, 'questions': QUESTIONS})
@@ -272,11 +320,12 @@ def freeze(root, ready, evidence, *, now=None, reconstructed=False):
         meta = {'path': str(directory), 'registered': ready, 'frozen_at': frozen_at,
                 'mode': 'reconstruction' if reconstructed else 'forward',
                 'contract': CONTRACT, 'price_asof': day(ready['price_asof']).isoformat(), 'universe': len(ranked),
+                'denominator': report['denominator'], 'common_comparison': common,
                 'coverage': coverage, 'comparison': comparison, 'v1': v1[:10], 'v2': v2, 'routes': routes,
                 'route_counts': {k: len(v) for k, v in routes.items()},
                 'missing': missing, 'risk_counts': risks,
                 'sw': {code: data.get('sw', {}).get('l3_code') for code, data in evidence.items()},
-                'estimates': {code: findings[code]['independent'] for code in set(v1[:10] + v2)
+                'estimates': {code: findings[code]['independent'] for code in set(v1[:10] + v2 + common['v1'])
                               if findings[code].get('independent')},
                 'policy': 'V1 登记排序前十；V2 四路并集不排序，保留全部理由与风险。仅观察，不是推荐。'}
         atomic_json(dest, meta)

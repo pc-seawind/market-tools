@@ -224,3 +224,58 @@ def test_peer_prices_are_not_an_official_sw_index_or_a_survivor_sample():
     item = measure()
     assert item['peer_group']['members'] == 2 and item['peer_group']['paired'] == 1
     assert item['peer_group']['price_return'] is None and item['peer_group']['excess'] is None
+
+
+def test_multi_quarter_visibility_period_unit_and_frozen_estimates():
+    from mt1.value_forward import _realization
+
+    evidence = {'periods': [
+        dict(end_date='20261231', ann_date='20270329', n_income=10, revenue=20, n_cashflow_act=10),
+        dict(end_date='20270331', ann_date='20270429', n_income=15, revenue=30, n_cashflow_act=15),
+        dict(end_date='20270630', ann_date='20270812', n_income=29, revenue=58, n_cashflow_act=29,
+             disclosures={'income': '20270810', 'cashflow': '20270812'}),
+    ]}
+    estimates = {'fiscal_year': 2026, 'independent': 11}
+    early = _realization(NOW, '2027-03-29', evidence, estimates)
+    assert early[0]['status'] == 'awaiting_disclosure_or_evidence' and early[0]['difference'] is None
+    partial = _realization(NOW, '2027-08-12', evidence, estimates)[2]['metrics']
+    assert partial['revenue']['actual'] == 58 and partial['n_cashflow_act']['actual'] is None
+    quarters = _realization(NOW, '2027-08-15', evidence, estimates)
+    assert [q['period'] for q in quarters] == ['2026-12-31', '2027-03-31', '2027-06-30']
+    assert quarters[0]['difference'] == -1
+    assert quarters[1]['metrics']['n_income']['gaps'] == ['no_frozen_forecast']
+    assert quarters[2]['metrics']['n_cashflow_act']['actual'] == 29
+    assert all(m['difference'] is None for q in quarters[1:] for m in q['metrics'].values())
+
+    pred = dict(metric='revenue', end_date='20270331', basis='consolidated_ytd', value=27, unit='CNY')
+    for invalid in [dict(unit='USD'), dict(basis='standalone_quarter'), dict(end_date='20271231'),
+                    dict(first_seen_at='2026-12-14T00:00:00Z'), dict(frozen_at='2027-05-01T00:00:00Z')]:
+        estimates['forecasts'] = [{**pred, **invalid}]
+        q = _realization(NOW, '2027-08-15', evidence, estimates)[1]
+        assert q['metrics']['revenue']['difference'] is None and q['metrics']['revenue']['gaps']
+    estimates['forecasts'] = [pred, dict(pred, metric='n_cashflow_act', value=0)]
+    q = _realization(NOW, '2027-08-15', evidence, estimates)[1]
+    assert q['metrics']['revenue']['difference'] == 3 and q['metrics']['n_cashflow_act']['difference'] == 15
+    assert q['metrics']['n_income']['difference'] is None
+
+
+def test_new_vintage_freezes_three_metrics_and_keeps_disclosed_quarters():
+    from mt1.value_forward import _realization
+    from mt1.value_daily import merge_disclosures
+
+    data = sample()
+    for period in data['annual'] + data['periods']:
+        period['n_cashflow_act'] = period['revenue'] / 2
+    estimates = evaluate({}, data)['independent']
+    first = dict(end_date='20261231', ann_date='20270301', n_income=5e6, revenue=31e6,
+                 disclosures={'income': '20270301'})
+    cash = dict(first, revenue=89e6, n_cashflow_act=16e6, ann_date='20270302',
+                disclosures={'cashflow': '20270302', 'income': '20270302'})
+    old = merge_disclosures({}, dict(asof='2027-03-02', periods=[first], sources=['a']))
+    merged = merge_disclosures(old, dict(asof='2027-03-03', periods=[cash], sources=['b']))
+    merged = merge_disclosures(merged, dict(asof='2027-05-03', periods=[], sources=['c']))
+    annual, q1 = _realization(NOW, '2027-05-03', merged, estimates)
+    assert annual['metrics']['revenue']['difference'] == -1e6
+    assert annual['metrics']['n_cashflow_act']['difference'] == 0
+    assert annual['metrics']['n_income']['difference'] == 1e6
+    assert q1['status'] == 'awaiting_disclosure_or_evidence'
