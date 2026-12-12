@@ -151,20 +151,25 @@ def merge_disclosures(previous, row):
 
 
 def shadow(result, state, scope_path, *, root=ROOT, seed=None):
-    """Freeze real V1 first, then extend a bounded, restartable evidence slice."""
+    """Bound new acquisition, not the pool revalued at this close."""
     from .research_pool import review_queue
     from .value_evidence import collect, seller_codes
     from .value_forward import record_session, update
     from .value_shadow import freeze
+    from . import value_inventory
 
     asof, ready = result['asof'], result['scan']
     base = root / 'forward' / ready['scope_epoch']
     directory = base / asof
     receipt = directory / 'daily.json'
     evidence = root / 'evidence'
-    with lock(directory):
+    with lock(base / 'acquisition'), lock(directory):
         if receipt.exists():
             return read(receipt)
+        entries = value_inventory.inventory(base)
+        changes = set(result['sweep'].get('actual_disclosure_codes', []))
+        for code in changes.intersection(entries):
+            entries[code]['refresh'] = True
         session = record_session(root, asof, panel=seed / 'panel' if seed else None,
                                  calendar=result['calendar'])
         inputs = directory / 'selection.json'
@@ -176,7 +181,6 @@ def shadow(result, state, scope_path, *, root=ROOT, seed=None):
             prior = base / 'observed-evidence.json'
             tracked = read(prior) if prior.exists() else {}
             # Calendar-day disclosures include the intervening weekend.
-            changes = set(result['sweep'].get('actual_disclosure_codes', []))
             selection = {
                 'formal': ranked[:12],
                 'reviews': [r['code'] for r in review_queue(scope, limit=2)],
@@ -188,14 +192,24 @@ def shadow(result, state, scope_path, *, root=ROOT, seed=None):
             if origin.exists():
                 selection['supplement'] = read(origin)
             priority = {c for group in selection.values() for c in group if c in listed}
-            selection['rotation'], queue = rotation(base, asof, ranked, priority)
+            selection['rotation'], queue = rotation(base, asof, [c for c in ranked if c not in entries], priority)
             codes = list(dict.fromkeys(c for group in selection.values() for c in group if c in listed))
+            reuse = [c for c in ranked if c in entries and c not in priority]
             atomic_json(inputs, {'groups': selection, 'codes': codes, 'selected_at': stamp(),
+                                 'reuse': reuse, 'new': [c for c in codes if c not in entries],
                                  'rotation_state': queue})
         selected = read(inputs)
-        rows = collect(evidence, asof, selected['codes'], sweep=Path(state) / 'sweeps' / asof)
+        codes = list(dict.fromkeys(selected['codes'] + selected['reuse']))
+        rows = collect(evidence, asof, codes, sweep=Path(state) / 'sweeps' / asof,
+                       refresh={c for c in codes if entries.get(c, {}).get('refresh')})
+        for code in rows:
+            # Missing API paths are retried independently on the next session.
+            if code in entries:
+                entries[code].pop('refresh', None)
+        value_inventory.register(entries, rows, selected['groups'], evidence / asof)
         errors = {code: r['errors'] for code, r in rows.items() if r['errors']}
         cohort = freeze(root, ready, rows, groups=selected['groups'])
+        coverage = value_inventory.publish(base, entries, cohort, selected['new'])
         # Keep all disclosed quarters; even a member without initial statements
         # needs to be eligible when a subsequent disclosure arrives.
         with lock(base):
@@ -211,7 +225,7 @@ def shadow(result, state, scope_path, *, root=ROOT, seed=None):
             atomic_json(history, observed)
         observed_day = update(root, scope_path, asof, observed, state=state)
         info = {'asof': asof, 'cohort': cohort['path'], 'universe': cohort['universe'],
-                'coverage': cohort['coverage'], 'routes': cohort['route_counts'],
+                'inventory': coverage, 'coverage': cohort['coverage'], 'routes': cohort['route_counts'],
                 'denominator': cohort['denominator'], 'common_comparison': cohort['common_comparison'],
                 'evidence_rows': len(rows), 'provider_errors': errors,
                 'session_gaps': session['gaps'], 'observation': observed_day['path']}

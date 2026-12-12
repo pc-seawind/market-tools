@@ -225,6 +225,21 @@ def render_summary(summary):
              '收盘观察截至 ' + str(summary['asof'] or '—') + '；原始参考与事后观察分列，重建记录不作实盘。',
              '', '|标的|状态|原判断参考价|观察起点（不复权）|已过交易日|应复核|',
              '|---|---|---|---|---|---|']
+    c = summary.get('shadow_coverage')
+    if c:
+        den = c['denominator']
+        top = sorted(c['industries'].items(), key=lambda x: -x[1]['registered'])[:5]
+        lines[2:2] = [
+            f"V2 影子｜{c['price_asof']} 冻结可评 {c['eligible']}/{c['universe']}，"
+            f"未覆盖 {den['uncovered']}，失败 {den['provider_error']}。",
+            f"采集 {c['recorded_at'][:10]} 池内当日新增 {len(c['today_new'])}，"
+            f"本批{'冻结后增补' if c['idle'] else '首次采集'} {len(c['new'])}，"
+            f"累计唯一 {c['all_unique']}，在池登记 {c['registered']}，未登记 {c['remaining']}，"
+            f"有缺项 {c['with_gaps']}，采集失败 {len(c['failed'])}。",
+            '登记最多行业（登记/池）︰' + '、'.join(f"{k} {v['registered']}/{v['pool']}" for k,v in top),
+            '首采来源（可重合）︰' + '、'.join(f"{k} {sum(v.values())}" for k,v in c['origins'].items()),
+            c['bias'],
+        ]
     for row in summary['recommendation_watchlist'] + summary['watch']:
         obs = row.get('observation') or {}
         anchor = f"{obs['anchor_date']} / {obs['anchor_close']}" if obs.get('anchor_date') else '—'

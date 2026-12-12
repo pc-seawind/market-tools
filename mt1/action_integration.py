@@ -14,7 +14,11 @@ def value_material(out):
     if scope is None:
         return None
     pool = scope['research_pool']
-    summary = pool['value_tracking']
+    from .value_daily import ROOT
+    summary = dict(pool['value_tracking'])
+    path = ROOT / 'forward' / scope['epoch'] / 'coverage-latest.json'
+    if path.exists():
+        summary['shadow_coverage'] = read(path)
     write(out/'value-tracking.json', summary)
     write(out/'value-tracking.md', render_summary(summary))
     write(out/'research-performance.json', pool['performance'])

@@ -255,6 +255,8 @@ def coverage_report(ranking, evidence, findings, groups):
             status[code] = 'uncovered'
         elif data.get('errors') or data.get('status') == 'provider_error':
             status[code] = 'provider_error'
+        elif data.get('missing_price') or data.get('incomplete_statement'):
+            status[code] = 'uncovered'
         elif result['routes']:
             status[code] = 'hit'
             for key in result['routes']:
@@ -333,9 +335,10 @@ def freeze(root, ready, evidence, *, now=None, reconstructed=False, groups=None)
         return meta
 
 
-def company_pack(root, ready, item):
+def company_pack(root, ready, item, *, research_at=None):
     """Attach to a research-work assignment; never overwrite a research event."""
-    from .value_business import operating_case
+    from .value_business import cycle_drivers, operating_case
+    research_at = research_at or datetime.now(timezone.utc)
     code = item['code']
     directory = _dir(root, ready)
     prior = item.get('prior', {})
@@ -363,6 +366,8 @@ def company_pack(root, ready, item):
         'competitive_advantage': prior.get('leadership'),
         'mispricing_case': prior.get('mispricing_case'), 'valuation_model': result.get('valuation'),
         'prior_valuation': prior.get('valuation'), 'code': code,
+        'research_at': research_at.isoformat(),
+        'research_cycle_drivers': cycle_drivers(root, ready['scope_epoch'], code, directory.name, research_at),
         'operating_case': operating_case(root, ready['scope_epoch'], directory.name, code,
                                          snapshot.get('current', {})),
         'asof': day(ready['price_asof']).isoformat(), 'routes': result['routes'],

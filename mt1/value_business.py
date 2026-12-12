@@ -95,6 +95,18 @@ def scenario(facts, assumptions, close):
     }
 
 
+def cycle_drivers(root, epoch, code, asof, research_at):
+    """Research supplement, never an input to a frozen rank or forward return."""
+    path = Path(root) / 'drivers' / epoch / (code + '.json')
+    if not path.exists():
+        return []
+    visible = {}
+    for row in read(path):
+        if row['source_date'] < asof and instant(row['registered_at']) <= research_at:
+            visible[row['period']] = dict(row, gross_per_tonne=(row['sales'] - row['cost']) / row['volume'])
+    return list(visible.values())
+
+
 def operating_case(root, epoch, asof, code, current):
     """A dated working paper is optional. Never use a later vintage or a seller estimate."""
     path = Path(root) / 'business' / epoch / asof / (code + '.json')

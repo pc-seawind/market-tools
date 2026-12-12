@@ -94,7 +94,10 @@ def financial_inputs(base, code, asof, sweep, previous, raw, sources, gaps, erro
     seeded = json.loads(indicator.read_text()) if indicator.exists() else []
     announced = max((r['ann_date'] for r in seeded if r.get('ann_date')), default=None)
     updated = announced and announced > (previous.get('announcement') or '')
-    inputs, paths = {}, {}
+    cutoff = asof.strftime('%Y%m%d')
+    latest = max((r['end_date'] for r in seeded if r.get('end_date')
+                  and r.get('ann_date') and r['ann_date'] < cutoff), default=None)
+    inputs, paths, missing = {}, {}, []
     for api, fields in FINANCE.items():
         if api == 'fina_indicator' and seeded and set(fields) <= seeded[0].keys():
             inputs[api] = seeded
@@ -116,7 +119,13 @@ def financial_inputs(base, code, asof, sweep, previous, raw, sources, gaps, erro
                 errors.append(str(exc))
                 continue
         sources.append(str(path))
-        paths[api] = str(path)
+        if latest and not any(r['end_date'] == latest and latest <=
+                              (r.get('f_ann_date') or r.get('ann_date') or '') < cutoff
+                              for r in body['rows']):
+            missing.append(api)
+            gaps.append(f'{api} 未含已披露的 {latest}；待补该表')
+        else:
+            paths[api] = str(path)
         if body['has_more']:
             gaps.append(f'{api} 返回不完整，财报覆盖限于所列报告期')
         inputs[api] = body['rows']
@@ -126,7 +135,7 @@ def financial_inputs(base, code, asof, sweep, previous, raw, sources, gaps, erro
         announced = max(
             (r['ann_date'] for r in inputs.get('fina_indicator', []) if r.get('ann_date')), default=None
         )
-    return inputs, {'announcement': announced, 'statements': paths}
+    return inputs, {'announcement': announced, 'statements': paths, 'missing': missing}
 
 
 def financial_rows(inputs, day, gaps):
@@ -431,7 +440,7 @@ def seller_codes(root, asof):
         ]
 
 
-def collect(root, asof, codes, *, sweep=None, raw=fetch):
+def collect(root, asof, codes, *, sweep=None, raw=fetch, output=None, refresh=()):
     """独立于技术窗口和每日交接锁；每股断点只写本目录。供应商失败单列，绝不编造一致预期。"""
     day = date.fromisoformat(asof)
     root = Path(root)
@@ -444,7 +453,7 @@ def collect(root, asof, codes, *, sweep=None, raw=fetch):
     with _lock(root), closing(sqlite3.connect(root / 'forecasts.db')) as db:
         pending = []
         for code in codes:
-            path = root / asof / f'{code}.json'
+            path = (output or root / asof) / f'{code}.json'
             if path.exists():
                 results[code] = json.loads(path.read_text())
             else:
@@ -464,7 +473,7 @@ def collect(root, asof, codes, *, sweep=None, raw=fetch):
                 raise ValueError(f'{code} 不可用未来档案回填历史截面')
             sources, gaps, errors = list(common_sources), list(common_gaps), list(common_errors)
             current = prices.get(code, {})
-            if not current:
+            if not current.get('close'):
                 gaps.append('无当日每日指标；核对停牌状态')
             for metric in METRICS:
                 if not applicable(metric, current.get(metric)):
@@ -472,6 +481,8 @@ def collect(root, asof, codes, *, sweep=None, raw=fetch):
             history, saved = valuation(
                 base, code, day, previous, current, sessions, raw, sources, gaps, errors
             )
+            if code in refresh and previous.get('asof') != asof:
+                previous.pop('statements', None)
             inputs, cache = financial_inputs(base, code, day, sweep, previous, raw, sources, gaps, errors)
             periods = financial_rows(inputs, day, gaps)
             annual = [r for r in periods if r['end_date'].endswith('1231')]
@@ -496,6 +507,8 @@ def collect(root, asof, codes, *, sweep=None, raw=fetch):
                 asof=asof,
                 frozen_at=frozen_at.isoformat(),
                 basis='当前采集版本，非历史时点还原；财报严格早于价格日，预测按实际首见时钟',
+                missing_price=not current.get('close'),
+                incomplete_statement=cache['missing'],
                 current=current,
                 history=history,
                 sw=sw,
@@ -510,6 +523,6 @@ def collect(root, asof, codes, *, sweep=None, raw=fetch):
                 status='provider_error' if errors else 'available_with_gaps' if gaps else 'available',
             )
             atomic_json(pointer, dict(asof=asof, history=saved, **cache))
-            atomic_json(root / asof / f'{code}.json', row)
+            atomic_json((output or root / asof) / f'{code}.json', row)
             results[code] = row
     return results
