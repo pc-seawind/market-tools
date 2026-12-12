@@ -223,7 +223,7 @@ def main():
         from mt1.sweep import sweep
         r=sweep(args.state_dir,args.asof,args.batch_size,args.workers,args.attempts,args.calls_per_second,args.max_seconds,args.max_batches)
         print(json.dumps(r,ensure_ascii=False,indent=2))
-        if not r['complete']:raise SystemExit(75)
+        if not r['complete'] or r['unavailable_reasons'].get('provider_error'):raise SystemExit(75)
         return
     if args.cmd=='verify':
         from mt1.verify import verify

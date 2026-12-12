@@ -37,7 +37,7 @@ def stamp():return datetime.now(timezone.utc).isoformat()
 def outcome(stock, basic, rows, asof):
     if not rows:return {'status':'unavailable','reasons':['empty_financial_response']}
     if any(r.get('ts_code')!=stock['ts_code'] for r in rows):return {'status':'unavailable','reasons':['financial_symbol_mismatch']}
-    result=screen({'asof':asof,'universe_size':1,'data_version':digest(rows),
+    result=screen({'asof':asof,'universe_size':1,'data_version':asof,
         'observations':[{'stock':stock,'daily':basic,'financials':rows}]})
     return {'status':'usable' if result['complete_data_count'] else 'unavailable',
         'reasons':result['excluded'][0]['reasons'] if result['excluded'] else [],
@@ -87,6 +87,7 @@ def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
                 {'fetched_at':stamp(),'params':params,'hash':digest(rows),'fresh_api':provider is fetch})
             return rows
         universe=stage('stock_basic',dict(list_status='L',fields='ts_code,name,industry,list_date'))
+        universe_hash = json.loads((root/'stock_basic-source.json').read_text())['hash']
         if len({s['ts_code'] for s in universe})!=len(universe):raise ValueError('duplicate universe')
         basics=stage('daily_basic',dict(trade_date=asof.replace('-',''),
             fields='ts_code,trade_date,pe_ttm,pb,total_mv,turnover_rate'))
@@ -129,7 +130,7 @@ def sweep(state_dir, asof, batch_size=100, workers=4, attempts=2,
                 'provider_failures':[c for c,r in states.items() if _retryable(r)],
                 'data_date_not_wall_date':True,'fresh_api':provider is fetch,
                 'classification':'current_snapshot_shadow_not_historical_PIT',
-                'symbols_dir':str(records),'universe_hash':digest(universe)}
+                'symbols_dir':str(records),'universe_hash':universe_hash}
             atomic_json(root/'summary.json',result);return result
         def one(stock):
             code=stock['ts_code'];prior=states.get(code,{})
