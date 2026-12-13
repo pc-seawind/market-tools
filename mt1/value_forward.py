@@ -271,9 +271,10 @@ def _realization(at, asof, evidence, estimate):
             forecast = dict(p, frozen_at=stamp.isoformat() if isinstance(stamp, datetime) else stamp)
             targets.setdefault(day(p['end_date']), {}).setdefault(p['metric'], []).append(forecast)
     results = []
-    for end in _quarter_ends(baseline, cutoff, targets):
-        if results and end > cutoff:
-            break
+    ends = set(_quarter_ends(baseline, cutoff, targets))
+    for end in sorted(ends.union(targets)):
+        if results and end > cutoff and end not in targets:
+            continue
         actual = reports.get(end, {})
         prior = reports.get(end.replace(year=end.year - 1), {})
         if (prior.get('basis', 'consolidated_ytd') != actual.get('basis', 'consolidated_ytd')
@@ -288,7 +289,8 @@ def _realization(at, asof, evidence, estimate):
                   'sources': actual.get('sources', evidence.get('sources', [])) if actual else [], 'metrics': {}}
         for field, api in METRICS.items():
             value = actual.get(field)
-            metric = {'actual': value, 'prior_year': prior.get(field),
+            seen = actual.get('observed_by_table', {}).get(api, actual.get('observed_asof'))
+            metric = {'observed_asof': seen, 'actual': value, 'prior_year': prior.get(field),
                       'disclosed': record['disclosures'].get(api, actual.get('ann_date') if value is not None else None),
                       'frozen_estimate': None, 'difference': None, 'gaps': []}
             if value is None:
@@ -340,6 +342,15 @@ def _events(entries):
     return sorted(result, key=lambda r: instant(r['at']))
 
 
+def _distribution(items):
+    from statistics import median
+    values = [v for v in items if v is not None]
+    if not values:
+        return {'n': 0}
+    return dict(n=len(values), mean=sum(values)/len(values), worst=min(values),
+                median=median(values), best=max(values))
+
+
 def _summary(rows, group, contract):
     result = {}
     for horizon in contract['horizons']:
@@ -349,8 +360,123 @@ def _summary(rows, group, contract):
         for key in ('price_return', 'net_return'):
             numbers = [v.get(key) for v in values]
             stats[key] = sum(numbers) / len(group) if group and None not in numbers else None
+        stats['csi'] = _distribution(v.get('price_excess', {}).get('csi300') for v in values)
+        stats['peers'] = _distribution(v.get('peer_group', {}).get('excess') for v in values)
+        stats['drawdown'] = _distribution(v.get('max_drawdown') for v in values)
+        stats['exits'] = 0
+        forecasts = {field: dict(frozen=0, actual=0, pending=0, missing=0, above=0, equal=0, below=0) for field in METRICS}
+        for code, window in zip(group, values):
+            row = rows[code]
+            end = window.get('end')
+            if any(e['stage'] == 'exit' and (not end or instant(e['at']) <= instant(end+'T15:00:00+08:00'))
+                           for e in row.get('events', [])):
+                stats['exits'] += 1
+            for q in row.get('quarters', []):
+                for field, m in q['metrics'].items():
+                    if m['frozen_estimate'] is None:
+                        continue
+                    tally = forecasts[field]
+                    tally['frozen'] += 1
+                    delta = m['difference']
+                    seen = m.get('observed_asof', q.get('observed_asof'))
+                    if window['status'] == 'not_matured' or (end and day(q['period']) > day(end)):
+                        tally['pending'] += 1
+                        continue
+                    if (not end or delta is None or not m['disclosed'] or day(m['disclosed']) >= day(end)
+                            or (seen and day(seen) > day(end))):
+                        tally['missing'] += 1
+                        continue
+                    tally['actual'] += 1
+                    tally['above' if delta > 0 else 'below' if delta < 0 else 'equal'] += 1
+        stats['forecasts'] = forecasts
         result[horizon] = stats
     return result
+
+
+def report_windows(base, asof):
+    """Project the recorded observation. No refresh, replay or cohort writes."""
+    if not asof or not (base / 'registry.json').exists():
+        return {}
+    dates = [d for d in read(base / 'registry.json') if d <= asof]
+    if not dates:
+        return {}
+    # A registered freeze can precede the session observation; consume only published days.
+    complete = next((d for d in reversed(dates) if (base/d/'daily.json').exists()), None)
+    if complete is None:
+        return {}
+    observation = read(base / 'observations' / (complete + '.json'))
+    reports = {}
+    for stamp, observed in observation['cohorts'].items():
+        cohort = read(base / stamp / 'receipt.json')
+        if cohort['mode'] != 'forward':
+            continue
+        rows = observed['rows']
+        common = cohort.get('common_comparison')
+        if common is None:
+            # First vintage: derive membership only from the immutable freeze.
+            from .value_shadow import coverage_report
+            folder = base / stamp
+            common = coverage_report(read(folder/'long_term_value_v1.json')['ranking'],
+                                     read(folder/'evidence.json'),
+                                     read(folder/'value_v2_shadow.json')['findings'], {})['common_comparison']
+        groups = {**cohort['routes'], 'common_v1': common['v1'], 'common_v2': common['v2']}
+        table = {}
+        for key, members in groups.items():
+            saved = observed['summary'].get(key)
+            if saved and 'forecasts' in next(iter(saved.values())):
+                table[key] = saved
+                continue
+            for c in members:
+                if 'quarters' not in rows[c]:
+                    rows[c]['quarters'] = _realization(cohort['frozen_at'], observation['asof'], {},
+                                                       cohort['estimates'].get(c, {}))
+            table[key] = _summary(rows, members, cohort['contract'])
+        multiplicity = Counter(c for group in cohort['routes'].values() for c in group)
+        reports[stamp] = dict(asof=observation['asof'], eligible=common['eligible'],
+                              overlap=common['overlap'], route_unique=len(multiplicity),
+                              multi_route=sum(n > 1 for n in multiplicity.values()), table=table)
+    return reports
+
+
+def render_windows(reports):
+    if not reports:
+        return ''
+    labels = dict(repair='修复', growth='成长', cycle='周期', expectation='预期',
+                  common_v1='同池V1', common_v2='同池V2')
+    lines = ['**冻结前瞻｜V1 正式、V2 影子，不含历史重建**',
+             '超额为不复权价格差的有效样本均值；同行剔除自身，非申万指数。回撤为个股最差/中位/最好，不是组合回撤；括号为有效数。',
+             '退出仍保留在发现组（未满窗统计至观察日）。依次列收入、合并净利、经营现金流：窗末可比数/冻结预测数（高/平/低；未到期/未披露或缺失），无冻结预测记 —。']
+
+    def show(d, keys):
+        return '/'.join(f'{d[k]:.1%}' for k in keys) + f"({d['n']})" if d['n'] else '—(0)'
+
+    # Keep the newest cohort plus the most recent mature vintage per horizon.
+    latest = max(reports)
+    include = {latest: set(reports[latest]['table']['common_v1'])}
+    for h in reports[latest]['table']['common_v1']:
+        for stamp in sorted(reports, reverse=True):
+            if any(g[h]['counts'].get('observed_raw') for g in reports[stamp]['table'].values()):
+                include.setdefault(stamp, set()).add(h)
+                break
+    for stamp in sorted(include, reverse=True):
+        r = reports[stamp]
+        lines += ['', f"{stamp} → {r['asof']}｜四路去重 {r['route_unique']}，多路重合 {r['multi_route']}；"
+                  f"共同可评 {r['eligible']}，等预算交集 {len(r['overlap'])}。",
+                  '|窗口|组|总/未满/缺价或锚点/退出|沪深300超额|同行超额|个股最大回撤|兑现/冻结（高/平/低；待/缺）|',
+                  '|---|---|---|---|---|---|---|']
+        for h in r['table']['common_v1']:
+            if h not in include[stamp]:
+                continue
+            for key, group in r['table'].items():
+                s = group[h]
+                pending = s['counts'].get('not_matured', 0)
+                missing = s['members'] - pending - s['counts'].get('observed_raw', 0)
+                f = '；'.join(f"{m['actual']}/{m['frozen']}({m['above']}/{m['equal']}/{m['below']};{m['pending']}/{m['missing']})"
+                             if m['frozen'] else '—/0' for m in (s['forecasts'][k] for k in METRICS))
+                lines.append(f"|{h}|{labels[key]}|{s['members']}/{pending}/{missing}/{s['exits']}|"
+                             f"{show(s['csi'], ['mean'])}|{show(s['peers'], ['mean'])}|"
+                             f"{show(s['drawdown'], ['worst','median','best'])}|{f}|")
+    return '\n'.join(lines)
 
 
 def update(root, scope_path, asof, evidence, *, state=None):

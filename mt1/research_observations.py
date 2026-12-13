@@ -274,6 +274,9 @@ def render_summary(summary):
         if summary[key]:
             ordered = sorted(summary[key], key=lambda r: instant(r['check_at']))
             lines.append(label + '：' + '；'.join(f"{r['code']} {r['check_at']}" for r in ordered))
+    if summary.get('windows'):
+        from .value_forward import render_windows
+        lines.extend(['', render_windows(summary['windows'])])
     return '\n'.join(lines)
 
 

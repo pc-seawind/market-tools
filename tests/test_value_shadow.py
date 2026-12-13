@@ -356,3 +356,49 @@ def test_ended_target_keeps_original_clock_and_never_attaches_late_forecasts():
     assert metrics['n_cashflow_act']['forecast']['frozen_at'] == original
     assert metrics['n_cashflow_act']['difference'] == 3
     assert all(metrics[k]['difference'] is None for k in ('n_income', 'revenue'))
+
+
+def test_window_summary_paired_excess_drawdown_and_visibility():
+    from mt1.value_forward import CONTRACT, CSI, _summary, interval, _realization
+    # A: +20%, peak 150 to 120 (-20%); B: -10%, 100 to 90 (-10%).
+    sessions = [dict(date=f'2027-04-0{i}', closes=dict(A=a, B=b, P=p),
+                     factors={}, indices={CSI: index})
+                for i, (a, b, p, index) in enumerate(
+                    [(100,100,100,100), (150,95,100,105), (120,90,100,110)], 1)]
+    rows = {}
+    for c in ('A', 'B'):
+        v = interval(c, None, sessions, CONTRACT, None, peers=['P'])
+        q = _realization(NOW, '2027-05-01', {'periods': [
+            dict(end_date='20261231', ann_date='20270401', n_income=12,
+                 observed_asof='2027-04-02' if c == 'A' else '2027-04-04')]},
+            dict(fiscal_year=2026, independent=10))
+        rows[c] = dict(horizons={'2d': v}, quarters=q, events=[])
+    rows['A']['events'] = [dict(stage='exit', at='2027-04-02T10:00:00+08:00')]
+    rows['C'] = dict(horizons={'2d': dict(status='not_matured')})
+    rows['D'] = dict(horizons={'2d': dict(status='end_price_missing')})
+    s = _summary(rows, list(rows), dict(horizons=['2d']))['2d']
+    assert s['members'] == 4 and s['exits'] == 1 and s['counts']['not_matured'] == 1
+    assert s['net_return'] is None and s['price_return'] is None
+    assert s['csi']['n'] == 2 and s['csi']['mean'] == pytest.approx(-.05)
+    assert s['peers']['mean'] == pytest.approx(.05)
+    assert [s['drawdown'][k] for k in ('worst','median','best')] == pytest.approx([-.2,-.15,-.1])
+    assert s['forecasts']['n_income'] == dict(frozen=2, actual=1, pending=0, missing=1, above=1, equal=0, below=0)
+
+
+def test_original_report_windows_overlap_and_unmatured(tmp_path):
+    from mt1.value_forward import report_windows, render_windows
+    ready, scope = setup(tmp_path)
+    freeze(tmp_path, ready, {'A': sample()}, now=NOW)
+    base = tmp_path/'forward/current'
+    update(tmp_path, scope, '2026-12-11', {'A': sample()})
+    assert not report_windows(base, '2026-12-11')
+    atomic_json(base/'2026-12-11/daily.json', {})
+    r = report_windows(base, '2026-12-11')
+    actual = r['2026-12-11']
+    assert actual['multi_route'] == actual['route_unique'] == 1
+    assert actual['overlap'] == ['A']
+    assert len(actual['table']) == 6
+    assert all(g['20d']['counts'] == {'not_matured': 1} for g in actual['table'].values())
+    text = render_windows(r)
+    assert '同池V1' in text and '同池V2' in text and '—(0)' in text
+    assert not report_windows(base, '2026-12-10')

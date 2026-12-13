@@ -133,7 +133,8 @@ def merge_disclosures(previous, row):
     for r in row['periods']:
         end = r['end_date']
         if end not in periods:
-            periods[end] = dict(r, sources=row['sources'], observed_asof=row['asof'])
+            periods[end] = dict(r, sources=row['sources'], observed_asof=row['asof'],
+                                observed_by_table={k: row['asof'] for k in r['disclosures']})
             continue
         prior = periods[end]
         additions = {k: v for k, v in r['disclosures'].items() if k not in prior['disclosures']}
@@ -142,6 +143,8 @@ def merge_disclosures(previous, row):
                           ann_date=max(prior['ann_date'], *additions.values()),
                           sources=list(dict.fromkeys(prior.get('sources', previous['sources']) + row['sources'])),
                           observed_asof=row['asof'])
+            clocks = prior.get('observed_by_table', {k: prior.get('observed_asof') for k in prior['disclosures']})
+            merged['observed_by_table'] = {**clocks, **{k: row['asof'] for k in additions}}
             for field, api in (*METRICS.items(), ('profit_dedt', 'fina_indicator')):
                 if api in additions:
                     merged[field] = r.get(field)

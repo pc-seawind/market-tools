@@ -19,6 +19,8 @@ def value_material(out):
     path = ROOT / 'forward' / scope['epoch'] / 'coverage-latest.json'
     if path.exists():
         summary['shadow_coverage'] = read(path)
+    from .value_forward import report_windows
+    summary['windows'] = report_windows(path.parent, summary['asof'])
     write(out/'value-tracking.json', summary)
     write(out/'value-tracking.md', render_summary(summary))
     write(out/'research-performance.json', pool['performance'])
