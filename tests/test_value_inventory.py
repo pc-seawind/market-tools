@@ -262,3 +262,24 @@ def test_triples_revisions_missing_and_truncated(tmp_path):
         indicator_batch(path, group, {}, lambda *a, **kw: dict(rows=rows, has_more=more))
         assert path.exists() != more
     assert read(path)['rows'] == rows and not (tmp_path/'fina_indicator-B.json').exists()
+
+
+def test_prefetched_siblings_survive_cross_day_stop(tmp_path):
+    from mt1.value_inventory import recover
+    from mt1.value_shadow import freeze
+    batch = tmp_path/'batch.json'
+    atomic_json(batch, [dict(code=c) for c in 'ABC'])
+    ready = dict(scope_epoch='pool', price_asof='20261211', batch=str(batch), source=str(tmp_path))
+    folder = Path(freeze(tmp_path, ready, {})['path'])
+    atomic_json(folder/'selection.json', dict(groups={}, codes=[]))
+    base = folder.parent
+    target = base/'idle'/folder.name
+    atomic_json(target/'selection.json', list('ABC'))
+    atomic_json(target/'progress.json', dict(code='A', calls={'fina_indicator': 1}, announcement='20261020'))
+    for code in 'ABC':
+        atomic_json(tmp_path/'evidence/raw'/folder.name/f'fina_indicator-{code}.json',
+                    dict(rows=[dict(ann_date='20261020', end_date='20260930')], has_more=False))
+    assert recover(base, '2026-12-14') == list('ABC')
+    for code in 'ABC':
+        saved = read(tmp_path/'evidence/rolling'/f'{code}.json')
+        assert saved['announcement'] == '20261020' and list(saved['statements']) == ['fina_indicator']
