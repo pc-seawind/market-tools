@@ -103,7 +103,9 @@ def cycle_drivers(root, epoch, code, asof, research_at):
     visible = {}
     for row in read(path):
         if row['source_date'] < asof and instant(row['registered_at']) <= research_at:
-            visible[row['period']] = dict(row, gross_per_tonne=(row['sales'] - row['cost']) / row['volume'])
+            visible[row['period']] = dict(row)
+            if 'driver' not in row:  # Original thermal coal series, million CNY / Mt
+                visible[row['period']]['gross_per_tonne'] = (row['sales'] - row['cost']) / row['volume']
     return list(visible.values())
 
 

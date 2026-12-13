@@ -1,0 +1,26 @@
+{
+  "002241.SZ": {
+    "driver": "电子元器件产销存",
+    "source": "歌尔股份2025年年度报告，第15–16页",
+    "source_date": "2026-04-24",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160177.PDF#page=16",
+    "period": "2025FY",
+    "basis": "电子元器件行业全年混合品类销量、产量与年末库存；分行业收入成本，非单一产品报价或单位成本。",
+    "units": {"volume":"万只","production":"万只","inventory":"万只","sales":"人民币元","cost":"人民币元"},
+    "volume":572746.04,"production":586737.71,"inventory":60380.27,"sales":94724744409.34,"cost":83496950536.81,
+    "comparable":{"period":"2024FY","volume":495967.23,"production":503833.02,"inventory":46388.60,"sales":98545585814.34},
+    "falsification":"若后续同口径库存仍快于销量增长且收入继续下降，放量能否带动毛利额增长？核对产品结构和存货跌价。"
+  },
+  "920067.BJ": {
+    "driver":"智能装备订单",
+    "source":"华晟智能招股说明书，第1-1-262页",
+    "source_date":"2026-11-09",
+    "url":"https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-11-09/e2e2cfc9e5c8129609b2820573a367dc.pdf#page=262",
+    "period":"2026-06-30",
+    "basis":"期末在手订单余额，含税；与上年末环比，非同比、期间新签额或已确认收入。",
+    "units":{"backlog":"人民币万元（含税）"},
+    "backlog":417751.31,
+    "comparable":{"period":"2025-12-31","backlog":298832.81},
+    "falsification":"若订单余额增长但项目验收推迟、合同资产或应收上升且经营现金流未跟进，订单能否按期转化为回款？"
+  }
+}
