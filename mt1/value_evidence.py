@@ -97,7 +97,7 @@ def financial_inputs(base, code, asof, sweep, previous, raw, sources, gaps, erro
     cutoff = asof.strftime('%Y%m%d')
     latest = max((r['end_date'] for r in seeded if r.get('end_date')
                   and r.get('ann_date') and r['ann_date'] < cutoff), default=None)
-    inputs, paths, missing = {}, {}, []
+    inputs, paths, missing, fetched = {}, {}, [], {}
     for api, fields in FINANCE.items():
         if api == 'fina_indicator' and seeded and set(fields) <= seeded[0].keys():
             inputs[api] = seeded
@@ -119,6 +119,7 @@ def financial_inputs(base, code, asof, sweep, previous, raw, sources, gaps, erro
                 errors.append(str(exc))
                 continue
         sources.append(str(path))
+        fetched[api] = body.get('fetched_at')
         if latest and not any(r['end_date'] == latest and latest <=
                               (r.get('f_ann_date') or r.get('ann_date') or '') < cutoff
                               for r in body['rows']):
@@ -135,7 +136,7 @@ def financial_inputs(base, code, asof, sweep, previous, raw, sources, gaps, erro
         announced = max(
             (r['ann_date'] for r in inputs.get('fina_indicator', []) if r.get('ann_date')), default=None
         )
-    return inputs, {'announcement': announced, 'statements': paths, 'missing': missing}
+    return inputs, {'announcement': announced, 'statements': paths, 'missing': missing, 'fetched_by_table': fetched}
 
 
 def financial_rows(inputs, day, gaps):
@@ -508,6 +509,7 @@ def collect(root, asof, codes, *, sweep=None, raw=fetch, output=None, refresh=()
                 code=code,
                 asof=asof,
                 frozen_at=frozen_at.isoformat(),
+                fetched_by_table=cache.pop("fetched_by_table"),
                 basis='当前采集版本，非历史时点还原；财报严格早于价格日，预测按实际首见时钟',
                 missing_price=not current.get('close'),
                 incomplete_statement=cache['missing'],

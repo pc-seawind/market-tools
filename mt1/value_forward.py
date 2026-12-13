@@ -289,8 +289,9 @@ def _realization(at, asof, evidence, estimate):
                   'sources': actual.get('sources', evidence.get('sources', [])) if actual else [], 'metrics': {}}
         for field, api in METRICS.items():
             value = actual.get(field)
-            seen = actual.get('observed_by_table', {}).get(api, actual.get('observed_asof'))
-            metric = {'observed_asof': seen, 'actual': value, 'prior_year': prior.get(field),
+            seen = actual.get('observed_by_table', {}).get(api)
+            metric = {'first_seen_at': actual.get('first_seen_by_table', {}).get(api),
+                      'observed_asof': seen, 'actual': value, 'prior_year': prior.get(field),
                       'disclosed': record['disclosures'].get(api, actual.get('ann_date') if value is not None else None),
                       'frozen_estimate': None, 'difference': None, 'gaps': []}
             if value is None:
@@ -356,7 +357,7 @@ def _summary(rows, group, contract):
     for horizon in contract['horizons']:
         values = [rows[c]['horizons'][horizon] for c in group]
         counts = Counter(v['status'] for v in values)
-        stats = {'counts': counts, 'members': len(group)}
+        stats = {'counts': counts, 'members': len(group), 'clock': 'table_first_seen_at_close'}
         for key in ('price_return', 'net_return'):
             numbers = [v.get(key) for v in values]
             stats[key] = sum(numbers) / len(group) if group and None not in numbers else None
@@ -378,12 +379,13 @@ def _summary(rows, group, contract):
                     tally = forecasts[field]
                     tally['frozen'] += 1
                     delta = m['difference']
-                    seen = m.get('observed_asof', q.get('observed_asof'))
+                    seen = m.get('first_seen_at')
                     if window['status'] == 'not_matured' or (end and day(q['period']) > day(end)):
                         tally['pending'] += 1
                         continue
                     if (not end or delta is None or not m['disclosed'] or day(m['disclosed']) >= day(end)
-                            or (seen and day(seen) > day(end))):
+                            or not seen or instant(seen, date_bound='end') > instant(end+'T15:00:00+08:00')
+                            or (m.get('observed_asof') and day(m['observed_asof']) > day(end))):
                         tally['missing'] += 1
                         continue
                     tally['actual'] += 1
@@ -423,7 +425,7 @@ def report_windows(base, asof):
         table = {}
         for key, members in groups.items():
             saved = observed['summary'].get(key)
-            if saved and 'forecasts' in next(iter(saved.values())):
+            if saved and next(iter(saved.values())).get('clock') == 'table_first_seen_at_close':
                 table[key] = saved
                 continue
             for c in members:

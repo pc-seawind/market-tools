@@ -130,10 +130,18 @@ def merge_disclosures(previous, row):
     """Keep first disclosed statements as the vendor window rolls or an API fails."""
     from .value_forward import METRICS
     periods = {r['end_date']: r for r in previous.get('periods', [])}
+    # The original row snapshot is a witnessed registration for its contents
+    # when there is no page clock map. A price date alone is not such a witness.
+    def seen(api):
+        if 'fetched_by_table' in row:
+            return row['fetched_by_table'].get(api)
+        return row.get('frozen_at')
+
     for r in row['periods']:
         end = r['end_date']
         if end not in periods:
             periods[end] = dict(r, sources=row['sources'], observed_asof=row['asof'],
+                                first_seen_by_table={k: seen(k) for k in r['disclosures']},
                                 observed_by_table={k: row['asof'] for k in r['disclosures']})
             continue
         prior = periods[end]
@@ -143,7 +151,9 @@ def merge_disclosures(previous, row):
                           ann_date=max(prior['ann_date'], *additions.values()),
                           sources=list(dict.fromkeys(prior.get('sources', previous['sources']) + row['sources'])),
                           observed_asof=row['asof'])
-            clocks = prior.get('observed_by_table', {k: prior.get('observed_asof') for k in prior['disclosures']})
+            merged['first_seen_by_table'] = {**prior.get('first_seen_by_table', {}),
+                                              **{k: seen(k) for k in additions}}
+            clocks = prior.get('observed_by_table', {})
             merged['observed_by_table'] = {**clocks, **{k: row['asof'] for k in additions}}
             for field, api in (*METRICS.items(), ('profit_dedt', 'fina_indicator')):
                 if api in additions:

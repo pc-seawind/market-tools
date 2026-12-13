@@ -370,7 +370,8 @@ def test_window_summary_paired_excess_drawdown_and_visibility():
         v = interval(c, None, sessions, CONTRACT, None, peers=['P'])
         q = _realization(NOW, '2027-05-01', {'periods': [
             dict(end_date='20261231', ann_date='20270401', n_income=12,
-                 observed_asof='2027-04-02' if c == 'A' else '2027-04-04')]},
+                 first_seen_by_table={'income': '2027-04-02T12:00:00+08:00' if c == 'A'
+                                      else '2027-04-04T12:00:00+08:00'})]},
             dict(fiscal_year=2026, independent=10))
         rows[c] = dict(horizons={'2d': v}, quarters=q, events=[])
     rows['A']['events'] = [dict(stage='exit', at='2027-04-02T10:00:00+08:00')]
@@ -402,3 +403,46 @@ def test_original_report_windows_overlap_and_unmatured(tmp_path):
     text = render_windows(r)
     assert '同池V1' in text and '同池V2' in text and '—(0)' in text
     assert not report_windows(base, '2026-12-10')
+
+
+@pytest.mark.parametrize('seen,expected', [
+    (None, 0), ('2027-04-16T00:01:00+08:00', 0), ('2027-04-15T07:00:01Z', 0),
+    ('2027-04-15T07:00:00Z', 1), ('2027-04-14T15:00:00+08:00', 1)])
+def test_window_requires_own_statement_witness(seen, expected):
+    from mt1.value_forward import _summary
+    m = dict(frozen_estimate=10, difference=2, disclosed='2027-04-10', observed_asof=None)
+    if seen:
+        m['first_seen_at'] = seen
+    q = dict(period='2026-12-31', observed_asof='2027-04-11', metrics={'n_income': m})
+    row = dict(horizons={'20d': dict(status='observed_raw', end='2027-04-15')}, quarters=[q])
+    result = _summary({'A': row}, ['A'], {'horizons': ['20d']})['20d']['forecasts']['n_income']
+    assert result['actual'] == result['above'] == expected
+    assert result['missing'] == 1 - expected
+
+
+def test_backfill_retains_statement_clocks_independently():
+    from mt1.value_daily import merge_disclosures
+    from mt1.value_forward import _summary, _realization
+    first = dict(end_date='20261231', ann_date='20270410', n_income=12,
+                 disclosures={'income': '20270410'})
+    late = dict(first, n_income=90, n_cashflow_act=8,
+                disclosures={'income': '20270410', 'cashflow': '20270410'})
+    before, after = '2027-04-12T10:00:00+08:00', '2027-04-18T10:00:00+08:00'
+    old = merge_disclosures({}, dict(asof='2027-04-11', sources=['i'], periods=[first],
+                                     fetched_by_table={'income': before}))
+    backfill = dict(asof='2027-04-13', sources=['c'], periods=[late], frozen_at=after)
+    evidence = merge_disclosures(old, backfill)
+    estimates = dict(independent=10, fiscal_year=2026, forecasts=[
+        dict(metric='n_cashflow_act', end_date='20261231', basis='consolidated_ytd', unit='CNY', value=7)])
+    qs = _realization(NOW, '2027-04-20', evidence, estimates)
+    income = qs[0]['metrics']['n_income']
+    cash = qs[0]['metrics']['n_cashflow_act']
+    assert (income['actual'], income['observed_asof'], income['first_seen_at']) == (12, '2027-04-11', before)
+    assert (cash['observed_asof'], cash['first_seen_at']) == ('2027-04-13', after)
+    row = dict(horizons={'20d': dict(status='observed_raw', end='2027-04-15')}, quarters=qs)
+    stats = _summary({'A': row}, ['A'], {'horizons': ['20d']})['20d']['forecasts']
+    assert stats['n_income']['above'] == stats['n_cashflow_act']['missing'] == 1
+    # A late sibling must never lend its clock to an undated historical income record.
+    del old['periods'][0]['first_seen_by_table']
+    merged = merge_disclosures(old, backfill)
+    assert merged['periods'][0]['first_seen_by_table'] == {'cashflow': after}
