@@ -233,10 +233,14 @@ def _dir(root, ready, reconstructed=False):
     return Path(root) / mode / ready['scope_epoch'] / day(ready['price_asof']).isoformat()
 
 
-def _comparison(ranking, routes):
+def round_robin(routes):
     # Round-robin across independent routes, not a second weighted score.
-    balanced = list(dict.fromkeys(c for group in zip_longest(
-        *(sorted(routes[k]) for k in ROUTES)) for c in group if c))[:10]
+    return list(dict.fromkeys(c for group in zip_longest(
+        *(sorted(routes[k]) for k in ROUTES)) for c in group if c))
+
+
+def _comparison(ranking, routes):
+    balanced = round_robin(routes)[:10]
     v1 = ranking[:len(balanced)]
     return {'budget': 10, 'v1': v1, 'v2': balanced,
             'overlap': sorted(set(v1) & set(balanced)),
@@ -329,7 +333,7 @@ def freeze(root, ready, evidence, *, now=None, reconstructed=False, groups=None)
                 'sw': {code: data.get('sw', {}).get('l3_code') for code, data in evidence.items()},
                 'estimates': {code: findings[code]['independent'] for code in set(v1[:10] + v2 + common['v1'])
                               if findings[code].get('independent')},
-                'policy': 'V1 登记排序前十；V2 四路并集不排序，保留全部理由与风险。仅观察，不是推荐。'}
+                'policy': 'V1 原序对照；V2 四路轮取用于新研究，前十比较仅观察，不是推荐。'}
         atomic_json(dest, meta)
         atomic_json(registry, sorted(dates + [directory.name]))
         return meta
@@ -343,10 +347,14 @@ def company_pack(root, ready, item, *, research_at=None):
     directory = _dir(root, ready)
     prior = item.get('prior', {})
     snapshot = {}
-    if (directory / 'receipt.json').exists():
+    if item.get('selection', {}).get('cohort') or (directory / 'receipt.json').exists():
         snapshot = read(directory / 'evidence.json').get(code, {})
     row = {**item.get('discovery', {}), **item}
-    result = evaluate(row, snapshot)
+    selection = item.get('selection', {})
+    if selection.get('cohort') and selection['status'] != 'outside':
+        result = read(directory / 'value_v2_shadow.json')['findings'][code]
+    else:
+        result = evaluate(row, snapshot)
     sources = snapshot.get('sources', [])
     by_year = {}
     for report in snapshot.get('forecasts', []):
@@ -362,7 +370,7 @@ def company_pack(root, ready, item, *, research_at=None):
                            'paired': {key: sum(r.get(key) is not None for r in statements)
                                       for key in ('change_30d', 'change_90d')}}
     return {
-        'business_logic': prior.get('business_logic'), 'main_business_original': snapshot.get('business'),
+        'selection': selection, 'business_logic': prior.get('business_logic'), 'main_business_original': snapshot.get('business'),
         'competitive_advantage': prior.get('leadership'),
         'mispricing_case': prior.get('mispricing_case'), 'valuation_model': result.get('valuation'),
         'prior_valuation': prior.get('valuation'), 'code': code,

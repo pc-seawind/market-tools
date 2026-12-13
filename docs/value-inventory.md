@@ -1,7 +1,7 @@
-# MT1 影子证据登记
+# MT1 价值研究证据登记
 
 正式排序、研究指派、持仓和交易不由本链写入。原入口
-`python3 mt1_job.py value-daily --with-shadow` 先登记 V1，后处理 V2。
+`python3 mt1_job.py value-daily --with-shadow` 先登记 V1，后冻结 V2，并原子发布正式研究队列（保留原参数名）。
 已有 daily.json 的交易日只读原主批回执，未闭合的增补可接续。无须迁移旧批、重跑 seed 或修改 timer。
 
 - `~/work/data/market-tools/value-v2/forward/<epoch>/inventory.json`：

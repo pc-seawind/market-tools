@@ -102,10 +102,10 @@ def assign(state, scope, run_id, now=None):
             return read(path)
         except FileNotFoundError:
             pass
-        try:
-            ready = read(pointer(state, epoch))
-        except FileNotFoundError:
-            ready = None
+        from .value_priority import current
+        ready, priority, active = current(state, epoch)
+        batch = {r['code']: r for r in read(Path(ready['batch']))} if ready else {}
+        order = active.get('order', [])
         new = []
         tasks = scope['research_pool']['tasks']['rows']
         held = scope['holdings']
@@ -117,9 +117,9 @@ def assign(state, scope, run_id, now=None):
             known = (set(held) | set(scope['candidates']) | set(scope['recommendations'])
                      | {r['code'] for r in scope['research_pool']['rows']}
                      | {t['code'] for t in tasks})
-            for row in read(Path(ready['batch'])):
-                if row['code'] not in known:
-                    new.append(row)
+            for code in dict.fromkeys([*order, *batch]):
+                if code not in known:
+                    new.append(batch[code])
                     if len(new) == 2:
                         break
         names = [old[0], new[0]] if old and new else (old or new)[:2]
@@ -146,9 +146,19 @@ def assign(state, scope, run_id, now=None):
             from .value_daily import ROOT
             from .value_shadow import company_pack
             for item in items:
+                code = item['code']
+                source = 'review' if item['kind'] == 'review' else 'v1'
+                status = 'not_used'
+                if priority['mode'] == 'v2':
+                    status = ('hit' if code in order else 'evaluated_miss' if code in active['misses']
+                              else 'uncovered' if code in batch else 'outside')
+                    if source != 'review':
+                        source = 'v2' if status == 'hit' else 'v1_fill_after_v2'
+                item['selection'] = {**priority, 'source': source, 'status': status,
+                                     'v2_rank': order.index(code) + 1 if code in order else None}
                 item['value_research'] = company_pack(ROOT, ready, item, research_at=now)
         assigned_at = now or datetime.now(timezone.utc)
-        plan = {'run_id': run_id, 'scope_epoch': epoch, 'registered_scan': ready, 'items': items,
+        plan = {'run_id': run_id, 'scope_epoch': epoch, 'registered_scan': ready, 'priority': priority, 'items': items,
                 'assigned_at': assigned_at.isoformat(),
                 'research_deadline_at': (assigned_at + timedelta(minutes=6)).isoformat()}
         atomic_json(path, plan)
@@ -241,6 +251,7 @@ def report(state, scope_path, run_id):
         if status not in CONCLUDED and task_status in {'waiting', 'blocked', 'archived'}:
             status = task_status
         rows.append({
+            'selection': item.get('selection'), 'value_research': item.get('value_research'),
             'code': code, 'name': item['name'], 'kind': item['kind'], 'status': status,
             'reason': (task.get('disposition_basis') or result.get('gap_or_exit_basis')
                        or result.get('reason') or task.get('reason')),
@@ -268,9 +279,29 @@ def render(value):
     lines = ['**持仓外研究｜本轮实际处理**',
              f"{scan} 分配 {len(items)} 只，研究完成 {value['completed']} 只，"
              f"未执行或未登记结果 {value['unrecorded']} 只。"]
+    if value.get('priority'):
+        from .value_priority import describe
+        lines.append(describe(value['priority']))
     for row in items:
         lines.append(f"- **{row['name']}（{row['code']}）｜{LABELS[row['status']]}**"
                      + (f"：{row['reason']}" if row['reason'] else ''))
+        if row.get('selection'):
+            pick = row['selection']
+            pack = row['value_research']
+            origin = {'review': '旧复核', 'v2': 'V2 命中', 'v1': 'V1 原序',
+                      'v1_fill_after_v2': 'V2 可分配命中耗尽，V1 补位'}[pick['source']]
+            status = {'hit': '命中', 'evaluated_miss': '已评未命中', 'uncovered': '未覆盖',
+                      'outside': '队列外', 'not_used': '不使用 V2'}[pick['status']]
+            risk = pack['risk']
+            lines.append(f"  - 来源：{origin}（{status}）；风险：{risk['status']} "
+                         + '、'.join(risk['reasons']))
+            if risk.get('debt_to_assets') is not None:
+                lines.append(f"  - 资产负债率：{risk['debt_to_assets']}%")
+            if pick['status'] == 'hit':
+                labels = {'repair': '低估修复', 'growth': '优质成长', 'cycle': '周期反转',
+                          'expectation': '预期差'}
+                for route, facts in pack['routes'].items():
+                    lines.append(f"  - 冻结命中依据｜{labels[route]}：" + json.dumps(facts, ensure_ascii=False))
         for key, label in (('mispricing_case', '为什么低估'), ('business_logic', '盈利逻辑'),
                            ('valuation', '估值证据'), ('growth', '成长性'), ('leadership', '行业地位'),
                            ('price_condition', '价格条件'), ('invalidation', '什么会推翻判断'),

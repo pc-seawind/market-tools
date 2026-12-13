@@ -70,6 +70,7 @@ def main():
     p=sub.add_parser('research-inventory'); p.add_argument('--out',required=True)
     p=sub.add_parser('research-work')
     work=p.add_subparsers(dest='work_cmd',required=True)
+    work.add_parser('priority').add_argument('mode',choices=['v1','v2'])
     work.add_parser('register').add_argument('--source',required=True)
     for cmd in ('assign','record','report'):
         w=work.add_parser(cmd); w.add_argument('--run-id',required=True)
@@ -93,6 +94,10 @@ def main():
             from mt1.value_daily import ROOT, shadow
             from mt1.value_inventory import launch
             result['shadow']=shadow(result,args.state_dir,args.scope,seed=args.seed)
+            if not result['shadow']['provider_errors']:
+                from mt1.value_priority import publish_priority
+                result['priority']=publish_priority(args.state_dir,result['scan']['scope_epoch'],ROOT,
+                                                    completed=result['scan'])
             result['idle_dispatch']=launch(ROOT,result,args.scope)
         print(json.dumps(result, ensure_ascii=False))
         if result.get('shadow',{}).get('provider_errors'):
@@ -100,7 +105,11 @@ def main():
         return
     if args.cmd=='research-work':
         from mt1 import research_work as rw
-        if args.work_cmd=='register':
+        if args.work_cmd=='priority':
+            from mt1.value_priority import publish_priority
+            from mt1.value_daily import ROOT
+            value=publish_priority(args.state_dir,load()['epoch'],ROOT,mode=args.mode)
+        elif args.work_cmd=='register':
             value=rw.register(args.state_dir,args.source,load())
         elif args.work_cmd=='assign':
             value=rw.assign(args.state_dir,load(),args.run_id)
@@ -155,6 +164,8 @@ def main():
     if args.cmd=='research-status':
         from mt1.research_pool import report
         scope=load()
+        from mt1.value_priority import current
+        scope['research_pool']['value_tracking']['priority']=current(args.state_dir,scope['epoch'])[1]
         if args.since:
             from mt1.research_tasks import snapshot
             scope['research_pool']['tasks']=snapshot(args.scope,scope['epoch'],since=args.since)

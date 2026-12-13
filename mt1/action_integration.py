@@ -15,7 +15,10 @@ def value_material(out):
         return None
     pool = scope['research_pool']
     from .value_daily import ROOT
+    from .value_priority import current
+    from .data import HERE
     summary = dict(pool['value_tracking'])
+    summary['priority'] = current(HERE / '.cron_state/mt1', scope['epoch'])[1]
     path = ROOT / 'forward' / scope['epoch'] / 'coverage-latest.json'
     if path.exists():
         summary['shadow_coverage'] = read(path)

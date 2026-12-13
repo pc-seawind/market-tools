@@ -61,7 +61,7 @@ def wire_research(name, prompt):
         "无新变化正常静默。"
     )
     return value + "\n\n" + f"""[RESEARCH_WORK_V1]
-开场即运行 `{work_cli} assign --run-id <本 cron 的实际 run_id>`。最多两只，先旧任务再新发现；新候选用已登记价值排序、数据日按原样，不读短线排序，不等 MT11 收益核验或重算扫描。
+开场即运行 `{work_cli} assign --run-id <本 cron 的实际 run_id>`。最多两只，先旧任务再新发现；按分配的 priority 与 selection 写明实际批次、切换时间、可评分母、命中理由和风险。新研究 V2 四路全量轮取，耗尽才标 V1 补位；待交接或明确回退按实报，未覆盖不算未命中，数据日按原样，不读短线排序，不等 MT11 收益核验或重算扫描。
 在固定的 research_deadline_at 前优先完成能给出价值判断的一只。用已存原文和定向补证，写估值、成长、细分领先性、风险、缺项和跨财报验证节点，近期复核不等于投资期限。按 {HERE}/docs/research-work-handoff.md 用 `{work_cli} record --run-id <同一 run_id> --input <单股结果 JSON>` 入账。价值理由成立用 recommended（mispricing_case 写清为什么现价低估及支撑证据，不能只重复估值倍数；列 missing_information，不需要交易签审）；相反证据充分才记不合格/退出；不能形成判断才记待补研究、下一步与检查时点。续接复用实录，不重复研究；机器排序本身不是推荐。
 发布前运行 `{work_cli} report --run-id <同一 run_id> --out <本轮目录/research-outcomes.json>`，如实写已记录结论、受阻和未执行；推荐落盘后读本轮 research-status 更新关注列表，不用“无合格股”掩盖故障。{publish} 留存分配、结论 JSON/Markdown 和投递回执。
 [/RESEARCH_WORK_V1]

@@ -31,7 +31,7 @@
   用 Gateway cron lock 比对前态再切换。回退先确认三个本机 timer 停止且没有
   同名运行，再按记录恢复对应 Gateway 定义；不删已有结果，不补跑历史。
 
-## 中长期价值生产与影子观察（2026-12-13）
+## 中长期价值生产与研究优先队列（2026-12-13）
 
 上述原 16 项时刻、消息和预算不变。home-ubuntu 另接本机无投递的上游
 `investment-cron-value-daily.timer`（工作日上海时间 16:45、Persistent），执行
@@ -48,15 +48,15 @@
 2. 先发布 V1 至 `.cron_state/mt1/research-handoff/<epoch>/value-latest.json`，
    并登记 daily/<日>.json。完整未研究队列保留原顺序。新指针和成功批次不被旧任务覆盖。
    不等技术面板、V2 或晚报。生产者不调用 assign/record，实际的晚报和周日运行才认领。
-3. V2 仅在 `~/work/data/market-tools/value-v2`：按日登记 sessions；先冻结
+3. V2 冻结在 `~/work/data/market-tools/value-v2`：按日登记 sessions；先冻结
    forward/<epoch>/<日>/selection.json，再分股取证。增强范围：V1 前 12、旧复核前 2、
    推荐及观察、旧组新披露、近七日研报机构覆盖前 10、[FIFO 每批最多轮转 24](value-coverage.md)，
    优先组不占轮转名额。12/11 首批指定样本不回改；可传 `--seed <已有seed目录>` 复用对应
    panel。详见 [数据说明](value-evidence.md)。部分失败逐股存档并非零退出，不影响 V1。
-4. receipt.json 以真实冻结时点登记同一候选范围：V1 正式前十、V2 独立四路全集和等预算
+4. receipt.json 以真实冻结时点登记同一候选范围：V1 对照前十、V2 独立四路全集和等预算
    轮取子集。未增强公司保留在分母中，不视为已研究失败。observations/<日>.json 单列
    发现、启动、推荐、撤回和退出；市场缺日、未到期、未核公司行动均保留缺口。
-   reconstruction 命名空间不进入前瞻统计。不会自动发布、晋级或写交易。
+   reconstruction 命名空间不进入前瞻统计。完整日批由原 CLI 切换[新研究队列](research-work-handoff.md)，不自动发布推荐、晋级或写交易。
 5. `python3 -m mt1.value_public --through YYYY-MM-DD --out <独立目录>` 仅试探
    EDGAR 美股 10-K/10-Q 与 USD 事实、HKEXnews 港股公告标题，保留来源和访问失败。
    不混入 A 股。失败非零退出；不增加定时任务。

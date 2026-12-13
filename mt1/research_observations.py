@@ -225,12 +225,15 @@ def render_summary(summary):
              '收盘观察截至 ' + str(summary['asof'] or '—') + '；原始参考与事后观察分列，重建记录不作实盘。',
              '', '|标的|状态|原判断参考价|观察起点（不复权）|已过交易日|应复核|',
              '|---|---|---|---|---|---|']
+    if summary.get('priority'):
+        from .value_priority import describe
+        lines.insert(2, describe(summary['priority']))
     c = summary.get('shadow_coverage')
     if c:
         den = c['denominator']
         top = sorted(c['industries'].items(), key=lambda x: -x[1]['registered'])[:5]
         lines[2:2] = [
-            f"V2 影子｜{c['price_asof']} 冻结可评 {c['eligible']}/{c['universe']}，"
+            f"V2 证据登记｜{c['price_asof']} 冻结可评 {c['eligible']}/{c['universe']}，"
             f"未覆盖 {den['uncovered']}，失败 {den['provider_error']}。",
             f"采集 {c['recorded_at'][:10]} 池内当日新增 {len(c['today_new'])}，"
             f"本批{'冻结后增补' if c['idle'] else '首次采集'} {len(c['new'])}，"

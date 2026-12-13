@@ -79,6 +79,9 @@ def report_sections(first, second, company, *, morning=False, tracking=None):
         third += '\n\n**价值研究复核**\n' + '；'.join(
             f'{name or code}：{label}' for code, (name, label) in watched.items()) + '。'
 
+    if tracking and tracking.get('priority'):
+        from .value_priority import describe
+        third += '\n\n' + describe(tracking['priority'])
     if tracking and tracking.get('windows'):
         from .value_forward import render_windows
         third += '\n\n' + render_windows(tracking['windows'])

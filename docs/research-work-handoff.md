@@ -4,7 +4,7 @@
   生成价值研究排序，登记 `<state>/research-handoff/<epoch>/value-latest.json`。
   个股正 P/E TTM 对比相同行业正值样本中位数，辅以可比盈利同比、年报 ROE 和同一期
   每股经营现金流对 EPS；估值单项权重最大，缺项按中性排序并明示，不用短期涨跌、
-  技术信号、板块热度或短期催化。该排序只用来分配研究，不能代替对现金流、周期利润、
+  技术信号、板块热度或短期催化。这是 V1 对照与补位顺序，不能代替对现金流、周期利润、
   行业领先性或实质风险的判断；原 MT11 技术队列及绩效留档不改。
 - 晚报及周日 21:00 收口用实际 cron run_id 认领。每轮最多两只：先一项旧复核，
   再一项新发现；单来源时可用两项。仍按原逾期规则让位，不自动重开旧证券。
@@ -59,9 +59,24 @@ MT=/home/emox/work/projects/market-tools/mt1.py
 ## 价值研究独立生产者与公司包
 
 当前首选生产入口是 [value-daily](investment-cron-runtime.md)，不是 parallel-cycle。
-旧入口只可接未登记的完整批次，不得覆盖同日或更新的指针。V1 正式分配按整批顺序跳过
+旧入口只可接未登记的完整批次，不得覆盖同日或更新的指针。正式分配按 V2 四路全量轮取去重，跳过
 已启动、已研究和持仓标的，非持仓积压达到 20 项逾期时优先复核。到期推荐、watch 优先用
 既有复核槽位。assignment 的 items[].value_research 附公司研究包（旧判断、主营与同业原文、
 实际披露日、盈利预测、现价反推、明确假设下的熊基牛敏感性、负债等风险和证伪问题）。
 新研究没有人工结论时字段留缺，原始供应商资料不冒充公告或机构全文；用原 record 入口
-按真实证据和责任人写判断，不把影子入选当推荐。V2 未就绪时不阻塞 V1 或虚构估值。
+按真实证据和责任人写判断，不把机筛命中当推荐。
+
+## 正式队列切换（2026-12-13）
+
+- 原 value-daily --with-shadow 保留命令名。V1 先登记；同 epoch、同日、同来源的
+  forward 日批成功才在同一把交接锁下原子发布 research-priority.json。activated_at 是
+  真正切换时刻，published_at 是本批发布时刻，frozen_at 不是上线时间。
+  新 V1 先到或 V2 异常时继续取上个完整批并标 pending_v1，不拿新 V1 拼旧 V2。
+  未激活的旧环境明确显示 V1 未登记 V2；缺件、错批和采集失败不能发布为正常 V2。
+- repair → growth → cycle → expectation，各路按代码轮取、首见去重，保留全部理由与风险。
+  先扣除旧规则排除项；全部可分配命中耗尽才按同批 V1 原序补位。selection.source 标示
+  review、v2、v1_fill_after_v2 或 v1，status 区分 uncovered 和 evaluated_miss。
+  非随机覆盖，闲时登记不回填；前十对照和同池前瞻均不按实配名单重建。
+- 在 market-tools 下执行 `python3 mt1.py research-work priority v1` 显式持久回退；
+  `python3 mt1.py research-work priority v2` 从已完成当前批恢复，不重跑 seed。
+  两者都只作用于新 run_id，既有分配、公司包、时限和实录不动。
