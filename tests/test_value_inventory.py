@@ -133,10 +133,10 @@ def test_idle_registration_never_changes_today_or_consumes_next_fifo(tmp_path, m
     monkeypatch.setattr(vi, 'collect', lambda *a, **kw: pytest.fail('重复调用'))
     assert receipt == idle(tmp_path, 'pool', path.name)
     s = receipt['summary']
-    assert s['registered'] == s['remaining'] == 30 and s['eligible'] == 0
-    assert s['denominator']['uncovered'] == 60 and s['origins']['idle']['uncovered'] == 30
+    assert s['registered'] == 34 and s['remaining'] == 26 and s['eligible'] == 0
+    assert s['denominator']['uncovered'] == 60 and s['origins']['idle']['uncovered'] == 34
     assert read(path/'receipt.json') == cohort and not read(path/'evidence.json')
-    assert len(inventory(path.parent)) == 30
+    assert len(inventory(path.parent)) == 34
 
 
 @pytest.mark.parametrize('stop', ['budget', 'crash'])
@@ -248,3 +248,17 @@ def test_launch_gate_after_tracking(tmp_path, monkeypatch):
     assert '--no-block' in cmd and cmd[-3:] == ['value-idle','--asof','2026-01-05']
     atomic_json(tmp_path/'forward/pool/idle/2026-01-05/receipt.json', {})
     assert vi.launch(tmp_path, result, scope) == 'already_closed'
+
+
+def test_triples_revisions_missing_and_truncated(tmp_path):
+    from mt1.value_inventory import indicator_batch, stratified
+    group = ['A', 'B', 'C']
+    ranked = [dict(code=c, industry=c == 'C' and '矿' or '电') for c in group]
+    assert stratified(ranked, {'A': {}}, 1) == ['C']
+    rows = [dict(ts_code='A', end_date='20250930', ann_date=d, roe=v)
+            for d, v in [('20251020', 1), ('20251101', 2)]]
+    path = tmp_path/'fina_indicator-A.json'
+    for more in (True, False):
+        indicator_batch(path, group, {}, lambda *a, **kw: dict(rows=rows, has_more=more))
+        assert path.exists() != more
+    assert read(path)['rows'] == rows and not (tmp_path/'fina_indicator-B.json').exists()

@@ -102,9 +102,9 @@ class BudgetEnd(Exception):
     pass
 
 
-def _finish(base, asof, reason):
+def _finish(base, asof, reason, target=None):
     """Called under acquisition ownership, including after a killed idle process."""
-    target = base / 'idle' / asof
+    target = target or base / 'idle' / asof
     codes = read(target / 'selection.json')
     output = target / 'rows'
     rows = {c: read(output / (c + '.json')) for c in codes if (output / (c + '.json')).exists()}
@@ -131,6 +131,15 @@ def _finish(base, asof, reason):
         if statements or saved.get('history'):
             saved.update(asof=asof, announcement=stats['announcement'])
             atomic_json(pointer, saved)
+    # A triple can have two completed sibling pages beyond the current symbol.
+    for code in remaining:
+        evidence = base.parents[1] / 'evidence'
+        page = evidence / 'raw' / asof / f'fina_indicator-{code}.json'
+        pointer = evidence / 'rolling' / (code + '.json')
+        if page.exists() and not pointer.exists():
+            rows_saved = read(page)['rows']
+            atomic_json(pointer, dict(asof=asof, statements={'fina_indicator': str(page)},
+                        announcement=max((r['ann_date'] for r in rows_saved if r.get('ann_date')), default=None)))
     entries = inventory(base)
     register(entries, rows, {'idle': codes}, output)
     summary = publish(base, entries, read(base / asof / 'receipt.json'), rows, idle=True)
@@ -154,9 +163,47 @@ def recover(base, asof):
     return result.get('remaining', [])
 
 
-def idle(root, epoch, asof):
+def stratified(ranked, entries, limit):
+    # Select the least-covered industry after each admission. Stable tie-break,
+    # independent of V1 rank and exchange prefix.
+    from hashlib import blake2s
+    pools = defaultdict(list)
+    total = Counter()
+    for row in ranked:
+        sector = row.get('industry') or '—'
+        total[sector] += 1
+        if row['code'] not in entries:
+            pools[sector].append(row['code'])
+    for pool in pools.values():
+        pool.sort(key=lambda code: blake2s(code.encode()).digest())
+    codes = []
+    while pools and len(codes) < limit:
+        sector = max(pools, key=lambda k: (len(pools[k])/total[k], total[k], k))
+        codes.append(pools[sector].pop())
+        if not pools[sector]:
+            del pools[sector]
+    return codes
+
+
+def indicator_batch(path, codes, params, request):
+    """Only this endpoint accepted comma lists. Keep all revisions per issuer."""
+    batch = path.parent / ('indicators-' + '-'.join(codes) + '.json')
+    page = request(batch, 'fina_indicator', **dict(params, ts_code=','.join(codes)))
+    # A full/partial page cannot prove the last issuer's history complete.
+    if page['has_more'] or len(page['rows']) >= 100:
+        return
+    for code in codes:
+        rows = [r for r in page['rows'] if r['ts_code'] == code]
+        if rows:
+            atomic_json(path.parent / f'fina_indicator-{code}.json',
+                        dict(page, rows=rows, batch_source=str(batch)))
+
+
+def idle(root, epoch, asof, *, supplement=False):
     base = root / 'forward' / epoch
-    target = base / 'idle' / asof
+    target = base / ('supplement' if supplement else 'idle') / asof
+    if supplement and not (base / 'idle' / asof / 'receipt.json').exists():
+        raise ValueError('须先完成同日空闲批')
     try:
         with _lock(target):
             return _idle(root, base, target, asof)
@@ -176,8 +223,8 @@ def _idle(root, base, target, asof):
             raise ValueError('只允许最新已完成交易批次的空闲采集')
         cohort = read(directory / 'receipt.json')
         if not selection.exists():
-            candidates = set(read(directory / 'long_term_value_v1.json')['ranking']) - inventory(base).keys()
-            atomic_json(selection, sorted(candidates)[:30])
+            ranked = read(Path(cohort['registered']['batch']))
+            atomic_json(selection, stratified(ranked, inventory(base), 30 if target.parent.name == 'supplement' else 34))
         codes = read(selection)
 
     @contextmanager
@@ -194,11 +241,11 @@ def _idle(root, base, target, asof):
     start = monotonic()
     spent = stats['elapsed']
 
-    def raw(path, endpoint, **params):
+    def request(path, endpoint, **params):
         if path.exists():
             return fetch(path, endpoint, **params)
         with ownership():
-            code = params.get('ts_code')
+            code = params.get('ts_code', '').split(',')[0]
             # Reserve the last 26s for fetch's 0.8s pacing and 25s subprocess timeout.
             if not code or spent + monotonic() - start >= 300 - 26 or sum(calls.values()) >= 150:
                 raise BudgetEnd
@@ -217,6 +264,23 @@ def _idle(root, base, target, asof):
             atomic_json(progress, stats)
             raise
 
+    def raw(path, endpoint, **params):
+        if endpoint == 'fina_indicator' and not path.exists():
+            code = params['ts_code']
+            group = [code]
+            for other in codes[codes.index(code)+1:]:
+                if len(group) == 3:
+                    break
+                if ((path.parent / f'fina_indicator-{other}.json').exists()
+                        or (root / 'evidence' / 'rolling' / (other+'.json')).exists()
+                        or (target / 'rows' / (other+'.json')).exists()):
+                    continue
+                if (sweep / f'financial-{other}.json').exists():
+                    group.append(other)
+            if len(group) > 1:
+                indicator_batch(path, group, params, request)
+        return request(path, endpoint, **params)
+
     reason = 'complete'
     try:
         if codes:
@@ -227,4 +291,4 @@ def _idle(root, base, target, asof):
     with ownership():
         stats['elapsed'] = spent + monotonic() - start
         atomic_json(progress, stats)
-        return _finish(base, asof, reason)
+        return _finish(base, asof, reason, target)
