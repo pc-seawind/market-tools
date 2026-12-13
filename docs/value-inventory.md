@@ -113,3 +113,14 @@ research-pack-601088.SH.json：中国神华[2025 年报第29页](https://static.
   正文取最新批与每窗最近有到期价格的批。首批未存同池字段，
   只用冻结 ranking、evidence、findings 推导，未补造收入或经营现金流预测。
   20/40/60 交易日、6/12 月均未满。收益为价格观察，缺少完整核验不报净收益。
+
+### 前瞻口径更正（第三阶段复验）
+
+- 价格日 observed_by_table 只记录对应截面。分表 first_seen_by_table 使用原始页 fetched_at；
+  无分表映射的旧逐股快照以实际 frozen_at 为登记证据，不从价格日或兄弟表推断。
+  已入账且无首见的旧表保持未知。追加其他表不改变已有值和首见。
+  兑现要求披露日早于窗末，首见不晚于北京时间窗末 15:00；未知、迟到计缺失。
+- 首批未事前冻结同池名单，common_origin=reconstructed，仅在 reconstructed_common
+  保留事后名单、分母、交集，任何窗口均不计同池表现。四路照常观察。
+  只有 common_origin=frozen 的批次在 table 中列 common_v1、common_v2。
+  隔离复验材料见 phase3/r2/，不修改原批及历史观察。

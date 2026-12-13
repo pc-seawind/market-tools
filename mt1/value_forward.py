@@ -413,6 +413,7 @@ def report_windows(base, asof):
         if cohort['mode'] != 'forward':
             continue
         rows = observed['rows']
+        groups = dict(cohort['routes'])
         common = cohort.get('common_comparison')
         if common is None:
             # First vintage: derive membership only from the immutable freeze.
@@ -421,7 +422,10 @@ def report_windows(base, asof):
             common = coverage_report(read(folder/'long_term_value_v1.json')['ranking'],
                                      read(folder/'evidence.json'),
                                      read(folder/'value_v2_shadow.json')['findings'], {})['common_comparison']
-        groups = {**cohort['routes'], 'common_v1': common['v1'], 'common_v2': common['v2']}
+            comparison = dict(common_origin='reconstructed', reconstructed_common=common)
+        else:
+            groups.update(common_v1=common['v1'], common_v2=common['v2'])
+            comparison = dict(common_origin='frozen', eligible=common['eligible'], overlap=common['overlap'])
         table = {}
         for key, members in groups.items():
             saved = observed['summary'].get(key)
@@ -434,8 +438,8 @@ def report_windows(base, asof):
                                                        cohort['estimates'].get(c, {}))
             table[key] = _summary(rows, members, cohort['contract'])
         multiplicity = Counter(c for group in cohort['routes'].values() for c in group)
-        reports[stamp] = dict(asof=observation['asof'], eligible=common['eligible'],
-                              overlap=common['overlap'], route_unique=len(multiplicity),
+        reports[stamp] = dict(asof=observation['asof'], **comparison,
+                              route_unique=len(multiplicity),
                               multi_route=sum(n > 1 for n in multiplicity.values()), table=table)
     return reports
 
@@ -454,19 +458,24 @@ def render_windows(reports):
 
     # Keep the newest cohort plus the most recent mature vintage per horizon.
     latest = max(reports)
-    include = {latest: set(reports[latest]['table']['common_v1'])}
-    for h in reports[latest]['table']['common_v1']:
+    horizons = reports[latest]['table']['repair']
+    include = {latest: set(horizons)}
+    for h in horizons:
         for stamp in sorted(reports, reverse=True):
             if any(g[h]['counts'].get('observed_raw') for g in reports[stamp]['table'].values()):
                 include.setdefault(stamp, set()).add(h)
                 break
     for stamp in sorted(include, reverse=True):
         r = reports[stamp]
-        lines += ['', f"{stamp} → {r['asof']}｜四路去重 {r['route_unique']}，多路重合 {r['multi_route']}；"
-                  f"共同可评 {r['eligible']}，等预算交集 {len(r['overlap'])}。",
+        heading = f"{stamp} → {r['asof']}｜四路去重 {r['route_unique']}，多路重合 {r['multi_route']}。"
+        if r['common_origin'] == 'frozen':
+            heading += f"事前冻结同池可评 {r['eligible']}，等预算交集 {len(r['overlap'])}。"
+        else:
+            heading += '本批未事前冻结同池组合，仅列四路。'
+        lines += ['', heading,
                   '|窗口|组|总/未满/缺价或锚点/退出|沪深300超额|同行超额|个股最大回撤|兑现/冻结（高/平/低；待/缺）|',
                   '|---|---|---|---|---|---|---|']
-        for h in r['table']['common_v1']:
+        for h in r['table']['repair']:
             if h not in include[stamp]:
                 continue
             for key, group in r['table'].items():
@@ -478,6 +487,12 @@ def render_windows(reports):
                 lines.append(f"|{h}|{labels[key]}|{s['members']}/{pending}/{missing}/{s['exits']}|"
                              f"{show(s['csi'], ['mean'])}|{show(s['peers'], ['mean'])}|"
                              f"{show(s['drawdown'], ['worst','median','best'])}|{f}|")
+    for stamp, r in reports.items():
+        if r['common_origin'] == 'reconstructed':
+            common = r['reconstructed_common']
+            lines += ['', '**同池事后重建｜不计入冻结前瞻，不统计表现**',
+                      f"{stamp} 共同可评 {common['eligible']}，V1/V2 各 {common['matched_budget']}，"
+                      f"交集 {len(common['overlap'])}。"]
     return '\n'.join(lines)
 
 

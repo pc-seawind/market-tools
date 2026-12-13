@@ -399,6 +399,7 @@ def test_original_report_windows_overlap_and_unmatured(tmp_path):
     assert actual['multi_route'] == actual['route_unique'] == 1
     assert actual['overlap'] == ['A']
     assert len(actual['table']) == 6
+    assert actual['common_origin'] == 'frozen' and 'reconstructed_common' not in actual
     assert all(g['20d']['counts'] == {'not_matured': 1} for g in actual['table'].values())
     text = render_windows(r)
     assert '同池V1' in text and '同池V2' in text and '—(0)' in text
@@ -446,3 +447,33 @@ def test_backfill_retains_statement_clocks_independently():
     del old['periods'][0]['first_seen_by_table']
     merged = merge_disclosures(old, backfill)
     assert merged['periods'][0]['first_seen_by_table'] == {'cashflow': after}
+
+
+def test_legacy_common_never_enters_mature_forward_table(tmp_path):
+    from mt1.value_forward import report_windows, render_windows
+    ready, scope = setup(tmp_path)
+    stamp = '2026-12-11'
+    data = {'A': sample()}
+    cohort = freeze(tmp_path, ready, data, now=NOW)
+    folder = Path(cohort['path'])
+    cohort.pop('common_comparison')
+    atomic_json(folder/'receipt.json', cohort)
+    atomic_json(folder/'daily.json', {})
+    observed = update(tmp_path, scope, stamp, data)
+    vintage = observed['cohorts'][stamp]
+    vintage['rows']['A']['horizons']['20d'] = dict(status='observed_raw', end='2027-04-15',
+                                                   price_return=.12, price_excess={'csi300': .03})
+    # Simulate an older consumer's persisted summary without a statement clock.
+    vintage['summary']['repair']['20d'].pop('clock')
+    vintage['summary']['common_v1'] = vintage['summary']['repair']
+    atomic_json(Path(observed['path']), observed)
+    report = report_windows(folder.parent, stamp)
+    r = report[stamp]
+    assert r['common_origin'] == 'reconstructed'
+    assert r['reconstructed_common']['overlap'] == ['A']
+    assert 'overlap' not in r and set(r['table']) == set(cohort['routes'])
+    assert r['table']['repair']['20d']['csi']['mean'] == .03
+    text = render_windows(report)
+    assert '同池事后重建' in text and '不计入冻结前瞻' in text
+    assert '|同池V1|' not in text and '|同池V2|' not in text
+    assert read(folder/'receipt.json') == cohort
