@@ -123,6 +123,8 @@ def company_line(pack):
         lines.append('V2.5补证读取失败：' + pack['note_error'])
     elif 'note_research' in pack:
         lines.append(_note_line(pack['note_research']))
+    if 'outlook_research' in pack:
+        lines.append(pack['outlook_research']['text'])
     if lines:
         return '；'.join(lines)
 
@@ -296,7 +298,7 @@ def material(root, epoch, *, note_at=None):
     return result
 
 
-def replay(dest, codes, note_at=None):
+def replay(dest, codes, note_at=None, outlook=None):
     """Isolated real readers, without research-work run ids or publication side effects."""
     from .action_integration import value_material
     from .action_report import report_sections
@@ -306,6 +308,11 @@ def replay(dest, codes, note_at=None):
     if dest.resolve().is_relative_to(ROOT):
         raise ValueError('研究报告须另存至正式数据根目录外')
     dest.mkdir(parents=True, exist_ok=False)
+    projection = read(outlook / 'published.json') if outlook is not None else None
+    if projection is not None:
+        if note_at is not None and instant(note_at) != instant(projection['note_at']):
+            raise ValueError('请独立指定V2.5时钟或回放对应的V2.6版本')
+        note_at = projection['note_at']
     summary = value_material(dest, note_at=note_at)
     if not summary or 'financial_audit' not in summary:
         raise ValueError('未取得已登记财务审计，请指定 MT1_TRACKING_SCOPE')
@@ -319,13 +326,19 @@ def replay(dest, codes, note_at=None):
     ready = read(source / 'receipt.json')['registered']
     status = read(source / 'coverage.json')['status']
     observed, lines = {}, []
+    if projection is not None:
+        if projection['epoch'] != audit['scope_epoch'] or projection['day'] != study['asof']:
+            raise ValueError('V2.6与回放分母不同')
+        lines.append(projection['text'])
     for cut, stamp, filename in [('before', 'frozen_at', 'company-packs-frozen.json'),
                                  ('after', 'at', 'company-packs.json')]:
         packs, observed[cut] = [], {}
         at = datetime.fromisoformat(study[stamp])
+        if cut == 'after' and projection is not None:
+            at = datetime.fromisoformat(projection['published_at'])
         for code in codes:
             item = dict(code=code, selection=dict(cohort=str(source), status=status.get(code, 'outside')))
-            pack = company_pack(ROOT, ready, item, research_at=at)
+            pack = company_pack(ROOT, ready, item, research_at=at, outlook=projection)
             if 'financial_error' in pack:
                 raise ValueError(pack['financial_error'])
             if 'note_error' in pack:
@@ -337,6 +350,8 @@ def replay(dest, codes, note_at=None):
                                        fcff=h and h['fcff'], net_debt=b and b['net_debt'])
             if 'note_research' in pack:
                 observed[cut][code]['note_research'] = pack['note_research']
+            if 'outlook_research' in pack:
+                observed[cut][code]['outlook'] = pack['outlook_research']['version']
             if cut == 'after':
                 lines.append(f"**{code}｜{item['selection']['status']}** " + company_line(pack))
         atomic_json(dest / filename, packs)
@@ -352,6 +367,8 @@ def replay(dest, codes, note_at=None):
                    pool=audit['pool'], hits=audit['hits'], empty_sections=['first', 'second'])
     if 'note_audit' in audit:
         receipt.update(note_audit=study, financial_audit_at=audit['at'], financial_asof=audit['asof'])
+    if projection is not None:
+        receipt.update(outlook_at=projection['published_at'], outlook=str(outlook), outlook_codes=projection['codes'])
     atomic_json(dest / 'receipt.json', receipt)
     return receipt
 
@@ -360,5 +377,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dest', type=Path)
     parser.add_argument('codes', nargs='+')
+    parser.add_argument('--outlook', type=Path, help='显式读取独立V2.6研究版本目录')
     parser.add_argument('--note-at', help='按已发布的 V2.5 补证截点回放')
     print(json.dumps(replay(**vars(parser.parse_args())), ensure_ascii=False))

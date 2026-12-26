@@ -340,7 +340,7 @@ def freeze(root, ready, evidence, *, now=None, reconstructed=False, groups=None)
         return meta
 
 
-def company_pack(root, ready, item, *, research_at=None, intrinsic=None):
+def company_pack(root, ready, item, *, research_at=None, intrinsic=None, outlook=None):
     """Attach to a research-work assignment; never overwrite a research event."""
     from .value_business import cycle_drivers, operating_case
     research_at = research_at or datetime.now(timezone.utc)
@@ -406,9 +406,16 @@ def company_pack(root, ready, item, *, research_at=None, intrinsic=None):
             pack['financial_facts'] = facts
     except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
         pack['financial_error'] = f'{type(exc).__name__}: {exc}'
+    note_at = research_at
+    if outlook is not None:
+        from .value_outlook_report import visible
+        study = visible(outlook, ready['scope_epoch'], pack['asof'], code, research_at)
+        if study is not None:
+            pack['outlook_research'] = study
+            note_at = datetime.fromisoformat(study['note_at'])
     from .value_financial_report import published_note
     try:
-        note = published_note(root, ready, code, research_at)
+        note = published_note(root, ready, code, note_at)
         if note is not None:
             pack['note_research'] = note
     except (OSError, ValueError, KeyError) as exc:
