@@ -29,15 +29,30 @@ METHOD = """
 """
 
 
-def visible(projection, epoch, day, code, at):
+def visible_view(projection, epoch, day, at):
     if (
         projection["epoch"] != epoch
         or projection["day"] != day
         or instant(at) < instant(projection["published_at"])
-        or code not in projection["codes"]
     ):
         return None
-    return projection["items"][code]
+    return projection
+
+
+def visible_layers(projection, epoch, day, code, at):
+    """同一发布时钟；补证和估值按各自的名单关联。"""
+    view = visible_view(projection, epoch, day, at)
+    layers = {}
+    if view is not None:
+        if code in view["codes"]:
+            layers["outlook_research"] = view["items"][code]
+        if "recheck" in view and code in view["recheck"]["codes"]:
+            layers["recheck_research"] = view["recheck"]["items"][code]
+    return layers
+
+
+def visible(projection, epoch, day, code, at):
+    return visible_layers(projection, epoch, day, code, at).get("outlook_research")
 
 
 def fmt(x, scale=1):

@@ -123,6 +123,8 @@ def company_line(pack):
         lines.append('V2.5补证读取失败：' + pack['note_error'])
     elif 'note_research' in pack:
         lines.append(_note_line(pack['note_research']))
+    if 'recheck_research' in pack:
+        lines.append(pack['recheck_research']['text'])
     if 'outlook_research' in pack:
         lines.append(pack['outlook_research']['text'])
     if lines:
@@ -273,7 +275,7 @@ def write_audit(target, rows, asof, frozen_at, at, *, sections=None):
     return summary
 
 
-def material(root, epoch, *, note_at=None):
+def material(root, epoch, *, note_at=None, outlook=None, research_at=None):
     """Read the published audit once, never rebuild the population on a report path."""
     pointer = root / 'financial' / epoch / 'latest.json'
     if not pointer.exists():
@@ -295,6 +297,12 @@ def material(root, epoch, *, note_at=None):
         except (OSError, ValueError, KeyError) as exc:
             result['note_error'] = str(exc)
             result['text'] += f'\n\nV2.5补证读取失败：{exc}'
+    if outlook is not None and 'recheck' in outlook and 'note_audit' in result:
+        from .value_outlook_report import visible_view
+        view = visible_view(outlook, epoch, result['note_audit']['asof'], research_at)
+        if view is not None:
+            result['recheck'] = view['recheck']
+            result['text'] += '\n\n' + view['recheck']['text']
     return result
 
 
@@ -313,7 +321,8 @@ def replay(dest, codes, note_at=None, outlook=None):
         if note_at is not None and instant(note_at) != instant(projection['note_at']):
             raise ValueError('请独立指定V2.5时钟或回放对应的V2.6版本')
         note_at = projection['note_at']
-    summary = value_material(dest, note_at=note_at)
+    summary = value_material(dest, note_at=note_at, outlook=projection,
+                             research_at=projection['published_at'] if projection is not None else None)
     if not summary or 'financial_audit' not in summary:
         raise ValueError('未取得已登记财务审计，请指定 MT1_TRACKING_SCOPE')
     audit = summary['financial_audit']
@@ -352,6 +361,8 @@ def replay(dest, codes, note_at=None, outlook=None):
                 observed[cut][code]['note_research'] = pack['note_research']
             if 'outlook_research' in pack:
                 observed[cut][code]['outlook'] = pack['outlook_research']['version']
+            if 'recheck_research' in pack:
+                observed[cut][code]['recheck'] = pack['recheck_research']['version']
             if cut == 'after':
                 lines.append(f"**{code}｜{item['selection']['status']}** " + company_line(pack))
         atomic_json(dest / filename, packs)
@@ -369,6 +380,9 @@ def replay(dest, codes, note_at=None, outlook=None):
         receipt.update(note_audit=study, financial_audit_at=audit['at'], financial_asof=audit['asof'])
     if projection is not None:
         receipt.update(outlook_at=projection['published_at'], outlook=str(outlook), outlook_codes=projection['codes'])
+    if 'recheck' in audit:
+        receipt.update(recheck_codes=[c for c, row in observed['after'].items() if 'recheck' in row],
+                       recheck_version=audit['recheck']['version'])
     atomic_json(dest / 'receipt.json', receipt)
     return receipt
 

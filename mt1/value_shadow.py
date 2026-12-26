@@ -408,10 +408,11 @@ def company_pack(root, ready, item, *, research_at=None, intrinsic=None, outlook
         pack['financial_error'] = f'{type(exc).__name__}: {exc}'
     note_at = research_at
     if outlook is not None:
-        from .value_outlook_report import visible
-        study = visible(outlook, ready['scope_epoch'], pack['asof'], code, research_at)
-        if study is not None:
-            pack['outlook_research'] = study
+        from .value_outlook_report import visible_layers
+        layers = visible_layers(outlook, ready['scope_epoch'], pack['asof'], code, research_at)
+        if layers:
+            pack.update(layers)
+            study = layers['outlook_research'] if 'outlook_research' in layers else layers['recheck_research']
             note_at = datetime.fromisoformat(study['note_at'])
     from .value_financial_report import published_note
     try:

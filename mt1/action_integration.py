@@ -5,7 +5,7 @@ from .action_report import compose_with_state,publish_weekly,report_sections
 from .timing_cli import file_hash
 
 
-def value_material(out, *, note_at=None):
+def value_material(out, *, note_at=None, outlook=None, research_at=None):
     """Collect the actual research projection, never request or assign research."""
     from .scope import load
     from .research_observations import render_summary
@@ -25,11 +25,17 @@ def value_material(out, *, note_at=None):
     from .value_forward import report_windows
     summary['windows'] = report_windows(path.parent, summary['asof'])
     from .value_financial_report import material
-    audit = material(ROOT, scope['epoch'], note_at=note_at)
+    audit = material(ROOT, scope['epoch'], note_at=note_at, outlook=outlook, research_at=research_at)
     text = render_summary(summary)
     if audit is not None:
         summary['financial_audit'] = audit
         text += '\n\n' + audit['text']
+        # 独立材料也要有逐股补证；原报告的逐股部分由 company_line 输出，避免重复。
+        if 'recheck' in audit:
+            for code, row in audit['recheck']['items'].items():
+                text += '\n\n' + row['text']
+                if code in outlook['codes']:
+                    text += '；' + outlook['items'][code]['text']
     write(out/'value-tracking.json', summary)
     write(out/'value-tracking.md', text)
     write(out/'research-performance.json', pool['performance'])
