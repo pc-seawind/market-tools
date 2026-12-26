@@ -360,3 +360,85 @@ def test_resume_published_and_guard(tmp_path, monkeypatch):
     assert panel.batch(*args) == dict(reused=True, codes=["c"], published_at="first")
     with pytest.raises(ValueError, match="不同期次"):
         panel.batch(*args[:-1], "other")
+
+
+def test_subsequent_share_scenarios_do_not_publish_or_double_dilute():
+    from mt1.value_panel_appendix import scenarios
+
+    items = {
+        c: {"cases": {"基": {"bridge": {"shares": n}, "dcf": {"equity": n * 10}}}}
+        for c, n in {
+            "300017.SZ": 2476864277,
+            "605060.SH": 240582000,
+            "300832.SZ": 785718785,
+        }.items()
+    }
+    after = {v["code"]: v for v in scenarios(items).values()}
+    assert after["300832.SZ"]["shares"] == 785709197
+    assert after["300832.SZ"]["value"] == pytest.approx(
+        (7857187850 + 144830000) / 785709197
+    )
+    assert after["605060.SH"]["shares"] == 240575000
+    assert items["605060.SH"]["cases"]["基"]["bridge"]["shares"] == 240582000
+    assert after["300017.SZ"]["delta_shares"] == 0
+
+
+def test_visibility_uses_publication_not_evidence():
+    from mt1.value_outlook_report import visible
+
+    pub = dict(
+        epoch="test",
+        day=DAY,
+        published_at=AT,
+        codes=["X"],
+        items={"X": {"version": "27"}},
+    )
+    assert visible(pub, "test", DAY, "X", instant("2026-12-27T02:45:59+08:00")) is None
+    assert visible(pub, "test", DAY, "X", instant(AT)) == {"version": "27"}
+    assert visible(pub, "test", DAY, "Y", instant(AT)) is None
+    assert visible(pub, "other", DAY, "X", instant(AT)) is None
+
+
+def test_partial_batch_keeps_success(tmp_path, monkeypatch):
+    from mt1 import value_panel_report
+    from mt1.value_outlook import pending
+
+    d = tmp_path / "study"
+    atomic_json(d / "manifest.json", dict(codes=["done", "next"]))
+    atomic_json(d / "results/done.json", dict(value=9))
+    monkeypatch.setattr(panel, "prepare", lambda *args: pytest.fail("re-registered"))
+
+    def compute(dest, codes, *, extension):
+        assert pending(dest, codes) == ["next"]
+        atomic_json(dest / "results/next.json", dict(value=8))
+
+    monkeypatch.setattr(panel, "compute", compute)
+    monkeypatch.setattr(
+        value_panel_report, "publish", lambda dest, rec: pending(dest, rec["codes"])
+    )
+    assert panel.batch(d, tmp_path, tmp_path, tmp_path, "v1", AT) == []
+
+
+def test_quota_before_new_page(tmp_path, monkeypatch):
+    database(tmp_path)
+    monkeypatch.setattr(sources, "now", lambda: AT)
+    for i in range(3):
+        atomic_json(tmp_path / f"attempt-2026-12-27-{i}.json", {})
+    with pytest.raises(RuntimeError, match="额度"):
+        sources.history(tmp_path, "20261109", "20261117", tmp_path)
+
+
+def test_document_reentry_no_network(tmp_path, monkeypatch):
+    atomic_json(
+        tmp_path / "actions.json",
+        {"1": {"stage": "仅索引", "day": DAY}, "2": {"stage": "首次实付", "day": DAY}},
+    )
+    atomic_json(tmp_path / "orgs.json", {})
+    atomic_json(tmp_path / "more/1.json", {"first_seen_at": AT})
+    monkeypatch.setattr(
+        sources.Source, "materialize", lambda *args: pytest.fail("refetched")
+    )
+    args = tmp_path, tmp_path / "more", tmp_path
+    assert sources.documents(*args, ["1"], [], [])["requests"] == 0
+    with pytest.raises(ValueError, match="非待核"):
+        sources.documents(*args, ["2"], [], [])
