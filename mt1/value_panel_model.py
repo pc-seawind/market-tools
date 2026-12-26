@@ -183,10 +183,7 @@ def grid27(x, a, side):
         ("个股60", risk["short"]),
         ("市场单位", 1),
     ]:
-        if beta is None:
-            yield dict(discount=label, reason="无可比风险样本", covers=None)
-            continue
-        w = capital_cost(x, beta, a["tax"])["wacc"]
+        w = None if beta is None else capital_cost(x, beta, a["tax"])["wacc"]
         for g in (0, x["rates"]["rf"], x["rates"]["long"]):
             for basis, roc in [
                 ("资本成本", w),
@@ -196,6 +193,9 @@ def grid27(x, a, side):
                 cell = dict(
                     discount=label, beta=beta, wacc=w, g=g, return_basis=basis, roic=roc
                 )
+                if beta is None:
+                    yield dict(cell, reason=f"{label}风险样本不足", covers=None)
+                    continue
                 if not w > g >= 0 or roc is None or roc <= g:
                     reason = (
                         "同行不足三家" if roc is None else "WACC或增量回报不支持增长"
@@ -296,7 +296,9 @@ def calculate(x, flow, perpetuity):
     a.update(
         steady=a["wacc"],
         steady_rule="增量回报向资本成本收敛",
-        discount_basis="同业权益β中位" if beta is not None else "无同业，仅β=1条件",
+        discount_basis="同业权益β中位"
+        if beta is not None
+        else "同业风险样本不足，仅β=1条件",
     )
     w, g = a["wacc"], x["rates"]["rf"]
     rel = relative(x)
@@ -311,6 +313,8 @@ def calculate(x, flow, perpetuity):
             continue
         path = operating_path(x, a, side, g)
         case = cases[label] = dict(path=path, grid=list(grid27(x, a, side)))
+        if beta is None:
+            case["condition"] = a["discount_basis"]
         if not w > g >= 0:
             case.update(reason="WACC不支持永续", reverse=dict(status="不适用"))
             continue

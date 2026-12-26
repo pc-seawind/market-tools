@@ -37,6 +37,8 @@ def assess(facts, result):
     stress = main.get("stress", {})
     grid = [c["covers"] for c in main["grid"] if c["covers"] is not None]
     missing = list(result["relative"]["gaps"])
+    if main.get("condition"):
+        missing.append(main["condition"])
     if not full:
         missing.append("未连续三年取得机构三字段")
     if "reason" in main:
@@ -64,6 +66,8 @@ def assess(facts, result):
     tier = (
         "不适用"
         if not d
+        else "仅β=1条件"
+        if main.get("condition")
         else "缺少独立收入路径"
         if not full
         else "单源条件"
@@ -81,6 +85,7 @@ def assess(facts, result):
         missing=missing,
         valid=len(grid),
         covered=sum(grid),
+        all_covered=len(grid) == 36 and all(grid),
         invalid=len(main["grid"]) - len(grid),
         stress=stress,
         relative={
@@ -99,7 +104,7 @@ def order_key(entry, items):
         test = main.get("comparison", {}).get("covers")
         band = (
             0
-            if test and a["covered"] == a["valid"] and a["valid"]
+            if test and a["covered"] == a["valid"] == 36
             else 1
             if test
             else 2
@@ -157,15 +162,18 @@ def describe(i, r, name):
     text = (
         f"V2.7 {name}｜12/25 {x['price']}；熊/基/牛 {prices} 元；同行/历史 {anchors}；"
         f"安全边际 {pct(comp.get('safety'))}，空间 {pct(comp.get('upside'))}；"
-        f"{ass['evidence']}，{ass['tier']}；参数覆盖 {ass['covered']}/{ass['valid']}，不适用 {ass['invalid']}。"
+        f"{ass['evidence']}，{ass['tier']}；参数覆盖 {ass['covered']}/{len(s['grid'])}，"
+        f"有效 {ass['valid']}，不适用 {ass['invalid']}。"
     )
+    if s.get("condition"):
+        text += s["condition"] + "。"
     body = [
         f"## {name} {r['code']} · {risk['industry']}",
         text,
         f"[中报 p{p['page']}]({i['document']['source']}) {p['segment']} {mm(p['sales'])}；{p['business']} "
         f"[季报]({i['q3']['document']['source']}) 9M 销售 {mm(x['sales'])}，调整EBIT {mm(x['ebit'])}，直接股数 {x['shares']:,}。"
         f"证伪：{p['fail']}",
-        f"同业β {fmt(risk['peer_beta'])}（{risk['peer_n']}家），个股120/60日 {fmt(risk['beta'])}/{fmt(risk['short'])}；"
+        f"同业β {fmt(x['risk_sample']['peer_beta'])}（{x['risk_sample']['peer_n']}家），个股120/60日 {fmt(risk['beta'])}/{fmt(risk['short'])}；"
         f"同行FY25回报 {pct(risk['peer_roic'])}（可见{len(risk['capital'])}家）。"
         f"Ke {pct(a['ke'])}；税前Kd {pct(a['kd'])}；债重 {pct(a['debt_weight'])}；税 {pct(a['tax'])}；WACC {pct(a['wacc'])}。"
         f"反解：{rev['status']} {pct(rev.get('margin'))}，正算 {fmt(rev.get('check'))}。",

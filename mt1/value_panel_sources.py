@@ -15,6 +15,26 @@ from .value_forecasts import FIELDS
 from .value_note_source import Source, QUERY, STATIC, Issue, index_page, convert, now
 
 
+def history_cursor(dest, start, end):
+    """读取指定窗口的独立分页进度。只读，不打开供应商连接或占用名额。"""
+    offset = 0
+    pages = []
+    while (page := dest / f"{start}-{end}-{offset}.json").exists():
+        data = read(page)
+        n = len(data["rows"])
+        pages.append(
+            dict(source=str(page), rows=n, offset=offset, has_more=data["has_more"])
+        )
+        if not data["has_more"] and n < 3000:
+            return dict(
+                start=start, end=end, pages=pages, complete=True, next_offset=None
+            )
+        if not n:
+            raise ValueError("空未完分页")
+        offset += n
+    return dict(start=start, end=end, pages=pages, complete=False, next_offset=offset)
+
+
 def history(dest, start, end, root=DEFAULT_ROOT):
     """单次只取一页。试用日10次，原通道预留6次，本研究最多3次。"""
     if not "20260101" <= start <= end < "20261210":
@@ -24,17 +44,11 @@ def history(dest, start, end, root=DEFAULT_ROOT):
         _lock(root),
         closing(sqlite3.connect(f"file:{root}/forecasts.db?mode=ro", uri=True)) as db,
     ):
-        offset = 0
-        while True:
-            page = dest / f"{start}-{end}-{offset}.json"
-            if not page.exists():
-                break
-            data = read(page)
-            if not data["has_more"] and len(data["rows"]) < 3000:
-                return dict(reused=True, source=str(page))
-            if not data["rows"]:
-                raise ValueError("空未完分页")
-            offset += len(data["rows"])
+        cursor = history_cursor(dest, start, end)
+        if cursor["complete"]:
+            return dict(reused=True, source=cursor["pages"][-1]["source"])
+        offset = cursor["next_offset"]
+        page = dest / f"{start}-{end}-{offset}.json"
         day = now()[:10]
         (used,) = db.execute(
             "SELECT count(*) FROM attempts WHERE day=?", (day,)
