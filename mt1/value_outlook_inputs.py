@@ -240,7 +240,8 @@ def shares(book, day, cut, codes):
 
 
 def build_item(
-    code, frozen, note, relative, supplement, profile, capital, forecasts, cutoff, rates
+    code, frozen, note, relative, supplement, profile, capital, forecasts, cutoff, rates,
+    *, prepared_quarter=None,
 ):
     day = frozen["asof"]
     if (
@@ -263,7 +264,10 @@ def build_item(
         or paper["unit"] != "元"
     ):
         raise ValueError(f"{code} 非本期人民币中报")
-    q = quarter(Path(doc["text"]).read_text())
+    q = (
+        quarter(Path(doc["text"]).read_text())
+        if prepared_quarter is None else prepared_quarter
+    )
     a = amounts(q["cells"])
     missing = [k for k in REQUIRED if k not in a]
     if q["conflicts"] or missing:

@@ -223,7 +223,7 @@ def pending(base, codes):
     return [c for c in codes if not (base / "results" / (c + ".json")).exists()]
 
 
-def compute(base, codes, *, extension=None):
+def compute(base, codes, *, extension=None, layers=()):
     todo = pending(base, codes)
     if not todo:
         return
@@ -235,6 +235,8 @@ def compute(base, codes, *, extension=None):
         src = "\n".join(map(inspect.getsource, (model, flow, perpetuity)))
         if extension is not None:
             src += "\n" + inspect.getsource(extension)
+        for layer in layers:
+            src += "\n" + inspect.getsource(layer)
         jobs = [
             pool.submit(shard, base, h, todo[i :: len(hosts)], src)
             for i, h in enumerate(hosts)
