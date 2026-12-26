@@ -19,7 +19,7 @@ def compare(base, isolated, dest):
     codes += read(base / "registration.json")["extra"]
     totals, results = {}, []
     for code in codes:
-        paper = read(base / "workpapers" / (code + ".json"))
+        paper = read(Path(read(base / "companies" / (code + ".json"))["evidence"]))
         if code == held["symbol"]:
             ref = held["case"]
             raw, h, b = ref, held["basis_cf"], held["bridge"]

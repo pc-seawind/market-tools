@@ -7,7 +7,9 @@ import json
 
 from .data import atomic_json
 from .research_work import read
+from .review_time import instant
 from .value_note_source import now, save_bytes, DAY
+from .value_note_versions import store
 
 GROUPS = {"new": "新增候选", "financial": "金融", "known": "原三家", "heldout": "独立样本", "outside": "池外"}
 LABELS = {
@@ -25,9 +27,9 @@ LABELS = {
 }
 
 
-def brief(base, code, info):
+def brief(base, code, info, output=None):
     file = code + ".json"
-    output = base / "workpapers" / file
+    first = base / "workpapers" / file
     ready = base / "ready" / file
     selected = base / "selected" / file
     blocked = base / "blocked" / file
@@ -53,7 +55,7 @@ def brief(base, code, info):
     )
     if info["group"] == "financial":
         return dict(row, status="金融不适用")
-    if not output.exists():
+    if output is None and not first.exists():
         doc = read(ready) if ready.exists() else (read(selected) if selected.exists() else {})
         row.update(
             source=doc.get("source"),
@@ -63,19 +65,23 @@ def brief(base, code, info):
         )
         if blocked.exists() and not ready.exists():
             error = read(blocked)
-            return dict(
-                row,
-                status=error["kind"],
-                failed=True,
-                gaps=[error["reason"]],
-                pending=error["kind"] not in ("无文本层", "解码失败"),
-                failure=error,
-            )
+            if not doc or error["stage"] not in ("版本", "检索"):
+                return dict(
+                    row,
+                    status=error["kind"],
+                    failed=True,
+                    gaps=[error["reason"]],
+                    pending=error["kind"] not in ("无文本层", "解码失败"),
+                    failure=error,
+                )
         return dict(row, status="待解析" if ready.exists() else ("待下载" if doc else "待检索"), pending=True)
+    output = output or first
     paper = read(output)
     doc = paper["document"]
+    if "replaces" in doc:
+        row["replaces"] = doc["replaces"]
     row.update(
-        at=paper["verified_at"],
+        verified_at=paper["verified_at"],
         extracted_at=paper["extracted_at"],
         host=paper["host"],
         evidence=str(output),
@@ -87,6 +93,10 @@ def brief(base, code, info):
     if "error" in paper:
         return dict(row, status="原件待核", failed=True, gaps=[paper["error"]])
     h, b = paper["history"], paper["bridge"]
+    if "supplements" in paper:
+        row["supplements"] = paper["supplements"]
+    if "noncash_debt_purchase" in paper["cells"]:
+        row["noncash_debt_purchase"] = paper["cells"]["noncash_debt_purchase"]
     parsed = bool(paper["main_count"] and paper["note_count"])
     conflict = bool(paper["conflicts"] or paper["bridge_issues"])
     gaps = [*paper["conflicts"], *paper["bridge_issues"]]
@@ -233,6 +243,8 @@ def write_lists(base, rows):
             "半年FCFF",
             "非现金背书购建",
             "另扣后",
+            "非现金债务购建（不另扣）",
+            "债务购建口径",
             "证据",
         ],
         (
@@ -257,6 +269,8 @@ def write_lists(base, rows):
                         "fcff_after_bills",
                     )
                 ),
+                r.get("noncash_debt_purchase", {}).get("value"),
+                r.get("noncash_debt_purchase", {}).get("note"),
                 r["evidence"],
             ]
             for r in rows
@@ -265,28 +279,47 @@ def write_lists(base, rows):
     )
 
 
-def publish(base, cfg, extra, prior):
+def publish(base, cfg, extra, prior, *, updates=None, changed=None):
+    """已完成项只接受显式定向更新；无变化不产生公司版本或新的报告截点。"""
+    previous = read(base / "summary.json") if (base / "summary.json").exists() else None
     rows = []
     for info in cfg["companies"] + [
         dict(code=k, group="outside", routes=[], industry="池外", name="") for k in extra
     ]:
         code = info["code"]
-        target = base / "companies" / (code + ".json")
-        if target.exists():
-            existing = read(target)
-            if not existing["pending"]:
-                rows.append(existing)
-                continue
-        row = brief(base, code, info)
+        name = "companies/" + code + ".json"
+        target = base / name
+        existing = read(target) if target.exists() else None
+        output = updates.get(code) if updates else None
+        if existing and (updates is not None or not existing["pending"]) and (
+            output is None or existing.get("evidence") == str(output)
+        ):
+            rows.append(existing)
+            continue
+        row = brief(base, code, info, output)
         ref = prior.get(code)
         frozen = ref["before"]["fcff_inputs"] if ref else None
-        previous = ref["after"]["fcff_inputs"] if ref else None
+        prior_history = ref["after"]["fcff_inputs"] if ref else None
         item = {**info, **row}
         item.update(
-            frozen_history=frozen, prior_history=previous, forward=ref["after"]["forward"] if ref else False
+            frozen_history=frozen, prior_history=prior_history, forward=ref["after"]["forward"] if ref else False
         )
+        if existing:
+            comparable = dict(item, at=existing["at"])
+            if "failure" in existing and "failure" in item:
+                comparable["failure"] = dict(item["failure"], at=existing["failure"]["at"])
+            if comparable == existing:
+                rows.append(existing)
+                continue
+        store(base, name, existing, item)
         rows.append(item)
-        atomic_json(target, item)
+        if changed is not None:
+            changed.append(code)
+    requests = ledger(base)
+    if previous and requests == previous["requests"] and all(
+        instant(r["at"]) <= instant(previous["at"]) for r in rows
+    ):
+        return previous
     main = [r for r in rows if r["group"] != "outside"]
     groups = {g: counts(r for r in rows if r["group"] == g) for g in GROUPS}
     routes = {
@@ -319,7 +352,6 @@ def publish(base, cfg, extra, prior):
         ([r["code"], r["status"], r.get("evidence")] for r in rows if r["group"] == "outside"),
     )
     at = now()
-    requests = ledger(base)
     new = groups["new"]
     both = sum(1 for r in main if r["group"] == "new" and r["history"] and r["bridge"])
     text = (
@@ -388,7 +420,9 @@ def publish(base, cfg, extra, prior):
                 lines.append(
                     f"  另扣非现金背书购建 {h['noncash_purchase']:,.2f} 后 {h['fcff_after_bills']:,.2f}。"
                 )
+        if d := r.get("noncash_debt_purchase"):
+            lines.append(f"  {r['code']} p{d['page']} {d['row']} {d['value']:,.2f} 元；{d['note']}。")
     save_bytes(base / "audit.md", ("\n".join(lines) + "\n").encode())
-    atomic_json(base / "summary.json", summary)
     atomic_json(base / "active.json", {k: summary[k] for k in ("pending", "asof", "frozen_at")})
+    store(base, "summary.json", previous, summary)
     return summary

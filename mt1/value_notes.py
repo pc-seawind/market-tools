@@ -128,9 +128,12 @@ def run(base, seconds, limit, peers):
         collect(base, codes, start + seconds, peers)
         prior = read(base / "prior.json")
         supplement(base, codes, prior)
-        summary = publish(base, cfg, reg["extra"], prior)
+        changed = []
+        summary = publish(base, cfg, reg["extra"], prior, changed=changed)
         receipt = dict(
-            at=summary["at"],
+            at=now(),
+            published_at=summary["at"],
+            changed=changed,
             started=started,
             elapsed=time.monotonic() - start,
             requests=issued,

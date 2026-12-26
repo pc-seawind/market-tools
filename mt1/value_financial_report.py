@@ -10,7 +10,8 @@ from pathlib import Path
 from .candidates import day
 from .data import atomic_json
 from .research_work import read
-from .review_time import instant
+from .review_time import CN, instant
+from .value_note_versions import as_of
 
 LABELS = {
     'statements': '同期三表有原始行', 'full': '三表全字段且完整分页', 'notes': '附注原件',
@@ -63,20 +64,24 @@ def describe(facts):
 
 
 def published_note(root, ready, code, at):
-    """只读协调端登记的当前版本，不从人工底稿或旧版补缺。"""
+    """截点内取最新整版，不从人工底稿或别的版本拼补字段。"""
     directory = root / 'financial' / ready['scope_epoch'] / 'v25'
     path = directory / 'companies' / (code + '.json')
     if not path.exists():
         return None
     summary = read(directory / 'summary.json')
-    note = read(path)
     cut = min(instant(at), instant(summary['at']))
+    note = as_of(directory, 'companies/' + code + '.json', cut)
     price_day = day(ready['price_asof'])
-    if instant(note['at']) > cut or price_day.isoformat() < summary['asof']:
+    if note is None or price_day.isoformat() < summary['asof']:
         return None
     if note['ann_date'] and day(note['ann_date']) >= price_day:
-        return None
+        # 明确更正可晚于冻结价格日，只在公告、首见和登记后的补证截点展示。
+        if not note.get('replaces') or day(note['ann_date']) > cut.astimezone(CN).date():
+            return None
     label = dict(origin_asof=summary['asof'], frozen_at=summary['frozen_at'])
+    if 'at_basis' in note:
+        label['at_basis'] = note['at_basis']
     if not note['first_seen_at'] or not note['ann_date']:
         return dict(label, at=note['at'], status=note['status'], gaps=note['gaps'])
     if instant(note['first_seen_at']) > cut:
@@ -85,7 +90,8 @@ def published_note(root, ready, code, at):
 
 
 def _note_line(note):
-    parts = [f"V2.5独立补证（{note['origin_asof']}冻结，{note['at']}登记，非推荐）：{note['status']}"]
+    clock = note.get('at_basis', '登记')
+    parts = [f"V2.5独立补证（{note['origin_asof']}冻结，{note['at']}{clock}，非推荐）：{note['status']}"]
     if note.get('history'):
         h = note['history']
         parts.append(f"{note['period']} 半年累计历史FCFF {h['fcff']:,.2f}元")
@@ -93,6 +99,8 @@ def _note_line(note):
             parts.append(f"另扣背书购建 {h['noncash_purchase']:,.2f}元后 {h['fcff_after_bills']:,.2f}元")
     elif note.get('proxy') is not None:
         parts.append(f"{note['period']} 半年累计CFO减购建 {note['proxy']:,.2f}元，不是FCFF")
+    if d := note.get('noncash_debt_purchase'):
+        parts.append(f"p{d['page']} {d['row']} {d['value']:,.2f}元，{d['note']}")
     if note.get('bridge') and note['bridge']['net_debt'] is not None:
         parts.append(f"{note['period']} 债减现等 {note['bridge']['net_debt']:,.2f}元")
     if note['gaps']:
@@ -260,7 +268,7 @@ def write_audit(target, rows, asof, frozen_at, at, *, sections=None):
     return summary
 
 
-def material(root, epoch):
+def material(root, epoch, *, note_at=None):
     """Read the published audit once, never rebuild the population on a report path."""
     pointer = root / 'financial' / epoch / 'latest.json'
     if not pointer.exists():
@@ -275,16 +283,17 @@ def material(root, epoch):
     notes = pointer.parent / 'v25' / 'summary.json'
     if notes.exists():
         try:
-            study = read(notes)
-            result['text'] += '\n\n' + study['text']
-            result['note_audit'] = study
+            study = as_of(notes.parent, notes.name, note_at)
+            if study is not None:
+                result['text'] += '\n\n' + study['text']
+                result['note_audit'] = study
         except (OSError, ValueError, KeyError) as exc:
             result['note_error'] = str(exc)
             result['text'] += f'\n\nV2.5补证读取失败：{exc}'
     return result
 
 
-def replay(dest, codes):
+def replay(dest, codes, note_at=None):
     """Isolated real readers, without research-work run ids or publication side effects."""
     from .action_integration import value_material
     from .action_report import report_sections
@@ -294,7 +303,7 @@ def replay(dest, codes):
     if dest.resolve().is_relative_to(ROOT):
         raise ValueError('研究报告须另存至正式数据根目录外')
     dest.mkdir(parents=True, exist_ok=False)
-    summary = value_material(dest)
+    summary = value_material(dest, note_at=note_at)
     if not summary or 'financial_audit' not in summary:
         raise ValueError('未取得已登记财务审计，请指定 MT1_TRACKING_SCOPE')
     audit = summary['financial_audit']
@@ -348,4 +357,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dest', type=Path)
     parser.add_argument('codes', nargs='+')
+    parser.add_argument('--note-at', help='按已发布的 V2.5 补证截点回放')
     print(json.dumps(replay(**vars(parser.parse_args())), ensure_ascii=False))

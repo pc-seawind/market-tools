@@ -44,3 +44,20 @@ python3 -m mt1.value_financial_report "$A/replay-$(date +%s)" \
 ```
 
 review 只在开发对照阶段读取原人工案例及歌尔独立底稿。comparison.csv 对原始核心列、历史、桥、使用权和资本资料逐项列差异与未覆盖。独立手核用另外的 pdftotext -raw 输出和 Decimal，见 data 下 value-1af3/independent.json，不参与运行。消费者回放只写指定的独立新目录，不发布原研究报告。
+
+## 版本与定向补证
+
+无状态变化不重写登记时钟。公司行和审计汇总切换前先归档到 `versions/`，截点读取整版，绝不拿另一版补列。当前底稿取 `companies/<代码>.json` 的 `evidence`，初次 `workpapers/` 不随补证覆盖。旧逐行时钟已丢失时，只有原批回执和队列、索引及失败记录能共同证明的状态才可恢复，`at_basis` 标明是回执截点而非逐行首见。回放命令：
+
+```bash
+MT1_TRACKING_SCOPE="$HOME/work/investment/reference/tracking-scope.json" \
+python3 -m mt1.value_financial_report "$A/cut-$(date +%s)" 920067.BJ 002768.SZ 600210.SH \
+  --note-at '2026-12-26T22:12:40.266629+08:00'
+python3 -m mt1.value_note_amend "$B" "$A/r2/changes.json"
+```
+
+第二条按变更单号幂等，已执行则返回 `reused=true`。新单格式为 `{"id":"唯一英文单号","items":{"代码":{"base_at":"原公司行at","kind":"payables"}}}`。仅本地登记，沿用原 CPU 调度和单写锁，分项检查点在 `amendments/<id>/`，中断以同一单号续接。新变更须基于当前行，过期目标不能覆盖新版本。
+
+- `payables`：只补未核算的应付拆分，未知其他款不认定为材料服务款。纯采购/服务列示必须两期均与附注合计及合并表勾平，原值仍空，单记排除依据。
+- `debt_purchase`：债务购建单列，标注与工程款余额可能重叠，不调现金口径，不作背书替代。
+- `identity`：只重试身份识别失败的原件；`replacement`：另附 `document`（同已登记原件字段，含新 doc、公告日、来源、独立首见、PDF 与文本路径），重新识别并仅从新全文生成底稿。明确更正只在补证截点生效，不改变冻结。

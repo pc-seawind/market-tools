@@ -15,16 +15,20 @@ from .value_note_source import now
 
 # -I 不加载远端工作树。不向子进程提供供应商数据、验收答案、凭据或可写目标。
 RUNNER = """
-import json, sys, zlib, time
+import json, sys, zlib, time, socket
 p = json.loads(zlib.decompress(sys.stdin.buffer.read()))
 def load(src, name):
     module = {'__name__':name}
     exec(compile(src, name, 'exec'),module)
     return module
 main, notes, worker = [load(src, name) for name,src in p['modules']]
-for code,text in p['items']:
+for code,text,gap in p['items']:
     start = time.monotonic()
-    result = worker['parse'](code,text,main['extract'],notes['extract'])
+    if gap is None:
+        result = worker['parse'](code,text,main['extract'],notes['extract'])
+    else:
+        result = notes['extract_gap'](text, **gap)
+        result['host'] = socket.gethostname()
     print(json.dumps(dict(result,code=code,seconds=time.monotonic()-start),ensure_ascii=False),flush=True)
 """
 
@@ -56,7 +60,7 @@ print(json.dumps(dict(host=socket.gethostname(), python=sys.version, available_k
         return dict(eligible=False, error=str(exc), stderr=(exc.stderr or b"").decode()[-500:])
 
 
-def compute(base, todo, deadline, peers):
+def compute(base, todo, deadline, peers, *, gaps=None):
     if not todo:
         return
     targets = ["local", *peers]
@@ -87,11 +91,11 @@ def compute(base, todo, deadline, peers):
                     dict(
                         error=str(exc),
                         stderr=(exc.stderr or b"").decode()[-1000:],
-                        codes=[c for c, _ in items],
+                        codes=[item[0] for item in items],
                     ),
                 )
                 response = exc.stdout or b""
-            for line, (code, _) in zip(response.splitlines(keepends=True), items):
+            for line, (code, _, _) in zip(response.splitlines(keepends=True), items):
                 if not line.endswith(b"\n"):
                     break  # 中断只收完整行，余项未登记
                 data = json.loads(line)
@@ -108,7 +112,7 @@ def compute(base, todo, deadline, peers):
                 items = []
                 for code, doc in todo[i : i + step][n :: len(hosts)]:
                     try:
-                        items.append((code, Path(doc["text"]).read_text()))
+                        items.append((code, Path(doc["text"]).read_text(), gaps.get(code) if gaps else None))
                     except (OSError, UnicodeError) as exc:
                         atomic_json(
                             base / "compute-errors" / (now() + "-" + code + ".json"),

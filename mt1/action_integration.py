@@ -5,7 +5,7 @@ from .action_report import compose_with_state,publish_weekly,report_sections
 from .timing_cli import file_hash
 
 
-def value_material(out):
+def value_material(out, *, note_at=None):
     """Collect the actual research projection, never request or assign research."""
     from .scope import load
     from .research_observations import render_summary
@@ -25,7 +25,7 @@ def value_material(out):
     from .value_forward import report_windows
     summary['windows'] = report_windows(path.parent, summary['asof'])
     from .value_financial_report import material
-    audit = material(ROOT, scope['epoch'])
+    audit = material(ROOT, scope['epoch'], note_at=note_at)
     text = render_summary(summary)
     if audit is not None:
         summary['financial_audit'] = audit
