@@ -67,6 +67,22 @@ def company_line(pack):
         return '财务研究（不回填冻结）：' + describe(pack['financial_facts'])
 
 
+def _issues(label, state):
+    history = state['history']
+    recovered = sum(bool(r['recovered_at']) for r in history)
+    details = []
+    for kind, title in [('failed', '未恢复'), ('paginated', '分页未完')]:
+        for row in state[kind]:
+            scope = ''
+            if label == '截面':
+                scope = '实施日 ' if row['api'] == 'dividend' else '行情日 '
+            error = '：' + row['error'] if kind == 'failed' else ''
+            details.append(f"{row['api']} {scope}{row['key']} {title}{error}")
+    text = (f"{label}请求：未恢复 {len(state['failed'])}，分页未完 {len(state['paginated'])}；"
+            f"历史失败 {len(history)} 次，已恢复 {recovered} 次。")
+    return text + '；'.join(details)
+
+
 def render_material(summary):
     lines = [
         f"**财务研究｜{summary['asof']} 冻结 → {summary['at']} 补证，不回填、不重排**"
@@ -80,8 +96,13 @@ def render_material(summary):
             ]
         ) + '。')
     latest = summary['pool']['after']
-    lines.append(f"增补后：采集失败 {latest['failed']}，分页未完 {latest['paginated']}，"
-                 f"数值冲突 {latest['conflict']}，金融不适用 {latest['financial']} 家。")
+    if 'sections' in summary:
+        lines.append(_issues('截面', summary['sections']['after']))
+        lines.append(_issues('逐股', summary['collection']['after']))
+        counts = f"逐股未恢复 {latest['failed']} 家，逐股分页未完 {latest['paginated']} 家"
+    else:
+        counts = f"采集失败 {latest['failed']}，分页未完 {latest['paginated']}"
+    lines.append(f"增补后：{counts}，数值冲突 {latest['conflict']}，金融不适用 {latest['financial']} 家。")
     if summary['gaps']['after']:
         common = Counter(summary['gaps']['after']).most_common(2)
         lines.append('主要缺项（可重叠）：' + '；'.join(f'{k} {n}家' for k, n in common))
@@ -135,12 +156,13 @@ def audit_text(summary, rows):
     return '\n'.join(lines) + '\n'
 
 
-def write_audit(target, rows, asof, frozen_at, at):
+def write_audit(target, rows, asof, frozen_at, at, *, sections=None):
     """Publish under a fresh audit id; the coordinator alone advances latest.json."""
     target.mkdir(parents=True, exist_ok=True)
     groups = defaultdict(empty_counts)
     totals = empty_counts()
     gaps = {cut: Counter() for cut in CUTS}
+    collection = {cut: dict(failed=[], paginated=[], history=[]) for cut in CUTS}
     examples, histories = [], {}
     with (target / 'companies.csv').open('w', encoding='utf-8-sig', newline='') as out, \
             (target / 'facts.jsonl').open('w') as detail:
@@ -158,6 +180,8 @@ def write_audit(target, rows, asof, frozen_at, at):
                         counts[cut].update(status[cut])
             for cut in CUTS:
                 gaps[cut].update(row[cut]['gaps'])
+                for key, issues in row[cut].get('collection', {}).items():
+                    collection[cut][key].extend(issues)
             h, b = facts['history'], facts['bridge']
             if h:
                 histories[code] = row
@@ -180,6 +204,8 @@ def write_audit(target, rows, asof, frozen_at, at):
                 writer.writerow([industry, label, g['total'], *(g[c][k] for c in CUTS for k in LABELS)])
     summary = dict(asof=asof, frozen_at=frozen_at, at=at, gaps=gaps, examples=examples,
                    industries=industries, **totals)
+    if sections is not None:
+        summary.update(sections=sections, collection=collection)
     (target / 'audit.md').write_text(audit_text(summary, histories))
     atomic_json(target / 'summary.json', summary)
     return summary

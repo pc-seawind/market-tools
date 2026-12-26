@@ -12,7 +12,7 @@ from .data import atomic_json
 from .research_work import lock, read
 from .review_time import CN
 from .value_business import cycle_drivers
-from .value_financial_facts import build
+from .value_financial_facts import build, collection_status
 from .value_financial_report import write_audit
 from .value_forecasts import estimates
 from .value_note_cases import notes_for
@@ -42,10 +42,36 @@ def _pages(series):
         for path in group['paths']:
             page = read(Path(path))
             yield dict(page, path=path, full_fields=not group['missing'],
-                       complete_at=group['seen'], has_more=group['more'],
+                       complete_at=group['seen'], has_more=group['more'], page_more=page['has_more'],
                        base_path=group['base_path'],
                        missing_fields=sorted(set(page['params']['fields'].split(',')) - set(page['fields']))
                        if 'fields' in page else [])
+
+
+def section_status(book, asof, at):
+    """按查询日期登记一次，包括无行或失败、无法拆到任何公司的请求。"""
+    clock = datetime.fromisoformat(at)
+    # A failed request need not have produced a section or even one row.
+    observations = [(key, failure) for key, failures in book['errors'].items()
+                    if key not in book['issuers'] and key <= asof
+                    for failure in failures if key < asof or failure['api'] == 'daily_basic']
+    for api, groups in [('daily_basic', book['market']), ('dividend', book['events'])]:
+        for day, series in groups.items():
+            if day > asof or (api == 'dividend' and day == asof):
+                continue
+            for group in series:
+                paths = group['paths']
+                if len(paths) > 1 and datetime.fromisoformat(group['seen']) > clock:
+                    # At this cut only earlier pages can attest pagination.
+                    for path in paths[:-1]:
+                        page = read(Path(path))
+                        observations.append((day, dict(api=api, path=path, fetched_at=page['fetched_at'],
+                                                       has_more=page['has_more'])))
+                else:
+                    observations.append((day, dict(api=api, path=paths[-1], fetched_at=group['seen'],
+                                                   has_more=group['more'], missing_fields=group['missing'])))
+    visible = [(key, page) for key, page in observations if datetime.fromisoformat(page['fetched_at']) <= clock]
+    return collection_status(sorted(visible, key=lambda pair: datetime.fromisoformat(pair[1]['fetched_at'])))
 
 
 def _cross_sections(book, asof):
@@ -62,10 +88,11 @@ def _cross_sections(book, asof):
     return by_code
 
 
-def inputs(root, epoch, asof, clocks, *, single=None):
+def inputs(root, epoch, asof, clocks, *, single=None, book=None):
     """Read the same immutable pool and visibility rules for a company or an audit."""
     directory = root / 'financial' / epoch
-    book = read(directory / 'catalog.json')
+    if book is None:
+        book = read(directory / 'catalog.json')
     source = root / 'forward' / epoch / asof
     ready = read(source / 'receipt.json')['registered']
     status = read(source / 'coverage.json')['status']
@@ -126,17 +153,23 @@ def company_facts(root, ready, code, at):
     if not (directory / 'catalog.json').exists():
         return None
     asof = date.fromisoformat(ready['price_asof']).isoformat()
-    (item,) = inputs(root, epoch, asof, {'after': at.isoformat()}, single=code)
-    return evaluate(item)['after']
+    book = read(directory / 'catalog.json')
+    (item,) = inputs(root, epoch, asof, {'after': at.isoformat()}, single=code, book=book)
+    facts = evaluate(item)['after']
+    facts['sections'] = section_status(book, asof, at.isoformat())
+    return facts
 
 
-def publish(root, epoch, asof, at, rows):
+def publish(root, epoch, asof, at, rows, *, book=None):
     directory = root / 'financial' / epoch
     base = root / 'forward' / epoch
     target = directory / asof / datetime.fromisoformat(at).strftime('%Y%m%dT%H%M%S.%f%z')
     target.mkdir(parents=True, exist_ok=False)
     frozen = read(base / asof / 'receipt.json')['frozen_at']
-    write_audit(target, rows, asof, frozen, at)
+    if book is None:
+        book = read(directory / 'catalog.json')
+    sections = {cut: section_status(book, asof, t) for cut, t in [('before', frozen), ('after', at)]}
+    write_audit(target, rows, asof, frozen, at, sections=sections)
     entry = dict(path=str(target), asof=asof, at=at)
     with lock(directory):
         pointer = directory / 'latest.json'
@@ -149,7 +182,8 @@ def publish(root, epoch, asof, at, rows):
 def audit(root, epoch, asof, *, deadline=None):
     frozen = read(root / 'forward' / epoch / asof / 'receipt.json')['frozen_at']
     at = datetime.now(CN).isoformat()
-    items = inputs(root, epoch, asof, dict(before=frozen, after=at))
+    book = read(root / 'financial' / epoch / 'catalog.json')
+    items = inputs(root, epoch, asof, dict(before=frozen, after=at), book=book)
     def rows():
         for item in items:
             if deadline is not None and monotonic() >= deadline:
@@ -157,7 +191,7 @@ def audit(root, epoch, asof, *, deadline=None):
                 raise BudgetEnd
             yield item['code'], evaluate(item)
 
-    return publish(root, epoch, asof, at, rows())
+    return publish(root, epoch, asof, at, rows(), book=book)
 
 
 def finish_audit(root, epoch, asof, side, elapsed):

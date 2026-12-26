@@ -259,11 +259,33 @@ def _visible_notes(notes, cutoff, clock):
     return list(visible.values())
 
 
+def collection_status(observations):
+    """按首见顺序消费可见记录，完整响应只关闭同一接口与请求对象此前的失败。"""
+    history, active, pending = [], defaultdict(list), {}
+    for key, page in observations:
+        seen = page["fetched_at"]
+        task = (page["api"], key)
+        if page.get("error"):
+            failure = dict(api=task[0], key=key, path=page["path"], failed_at=seen,
+                           error=page["error"], recovered_at=None)
+            history.append(failure)
+            active[task].append(failure)
+        if page.get("page_more", page["has_more"]):
+            pending[task] = dict(api=task[0], key=key, path=page["path"], at=seen)
+        elif not page.get("error"):
+            pending.pop(task, None)
+            if not page.get("missing_fields") and page.get("full_fields", True):
+                for failure in active.pop(task, ()):
+                    failure["recovered_at"] = seen
+                    failure["recovered_path"] = page["path"]
+    return dict(failed=[items[-1] for items in active.values()], paginated=list(pending.values()), history=history)
+
+
 def build(code, industry, asof, at, pages, notes, drivers, forecasts, forward=False):
     """drivers / forecasts 由原登记入口按同一时钟选出。仅使用首见不晚于 at 的版本。"""
     clock = datetime.fromisoformat(at)
     cutoff = asof.replace("-", "")
-    sources, gaps, same_day = [], [], []
+    sources, gaps, same_day, requests = [], [], [], []
     filings, events, current = defaultdict(list), defaultdict(list), {}
     financial = industry in ("银行", "非银金融", "证券", "保险", "多元金融")
     for page in sorted(pages, key=lambda p: datetime.fromisoformat(p["fetched_at"])):
@@ -280,11 +302,14 @@ def build(code, industry, asof, at, pages, notes, drivers, forecasts, forward=Fa
             full_fields=page.get("full_fields", False),
         )
         sources.append(src)
+        # 全市截面及实施日查询是独立任务，不能覆盖同接口的逐股状态。
+        if api != "daily_basic" and not page.get("params", {}).get("imp_ann_date"):
+            requests.append((code, page))
+            if not page.get("error"):
+                current[api] = src
         if page.get("error"):
             src["error"] = page["error"]
-            gaps.append(api + "：" + page["error"])
             continue
-        current[api] = src
         if not page["rows"]:
             gaps.append(api + " 无记录")
         for row in page["rows"]:
@@ -308,9 +333,10 @@ def build(code, industry, asof, at, pages, notes, drivers, forecasts, forward=Fa
                     if str(row.get("comp_type")) in ("2", "3", "4", "7"):
                         financial = True
 
+    collection = collection_status(requests)
+    gaps.extend(item["api"] + "：" + item["error"] for item in collection["failed"])
+    gaps.extend(item["api"] + " 分页未完" for item in collection["paginated"])
     for api, src in current.items():
-        if src["has_more"]:
-            gaps.append(api + " 分页未完")
         if src["missing_fields"]:
             gaps.append(f"{api} 缺 {len(src['missing_fields'])} 列，见来源")
     periods = {}
@@ -435,8 +461,8 @@ def build(code, industry, asof, at, pages, notes, drivers, forecasts, forward=Fa
         forward=bool(forward and history and bridge),
         financial=financial,
         conflict=conflicts,
-        paginated=any(s["has_more"] for s in current.values()),
-        failed=any(s.get("error") for s in sources),
+        paginated=bool(collection["paginated"]),
+        failed=bool(collection["failed"]),
     )
     return dict(
         code=code,
@@ -444,6 +470,7 @@ def build(code, industry, asof, at, pages, notes, drivers, forecasts, forward=Fa
         asof=asof,
         research_at=at,
         flags=flags,
+        collection=collection,
         gaps=list(dict.fromkeys(gaps)),
         sources=sources,
         period=period,
