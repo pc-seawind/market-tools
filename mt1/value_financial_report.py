@@ -99,6 +99,9 @@ def _note_line(note):
             parts.append(f"另扣背书购建 {h['noncash_purchase']:,.2f}元后 {h['fcff_after_bills']:,.2f}元")
     elif note.get('proxy') is not None:
         parts.append(f"{note['period']} 半年累计CFO减购建 {note['proxy']:,.2f}元，不是FCFF")
+    if h := note.get('conditional_history'):
+        parts.append(f"仅条件试算（{note['classification']['assumption']}）："
+                     f"半年FCFF {h['fcff']:,.2f}元，不计入已核算历史")
     if d := note.get('noncash_debt_purchase'):
         parts.append(f"p{d['page']} {d['row']} {d['value']:,.2f}元，{d['note']}")
     if note.get('bridge') and note['bridge']['net_debt'] is not None:

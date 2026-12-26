@@ -59,5 +59,7 @@ python3 -m mt1.value_note_amend "$B" "$A/r2/changes.json"
 第二条按变更单号幂等，已执行则返回 `reused=true`。新单格式为 `{"id":"唯一英文单号","items":{"代码":{"base_at":"原公司行at","kind":"payables"}}}`。仅本地登记，沿用原 CPU 调度和单写锁，分项检查点在 `amendments/<id>/`，中断以同一单号续接。新变更须基于当前行，过期目标不能覆盖新版本。
 
 - `payables`：只补未核算的应付拆分，未知其他款不认定为材料服务款。纯采购/服务列示必须两期均与附注合计及合并表勾平，原值仍空，单记排除依据。
+- `classify_payables`：只对变更单点名的旧核算底稿，从两期 `ap_operating.components` 派生 `ap_other`、`ap_known_operating`。任一期单列「其他／其它」非零且性质未分，改为冲突待核；原算法「其他全部按经营性处理」的结果原样留在 `conditional_history`，不计历史或兼具数。原字段、提取时间、独立账面桥和旧版不改；不调用解析器或重新计算现金流。已执行单可用 `python3 -m mt1.value_note_amend "$B" "$A/r3/changes.json"` 核对幂等。
+- 「材料款及其他」「服务费及其他」是合并金额，不等于独立的「其他」行。保留原行和分类，不拆分、不推断其中的其他为零，也不凭混合行证明没有工程设备款。
 - `debt_purchase`：债务购建单列，标注与工程款余额可能重叠，不调现金口径，不作背书替代。
 - `identity`：只重试身份识别失败的原件；`replacement`：另附 `document`（同已登记原件字段，含新 doc、公告日、来源、独立首见、PDF 与文本路径），重新识别并仅从新全文生成底稿。明确更正只在补证截点生效，不改变冻结。

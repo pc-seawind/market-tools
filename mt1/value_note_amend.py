@@ -9,9 +9,10 @@ from time import monotonic
 from .data import atomic_json
 from .research_work import lock, read
 from .value_note_audit import publish
-from .value_note_calculation import calculate
+from .value_note_calculation import calculate, payable_conflicts
 from .value_note_compute import compute
 from .value_note_source import now
+from .value_note_tables import AP_OTHER, payable_detail
 from .value_notes import account
 
 GAPS = {
@@ -51,6 +52,33 @@ def fill(old, kind, delta):
     return dict(paper, verified_at=now())
 
 
+def classify_payables(old, evidence):
+    """只从原应付余款明细派生分类；历史试算原样留存，不重算历史或桥。"""
+    cells = old["cells"]
+    detail = {}
+    for prefix in ("", "opening."):
+        remainder = cells[prefix + "ap_operating"]
+        parts = remainder.get("components", [remainder])
+        operating = [p for p in parts if p["row"] not in AP_OTHER]
+        other = [p for p in parts if p["row"] in AP_OTHER]
+        detail.update(payable_detail(prefix, operating, other))
+    issues = payable_conflicts(detail)
+    if not old["history"] or not issues or cells.keys() & detail.keys():
+        raise ValueError(f"{old['code']} 非含未拆分单列其他款的已核算底稿")
+    return dict(
+        old,
+        cells={**cells, **detail},
+        conditional_history=old["history"],
+        history=None,
+        conflicts=[*old["conflicts"], *issues],
+        classification=dict(
+            kind="classify_payables", fields=list(detail), previous_evidence=evidence,
+            previous_verified_at=old["verified_at"], assumption="应付账款中单列的「其他」全部按经营性处理",
+        ),
+        verified_at=now(),
+    )
+
+
 def amend(base, change, peers, seconds=120):
     start = monotonic()
     key = change["id"]
@@ -84,6 +112,9 @@ def amend(base, change, peers, seconds=120):
                 continue
             old = read(Path(row["evidence"]))
             kind, doc = entry["kind"], old["document"]
+            if kind == "classify_payables":
+                atomic_json(updates[code], classify_payables(old, row["evidence"]))
+                continue
             if kind in GAPS:
                 if kind == "payables" and old["history"]:
                     raise ValueError(f"{code} 已核算，不重复补应付")
@@ -102,7 +133,8 @@ def amend(base, change, peers, seconds=120):
             papers[code] = old, doc
             if not (dest / "extracted" / name).exists():
                 todo.append((code, doc))
-        compute(dest, todo, start + seconds, peers, gaps=gaps)
+        if todo:
+            compute(dest, todo, start + seconds, peers, gaps=gaps)
         for code, (old, doc) in papers.items():
             entry = change["items"][code]
             data = read(dest / "extracted" / (code + ".json"))

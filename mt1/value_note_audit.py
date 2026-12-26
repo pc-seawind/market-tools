@@ -25,6 +25,7 @@ LABELS = {
     "failed": "失败",
     "pending": "自动续接",
 }
+GROUP_LABELS = {**LABELS, "history_and_bridge": "历史及账面桥兼具", "conditional_history": "原历史转条件"}
 
 
 def brief(base, code, info, output=None):
@@ -93,6 +94,9 @@ def brief(base, code, info, output=None):
     if "error" in paper:
         return dict(row, status="原件待核", failed=True, gaps=[paper["error"]])
     h, b = paper["history"], paper["bridge"]
+    if "conditional_history" in paper:
+        row["conditional_history"] = paper["conditional_history"]
+        row["classification"] = paper["classification"]
     if "supplements" in paper:
         row["supplements"] = paper["supplements"]
     if "noncash_debt_purchase" in paper["cells"]:
@@ -129,12 +133,20 @@ def brief(base, code, info, output=None):
     )
 
 
+def flags(row):
+    return {
+        k: int(row[k] is not None if k == "proxy" else bool(row[k]))
+        for k in LABELS if k != "total"
+    }
+
+
 def counts(rows):
-    out = Counter(dict.fromkeys(LABELS, 0))
+    out = Counter(dict.fromkeys(GROUP_LABELS, 0))
     for r in rows:
         out["total"] += 1
-        for key in LABELS.keys() - {"total"}:
-            out[key] += int(r[key] is not None if key == "proxy" else bool(r[key]))
+        out["history_and_bridge"] += int(bool(r["history"] and r["bridge"]))
+        out["conditional_history"] += int(bool(r.get("conditional_history")))
+        out.update(flags(r))
     return dict(out)
 
 
@@ -186,6 +198,9 @@ def write_lists(base, rows):
             "底稿",
             "缺口或错误",
             "折旧口径差异",
+            "历史及账面桥兼具",
+            "条件FCFF元（不计核算历史）",
+            "条件假设",
         ],
         (
             [
@@ -200,7 +215,7 @@ def write_lists(base, rows):
                 r["frozen_history"],
                 r["prior_history"],
                 r["status"],
-                *list(counts([r]).values())[1:],
+                *flags(r).values(),
                 (r["history"] or {}).get("fcff"),
                 r["proxy"],
                 (r["bridge"] or {}).get("net_debt"),
@@ -212,6 +227,9 @@ def write_lists(base, rows):
                 r.get("evidence"),
                 "；".join(r["gaps"]),
                 "；".join(r["differences"]),
+                int(bool(r["history"] and r["bridge"])),
+                r.get("conditional_history", {}).get("fcff"),
+                r.get("classification", {}).get("assumption"),
             ]
             for r in rows
         ),
@@ -333,7 +351,7 @@ def publish(base, cfg, extra, prior, *, updates=None, changed=None):
     all_counts = counts(main)
     table(
         base / "groups.csv",
-        ["分层", "名称", *LABELS.values()],
+        ["分层", "名称", *GROUP_LABELS.values()],
         (
             [category, key, *data.values()]
             for category, groupset in [
@@ -353,7 +371,7 @@ def publish(base, cfg, extra, prior, *, updates=None, changed=None):
     )
     at = now()
     new = groups["new"]
-    both = sum(1 for r in main if r["group"] == "new" and r["history"] and r["bridge"])
+    both = new["history_and_bridge"]
     text = (
         f"V2.5｜{DAY} 冻结 {len(main)} 家，补证截至 {at}。2026H1 合并累计，仅研究。"
         f"新公司 {new['total']} 家：原件 {new['original']}，合并表及附注均有字段 {new['parsed']}，"
@@ -361,6 +379,8 @@ def publish(base, cfg, extra, prior, *, updates=None, changed=None):
         f"两者兼具 {both}，有代理但未核算历史 {new['proxy']}（含待核）。另列原三家、独立样本及 {groups['financial']['total']} 家金融；"
         f"池外不计。尚待自动续接 {all_counts['pending']} 家，不新增前瞻DCF。"
     )
+    if all_counts["conditional_history"]:
+        text += f" 应付账款中单列「其他」性质未明，{all_counts['conditional_history']} 家原历史仅作条件试算。"
     hosts = Counter(r["host"] for r in rows if r["host"])
     summary = dict(
         text=text,
@@ -387,8 +407,8 @@ def publish(base, cfg, extra, prior, *, updates=None, changed=None):
         f"原冻结 {cfg['frozen_at']}；原 V2.4 审计 {cfg['audit_at']}。"
         "期初 2025-12-31；三季报另列，不与半年值串期。",
         "",
-        "|范围|" + "|".join(LABELS.values()) + "|",
-        "|---|" + "---:|" * len(LABELS),
+        "|范围|" + "|".join(GROUP_LABELS.values()) + "|",
+        "|---|" + "---:|" * len(GROUP_LABELS),
     ]
     for name, group in [
         ("全体去重", all_counts),
@@ -422,6 +442,12 @@ def publish(base, cfg, extra, prior, *, updates=None, changed=None):
                 )
         if d := r.get("noncash_debt_purchase"):
             lines.append(f"  {r['code']} p{d['page']} {d['row']} {d['value']:,.2f} 元；{d['note']}。")
+    if all_counts["conditional_history"]:
+        lines += ["", "## 原历史转条件试算（元，不计核算历史或兼具数）",
+                  "假设应付账款中单列的「其他」全部按经营性处理；混合行不推算其中的其他款。"]
+        for r in main:
+            if h := r.get("conditional_history"):
+                lines.append(f"- {r['code']} {r['name']}：{h['fcff']:,.2f}。")
     save_bytes(base / "audit.md", ("\n".join(lines) + "\n").encode())
     atomic_json(base / "active.json", {k: summary[k] for k in ("pending", "asof", "frozen_at")})
     store(base, "summary.json", previous, summary)

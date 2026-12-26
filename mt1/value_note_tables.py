@@ -259,6 +259,23 @@ def _assets(rows, cells, conflicts, rou):
         conflicts.append("使用权资产原值增加与新租、变更、汇兑分项未勾平")
 
 
+# 仅独立列示才有可分出的金额。“材料款及其他”等混合行不能整项当成其他。
+AP_OTHER = ("其他", "其它")
+
+
+def _subtotal(parts):
+    return parts[0] if len(parts) == 1 else _combined(parts, "+".join(p["row"] for p in parts))
+
+
+def payable_detail(prefix, operating, other):
+    detail = {}
+    if other:
+        detail[prefix+"ap_other"] = _subtotal(other)
+        if operating:
+            detail[prefix+"ap_known_operating"] = _subtotal(operating)
+    return detail
+
+
 def _payables(rows, cells, conflicts, main):
     table = _table(rows, "应付账款列示", r"项目.*(?:期末|期初).*余额", "合计")
     if not table:
@@ -273,7 +290,7 @@ def _payables(rows, cells, conflicts, main):
             if re.search("原料|材料|货款", label.replace("工程材料", "")):
                 return
             kind = "ap_project"
-        elif label in ("其他", "其它"):
+        elif label in AP_OTHER:
             kind = "ap_other"
         elif re.search(
             "材料|原料|货款|采购款|商品款|服务|劳务|加工|运输|运费|修理费|经营类|费用款|^应付费用$|广告费", label
@@ -299,30 +316,24 @@ def _payables(rows, cells, conflicts, main):
         for prefix, item in pair.items():
             grouped.setdefault(prefix+kind, []).append(item)
 
-    def subtotal(parts):
-        return parts[0] if len(parts) == 1 else _combined(parts, "+".join(p["row"] for p in parts))
-
     for prefix in ("", "opening."):
         values = grouped.get(prefix+"ap_total")
         if not values:
             continue
         cells[prefix+"ap_total"] = values[0]
         project, operating, other = [grouped.get(prefix+k, []) for k in ("ap_project", "ap_operating", "ap_other")]
-        if other:
-            cells[prefix+"ap_other"] = subtotal(other)
-            if operating:
-                cells[prefix+"ap_known_operating"] = subtotal(operating)
+        cells.update(payable_detail(prefix, operating, other))
         if not operating or (not project and not purchases_only):
             continue
         if _total(project + operating + other) != _total(values):
             conflicts.append(prefix+"应付材料与工程设备分项未勾平")
             continue
         if project:
-            cells[prefix+"ap_project"] = subtotal(project)
+            cells[prefix+"ap_project"] = _subtotal(project)
         if other:
             cells[prefix+"ap_operating"] = _combined(operating + other, "剔除明列购建后余款（含其他，性质未明）")
         else:
-            cells[prefix+"ap_operating"] = subtotal(operating)
+            cells[prefix+"ap_operating"] = _subtotal(operating)
 
     # 只在两期逐项均为明确采购、服务款，且都能与合并表对上时排除未列的工程设备款。
     if not purchases_only or not main:

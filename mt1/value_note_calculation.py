@@ -16,6 +16,14 @@ CORE = sum((GROUPS[k] for k in ("h1", "da", "opening", "june")), ())
 BRIDGE = (*GROUPS["assets"], *GROUPS["claims"], "current_lease", "excluded_total")
 
 
+def payable_conflicts(cells):
+    return [
+        prefix + "应付其他款性质未明，明列购建以外的余额不能全作材料服务款"
+        for prefix in ("", "opening.")
+        if cells.get(prefix + "ap_other", {}).get("value")
+    ]
+
+
 def calculate(extracted, *, history_only=False):
     cells = extracted["cells"]
     values = {k: c["value"] for k, c in cells.items() if c["value"] is not None}
@@ -23,7 +31,7 @@ def calculate(extracted, *, history_only=False):
     calc = {**dict.fromkeys(excluded, 0), **values}
     raw = {g: [values.get(k) for k in keys] for g, keys in GROUPS.items()}
     inputs = {g: [calc.get(k) for k in keys] for g, keys in GROUPS.items()}
-    conflicts = list(extracted["conflicts"])
+    conflicts = [*extracted["conflicts"], *payable_conflicts(cells)]
     differences, bridge_issues = [], []
 
     def reconcile(a, b, target):
@@ -32,8 +40,6 @@ def calculate(extracted, *, history_only=False):
 
     for prefix in ("", "opening."):
         reconcile(prefix + "acct_payable", prefix + "ap_total", conflicts)
-        if values.get(prefix + "ap_other"):
-            conflicts.append(prefix + "应付其他款性质未明，明列购建以外的余额不能全作材料服务款")
         if all(prefix + k in calc for k in ("ap_project", "ap_operating", "acct_payable")):
             residual = (
                 calc[prefix + "acct_payable"] - calc[prefix + "ap_project"] - calc[prefix + "ap_operating"]
