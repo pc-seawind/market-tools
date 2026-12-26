@@ -71,8 +71,19 @@ def render(pack):
         "派息上限=max(0,min(归母,(FCFF−年化9M税后利息)×归母占比))/当期有效股数；假定债务滚续，不等于母公司法定可分利润。",
     ]
     if beer:
+        sub = a["subsidiary_h1"]
         lines.append(
-            "6月派息已在九月现金内；12月已派单扣。DDM独立不相加：2027起按1.20:1.30拆至6/18与12/18，年度DPS=min(2.50×(1+g)^(年−2027),同期上限)，同期全年能力代理而非董事会承诺。32年起首年取31年DPS增长与32年EPS×(1−g/ROIC)较低者（ROIC代增量ROE），两笔首年现值×(1+Ke)/(Ke−g)。账面少数可能严重低估子公司权益，参看利润分配列及DDM。"
+            f"中报p132：{sub['name']}少数持股{sub['minority_stake']:.2%}，半年归少数损益{sub['minority_profit']:,.2f}元，向少数宣派{sub['minority_declared']:,.2f}元。"
+            f"p46、156：该子公司向母公司分红{sub['dividend_to_parent']:,.2f}元，与母公司投资收益现金流入相符。"
+            "比例限该子公司，不是集团分配系数；内部上划合并抵销，不另加。集团9M归母损益比例仅估现金份额，未来上划时间、限制和母公司可分配额未知。"
+        )
+        lines.append(
+            "股权稳态：按新增权益不赚超额回报，增量ROE固定取中档Ke=6.6897%（条件而非实测，改变Ke只改变折现）。"
+            "32年EPS、计划DPS、可归母现金分别取31年对应值×(1+g)。盈利上限=EPS×(1−g/增量ROE)，现金上限沿用归母现金代理，不重复扣留存。"
+            "维持计划需ROE=g/(1−计划DPS/EPS)，无留存且正增长无有限解；零增长不要求留存。增量ROE不足时从32年下调派息，之后按g增长。"
+        )
+        lines.append(
+            "6月派息已在九月现金内；12月已派单扣。DDM独立不相加：2027起按1.20:1.30拆至6/18与12/18，年度DPS=min(2.50×(1+g)^(年−2027),同期上限)，同期全年能力代理而非董事会承诺。32年起首年取计划DPS、权益盈利上限和现金上限三者最小，两笔首年现值×(1+Ke)/(Ke−g)。账面少数可能严重低估子公司权益，参看利润分配列及DDM。"
         )
     else:
         lines.append(
@@ -156,11 +167,19 @@ def render(pack):
         if beer:
             lines.append(
                 table(
-                    "g 中Ke下27至31年DPS 32年DPS 终值现值",
+                    "g 中Ke下27至31年DPS 32年EPS 计划DPS 所需ROE 盈利上限 现金上限 ROE约束 32年DPS 终值现值",
                     [
                         [
                             f"{f['g']:.4%}",
                             "/".join(f"{r['dps']:.4f}" for r in d["annual"]),
+                            f"{d['next_eps']:.4f}",
+                            f"{d['planned']:.4f}",
+                            f"{d['required_roe']:.3%}"
+                            if d["required_roe"] is not None
+                            else "无有限解",
+                            f"{d['earning_cap']:.4f}",
+                            f"{d['cash_cap']:.4f}",
+                            "是" if d["roe_binding"] else "否",
                             f"{d['next_dps']:.4f}",
                             f"{d['terminal_pv']:.4f}",
                         ]

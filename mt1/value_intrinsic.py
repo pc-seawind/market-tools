@@ -188,8 +188,14 @@ def forecast(code, s, shares, h, n, g):
     )
 
 
-def dividend(rows, shares, ke, g, roic, paid):
+def dividend(rows, shares, ke, g, equity_roe, paid):
     """派息上限同时受归母、扣税后利息后的现金份额及历史派息约束。"""
+    if not (
+        all(map(isfinite, (ke, g, equity_roe))) and ke > g >= 0 and equity_roe >= 0
+    ):
+        raise ValueError("股权终值须 Ke > g ≥ 0 且增量ROE非负")
+    if g and equity_roe <= g:
+        raise ValueError("增量ROE不足以同时支持增长和正派息")
     if not sum(paid):
         return dict(
             annual=[dict(year=r["year"], cap=r["dps_cap"], dps=0, pv=0) for r in rows],
@@ -212,13 +218,29 @@ def dividend(rows, shares, ke, g, roic, paid):
             dict(year=r["year"], cap=cap, dps=dps, pv=dps * factor(r["year"]))
         )
     end = rows[-1]
-    earning_cap = perpetuity(end["profit"] / shares, ke, g, roic) * (ke - g)
-    next_dps = min(earning_cap, annual[-1]["dps"] * (1 + g))
+    eps = end["profit"] * (1 + g) / shares
+    if eps <= 0:
+        raise ValueError("股权稳态须有正归母盈利")
+    retention = g / equity_roe if g else 0
+    earning_cap = eps * (1 - retention)
+    cash_cap = max(0, end["parent_cash"]) * (1 + g) / shares
+    planned = annual[-1]["dps"] * (1 + g)
+    needed = 1 - planned / eps
+    required_roe = (g / needed if needed > 0 else None) if g else 0
+    next_dps = min(planned, earning_cap, cash_cap)
     # 终值从2032年两次支付开始，随后以年为周期。
     tv = next_dps * factor(2032) * (1 + ke) / (ke - g)
     return dict(
         annual=annual,
         terminal_weight=tv / (tv + sum(x["pv"] for x in annual)) if tv else None,
+        equity_roe=equity_roe,
+        required_roe=required_roe,
+        retention=retention,
+        next_eps=eps,
+        planned=planned,
+        earning_cap=earning_cap,
+        cash_cap=cash_cap,
+        roe_binding=earning_cap < min(planned, cash_cap),
         next_dps=next_dps,
         terminal_pv=tv,
         pv=tv + sum(x["pv"] for x in annual),
@@ -271,7 +293,9 @@ def case(code, s, shares, price, h, n):
                 cell["explicit"] + tv_flat / (1 + wacc) ** years(2031) + b["adjustment"]
             ) / b["end_shares"]
             if code == B:
-                cell["ddm"] = dividend(f["rows"], shares, ke, g, f["roic"], raw["dps"])
+                cell["ddm"] = dividend(
+                    f["rows"], shares, ke, g, equity_roe=RF + ERP, paid=raw["dps"]
+                )
             grid.append(cell)
         scenarios.append(dict(f, g=g, grid=grid))
     return dict(wd=wd, kd=kd, scenarios=scenarios)
@@ -300,6 +324,20 @@ def build(pack, at, share):
     h, n = history(raw, "h1"), history(raw, "nine")
     return dict(
         meta,
+        **(
+            {
+                "subsidiary_h1": dict(
+                    name="嘉士伯重庆啤酒有限公司",
+                    minority_stake=0.4858,
+                    minority_profit=790310788.43,
+                    minority_declared=470857715.37,
+                    dividend_to_parent=480262800,
+                    pages=[46, 132, 156],
+                )
+            }
+            if code == B
+            else {}
+        ),
         raw=raw,
         units=dict(amount="CNY", shares="股", per_share="元/股", rates="小数"),
         proxies=[

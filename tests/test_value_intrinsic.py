@@ -134,7 +134,14 @@ def test_beer():
             1,
             0.066897,
             0.015497,
-            [2.41438931, 2.45840876, 2.48426931, 2.51666388, 2.54365095, 2.58306991],
+            [
+                2.41438931,
+                2.45840876,
+                2.48426931,
+                2.51666388,
+                2.54365095,
+                2.72123928127 * 1.015497 * (1 - 0.015497 / 0.066897),
+            ],
         ),
         (0, 2, 0.075997, 0, [2.41438931, 2.45840876, 2.48426931, 2.50, 2.50, 2.50]),
     ],
@@ -227,7 +234,7 @@ def test_original_reader(tmp_path):
         text = (dest / "company-report.md").read_text()
         receipt = json.loads((dest / "receipt.json").read_text())
         assert receipt["pool"]["capex"] == 1 and receipt["pool"]["fcff_inputs"] == 0
-        assert ("47.388" in text) == bool(n)
+        assert ("40.808" in text) == bool(n)
         assert ("22.879" in text) == bool(n)
         assert ("V2.3 不可计算" in text) == (not n)
         packs = json.loads((dest / "company-packs.json").read_text())
@@ -243,3 +250,42 @@ def test_original_reader(tmp_path):
                 assert "raw" not in pack["intrinsic_research"]
                 assert "cases" not in pack["intrinsic_research"]
     assert before == {p: p.read_bytes() for p in source.iterdir()}
+
+
+def test_binding_and_break_even_equity_return():
+    f = result(B)["cases"]["基"]["scenarios"][1]
+    d = f["grid"][1]["ddm"]
+    assert d["roe_binding"]
+    assert d["required_roe"] == approx(0.015497 / (1 - 2.54365094675 / 2.72123928127))
+    assert d["next_dps"] == approx(2.123253521)
+    assert d["pv"] == approx(40.808, abs=0.001)
+    high = m.dividend(f["rows"], 483971198, 0.066897, 0.015497, 0.25, [1.2, 1.3])
+    assert not high["roe_binding"]
+    assert high["next_dps"] == approx(2.58306991)
+    assert high["pv"] == approx(47.38810535)
+    assert all(x["ddm"]["next_dps"] == d["next_dps"] for x in f["grid"])
+
+
+def test_equity_cash_and_zero_growth():
+    rows = [dict(year=2031, profit=10, parent_cash=5, dps_cap=10)]
+    flat = m.dividend(rows, 1, 0.07, 0, 0, [2, 4])
+    assert flat["retention"] == flat["required_roe"] == 0
+    assert flat["earning_cap"] == 10 and flat["next_dps"] == 5
+    assert not flat["roe_binding"]
+    rows[0]["parent_cash"] = 10
+    full = m.dividend(rows, 1, 0.07, 0.02, 0.10, [5, 5])
+    assert full["required_roe"] is None
+    assert full["next_dps"] == approx(8.16)
+
+
+@pytest.mark.parametrize("roe", [0.02, 0.01, 0])
+def test_growth_exhausts_equity_return(roe):
+    with pytest.raises(ValueError, match="增量ROE不足"):
+        m.dividend(
+            [dict(year=2031, profit=1, parent_cash=1, dps_cap=1)],
+            1,
+            0.07,
+            0.02,
+            roe,
+            [1, 1],
+        )
