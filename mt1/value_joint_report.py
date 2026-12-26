@@ -11,7 +11,7 @@ from .value_outlook_report import fmt, pct, mm, write_csv
 from .value_panel_report import assess
 
 
-def describe(name, inp, result, baseline, h, position):
+def describe(name, inp, result, baseline, h, placement):
     x = inp["facts"]
     c = x["code"]
     p = x["profile"]
@@ -22,6 +22,7 @@ def describe(name, inp, result, baseline, h, position):
     addresses = inp["document"], inp["q3"]["document"]
     lines = [
         f"## {name} {c}｜{x['industry']}｜12/25 {x['price']} 元",
+        placement,
         f"[中报 p{p['page']}]({addresses[0]['source']}#page={p['page']}) {p['segment']}；{p['business']} [三季报]({addresses[1]['source']})。证伪：{p['fail']}",
         f"首见 {addresses[0]['first_seen_at']} / {addresses[1]['first_seen_at']}。9M经营利润率 {pct(a['margin'])}；H1核算 FCFF {mm(x['history']['fcff'])} 百万元。12/25股本 {x['shares']}；{p.get('change', '行动与股本详见输入原件')}。",
         f"FY23–25 ROIC(%) {h.get('roic')}；经营现金全正 {h.get('cash_positive')}；24、25、26前三季同比 {' / '.join(map(pct, h.get('growth', [])))}。同业历史齐 {h.get('peer_n')}，中位ROIC(%) {fmt(h.get('peer_roic'))}，增长下沿中位 {pct(h.get('peer_floor'))}。",
@@ -33,12 +34,12 @@ def describe(name, inp, result, baseline, h, position):
         f"基档原36格覆盖/有效/无效 {met['covered']}/{met['valid']}/{met['invalid']}；缺项：{'；'.join(met['missing']) or '—'}。",
     ]
     if not t:
-        return lines + [result["reason"]]
+        return lines
     lines += [
         f"公司压力幅度：{pct(t['专项联合'].get('loss'))} EBIT率降幅，另按所列专项调整。"
         if result["specific"] != "自身历史率差替代"
         else f"公司压力替代降幅 {pct(main['path']['margin_stress'])}（H1至9M经营率差、9M毛利率同比差取绝对值较大者）。",
-        f"基档 WACC {pct(a['wacc'])}，税 {pct(a['tax'])}，g {pct(main['dcf']['g'])}，稳态增量回报 {pct(a['steady'])}，终值/EV {pct(main['dcf']['terminal_weight'])}。专项：{result['specific']}；联合研究位 {position or '—'}。",
+        f"基档 WACC {pct(a['wacc'])}，税 {pct(a['tax'])}，g {pct(main['dcf']['g'])}，稳态增量回报 {pct(a['steady'])}，终值/EV {pct(main['dcf']['terminal_weight'])}。专项：{result['specific']}。",
         "",
         "|场景|元/股|覆盖|1−P/V|V/P−1|终值/EV|",
         "|---|---:|---|---:|---:|---:|",
@@ -115,6 +116,62 @@ def flag(x):
     return {True: "是", False: "否", None: "—"}[x]
 
 
+def split_uncovered(pop, marked):
+    """原标记指历史双正且未入模，并非“未覆盖机会”这一互斥桶。"""
+    bucket = {r["code"]: r["bucket"] for r in pop}
+    sizes = Counter(bucket.values())
+    groups = {}
+    for k in ("未覆盖机会", "条件历史"):
+        codes = [c for c in marked if bucket[c] == k]
+        groups[k] = dict(population=sizes[k], marked=len(codes), codes=codes)
+    return dict(
+        population=sum(g["population"] for g in groups.values()),
+        marked=len(marked),
+        groups=groups,
+    )
+
+
+def placement(row):
+    label = (
+        f"全池队列位置 {row['queue_position']}，原轮转位置 {row['rotation_position']}，"
+        f"量值名次 {row['rank'] or '—'}"
+    )
+    if row["rank"] is None:
+        label += f"（{row['bucket']}：{row['reason']}）"
+    return label + "。"
+
+
+def project_rows(pop, comparisons, results, history, marked):
+    # 保留原顺序、分数、缺项与标记，名次取同分组的第一位，而非预算截断位。
+    positions = {v["code"]: v for v in comparisons["450"]["control"]["formal"]["rows"]}
+    for row in pop:
+        c = row["code"]
+        pos = positions[c]
+        row.update(
+            rotation_position=row.pop("rank"),
+            registered_position=row.pop("registered_rank"),
+            queue_position=pos["position"],
+            rank=pos["tied"],
+            marked=c in marked,
+        )
+        if not row["included"] or row["rankable"]:
+            continue
+        result = results[c]
+        if "reason" in result:
+            missing = [result["reason"]]
+        else:
+            missing = [
+                f"{label}：{test['reason']}"
+                for label, test in result["tests"].items()
+                if label in ("基档", "单压", "联合", "专项", "专项联合", "全压下沿")
+                and test["value"] is None
+            ]
+            if "quality" not in history[c]:
+                missing.append(history[c]["reason"])
+        row["gaps"].extend(missing)
+        row["reason"] = "；".join(missing)
+
+
 def publish(dest, m):
     parent = Path(m["parent"])
     formal = read(dest / "formal.json")
@@ -122,7 +179,6 @@ def publish(dest, m):
     h = read(dest / "history.json")
     results = {c: read(dest / "results" / (c + ".json")) for c in m["codes"]}
     pop = ranks(read(dest / "cohort.json"), h, results)
-    name = {r["code"]: r["name"] for r in pop}
     old12 = read(parent / "comparison.json")["operating"]["order"]
     pools = {
         "450": pop,
@@ -177,11 +233,6 @@ def publish(dest, m):
     groups["原12量值"] = compare(
         pools["原12"], formal["order"], old12, formal["budget"]
     )
-    ordered = groups["450"]["order"]
-    positions = {c: i for i, c in enumerate(ordered, 1)}
-    atomic_json(dest / "coverage.json", summary)
-    atomic_json(dest / "comparison.json", groups)
-    atomic_json(dest / "ranked.json", pop)
     opportunities = [
         r["code"]
         for r in pop
@@ -190,136 +241,8 @@ def publish(dest, m):
         and h[r["code"]].get("quality")
         and h[r["code"]]["sustained"]
     ]
-    atomic_json(dest / "uncovered.json", opportunities)
-    write_csv(
-        dest / "population.csv",
-        [
-            [
-                "代码",
-                "名称",
-                "行业",
-                "组",
-                "路线",
-                "双齐",
-                "状态",
-                "原因",
-                "缺项",
-                "研究位置",
-                "底稿",
-                "经营增长均过但未入模",
-            ]
-        ]
-        + [
-            [
-                r["code"],
-                r["name"],
-                r["industry"],
-                r["group"],
-                "/".join(r["routes"]),
-                r["historical"] and r["bridge"],
-                r["bucket"],
-                r["reason"],
-                "；".join(r["gaps"]),
-                positions[r["code"]],
-                r["evidence"],
-                r["code"] in opportunities,
-            ]
-            for r in pop
-        ],
-    )
-    write_csv(
-        dest / "changes.csv",
-        [["范围", "对照", "代码", "名称", "原位", "本位", "并列", "变动"]]
-        + [
-            [
-                k,
-                b,
-                z["code"],
-                name[z["code"]],
-                z["prior"],
-                z["position"],
-                z["tied"],
-                z["delta"],
-            ]
-            for k, group in groups.items()
-            for b, side in group["control"].items()
-            for z in side["rows"]
-        ],
-    )
-    items = {}
-    pressure = [
-        ["代码", "名称", "场景", "定价", "每股", "覆盖", "安全边际", "空间", "缺因"]
-    ]
-    doc = []
-    for c in ordered:
-        if c not in results:
-            continue
-        data = read(dest / "inputs" / (c + ".json"))
-        x = data["facts"]
-        res = results[c]
-        base = x["saved"] if "saved" in x else res["extension"]
-        lines = describe(
-            name[c],
-            data,
-            res,
-            base,
-            h[c],
-            positions[c] if c in groups["可比"]["order"] else None,
-        )
-        doc.extend(["", *lines])
-        tests = res.get("tests", {})
-        for label, z in {**base["cases"]["基"].get("stress", {}), **tests}.items():
-            pressure.append(
-                [
-                    c,
-                    name[c],
-                    label,
-                    x["price"],
-                    z["value"],
-                    flag(z["covers"]),
-                    z["safety"],
-                    z["upside"],
-                    z.get("reason"),
-                ]
-            )
-        text = f"V2.8研究｜{name[c]}：" + (
-            "；".join(
-                f"{k} {fmt(tests[k]['value'])}"
-                for k in ("基档", "单压", "联合", "专项联合")
-            )
-            + f"；联合边际 {pct(tests['联合']['safety'])}。"
-            + x["profile"]["fail"]
-            if tests
-            else res["reason"]
-        )
-        items[c] = dict(
-            code=c,
-            version=VERSION,
-            model_version=VERSION,
-            note_at=m["note_at"],
-            evidence_at=m["evidence_at"],
-            text=text,
-            rank=positions[c],
-            inputs=str(dest / "inputs" / (c + ".json")),
-            result=str(dest / "results" / (c + ".json")),
-        )
-    write_csv(dest / "pressure.csv", pressure)
-    table = summary["扩展研究"]
-    count = table["pressure"]["联合"]
-    text = (
-        f"V2.8独立研究：冻结450，明确入研 {table['study']}，基档 {table['dcf']}，联合压力覆盖 {count['covered']}/{count['valid']}。"
-        f"未入模但历史质量、增长同过 {len(opportunities)} 家。非预测、无指派。"
-    )
-    (dest / "report.md").write_text(
-        "\n".join(
-            [
-                "# 12/25 旁路研究",
-                text,
-                "12/25 是计价日，非研究可见日。联合为利润率−1pp、回款+30天、折现+1pp同时发生；稳态增量回报固定，联动另列。Q4行按全季，只有6/92折现；已过86/92入桥。全压下沿要求各格都有值。金额除每股外为百万元。",
-                *doc,
-            ]
-        )
-        + "\n"
+    items, text, split = render(
+        dest, dest, m, pop, groups, summary, opportunities, h, results
     )
     obs = dest / "observation.json"
     if not obs.exists():
@@ -343,6 +266,7 @@ def publish(dest, m):
         dict(
             m,
             items=items,
+            uncovered_groups=split,
             text=text,
             published_at=stamp,
             observation=str(obs),
@@ -350,3 +274,180 @@ def publish(dest, m):
         ),
     )
     return dict(text=text, published_at=stamp)
+
+
+def render(dest, source, m, pop, groups, summary, opportunities, h, results):
+    """读端共用已登记的队列、标记和估值结果；不运行模型、不创建观察。"""
+    ordered = groups["450"]["order"]
+    by_code = {r["code"]: r for r in pop}
+    project_rows(pop, groups, results, h, set(opportunities))
+    split = split_uncovered(pop, opportunities)
+    atomic_json(dest / "coverage.json", summary)
+    atomic_json(dest / "comparison.json", groups)
+    atomic_json(dest / "ranked.json", pop)
+    atomic_json(dest / "uncovered_groups.json", split)
+    atomic_json(dest / "uncovered.json", opportunities)
+    write_csv(
+        dest / "population.csv",
+        [
+            [
+                "代码",
+                "名称",
+                "行业",
+                "组",
+                "路线",
+                "双齐",
+                "状态",
+                "原因",
+                "缺项",
+                "全池队列位置",
+                "原轮转位置",
+                "登记位置",
+                "量值名次",
+                "底稿",
+                "经营增长均过但未入模",
+            ]
+        ]
+        + [
+            [
+                r["code"],
+                r["name"],
+                r["industry"],
+                r["group"],
+                "/".join(r["routes"]),
+                r["historical"] and r["bridge"],
+                r["bucket"],
+                r["reason"],
+                "；".join(r["gaps"]),
+                r["queue_position"],
+                r["rotation_position"],
+                r["registered_position"],
+                r["rank"],
+                r["evidence"],
+                r["marked"],
+            ]
+            for r in pop
+        ],
+    )
+    write_csv(
+        dest / "changes.csv",
+        [
+            [
+                "范围",
+                "对照",
+                "代码",
+                "名称",
+                "对照队列位置",
+                "本版队列位置",
+                "对照可比名次",
+                "量值名次",
+                "可比变动",
+            ]
+        ]
+        + [
+            [
+                k,
+                b,
+                z["code"],
+                by_code[z["code"]]["name"],
+                z["prior"],
+                z["position"],
+                z["prior_rank"],
+                z["tied"],
+                z["delta"],
+            ]
+            for k, group in groups.items()
+            for b, side in group["control"].items()
+            for z in side["rows"]
+        ],
+    )
+    items = {}
+    pressure = [
+        ["代码", "名称", "场景", "定价", "每股", "覆盖", "安全边际", "空间", "缺因"]
+    ]
+    doc = []
+    title = "V2.8" if m["version"] == VERSION else "V2.8 R2"
+    for c in ordered:
+        if c not in results:
+            continue
+        row = by_code[c]
+        place = placement(row)
+        name = row["name"]
+        data = read(source / "inputs" / (c + ".json"))
+        x = data["facts"]
+        res = results[c]
+        base = x["saved"] if "saved" in x else res["extension"]
+        lines = describe(
+            name,
+            data,
+            res,
+            base,
+            h[c],
+            place,
+        )
+        doc.extend(["", *lines])
+        tests = res.get("tests", {})
+        for label, z in {**base["cases"]["基"].get("stress", {}), **tests}.items():
+            pressure.append(
+                [
+                    c,
+                    name,
+                    label,
+                    x["price"],
+                    z["value"],
+                    flag(z["covers"]),
+                    z["safety"],
+                    z["upside"],
+                    z.get("reason"),
+                ]
+            )
+        text = f"{title}研究｜{name}：{place}" + (
+            "；".join(
+                f"{k} {fmt(tests[k]['value'])}"
+                for k in ("基档", "单压", "联合", "专项联合")
+            )
+            + f"；联合边际 {pct(tests['联合']['safety'])}。"
+            + x["profile"]["fail"]
+            if tests
+            else ""
+        )
+        items[c] = dict(
+            code=c,
+            version=m["version"],
+            model_version=VERSION,
+            note_at=m["note_at"],
+            evidence_at=m["evidence_at"],
+            text=text,
+            queue_position=row["queue_position"],
+            rotation_position=row["rotation_position"],
+            rank=row["rank"],
+            bucket=row["bucket"],
+            reason=row["reason"],
+            gaps=row["gaps"],
+            inputs=str(source / "inputs" / (c + ".json")),
+            result=str(source / "results" / (c + ".json")),
+        )
+    write_csv(dest / "pressure.csv", pressure)
+    table = summary["扩展研究"]
+    count = table["pressure"]["联合"]
+    uncovered = split["groups"]["未覆盖机会"]
+    conditional = split["groups"]["条件历史"]
+    text = (
+        f"{title}独立研究：冻结{len(pop)}，明确入研 {table['study']}，基档 {table['dcf']}，联合压力覆盖 {count['covered']}/{count['valid']}。"
+        f"可排量值名次 {table['rankable']} 家。{summary['431']['current']['n']} 家新公司中 {split['population']} 家未入模，历史质量和增长同过 {split['marked']}/{split['population']}："
+        f"未覆盖机会 {uncovered['marked']}/{uncovered['population']}，条件历史 {conditional['marked']}/{conditional['population']}。"
+        "两组互斥，条件历史不作已核证据。队列位置不代表量值名次。非预测、无指派。"
+    )
+    (dest / "report.md").write_text(
+        "\n".join(
+            [
+                "# 12/25 旁路研究",
+                text,
+                "条件历史中的双正标记（不晋级）：" + "、".join(conditional["codes"]),
+                "12/25 是计价日，非研究可见日。联合为利润率−1pp、回款+30天、折现+1pp同时发生；稳态增量回报固定，联动另列。Q4行按全季，只有6/92折现；已过86/92入桥。全压下沿要求各格都有值。金额除每股外为百万元。",
+                *doc,
+            ]
+        )
+        + "\n"
+    )
+    return items, text, split

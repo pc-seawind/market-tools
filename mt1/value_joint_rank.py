@@ -103,6 +103,16 @@ def ranks(cohort, metrics, results):
     return cohort
 
 
+def comparable_changes(rows):
+    """prior/position 是预算队列位置。只在有量值的同一批里比较名次。"""
+    valid = sorted((r for r in rows if r["tied"] is not None), key=lambda r: r["prior"])
+    prior = {r["code"]: i for i, r in enumerate(valid, 1)}
+    for row in rows:
+        rank = row["tied"]
+        before = prior.get(row["code"])
+        row.update(prior_rank=before, delta=None if rank is None else before - rank)
+
+
 def compare(cohort, formal, old, budget):
     """未覆盖者作为单独队列按原行业轮转登记位，不赋估值名次。"""
     eligible = {r["code"]: r for r in cohort}
@@ -142,9 +152,8 @@ def compare(cohort, formal, old, budget):
         for i, c in enumerate(order, 1):
             s = eligible[c]["score"]
             tied = groups[tuple(s)] if s is not None else None
-            changes.append(
-                dict(code=c, prior=rank[c], position=i, tied=tied, delta=rank[c] - i)
-            )
+            changes.append(dict(code=c, prior=rank[c], position=i, tied=tied))
+        comparable_changes(changes)
         # 可判别逆序只比较有量值且不并列的对，排除缺证尾队及机械破同分。
         pairs = [
             (x, y)
