@@ -318,7 +318,12 @@ def calculate(x, flow, perpetuity):
         if not w > g >= 0:
             case.update(reason="WACC不支持永续", reverse=dict(status="不适用"))
             continue
-        rows = schedule(x, a, path, g, w)
+        # 与 grid27 相同：购建分摊不可行时只失效本档，不把其他档和相对锚一同丢弃。
+        try:
+            rows = schedule(x, a, path, g, w)
+        except ValueError as err:
+            case.update(reason=str(err), reverse=dict(status="不适用"))
+            continue
         b = bridge27(x, a, rows[0]["fcff"])
         case.update(flows=rows, bridge=b, reverse=invert(x, a, rows, b, w, g, w))
         if "paper" in b:

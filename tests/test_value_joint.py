@@ -166,3 +166,15 @@ def test_clock_cut_and_reentry(tmp_path):
         driver.batch(dest, tmp_path / "p", "r", then, then)
     with pytest.raises(ValueError):
         follow(dest, "2026-12-27", tmp_path)
+
+
+def test_unfunded_transition_keeps_grid_and_relative(case):
+    x, *_ = case
+    x.update(gross_wc=600, productive=2)
+    x["history"].update(da=0.25, lease=0.05)
+    result = calculate(x, flow, perpetuity)
+    base = result["extension"]["cases"]["基"]
+    assert "过渡期" in result["reason"] and "tests" not in result
+    assert base["reverse"]["status"] == "不适用"
+    assert len(base["grid"]) == 36
+    assert result["extension"]["relative"]["peer"]["value"] is not None
