@@ -145,3 +145,59 @@ def test_frozen_batch_isolation(tmp_path, data):
         run(source, source / 'new')
     with pytest.raises(FileExistsError):
         run(source, dest)
+
+
+def test_distinct_institutions_by_year_keep_raw(data):
+    reports = [
+        dict(org_name=name, fiscal_year=year, report_date='20261220', first_seen_at=NOW, nprofit=1, eps=None)
+        for year in (2026, 2027)
+        for name in (None, '', '  ', '甲 乙', '甲乙', '丙' if year == 2027 else '甲乙')
+    ]
+    data['forecasts'] = reports
+    pack = research(data, DAY, NOW)
+    assert pack['orgs'] == {'FY1': ['甲乙'], 'FY2': ['丙', '甲乙']}
+    assert pack['forecasts'] == reports and len(reports) == 12
+    assert [r['org_name'] for r in pack['forecasts'][:3]] == [None, '', '  ']
+
+
+def test_report_from_company_pack_separates_late_data(tmp_path, monkeypatch, data):
+    from mt1 import value_relative_report as report
+    from mt1.data import atomic_json
+    from mt1.research_work import read
+
+    root = tmp_path / 'original'
+    source = root / 'forward' / 'epoch' / '2026-12-25'
+    work = tmp_path / 'isolated'
+    dest = work / 'output'
+    codes = ['600132.SH', '600377.SH', '600519.SH']
+    ready = dict(scope_epoch='epoch', price_asof=DAY)
+    atomic_json(source / 'receipt.json', dict(registered=ready))
+    atomic_json(source / 'evidence.json', {})
+    finding = dict(routes={}, risk=dict(status='unknown', reasons=[]), questions=[])
+    atomic_json(source / 'value_v2_shadow.json', dict(findings=dict.fromkeys(codes, finding)))
+    x = research(data, DAY, NOW)
+    x.update(v2='hit', name='样本')
+    x['anchors']['peer']['base'] = 5
+    atomic_json(work / 'research/companies.json', dict.fromkeys(codes, x))
+    atomic_json(work / '688195.SH.json', dict(shares_proxy=10, relative=None, gaps=['未补录']))
+    for c in [*codes[:2], report.OUTSIDE]:
+        atomic_json(
+            work / f'r2/raw/daily_basic-{c}.json',
+            dict(fetched_at=LATE, rows=[dict(trade_date=DAY, total_share=0.001)]),
+        )
+    monkeypatch.setattr(
+        report,
+        'supplement',
+        lambda *args: dict(relative=None, gaps=['事后仍缺'], source_gaps=[], limitations=[]),
+    )
+    with pytest.raises(ValueError):
+        report.report(source, work, source / 'side')
+    before = {p: p.read_bytes() for p in root.rglob('*.json')}
+    report.report(source, work, dest)
+    packs = read(dest / 'company-packs.json')
+    assert all(p['not_a_recommendation'] for p in packs)
+    assert packs[-1]['relative_frozen']['gaps'] == ['未补录']
+    assert packs[-1]['post_freeze']['gaps'] == ['事后仍缺']
+    assert packs[0]['post_freeze_shares']['delta_shares'] == 0
+    assert '冲突' in (dest / 'company-report.md').read_text()
+    assert before == {p: p.read_bytes() for p in root.rglob('*.json')}

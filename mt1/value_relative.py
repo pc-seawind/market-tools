@@ -27,7 +27,9 @@ def seller(rows, day, cutoff):
             and visible(r['first_seen_at'], cutoff)
             and (r['nprofit'] is not None or r['eps'] is not None)
         ):
-            orgs[fy].add(''.join(r['org_name'].split()))
+            name = ''.join((r['org_name'] or '').split())
+            if name:
+                orgs[fy].add(name)
     return {f'FY{k}': sorted(v) for k, v in orgs.items()}
 
 
