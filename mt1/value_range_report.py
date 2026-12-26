@@ -156,6 +156,9 @@ def recheck(dest, m, c, r, old, at):
             f"仅工程款改作日常的独立复核 {min(z['fcff'] for z in checks):,.2f} 至 {max(z['fcff'] for z in checks):,.2f} 元"
         )
         gaps.append("补资本项目合同、检修与验收付款台账")
+    if "index_limit" in ck:
+        extra["index_limit"] = ck["index_limit"]
+        gaps.append(ck["index_limit"]["text"])
     if "loan" in ck:
         loan = float(number(ck["loan"]["h1"]["lines"][0]["raw"][0]))
         revised = dict(
@@ -288,12 +291,38 @@ def condition(dest, c):
         z["assumptions"]["discount_basis"]
         + "；9月应付按中报比例；偿付、现金留存及非经营变现须另核"
     )
+    extra = {}
+    if "segment_update" in data:
+        extra["segment_update"] = data["segment_update"]
+        msg.append(data["segment_update"]["text"])
+    if "index_limit" in data:
+        extra["index_limit"] = data["index_limit"]
+        msg.append(data["index_limit"]["text"])
+    branches = {
+        k: {name: t for name, t in row["tests"].items() if "assumed_paid" in t}
+        for k, row in data["values"].items()
+    }
+    if any(branches.values()):
+        extra["cash_stress"] = branches
+        msg.append(
+            "CP001 实际清算未知；假设已付时债与现金等额减少，基档不变。不认剩余现等只扣各支尚余金额，已付支因此少扣兑付额，不再扣本息"
+        )
+        for key, tests in branches.items():
+            msg.append(
+                data["values"][key]["scenario"]
+                + "："
+                + "，".join(
+                    f"{label} {r['value']:.6f}元/股（剩余现等{r['surplus']:,.2f}元，{'覆盖' if r['covers'] else '不覆盖'}，安全边际{pct(r['safety'])}）"
+                    for label, r in tests.items()
+                )
+            )
     return dict(
         version=VERSION,
         code=c,
         source=str(path),
         base=data["base"],
         sensitivity=sens,
+        **extra,
         text=f"V2.10每股条件｜{c}：" + "；".join(msg),
     )
 
@@ -383,10 +412,10 @@ def layers(dest, m, matrices):
     return old, items, summary, rows
 
 
-def report_files(dest, view, rows):
+def report_files(dest, view, rows, *, retained=()):
     papers = dest / "papers"
     papers.mkdir(exist_ok=True)
-    register = []
+    register = list(retained)
     codes = []
     for r in rows:
         c = r["code"]
@@ -444,9 +473,29 @@ def report_files(dest, view, rows):
         name = c + ".json"
         proof = []
         if item and "checks" in item:
-            n = note(dest, c)
+            n = read(Path(item["workpaper"]))
             ck = read(Path(item["checks"]))
             proof.extend(originals(n["document"], n["cells"], "2026H1/年初"))
+            if "segment_update" in ck:
+                update = ck["segment_update"]
+                cell = update["row"]
+                proof.append(
+                    dict(
+                        **evidence_refs(n["document"]),
+                        field="segment_yoy",
+                        table="分产品（表头见第11–17行）",
+                        page=cell["page"],
+                        line=cell["line"],
+                        evidence=cell["evidence"],
+                        row=cell["evidence"].split()[0],
+                        column=update["column"],
+                        raw=cell["raw"][3],
+                        value=update["yoy_pct"],
+                        unit="%",
+                        period="2026H1/2025H1",
+                        scope="合并",
+                    )
+                )
             if "q3" in ck:
                 q = ck["q3"]
                 proof.extend(originals(q["document"], q["cells"], "2026Q3/9M"))
@@ -505,6 +554,9 @@ def report_files(dest, view, rows):
                 pack=str(papers / name),
             )
         )
+    if retained:
+        order = {c: i for i, c in enumerate(view["replay_codes"])}
+        register.sort(key=lambda row: order[row["code"]])
     csv_rows(dest / "register.csv", register)
     return codes
 

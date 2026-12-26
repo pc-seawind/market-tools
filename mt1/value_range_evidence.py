@@ -14,7 +14,7 @@ from .value_outlook_inputs import amounts
 from .value_recheck_evidence import endpoints, equal
 from .value_recheck_tables import number
 
-VERSION = "mt1.v2.10.0"
+VERSION = "mt1.v2.10.1"
 # 页行来自人工读表，不写入假定金额。工程采购仅在相应生产企业合并口径单列且排除承包业务后拆。
 LOCATIONS = {
     "000677.SZ": dict(

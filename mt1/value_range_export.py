@@ -32,19 +32,8 @@ def positions(rows):
     return rows
 
 
-def export(study, dest):
-    view = read(study / "published.json")
-    dest.mkdir(exist_ok=False, parents=True)
-    evidence = []
+def condition_rows(view):
     prices = []
-    costs = []
-    for c in view["replay_codes"]:
-        item = view["recheck"]["items"].get(c)
-        if item and ("focus" in item or "checks" in item):
-            with (study / "papers" / (c + ".csv")).open(encoding="utf-8-sig") as fp:
-                evidence.extend(
-                    positions([dict(code=c, **r) for r in csv.DictReader(fp)])
-                )
     for c, item in view["condition"]["items"].items():
         for key, z in read(Path(item["source"]))["values"].items():
             d = z["cases"]["基"]
@@ -71,12 +60,53 @@ def export(study, dest):
                     同行锚=(p.get("peer") or {}).get("value"),
                     自身锚=(p.get("history") or {}).get("value"),
                     **{k: h["value"] for k, h in z["tests"].items()},
-                    缺格={k: h["reason"] for k, h in z["tests"].items() if h.get("reason")},
+                    缺格={
+                        k: h["reason"] for k, h in z["tests"].items() if h.get("reason")
+                    },
+                    **{
+                        k + "·安全边际": h["safety"]
+                        for k, h in z["tests"].items()
+                        if "assumed_paid" in h
+                    },
+                    **{
+                        k + "·原价覆盖": h["covers"]
+                        for k, h in z["tests"].items()
+                        if "assumed_paid" in h
+                    },
+                    **{
+                        k + "·剩余现等": h["surplus"]
+                        for k, h in z["tests"].items()
+                        if "assumed_paid" in h
+                    },
+                    索引缺口=item["index_limit"]["text"]
+                    if "index_limit" in item
+                    else None,
                     有效=z["grid"]["valid"],
                     无效=z["grid"]["missing"],
                     来源=item["source"],
                 )
             )
+    return prices
+
+
+def export(study, dest):
+    view = read(study / "published.json")
+    dest.mkdir(exist_ok=False, parents=True)
+    evidence = []
+    prices = condition_rows(view)
+    costs = []
+    with (study / "register.csv").open(encoding="utf-8-sig") as index:
+        papers = {
+            row["code"]: Path(row["pack"]).with_suffix(".csv")
+            for row in csv.DictReader(index)
+        }
+    for c in view["replay_codes"]:
+        item = view["recheck"]["items"].get(c)
+        if item and ("focus" in item or "checks" in item):
+            with papers[c].open(encoding="utf-8-sig") as fp:
+                evidence.extend(
+                    positions([dict(code=c, **r) for r in csv.DictReader(fp)])
+                )
     for c, item in view["capital"]["items"].items():
         cap = read(Path(item["source"]))
         for stage, windows in cap["stages"].items():

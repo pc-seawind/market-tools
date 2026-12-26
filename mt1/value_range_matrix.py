@@ -74,6 +74,32 @@ def envelope(cells):
     )
 
 
+def cash_stress(price, base, paths):
+    # 基档已按各支债现同变；压力只拿掉该支尚存的超额现金。
+    out = {}
+    for path in paths:
+        test = margins(price, base - path["surplus"] / path["shares"])
+        label = "不认剩余现等"
+        if "assumed_paid" in path:
+            label += "·假设已付" if path["assumed_paid"] else "·假设未付"
+            test.update(
+                assumed_paid=path["assumed_paid"],
+                surplus=path["surplus"],
+                shares=path["shares"],
+            )
+        out[label] = test
+    return out
+
+
+def matrix_summary(values):
+    return dict(
+        base=envelope([z["tests"]["基档"] for z in values.values()]),
+        sensitivity=envelope(
+            [p for z in values.values() for u in z["cases"].values() for p in u["grid"]]
+        ),
+    )
+
+
 def project(dest, key, job, book):
     i = dest / "models/inputs" / (key + ".json")
     out = dest / "models/results" / i.name
@@ -119,9 +145,7 @@ def project(dest, key, job, book):
         k: dict(updated(h), reason=h.get("reason"), driver=h.get("driver"))
         for k, h in r["tests"].items()
     }
-    tests["不认剩余现等"] = margins(
-        price, tests["基档"]["value"] - b["surplus"] / b["shares"]
-    )
+    tests.update(cash_stress(price, tests["基档"]["value"], paths))
     tests["非经营不变现"] = margins(
         price, tests["基档"]["value"] - b["nonop"] / b["shares"]
     )
@@ -176,21 +200,19 @@ def matrices(dest, m):
             }.items():
                 ref[k] = dict(source=v, tests=read(Path(v))["tests"]["基档"])
         values = {k: project(dest, k, v, f and f["book"]) for k, v in jobs.items()}
+        metadata = {}
+        if not f:
+            ck = read(dest / "checks" / path.name)
+            if "index_limit" in ck:
+                metadata["index_limit"] = ck["index_limit"]
         atomic_json(
             path,
             dict(
                 code=c,
                 reference=ref,
                 values=values,
-                base=envelope([z["tests"]["基档"] for z in values.values()]),
-                sensitivity=envelope(
-                    [
-                        p
-                        for z in values.values()
-                        for u in z["cases"].values()
-                        for p in u["grid"]
-                    ]
-                ),
+                **matrix_summary(values),
+                **metadata,
             ),
         )
     return list(out)

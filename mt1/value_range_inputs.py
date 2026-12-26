@@ -1,5 +1,6 @@
 """V2.10 以独立期末组合接入原经营、相对、反解和压力切片。"""
 
+import re
 from pathlib import Path
 
 from .data import atomic_json
@@ -12,7 +13,7 @@ from .value_panel_inputs import comparison, revisions
 from .value_range_debt import quoted, focus
 from .value_range_evidence import VERSION, extract, review
 from .value_recheck import nine_months
-from .value_recheck_tables import number
+from .value_recheck_tables import MONEY, number
 from .value_note_source import now
 
 BUSINESS = {
@@ -92,20 +93,93 @@ def actions(root, model, c):
     return None
 
 
+# 注册原文位置，不登记同比数值。跨页续表沿用其表头。
+SEGMENT_HEADERS = {
+    "000677.SZ": (13, 14, 16),
+    "000680.SZ": (21, 11, 17),
+    "000729.SZ": (17, 53, 55),
+    "002139.SZ": (22, 48, 50),
+    "603015.SH": (129, 7, 7),
+    "688041.SH": (129, 9, 9),
+}
+
+
+def segment_header(c, doc):
+    pg, lo, hi = SEGMENT_HEADERS[c]
+    return quoted(doc, [(pg, i) for i in range(lo, hi + 1)])["lines"]
+
+
+def segment_fields(line, header):
+    """按版面横向重叠拼接竖向折行的列标题；百分号必须属于收入增幅列。"""
+    cols = {}
+    for row in header:
+        for word in re.finditer(r"\S+", row["evidence"]):
+            x = next(
+                (
+                    j
+                    for j, (right, _) in cols.items()
+                    if word.start() < right and word.end() > j
+                ),
+                word.start(),
+            )
+            cols[x] = (word.end(), cols.get(x, (0, ""))[1] + word.group())
+    labels = [cols[x][1] for x in sorted(cols)]
+    nums = list(MONEY.finditer(line["evidence"]))
+    result = dict(sales=float(number(nums[0].group())))
+    if "营业成本" in labels:
+        result["cost"] = float(number(nums[1].group()))
+        fields = labels[labels.index("营业收入") :]
+        growth = r"营业收入(比上年同期|同比)增减"
+    else:
+        # 收入构成的本报告期、上年同期是跨两列的组标题。
+        fields = [
+            h for h in labels if h.startswith(("金额", "占营业收入比重", "同比增减"))
+        ]
+        growth = "同比增减"
+    for idx, title in enumerate(fields):
+        if re.match(growth, title) and idx < len(nums):
+            cell = nums[idx]
+            if "%" in title or line["evidence"][cell.end() :].lstrip().startswith("%"):
+                result["yoy_pct"] = float(number(cell.group()))
+    return result
+
+
 def segment(c, p, action):
     line = p["proof"]["lines"]["segment"]
     label, reason = BUSINESS[c]
-    row = list(map(number, line["raw"]))
-    info = dict(segment=label, page=line["page"], sales=float(row[0]), business=reason)
-    if c == "000677.SZ":
-        info["yoy_pct"] = float(row[4])
-    else:
-        info["cost"] = float(row[1])
-        if "%" in line["evidence"]:
-            info["yoy_pct"] = float(row[3])
+    header = segment_header(c, p["document"])
+    info = dict(
+        segment=label,
+        page=line["page"],
+        business=reason,
+        **segment_fields(line, header),
+    )
     if c == "000729.SZ":
         info["payments"] = [float(number(action["lines"][-1]["raw"][-1]))]
     return info
+
+
+def index_limit(doc, cut):
+    path = Path(doc["index"])
+    idx = read(path)
+    request, response = idx["request"], idx["response"]
+    params = request["params"]
+    count = len(response["announcements"])
+    total = response["totalAnnouncement"]
+    return dict(
+        index=str(path),
+        url=request["url"],
+        query=params,
+        received_at=request["received_at"],
+        cut=cut,
+        seen=count,
+        total=total,
+        remaining=total - count,
+        has_more=response["hasMore"],
+        text=f"巨潮公告索引 {params['seDate']}，取数 {request['received_at']}，补证截点 {cut}；"
+        f"仅获 {count}/{total}，余 {total - count} 条未核，未穷尽；"
+        f"后续查巨潮 {doc['code']} 同窗第 {params['pageNum'] + 1} 页（每页 {params['pageSize']} 条）并核对交易进展、付款及交割原件。",
+    )
 
 
 def group_corners(cases):
@@ -234,6 +308,7 @@ def build(dest, m, rows):
                 ap6 = p["proof"]["breakdown"]["期末"]["total"]
                 variants = {"五项列示": 0}
                 if c == "603015.SH":
+                    row["index_limit"] = index_limit(event["document"], m["cut"])
                     row["loan"] = dict(
                         h1=quoted(
                             p["document"], [(125, 8), (157, 28), (157, 29), (157, 30)]
