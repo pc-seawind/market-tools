@@ -17,6 +17,7 @@ import time
 from .candidates import number
 from .data import HERE, atomic_json
 from . import value_forecasts as seller
+from .value_statement_fields import FIELDS
 
 DEFAULT_ROOT = Path.home() / 'work/data/market-tools/value-v2/evidence'
 
@@ -58,6 +59,7 @@ def fetch(path, endpoint, **params):
         'request_id': result['request_id'],
         'fetched_at': datetime.now(seller.BJ).isoformat(),
         'has_more': data['has_more'],
+        'fields': data['fields'],
         'rows': [dict(zip(data['fields'], items, strict=True)) for items in data['items']],
     }
     atomic_json(path, doc)
@@ -83,6 +85,25 @@ FINANCE = {
 PROVIDER_ERRORS = (RuntimeError, subprocess.TimeoutExpired)
 
 
+def _wide(raw, path, api, required, fields, **params):
+    """Only an explicit rejection of the field selection warrants the old projection.
+
+    Both attempts go through the caller's budget. Do not retry an API denial,
+    quota or transport error; never replace a successful page.
+    """
+    rejected = path.with_suffix('.rejected.json')
+    if not rejected.exists():
+        try:
+            return raw(path, api, fields=fields, **params)
+        except RuntimeError as exc:
+            message = str(exc).lower()
+            if '40203' in message or not any(k in message for k in ('字段', 'invalid field', 'unknown field')):
+                raise
+            atomic_json(rejected, dict(api=api, path=str(rejected), fetched_at=datetime.now(seller.BJ).isoformat(),
+                                      fields=fields, error=str(exc), has_more=False, rows=[]))
+    return raw(path, api, fields=required, **params)
+
+
 def start(day, years):
     # 窗口包含起算日，不包含当日，闰日取 2 月最后一天。
     return f'{day.year - years:04d}' + ('0228' if (day.month, day.day) == (2, 29) else day.strftime('%m%d'))
@@ -92,11 +113,15 @@ def financial_inputs(base, code, asof, sweep, previous, raw, sources, gaps, erro
     """以 sweep 已抓到的实际公告日期为增量键，缺 PE 不会触发财务请求。"""
     indicator = sweep / f'financial-{code}.json'
     seeded = json.loads(indicator.read_text()) if indicator.exists() else []
-    announced = max((r['ann_date'] for r in seeded if r.get('ann_date')), default=None)
-    updated = announced and announced > (previous.get('announcement') or '')
+    disclosures = {(r.get('end_date'), r.get('f_ann_date') or r['ann_date'])
+                   for r in seeded if r.get('f_ann_date') or r.get('ann_date')}
+    announcements = sorted(f'{end}:{ann}' for end, ann in disclosures)
+    announced = max((ann for _, ann in disclosures), default=None)
+    # A correction to an older period need not move the maximum announcement.
+    updated = (announced and announced > (previous.get('announcement') or '')) or (
+        'announcements' in previous and not set(announcements).issubset(previous['announcements']))
     cutoff = asof.strftime('%Y%m%d')
-    latest = max((r['end_date'] for r in seeded if r.get('end_date')
-                  and r.get('ann_date') and r['ann_date'] < cutoff), default=None)
+    latest = max((end for end, actual in disclosures if end and actual < cutoff), default=None)
     inputs, paths, missing, fetched = {}, {}, [], {}
     for api, fields in FINANCE.items():
         if api == 'fina_indicator' and seeded and set(fields) <= seeded[0].keys():
@@ -114,11 +139,18 @@ def financial_inputs(base, code, asof, sweep, previous, raw, sources, gaps, erro
                 names += ['f_ann_date', 'report_type']
                 args['report_type'] = '1'
             try:
-                body = raw(path, api, fields=','.join([*names, *fields]), **args)
+                # FINANCE remains the *formal projection*. Never widen that
+                # projection (or replay a successful old narrow page).
+                original = ','.join([*names, *fields])
+                body = (_wide(raw, path, api, original, ','.join(FIELDS[api]), **args)
+                        if api in FIELDS else raw(path, api, fields=original, **args))
             except PROVIDER_ERRORS as exc:
                 errors.append(str(exc))
                 continue
         sources.append(str(path))
+        if body['rows'] and 'fields' in body and not set(fields).issubset(body['fields']):
+            errors.append(f'{api} 缺少原 V2 必需列：{sorted(set(fields) - set(body["fields"]))}')
+            continue
         fetched[api] = body.get('fetched_at')
         if latest and not any(r['end_date'] == latest and latest <=
                               (r.get('f_ann_date') or r.get('ann_date') or '') < cutoff
@@ -136,7 +168,8 @@ def financial_inputs(base, code, asof, sweep, previous, raw, sources, gaps, erro
         announced = max(
             (r['ann_date'] for r in inputs.get('fina_indicator', []) if r.get('ann_date')), default=None
         )
-    return inputs, {'announcement': announced, 'statements': paths, 'missing': missing, 'fetched_by_table': fetched}
+    return inputs, {'announcement': announced, 'announcements': announcements, 'statements': paths,
+                    'missing': missing, 'fetched_by_table': fetched}
 
 
 def financial_rows(inputs, day, gaps):
@@ -290,12 +323,10 @@ def market_inputs(base, day, raw, sources, gaps, errors, sweep):
         sources.append(str(path))
         return data
 
-    market = get(
-        'market',
-        'daily_basic',
-        trade_date=key,
-        fields='ts_code,trade_date,close,pe_ttm,pb,ps_ttm,dv_ttm,total_mv',
-    )
+    original = 'ts_code,trade_date,close,pe_ttm,pb,ps_ttm,dv_ttm,total_mv'
+    path = base / 'market.json'
+    market = _wide(raw, path, 'daily_basic', original, original + ',total_share', trade_date=key)
+    sources.append(str(path))
     if not market['rows'] or market['has_more']:
         raise RuntimeError('daily_basic 全市估值截面缺失或截断')
     prices = {r['ts_code']: r for r in market['rows'] if r['trade_date'] == key}

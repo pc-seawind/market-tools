@@ -95,6 +95,8 @@ def describe(pack):
 
 
 def report(source, work, dest, *, growth_at=None, intrinsic_at=None):
+    from .value_financial_report import company_line
+
     if intrinsic_at is not None:
         if growth_at is not None:
             raise ValueError('只指定一个截点')
@@ -139,6 +141,9 @@ def report(source, work, dest, *, growth_at=None, intrinsic_at=None):
         if risk['reasons']:
             lines.append('；'.join(risk['reasons']))
         lines.append('冻结：' + describe(row))
+        financial = company_line(pack)
+        if financial:
+            lines.append(financial)
         if growth_at is not None:
             if intrinsic_at is None:
                 lines.extend(attach(pack, previous[code], work, at, cached[code]))

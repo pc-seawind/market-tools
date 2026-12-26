@@ -82,6 +82,8 @@ def report_sections(first, second, company, *, morning=False, tracking=None):
     if tracking and tracking.get('priority'):
         from .value_priority import describe
         third += '\n\n' + describe(tracking['priority'])
+    if tracking and tracking.get('financial_audit'):
+        third += '\n\n' + tracking['financial_audit']['text']
     if tracking and tracking.get('windows'):
         from .value_forward import render_windows
         third += '\n\n' + render_windows(tracking['windows'])

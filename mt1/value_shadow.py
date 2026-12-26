@@ -7,6 +7,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from itertools import zip_longest
 from pathlib import Path
+import sqlite3
 from statistics import median
 
 from .candidates import day
@@ -398,4 +399,11 @@ def company_pack(root, ready, item, *, research_at=None, intrinsic=None):
         previous, work, cached = intrinsic
         pack['growth_lines'] = attach(pack, previous, work, research_at, cached)
         pack['intrinsic_research'] = build(pack, research_at, previous['post_freeze_shares'])
+    from .value_financial_pool import company_facts
+    try:
+        facts = company_facts(root, ready, code, research_at)
+        if facts is not None:
+            pack['financial_facts'] = facts
+    except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
+        pack['financial_error'] = f'{type(exc).__name__}: {exc}'
     return pack

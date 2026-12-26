@@ -21,6 +21,12 @@ def register(entries, rows, groups, directory):
         })
         item.update(asof=row['asof'], path=str(directory / (code + '.json')),
                     errors=row['errors'], gaps=row.get('gaps', []))
+        # Publish immutable page references with the original single writer.
+        # In particular a revision must not erase the old local first-seen.
+        if 'sources' in row:
+            names = {f'{api}-{code}.json' for api in FINANCE if api != 'fina_indicator'}
+            refs = (p for p in row['sources'] if p.rsplit('/', 1)[-1] in names)
+            item['statement_pages'] = list(dict.fromkeys([*item.get('statement_pages', []), *refs]))
 
 
 def inventory(base):
@@ -81,9 +87,12 @@ def launch(root, result, scope):
     asof = result['asof']
     shadow = result['shadow']
     base = root / 'forward' / result['scan']['scope_epoch']
-    if shadow['provider_errors'] or not shadow['observation'] or not shadow.get('inventory', {}).get('remaining'):
+    if shadow['provider_errors'] or not shadow['observation'] or 'inventory' not in shadow:
         return 'not_eligible'
-    if (base / 'idle' / asof / 'receipt.json').exists():
+    target = base / 'idle' / asof
+    if (target / 'receipt.json').exists() and not (
+            (target / 'financial' / 'started.json').exists() and
+            not (target / 'financial' / 'audit.json').exists()):
         return 'already_closed'
     cmd = ['systemd-run', '--user', '--no-block', '--collect', '--unit=mt1-value-idle-' + asof,
            '--property=RuntimeMaxSec=330', '--property=Nice=10', '--property=UMask=0077',
@@ -205,8 +214,16 @@ def idle(root, epoch, asof, *, supplement=False):
     if supplement and not (base / 'idle' / asof / 'receipt.json').exists():
         raise ValueError('须先完成同日空闲批')
     try:
-        with _lock(target):
-            return _idle(root, base, target, asof)
+        with _lock(target), _lock(base / 'idle-owner'):
+            side = target / 'financial'
+            result = _idle(root, base, target, asof)
+            if not (side / 'started.json').exists():
+                return result
+            from .value_financial_archive import extend
+            from .value_financial_pool import finish_audit
+            extra = extend(root, base, asof, side, result, fetch)
+            audit = finish_audit(root, epoch, asof, side, extra['elapsed'])
+            return dict(result, financial=extra, audit=audit)
     except BlockingIOError:
         # The main writer never waits on network IO. It consumes open checkpoints.
         return {'reason': 'busy', 'asof': asof}
@@ -221,6 +238,14 @@ def _idle(root, base, target, asof):
             return read(receipt)
         if read(base / 'registry.json')[-1] != asof or not (directory / 'daily.json').exists():
             raise ValueError('只允许最新已完成交易批次的空闲采集')
+        daily = read(directory / 'daily.json')
+        started = target / 'financial/started.json'
+        if daily.get('observation') and not daily['provider_errors'] and not started.exists():
+            if target.parent.name == 'supplement':
+                prior = read(base / 'idle' / asof / 'receipt.json')
+                if prior['summary']['recorded_at'][:10] == datetime.now(CN).date().isoformat():
+                    raise ValueError('本自然日空闲预算已分配')
+            atomic_json(started, {'asof': asof})
         cohort = read(directory / 'receipt.json')
         if not selection.exists():
             ranked = read(Path(cohort['registered']['batch']))
@@ -255,7 +280,9 @@ def _idle(root, base, target, asof):
                 stats.update(code=code, announcement=max((r['ann_date'] for r in seeded
                                                           if r.get('ann_date')), default=None))
             calls[endpoint] += 1
-            stats.update(calls=calls, elapsed=spent + monotonic() - start)
+            # Charge the entire in-flight allowance on a hard kill. Normal
+            # completion below records only the actual elapsed duration.
+            stats.update(calls=calls, elapsed=spent + monotonic() - start + 26)
             atomic_json(progress, stats)
         try:
             return fetch(path, endpoint, **params)

@@ -24,8 +24,14 @@ def value_material(out):
         summary['shadow_coverage'] = read(path)
     from .value_forward import report_windows
     summary['windows'] = report_windows(path.parent, summary['asof'])
+    from .value_financial_report import material
+    audit = material(ROOT, scope['epoch'])
+    text = render_summary(summary)
+    if audit is not None:
+        summary['financial_audit'] = audit
+        text += '\n\n' + audit['text']
     write(out/'value-tracking.json', summary)
-    write(out/'value-tracking.md', render_summary(summary))
+    write(out/'value-tracking.md', text)
     write(out/'research-performance.json', pool['performance'])
     write(out/'research-performance.md', render(pool['performance']))
     return summary

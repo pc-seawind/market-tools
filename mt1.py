@@ -42,6 +42,7 @@ def main():
     p.add_argument('--seed',type=Path,help='已有 seed 的 panel 目录的上级路径')
     p=sub.add_parser('value-idle')
     p.add_argument('--asof', required=True)
+    p.add_argument('--supplement', action='store_true', help='同价格日原有的一次性追加批（须先闭合 idle）')
     p=sub.add_parser('sweep')
     p.add_argument('--asof',required=True)
     p.add_argument('--batch-size',type=int,default=100)
@@ -84,7 +85,8 @@ def main():
     if args.cmd=='value-idle':
         from mt1.value_daily import ROOT
         from mt1.value_inventory import idle
-        result=idle(ROOT, load(args.scope)['epoch'], date.fromisoformat(args.asof).isoformat())
+        result=idle(ROOT, load(args.scope)['epoch'], date.fromisoformat(args.asof).isoformat(),
+                    supplement=args.supplement)
         print(json.dumps(result, ensure_ascii=False))
         return
     if args.cmd=='value-daily':

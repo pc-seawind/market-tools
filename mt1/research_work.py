@@ -272,6 +272,8 @@ def report(state, scope_path, run_id):
 
 
 def render(value):
+    from .value_financial_report import company_line
+
     source = value['registered_scan']
     scan = (f"发现数据日 {source['price_asof']}；本轮使用已登记批次 {source['source_run_id']}。"
             if source else '暂无已登记的发现批次；不代表市场没有机会。')
@@ -297,6 +299,9 @@ def render(value):
                          + '、'.join(risk['reasons']))
             if risk.get('debt_to_assets') is not None:
                 lines.append(f"  - 资产负债率：{risk['debt_to_assets']}%")
+            financial = company_line(pack)
+            if financial:
+                lines.append('  - ' + financial)
             if pick['status'] == 'hit':
                 labels = {'repair': '低估修复', 'growth': '优质成长', 'cycle': '周期反转',
                           'expectation': '预期差'}
