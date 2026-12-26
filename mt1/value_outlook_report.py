@@ -48,6 +48,9 @@ def visible_layers(projection, epoch, day, code, at):
             layers["outlook_research"] = view["items"][code]
         if "recheck" in view and code in view["recheck"]["codes"]:
             layers["recheck_research"] = view["recheck"]["items"][code]
+    for section in ("condition", "capital"):
+        if view is not None and section in view and code in view[section]["items"]:
+            layers[section + "_research"] = view[section]["items"][code]
     return layers
 
 
