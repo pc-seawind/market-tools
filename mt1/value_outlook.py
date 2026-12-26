@@ -223,7 +223,7 @@ def pending(base, codes):
     return [c for c in codes if not (base / "results" / (c + ".json")).exists()]
 
 
-def compute(base, codes):
+def compute(base, codes, *, extension=None):
     todo = pending(base, codes)
     if not todo:
         return
@@ -233,6 +233,8 @@ def compute(base, codes):
         hosts = [h for h in HOSTS if probes[h]["eligible"]]
         # V2.3 的两条纯函数原样随分片发送；不加载远端 checkout 或供应商模块。
         src = "\n".join(map(inspect.getsource, (model, flow, perpetuity)))
+        if extension is not None:
+            src += "\n" + inspect.getsource(extension)
         jobs = [
             pool.submit(shard, base, h, todo[i :: len(hosts)], src)
             for i, h in enumerate(hosts)
