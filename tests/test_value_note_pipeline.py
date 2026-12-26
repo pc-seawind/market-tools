@@ -204,3 +204,12 @@ def test_crash_recovers_partial_remote_rows(tmp_path):
         compute(tmp_path, [("a", dict(text=source)), ("b", dict(text=source))], monotonic() + 60, [])
     assert read(tmp_path / "extracted/a.json")["host"] == "node"
     assert not (tmp_path / "extracted/b.json").exists()
+
+
+def test_multiple_tickers_and_illustrated_cover():
+    assert not identity('2026 年半年度报告全文\n股票代码    900012   01234', CODE)
+    assert not identity('二〇二六年半年度报告\n股票代码：900012', CODE)
+    illustrated = '1\f本半年度报告\n证券代码 900012\n报告期 指 2026年1月1日至2026年6月30日'
+    assert identity(illustrated, CODE)
+    assert not identity(illustrated+'\n（一）合并资产负债表', CODE)
+    assert identity(illustrated.replace('2026','2025')+'\n合并资产负债表', CODE)

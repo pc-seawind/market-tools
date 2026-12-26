@@ -18,7 +18,7 @@ LABELS = {
     "history": "核算历史",
     "bridge": "账面桥",
     "forward": "原前瞻条件",
-    "proxy": "仅代理",
+    "proxy": "有代理无历史（含待核）",
     "conflict": "口径待核",
     "failed": "失败",
     "pending": "自动续接",
@@ -321,11 +321,12 @@ def publish(base, cfg, extra, prior):
     at = now()
     requests = ledger(base)
     new = groups["new"]
+    both = sum(1 for r in main if r["group"] == "new" and r["history"] and r["bridge"])
     text = (
         f"V2.5｜{DAY} 冻结 {len(main)} 家，补证截至 {at}。2026H1 合并累计，仅研究。"
         f"新公司 {new['total']} 家：原件 {new['original']}，合并表及附注均有字段 {new['parsed']}，"
         f"关键数齐 {new['complete']}，可核算历史FCFF {new['history']}，账面桥 {new['bridge']}，"
-        f"仅代理 {new['proxy']}。另列原三家、独立样本及 {groups['financial']['total']} 家金融；"
+        f"两者兼具 {both}，有代理但未核算历史 {new['proxy']}（含待核）。另列原三家、独立样本及 {groups['financial']['total']} 家金融；"
         f"池外不计。尚待自动续接 {all_counts['pending']} 家，不新增前瞻DCF。"
     )
     hosts = Counter(r["host"] for r in rows if r["host"])
@@ -336,6 +337,7 @@ def publish(base, cfg, extra, prior):
         frozen_at=cfg["frozen_at"],
         baseline=cfg["audit_path"],
         pending=all_counts["pending"],
+        new_history_and_bridge=both,
         total=all_counts,
         groups=groups,
         routes=routes,

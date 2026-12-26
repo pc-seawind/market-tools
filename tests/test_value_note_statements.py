@@ -186,3 +186,16 @@ def test_restated_opening_header_above_current_end():
     assert out["accounts_receiv"]["value"] == 3
     assert out["opening.accounts_receiv"]["value"] == 18.95
     assert "重述" in out["opening.accounts_receiv"]["column"]
+
+
+def test_bse_heading_and_standalone_rmb_unit():
+    balance = BS.replace("合并", "（一）合并") + "货币资金           80.40             60.30\n"
+    cash = """（五）合并现金流量表
+2026年1-6月
+人民币千元
+附注五    2026年1-6月    2025年1-6月
+经营活动产生的现金流量净额     15.80      16.90
+"""
+    cells = extract(balance + cash)["cells"]
+    assert cells["opening.money_cap"]["value"] == 60.3
+    assert cells["n_cashflow_act"]["value"] == 15800

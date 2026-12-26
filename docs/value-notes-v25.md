@@ -19,7 +19,7 @@ python3 -c 'from mt1.value_inventory import launch_notes; from mt1.value_daily i
 journalctl --user -u mt1-value-notes --no-pager -n 8
 ```
 
-原工作日 16:45 北京时间的 investment-cron-value-daily.timer → mt1_job.py value-daily --with-shadow，原 priority 和 idle 交接后，由 mt1.py 独立提交一次性 systemd-run --no-block。无新定时器；只在 active.json 存在且 pending 非零的协调端提交。不走原 150 次/300 秒通道。独立锁、进程、目录和失败回执。每片 60 次/600 秒，单元硬限 720 秒；只由本机串行请求巨潮，开始时间间隔不少于 5 秒，北京自然日预扣上限 500 次，跨日仍保留间隔。401、403、429 停 24 小时。整片不足时不发新请求。没有主动外发、推送或下单。
+原工作日 16:45 北京时间的 investment-cron-value-daily.timer → mt1_job.py value-daily --with-shadow，原 priority 和 idle 交接后，由 mt1.py 独立提交一次性 systemd-run --no-block。无新定时器；只在 active.json 存在且 pending 非零的协调端提交。不走原 150 次/300 秒通道。独立锁、进程、目录和失败回执。每片 60 次/600 秒，单元硬限 720 秒；只由本机串行请求巨潮，按 5 秒间隔预留请求槽，北京自然日预扣上限 500 次，跨日仍保留间隔。401、403、429 停 24 小时。整片不足时不发新请求。没有主动外发、推送或下单。
 
 仅空目录首次登记（原环境**不要重复**）：`python3 -m mt1.value_notes --epoch "$E" --register "$D/value-97fe/v25-cohort/cohort.json" --seeds "$A/seeds.json" --stocks "$A/stocks.json" --limit 0`。stocks 是巨潮 new/data/szse_stock.json；seeds 按代码登记 doc、source、ann_date、pdf、text、first_seen_at 和旧登记出处，不含答案。已有原件首见依原登记，下载新件后另记首见；不能以公告、文件时间、别件时间补填。缺可靠时钟不能发布数值。原件、工作数据和验证输出只在 data。
 

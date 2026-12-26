@@ -61,7 +61,7 @@ for _total, _parts in GROUPS.items():
     LABELS[PL if _total in ("营业利润", "净利润") else BS].update([_total, *_parts.split()])
 LABELS[PL].add("财务费用")
 
-TITLE = re.compile(r"(?:[一二三四五六七八九十\d]+[、.．])?((?:合并|母公司|公司)?(?:资产负债|利润|现金流量|所有者权益变动|股东权益变动)表)")
+TITLE = re.compile(r"(?:[一二三四五六七八九十\d]+[、.．]|[（(][一二三四五六七八九十]+[）)])?((?:合并|母公司|公司)?(?:资产负债|利润|现金流量|所有者权益变动|股东权益变动)表)")
 UNIT = re.compile(r"(?<!编制)单位(?:为)?[:：](?:人民币)?([万千亿]?元)")
 FACTOR = {"元": 1, "千元": 1000, "万元": 10000, "亿元": 100000000, "元/股": 1}
 NUM = r"(?:\d{1,3}(?:[,，]\d{3})+|\d+)(?:\.\d+)?"
@@ -224,7 +224,7 @@ def extract(text):
         stop = titles[idx + 1][0] if idx + 1 < len(titles) else len(lines)
         part = lines[start + 1:stop]
         pos = next((i for i, (_, line) in enumerate(part[:10])
-                    if re.search(r"项目|^资产附注|6个月期间6个月期间", "".join(line.split()))), None)
+                    if re.search(r"项目|^资产附注|^附注[一二三四五六七八九十]+2026年|6个月期间6个月期间", "".join(line.split()))), None)
         if pos is None:
             continue
         header = "".join("".join(line.split()) for _, line in part[:pos + 1])
@@ -243,6 +243,8 @@ def extract(text):
                     header = above + header
                     break
         unit = UNIT.search(header)
+        if not unit:
+            unit = re.search(r"人民币([万千亿]?元)(?=附注|资产附注|项目|截至|注：)", header)
         if not unit and not re.search(r"(?<!编制)单位(?:为)?[:：]", header):
             # 中报统一声明覆盖财务报表及附注，不继承前一张表的本地单位。
             for _, line in reversed(lines[:start]):

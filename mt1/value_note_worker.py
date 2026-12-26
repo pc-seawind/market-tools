@@ -5,11 +5,17 @@ import socket
 
 
 def identity(text, code):
-    front = re.sub(r"\s+", "", "\n".join(text.split("\f")[:40]))
-    header = re.sub(r"\s+", "", text.lstrip().split("\f")[0])
-    if not re.search("2026年?半年度报告|半年度报告2026", header) or "半年度报告摘要" in header:
-        return "封面不是2026年半年报全文"
-    if not re.search(r"(?:(?:公司|股票|证券)代码[:：]?|A股[:：])" + code[:6] + r"(?!\d)", front):
+    front = "\n".join(text.split("\f")[:40])
+    header = "".join(text.lstrip().split("\f")[0].split())
+    title = re.search("2026年?半年度报告|半年度报告2026|二[〇零]二六年半年度报告", header)
+    # 部分北交所封面是图；再取释义中的报告期，且必须确有合并正文。
+    period = re.search(r"报告期指2026年0?1月1日至2026年0?6月30日", "".join(front.split()))
+    if "半年度报告摘要" in header or not (title or (period and "本半年度报告" in front and "合并资产负债表" in text)):
+        return "封面或释义未定位2026年半年报全文"
+    ticker = code[:6]
+    label = r"(?:(?:公司|股票|证券)\s*代码\s*[:：]?|A\s*股[:：])\s*" + ticker + r"(?!\d)"
+    dual = r"(?<!\d)" + ticker + r"\s*[（(]A\s*股[）)]"
+    if not (re.search(label, front) or re.search(dual, front)):
         return "未定位对应公司代码"
     return None
 
