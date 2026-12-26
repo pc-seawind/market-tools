@@ -152,7 +152,9 @@ def equity_bridge(x, a, q4, fraction):
     elapsed = (q4 - x["interest"] / 3 * (1 - a["tax"])) * (1 - fraction)
     balance = x["cash"] + elapsed - paid
     free = balance - a["reserve"]
-    adjustment = free + x["nonop"] - x["debt"] - x["nci"]
+    # 已付换仓不是费用。新增非经营权利只按成本入一次，不进入经营现金及留存。
+    acquired = p.get("asset_swap", 0)
+    adjustment = free + x["nonop"] + acquired - x["debt"] - x["nci"]
     return dict(
         cash=x["cash"],
         excluded=x["money"] - x["cash"],
@@ -162,7 +164,9 @@ def equity_bridge(x, a, q4, fraction):
         reserve=a["reserve"],
         surplus=max(0, free),
         funding=max(0, -free),
-        nonop=x["nonop"],
+        nonop=x["nonop"] + acquired,
+        opening_nonop=x["nonop"],
+        acquired=acquired,
         nci=x["nci"],
         debt=x["debt"],
         adjustment=adjustment,
@@ -325,6 +329,75 @@ def sensitivities(x, b, mid):
     return out
 
 
+def action_cases(x, a, rows, b, perpetuity):
+    """独立条件，不改直接股数、收入或其余稳态参数。流量调整先折成价格日现值。"""
+    p = x["profile"]
+    out = []
+
+    def record(kind, delta, shares, **details):
+        alt = dict(b, adjustment=b["adjustment"] + delta, shares=shares)
+        rev = reverse(x, a, rows, alt, perpetuity)
+        item = dict(kind=kind, delta=delta, shares=shares, reverse=rev, **details)
+        if rows[-1]["nopat"] > 0:
+            item["value"] = discount(
+                rows, alt, a["wacc"], x["rates"]["rf"], a["steady"], perpetuity
+            )["value"]
+        out.append(item)
+
+    n = b["shares"]
+    if p.get("treasury"):
+        record("扣库存股", 0, n - p["treasury"])
+    cost = b["acquired"]
+    if cost:
+        # 按现金支付或先赎回等额存量金融资产支付。两边同时平移，不产生新增EV。
+        for redeemed in (0, cost):
+            free = b["balance"] + redeemed - b["reserve"]
+            for fraction in (0, 0.5, 1):
+                record(
+                    "换仓",
+                    cost * (fraction - 1),
+                    n,
+                    redeemed=redeemed,
+                    recovery=fraction,
+                    reserve=b["reserve"],
+                    surplus=max(0, free),
+                    funding=max(0, -free),
+                    nonop=b["opening_nonop"] - redeemed + cost * fraction,
+                )
+    if "offer" in p:
+        plan = p["offer"]
+        days = (date.fromisoformat(plan["date"]) - date.fromisoformat(x["day"])).days
+        w = a["wacc"]
+        proceeds = plan["gross"] / (1 + w) ** (days / 365)
+        # 24个月按27/28年末各一半，允许先行自筹；只与现有扩张性购建配对，不抵维持性投入。
+        matched = [max(0, r["capex"] - max(0, r["da"] - r["lease"])) for r in rows[1:3]]
+        for title, budget, overlaps in [
+            ("项目拟募·最大重合", sum(v[2] for v in plan["projects"]), True),
+            ("项目拟募·全增量", sum(v[2] for v in plan["projects"]), False),
+            ("项目总额·全增量", sum(v[1] for v in plan["projects"]), False),
+        ]:
+            offsets = [min(v, budget / 2) if overlaps else 0 for v in matched]
+            extra = [budget / 2 - v for v in offsets]
+            pv = sum(v / (1 + w) ** (r["days"] / 365) for v, r in zip(extra, rows[1:3]))
+            for issue in (plan["shares"], plan["shares"] // 2):
+                record(
+                    "定增",
+                    proceeds - pv,
+                    n + issue,
+                    basis=title,
+                    new_shares=issue,
+                    issue_price=plan["gross"] / issue,
+                    days=days,
+                    proceeds_pv=proceeds,
+                    budget=budget,
+                    expansion=matched,
+                    overlap=offsets,
+                    extra=extra,
+                    extra_pv=pv,
+                )
+    return out
+
+
 def calculate(x, flow, perpetuity):
     a = assumptions(x)
     r = x["rates"]
@@ -334,6 +407,7 @@ def calculate(x, flow, perpetuity):
         rows, b = flows(x, a, path, r["rf"], a["steady"], flow)
         case = cases[label] = dict(path=path, flows=rows, bridge=b, grid=[], gaps=[])
         case["reverse"] = reverse(x, a, rows, b, perpetuity)
+        case["action_cases"] = action_cases(x, a, rows, b, perpetuity)
         if rows[-1]["nopat"] <= 0:
             case["gaps"].append(
                 "稳态经营利润非正，不适用正增长永续；先核验可持续毛利和费用率"

@@ -317,3 +317,192 @@ def test_resume_without_recomputing_or_mixing_dates(monkeypatch, tmp_path):
         batch.batch(tmp_path, "e", t, LATE.isoformat(), tmp_path, tmp_path)
     with pytest.raises(ValueError, match="生产"):
         batch.batch(batch.ROOT / "unsafe", "e", t, t, tmp_path, tmp_path)
+
+
+def test_paid_financial_asset_is_not_free_cash(facts):
+    base = run(facts)["cases"]["基"]
+    facts["profile"].update(payments=[5, -2, 4], asset_swap=4)
+    case = run(facts)["cases"]["基"]
+    assert case["bridge"]["balance"] == pytest.approx(base["bridge"]["balance"] - 4)
+    assert case["bridge"]["paid"] == 7 and case["bridge"]["nonop"] == 7
+    assert case["dcf"]["value"] == pytest.approx(base["dcf"]["value"])
+    grid = case["action_cases"]
+    assert len(grid) == 6
+    for i, r in enumerate(grid):
+        assert r["value"] == pytest.approx(
+            base["dcf"]["value"] - 4 * (1 - r["recovery"]) / 10
+        )
+        assert r["nonop"] == pytest.approx(3 - r["redeemed"] + 4 * r["recovery"])
+        assert abs(r["reverse"]["residual"]) < 1e-9
+        if i >= 3:
+            assert r["value"] == grid[i - 3]["value"]
+            assert r["surplus"] - r["funding"] == pytest.approx(
+                grid[i - 3]["surplus"] - grid[i - 3]["funding"] + 4
+            )
+
+
+def test_offer_separate_from_exercise_and_expansion(facts):
+    before = run(facts)["cases"]["基"]
+    facts["profile"]["offer"] = dict(
+        date="2027-04-30", gross=13, shares=4, working=3, projects=[["test", 10.47, 10]]
+    )
+    case = run(facts)["cases"]["基"]
+    for k in ("flows", "bridge", "dcf", "reverse", "alternatives"):
+        assert case[k] == before[k]
+    w = case["dcf"]["wacc"]
+    assert len(case["action_cases"]) == 6
+    for z in case["action_cases"]:
+        assert z["shares"] == 10 + z["new_shares"] and z["shares"] in (12, 14)
+        assert z["proceeds_pv"] == pytest.approx(13 / (1 + w) ** (126 / 365))
+        assert sum(z["extra"]) + sum(z["overlap"]) == pytest.approx(z["budget"])
+        assert z["extra_pv"] == pytest.approx(
+            sum(a / (1 + w) ** (d / 365) for a, d in zip(z["extra"], (371, 737)))
+        )
+        assert z["value"] == pytest.approx(
+            (before["dcf"]["equity"] + z["proceeds_pv"] - z["extra_pv"]) / z["shares"]
+        )
+        assert abs(z["reverse"]["residual"]) < 1e-9
+    matched, full = case["action_cases"][0::2][:2]
+    assert matched["extra_pv"] < full["extra_pv"] and full["budget"] == 10
+
+
+def test_no_perpetuity_still_has_treasury_reverse(facts):
+    facts["ebit"] = -9
+    before = run(facts)["cases"]["基"]
+    facts["profile"].update(treasury=1, payments=[5, -2, 1.5])
+    after = run(facts)["cases"]["基"]
+    assert "dcf" not in after and after["bridge"]["shares"] == 10
+    assert after["reverse"]["intercept"] == pytest.approx(
+        before["reverse"]["intercept"] - 0.15
+    )
+    assert after["reverse"]["margin"] > before["reverse"]["margin"]
+    (row,) = after["action_cases"]
+    assert row["shares"] == 9 and "value" not in row
+    assert row["reverse"]["check"] == pytest.approx(facts["price"])
+
+
+def test_incremental_index_deficit_id_dedupe_and_clocks(tmp_path):
+    from mt1.value_outlook_actions import index
+
+    def page(name, ids, search, stamp):
+        data = [
+            dict(
+                announcementId=k,
+                secCode="000001",
+                adjunctUrl="finalpage/2026-11-11/" + k + ".PDF",
+                announcementTitle="回购",
+            )
+            for k in ids
+        ]
+        atomic_json(
+            tmp_path / (name + ".json"),
+            dict(
+                response=dict(totalAnnouncement=2, announcements=data),
+                request=dict(
+                    received_at=stamp.isoformat(),
+                    params=dict(
+                        stock="000001,x", seDate="2026-10-01~" + DAY, searchkey=search
+                    ),
+                ),
+            ),
+        )
+
+    page("a", ["a"], "", CUT)
+    page("b", ["b", "a"], "季度", LATE)
+    old, group = index(tmp_path, ["a", "b"], DAY, CUT)
+    assert list(old) == ["a"] and group[0]["unique"] == 1
+    now, group = index(tmp_path, ["b", "a"], DAY, LATE)
+    assert group[0]["recovered"] == ["b"] and group[0]["unique"] == 2
+    assert now["a"]["index_seen"] == CUT.isoformat() and len(now["a"]["pages"]) == 2
+
+
+def test_cumulative_resolution_by_event_only():
+    from mt1.value_outlook_actions import resolve, apply
+
+    rows = {
+        k: dict(stock="a", title="回购", day="2026-12-20", doc=k)
+        for k in ("first", "last", "plan", "other")
+    }
+    facts = dict(
+        first=dict(asof="20261202", paid=3, inventory=150),
+        last=dict(asof="20261218", paid=17, inventory=869),
+        plan=dict(stage="预案"),
+        other=dict(asof="20261219", paid=6),
+    )
+    resolve(rows, facts, [["回购A", "last", "first", "plan"], ["回购B", "other"]])
+    assert rows["first"]["superseded_by"] == "last" and not rows["first"]["recognized"]
+    item = dict(facts=dict(profile={}), actions=[])
+    apply(item, rows, [dict(doc=k) for k in rows])
+    assert item["facts"]["profile"]["payments"] == [17, 6]
+    assert item["facts"]["profile"]["treasury"] == 869
+
+
+def test_late_pdf_same_day_and_unknown_keep_open(tmp_path):
+    from mt1.value_outlook_actions import ledger
+
+    x = dict(
+        announcementId="x",
+        secCode="000001",
+        adjunctUrl="finalpage/2026-12-01/x.PDF",
+        announcementTitle="其他",
+    )
+    atomic_json(
+        tmp_path / "idx.json",
+        dict(
+            response=dict(
+                totalAnnouncement=2,
+                announcements=[
+                    x,
+                    dict(
+                        x, announcementId="y", adjunctUrl="finalpage/2026-12-25/y.PDF"
+                    ),
+                ],
+            ),
+            request=dict(
+                received_at=CUT.isoformat(),
+                params=dict(stock="000001,x", seDate="2026-10-01~" + DAY, searchkey=""),
+            ),
+        ),
+    )
+    old = {"000001.SZ": dict(actions=[], q3=dict(document=dict(doc="q")))}
+    config = dict(indexes=["idx"], reviewed={}, groups=[])
+    rows, _, docs = ledger(old, tmp_path, tmp_path, config, DAY, CUT)
+    assert not docs and rows["x"]["topic"] == "未识别材料" and rows["x"]["pending"]
+    assert rows["y"]["stage"] == "价格同日或以后"
+    atomic_json(
+        tmp_path / "x.json",
+        dict(doc="x", first_seen_at=LATE.isoformat(), ann_date="20261201"),
+    )
+    config["reviewed"]["x"] = dict(stage="签约")
+    with pytest.raises(ValueError, match="晚于"):
+        ledger(old, tmp_path, tmp_path, config, DAY, CUT)
+    assert ledger(old, tmp_path, tmp_path, config, DAY, LATE)[0]["x"]["stage"] == "签约"
+    old["000001.SZ"]["actions"].append(dict(doc="x"))
+    with pytest.raises(ValueError, match="禁止重复记账"):
+        ledger(old, tmp_path, tmp_path, config, DAY, LATE)
+
+
+def test_revision_only_recomputes_changed_stocks(tmp_path, monkeypatch):
+    from mt1 import value_outlook_actions as actions
+
+    calls = []
+
+    def prepare(dest, parent, supplement, registry, key):
+        m = dict(key, updated=["A", "B"])
+        atomic_json(dest / "manifest.json", m)
+        return m
+
+    def publish(dest, m):
+        atomic_json(dest / "published.json", dict(m, items={}))
+        return m
+
+    monkeypatch.setattr(actions, "prepare", prepare)
+    monkeypatch.setattr(actions, "publish", publish)
+    monkeypatch.setattr(actions, "compute", lambda dest, codes: calls.extend(codes))
+    args = (tmp_path / "study", tmp_path / "old", tmp_path, tmp_path / "reg")
+    actions.revise(*args, CUT.isoformat())
+    assert actions.revise(*args, CUT.isoformat())["reused"] and calls == ["A", "B"]
+    with pytest.raises(ValueError, match="跨截点"):
+        actions.revise(*args, LATE.isoformat())
+    with pytest.raises(ValueError, match="上版"):
+        actions.revise(args[1], *args[1:], CUT.isoformat())

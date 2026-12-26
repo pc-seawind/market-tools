@@ -202,7 +202,7 @@ def shard(base, host, codes, src):
             ),
         )
         response = exc.stdout or b""
-    for line, c in zip(response.splitlines(keepends=True), codes):
+    for line, c, job in zip(response.splitlines(keepends=True), codes, jobs):
         if not line.endswith(b"\n"):
             break
         result = json.loads(line)
@@ -213,7 +213,9 @@ def shard(base, host, codes, src):
         else:
             atomic_json(
                 base / "results" / (c + ".json"),
-                dict(result, version=VERSION, received_at=now()),
+                dict(
+                    result, version=job.get("model_version", VERSION), received_at=now()
+                ),
             )
 
 

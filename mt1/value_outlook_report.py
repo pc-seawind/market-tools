@@ -72,6 +72,105 @@ def route(entry):
     return "；".join(labels)
 
 
+def action_note(i):
+    if "action_review" not in i:
+        return ""
+    review = i["action_review"]
+    text = f"。期后索引{review['total']}件，待核或未决{review['pending']}件（未识别{review['unknown']}）；"
+    if not review["updated"]:
+        return text + "沿用前版计算，未核不等于无行动。"
+    changes = []
+    for e in review["records"]:
+        if e.get("recognized"):
+            msg = f"{e['event']}实付{mm(e['paid'])}百万元"
+            if e.get("asset_swap"):
+                msg += "，等额换仓按成本列权利，非自由现金"
+            changes.append(msg)
+        if "offer" in e:
+            changes.append("定增只作发行与项目重合条件，不入基档")
+    return text + "；".join(changes) + "。"
+
+
+def action_lines(i, res):
+    review = i["action_review"]
+    lines = ["### 期后行动 · " + ("本轮修订" if review["updated"] else "沿用原测算")]
+    for e in review["records"]:
+        if "page" in e:
+            text = (
+                f"[{e['doc']}]({e['source']}) p{e['page']} {e['stage']}：{e['reason']}"
+            )
+            if e["pending"]:
+                text += " 待核：" + e["pending"] + "。"
+            lines.append(text)
+    if not review["updated"]:
+        lines.append("仅更新索引分类；原件与模型时钟沿用上版。未核结算不自动入账。")
+    profile = i["facts"]["profile"]
+    if "offer" in profile:
+        plan = profile["offer"]
+        projects = "；".join(
+            f"{name} {mm(total)}/{mm(proceeds)}"
+            for name, total, proceeds in plan["projects"]
+        )
+        lines.extend(
+            [
+                f"三个项目总额/拟募（百万元）：{projects}。另补流 {mm(plan['working'])}，只在募集总额 {mm(plan['gross'])} 内计一次。"
+                "不把补流重复当新增WC或盈利，未假设新项目带来额外收入。实际项目总额含预备费及铺底资金，并非全属固定资产。",
+                f"仅条件：按公司测算日 {plan['date']} 收款，零发行费，发行股数取原上限及其一半，均假设募足。"
+                "价格为募集额/新增股数；只有满足实际底价及最终股数约束时才可行。按发行后同权且发行前不分配，"
+                "把新增净现金按原WACC折到价格日再除以发行后股本，不是加权EPS。限制股已登记，期权另测，不与定增叠加。",
+                "按24个月把支出平分至2027/28年末，允许先投后置换。最大重合逐年抵扣 min(拟募项目额/2,模型扩张购建)，"
+                "不抵维持购建；全增量假设完全不重合，总额全增量另压自筹缺口。未另扣已建模投入、置换或折旧；只测付款压力，非项目NPV。",
+            ]
+        )
+    for label, case in res["cases"].items():
+        alternatives = case.get("action_cases", [])
+        if not alternatives:
+            continue
+        br = case["bridge"]
+        lines.append(
+            f"**{label}档**｜直接股数 {br['shares']:,}；基准净付款 {mm(br['paid'])}，留存 {mm(br['reserve'])}，可用余现 {mm(br['surplus'])}，非经营 {mm(br['nonop'])}。"
+        )
+        table = [
+            "|条件|分母（股）|权益调整差额（百万元）|DCF元/股|隐含EBIT率|正算差额元|",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for z in alternatives:
+            title = z["kind"]
+            if title == "换仓":
+                title += f"：赎回 {mm(z['redeemed'])}，回收 {pct(z['recovery'])}，余现 {mm(z['surplus'])}，缺口 {mm(z['funding'])}，非经营 {mm(z['nonop'])}"
+            elif title == "定增":
+
+                def pair(key):
+                    return "/".join(mm(n) for n in z[key])
+
+                title += f"：{z['basis']}，发行价 {fmt(z['issue_price'])}，收款PV {mm(z['proceeds_pv'])}；27/28扩张 {pair('expansion')}，重合 {pair('overlap')}，额外 {pair('extra')}，支出PV {mm(z['extra_pv'])}"
+            rev = z["reverse"]
+            check = f"{rev['residual']:.3g}" if "residual" in rev else rev["status"]
+            table.append(
+                f"|{title}|{z['shares']:,}|{mm(z['delta'])}|{fmt(z.get('value'))}|{pct(rev.get('margin'))}|{check}|"
+            )
+        lines.append("\n".join(table))
+    return lines
+
+
+def edition_note(m):
+    counts = m["action_counts"]
+    coverage = "；".join(
+        f"{len(g['stocks'])}家公司：原索引及短窗 {g['primary']}，合并去重 {g['unique']}/{g['expected']}"
+        + ("，补自已有季度索引 " + "/".join(g["recovered"]) if g["recovered"] else "")
+        for g in m["index_coverage"]
+    )
+    return (
+        f"**期后行动修订**。上版 {m['parent_at']}。{coverage}。保留上轮 {m['prior_requests']} 次请求及 {len(m['prior_failures'])} 条页限异常。"
+        f"本轮更新 {len(m['updated'])} 家，沿用 {len(m['reused_codes'])} 家。"
+        f"未决或待核 {sum(i['pending'] for i in counts.values())} 件（含未逐件核文及同日留档），不是已确认待付款笔数。"
+        "actions.csv / pending.csv 按公告ID列索引与全文首见、事项、累计覆盖关系和待核原因。\n\n"
+        "基档只认已登记结算。金融资产换仓先从现金扣款，再按成本在非经营项列一次。付款在9月末后且价格日前，"
+        "两期银行日未知不另折现；0/50/100%回收与赎回等额旧理财筹资交叉对照，赎回须同时冲减旧资产。"
+        "回购未注销保留直接总股本；扣库存股只列条件。负稳态仍不输出永续值。"
+    )
+
+
 def summary_line(i, res, entry):
     main = res["cases"]["基"]
     rel = res["relative"]
@@ -82,6 +181,7 @@ def summary_line(i, res, entry):
         f"同行 {fmt(rel.get('peer', {}).get('value'))}、历史 {fmt(rel.get('history', {}).get('value'))}"
         f"（{rel['basis']}），收盘 {i['facts']['price']}，基档反解EBIT率 {pct(main['reverse'].get('margin'))}。"
         + "；".join(res["confidence"]["reasons"] + main["gaps"])
+        + action_note(i)
     )
 
 
@@ -233,6 +333,8 @@ def company(i, res, entry):
             )
             + "。"
         )
+    if "action_review" in i:
+        lines.extend(action_lines(i, res))
     return "\n\n".join(lines).replace("|\n\n|", "|\n|")
 
 
@@ -245,6 +347,7 @@ def write_csv(path, rows):
 def publish(base, m):
     entries = read(base / "cohort.json")
     counts, hosts = Counter(), Counter()
+    fresh = Counter()
     fcff = roots = grids = 0
     items, parts = {}, []
     population = [
@@ -330,6 +433,8 @@ def publish(base, m):
                     )
         counts[r["coverage"]] += 1
         hosts[r["host"]] += 1
+        if c in m.get("updated", m["codes"]):
+            fresh[r["host"]] += 1
         main = r["cases"]["基"]
         fcff += int("dcf" in main)
         roots += sum("check" in v["reverse"] for v in r["cases"].values())
@@ -353,6 +458,12 @@ def publish(base, m):
             evidence_at=m["evidence_at"],
             inputs=str(base.resolve() / "inputs" / (c + ".json")),
         )
+        if "action_review" in i:
+            items[c].update(
+                version=m["version"],
+                calculation_version=r["version"],
+                action_review=i["action_review"],
+            )
     total = len(items)
     partial = f"、部分字段{counts['部分字段']}" if counts["部分字段"] else ""
     summary = (
@@ -360,6 +471,8 @@ def publish(base, m):
         f"有预测{total - counts['无卖方']}家（多机构三字段{counts['多机构三字段']}、单机构三字段{counts['单机构三字段']}、仅EPS {counts['仅EPS']}{partial}），"
         f"无卖方对照{counts['无卖方']}家。基档条件DCF {fcff}家，反解正算{roots}格，折现敏感性{grids}格。不是推荐或目标价。"
     )
+    if "action_counts" in m:
+        summary += f" 期后行动增量：重算{len(m['updated'])}家，复用{len(m['reused_codes'])}家，未核事项不等于无行动。"
     published_at = now()
     report = [
         "# 前瞻估值研究 · " + m["version"],
@@ -368,8 +481,9 @@ def publish(base, m):
         "同行与历史为并列锚。缺归母窗口或跨期亏损的公司仅列TTM条件。负数表示按假设企业价值不足以覆盖索取权，不是负股价预测。",
         f"冻结 {m['frozen_at']}；V2.5 {m['note_at']}；证据截至 {m['evidence_at']}；模型登记 {m['registered_at']}；隔离输出 {published_at}。"
         f"新增巨潮请求 {m['requests']}，未成功登记 {len(m['failures'])}；无行情或卖方新增请求。执行："
-        + str(dict(hosts))
+        + str(dict(fresh))
         + "。",
+        *([edition_note(m)] if "action_counts" in m else []),
         METHOD,
         *parts,
     ]
@@ -379,6 +493,7 @@ def publish(base, m):
     receipt = dict(
         m,
         hosts=hosts,
+        executed_hosts=fresh,
         counts=counts,
         dcf=fcff,
         closed=roots,

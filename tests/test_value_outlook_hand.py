@@ -1,4 +1,4 @@
-"""独立手算稿：从两份季报和H1原行抄录；不导入mt1、不读模型输入或派生系数。"""
+"""独立手算稿：从三家季报、H1和期后公告原行抄录；不导入mt1、不读模型输入或派生系数。"""
 
 from decimal import Decimal as D
 import json
@@ -180,6 +180,140 @@ def test_hand_values():
                 assert abs(row["implied"] - D(m)) < D("1E-8")
 
 
+def jiaoda(side, treasury=False, paid=True):
+    """交大思诺：独立按季报、中报和累计公告，以经营投入而非程序两点拟合解根。"""
+    cash, other, minority, debt, interest, book = nums(
+        "42132145.37 462851388.87 1010679.81 1828981.11 265830.27 1303545817.28"
+    )
+    wc, fixed = nums("485097655.06 185637907.47")
+    y, h, op, dep, lease = nums(
+        "243243527.71 150996987.38 -10023197.28 8439698.42 711540.74"
+    )
+    year23, year24, year25, prior = nums(
+        "359723789.21 337322219.96 402953848.13 220822143.31"
+    )
+    ttm = y + year25 - prior
+    growth = sorted((year24 / year23, year25 / year24, y / prior))[side + 1]
+    sales = [y + (year25 - prior) * growth]
+    g = D(".015497")
+    for step in [3, 3, 2, 1, 0]:
+        sales.append(sales[-1] * (1 + g + (growth - 1 - g) * step / 3))
+    core, cost = nums("67505917.44 21248655.10")
+    mix = core * D("1.2496") * D("128312319.36") / h
+    delta = (
+        (mix / (mix + h - core) - core / h)
+        * (1 - cost / core - D(".677834"))
+        / (1 - core / h)
+    )
+    shock = max(abs(op / y + D("8553468.95") / h), D(".706268") - D(".688055"))
+    q = (sales[0] - y) * (
+        op / y
+        + delta
+        + side * shock
+        + (dep - lease) / h
+        - (D("10150651.19") - D("8470356.59")) / (y - h)
+    ) - (sales[0] - ttm) * wc / ttm
+    after_tax = D(".85")
+    w = (book * D(".066897") + interest * 4 / 3 * after_tax) / (book + debt)
+    reserve = (y - op - dep * y / h) / 9
+    # 累计公告已含首笔；不重复扣3056259元，不改直接总股数。
+    intercept = (
+        cash
+        + other
+        - debt
+        - minority
+        - reserve
+        + (q - interest * after_tax / 3) * 86 / 92
+        - (17710379 if paid else 0)
+    )
+    n = 86933400 - (869600 if treasury else 0)
+    df = [(1 + w) ** (-D(d) / 365) for d in (6, 371, 737, 1102, 1467, 1832)]
+    intercept += q * 6 / 92 * df[0]
+    coefficient = D(0)
+    for j in range(1, 6):
+        diff = sales[j] - sales[j - 1]
+        normal = nums("1 1 1 .5 0")[j - 1]
+        intercept -= df[j] * normal * (diff * wc + max(diff, 0) * fixed) / ttm
+        coefficient += df[j] * sales[j] * after_tax * (1 - (1 - normal) * g / w)
+    coefficient += df[-1] * sales[-1] * after_tax * (1 + g) / w
+    root = (D("19.82") * n - intercept) / coefficient
+    return dict(
+        margin=root,
+        check=(intercept + root * coefficient) / n,
+        slope=coefficient / n,
+        intercept=intercept / n,
+    )
+
+
+def action_sheet(side):
+    ws, pa = wangsu(), pingan()
+    a, b = sheet(ws, side), sheet(pa, side)
+    # 1225677870：先移出3亿元，计一次权利。与申购、行权、转股不得重复加总。
+    liquid = a["price"] * ws["n"] - 300000000
+    swapped = [(liquid + v) / ws["n"] for v in (0, 150000000, 300000000)]
+    # 1225605750 p4、19 和 1225605754 p1–2：满募、4月末到账，24个月投入。
+    rate = b["wacc"]
+    raised = 1300000000 / (1 + rate) ** (D(126) / 365)
+    sales = pa["income"][side + 1]
+    expansion = [
+        (v - u) * 10**6 * pa["fixed"] / pa["ttm"] for u, v in zip(sales, sales[1:])
+    ]
+    projects = []
+    for spend in [
+        [max(0, 500000000 - v) for v in expansion],
+        [500000000] * 2,
+        [523645600] * 2,
+    ]:
+        extra = sum(v / (1 + rate) ** (D(t) / 365) for v, t in zip(spend, (371, 737)))
+        for issued in [72346234, 36173117]:
+            projects.append(
+                (b["price"] * pa["n"] + raised - extra) / (pa["n"] + issued)
+            )
+    return dict(
+        wangsu=swapped,
+        pingan=projects,
+        jiaoda=jiaoda(side),
+        ex_stock=jiaoda(side, True),
+    )
+
+
+def test_action_hand():
+    current = jiaoda(0)
+    assert abs(current["margin"] - D(".19782719288")) < D("1e-10")
+    assert abs(current["check"] - D("19.82")) < D("1e-20")
+    assert abs(
+        jiaoda(0, paid=False)["intercept"]
+        - current["intercept"]
+        - D(17710379) / 86933400
+    ) < D("1e-20")
+    assert abs(action_sheet(0)["pingan"][0] - D("36.8713359")) < D("1e-7")
+
+
+def compare_actions(base):
+    def cases(code):
+        return json.loads(
+            (base / "results" / (code + ".json")).read_text(), parse_float=D
+        )["cases"]
+
+    a, b, c = map(cases, ("300017.SZ", "001359.SZ", "300851.SZ"))
+    for side, label in enumerate(("熊", "基", "牛"), -1):
+        values = action_sheet(side)
+        assert a[label]["bridge"]["paid"] == D("417097042.23")
+        assert b[label]["bridge"]["paid"] == -101733848
+        assert c[label]["bridge"]["paid"] == 17710379 and "dcf" not in c[label]
+        for sample, prices in [(a, values["wangsu"] * 2), (b, values["pingan"])]:
+            for z, price in zip(sample[label]["action_cases"], prices, strict=True):
+                assert abs(z["value"] - price) < D("1e-10")
+        for k, result in [
+            ("jiaoda", c[label]),
+            ("ex_stock", c[label]["action_cases"][0]),
+        ]:
+            assert abs(values[k]["margin"] - result["reverse"]["margin"]) < D("1e-12")
+        print(
+            json.dumps(dict(scenario=label, **values), default=str, ensure_ascii=False)
+        )
+
+
 if __name__ == "__main__":
     import sys
 
@@ -209,3 +343,6 @@ if __name__ == "__main__":
                     ensure_ascii=False,
                 )
             )
+
+    if "--actions" in sys.argv[2:]:
+        compare_actions(Path(sys.argv[1]))
