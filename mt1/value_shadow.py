@@ -339,7 +339,7 @@ def freeze(root, ready, evidence, *, now=None, reconstructed=False, groups=None)
         return meta
 
 
-def company_pack(root, ready, item, *, research_at=None):
+def company_pack(root, ready, item, *, research_at=None, intrinsic=None):
     """Attach to a research-work assignment; never overwrite a research event."""
     from .value_business import cycle_drivers, operating_case
     research_at = research_at or datetime.now(timezone.utc)
@@ -369,7 +369,7 @@ def company_pack(root, ready, item, *, research_at=None):
                            'coverage': [min(dates), max(dates)] if dates else None,
                            'paired': {key: sum(r.get(key) is not None for r in statements)
                                       for key in ('change_30d', 'change_90d')}}
-    return {
+    pack = {
         'selection': selection, 'business_logic': prior.get('business_logic'), 'main_business_original': snapshot.get('business'),
         'competitive_advantage': prior.get('leadership'),
         'mispricing_case': prior.get('mispricing_case'), 'valuation_model': result.get('valuation'),
@@ -391,3 +391,11 @@ def company_pack(root, ready, item, *, research_at=None):
         'questions': [dict(zip(('question', 'use', 'source'), QUESTIONS[k])) for k in result['questions']],
         'data_gaps': snapshot.get('gaps', []),
     }
+
+    if intrinsic is not None:
+        from .value_growth_report import attach
+        from .value_intrinsic import build
+        previous, work, cached = intrinsic
+        pack['growth_lines'] = attach(pack, previous, work, research_at, cached)
+        pack['intrinsic_research'] = build(pack, research_at, previous['post_freeze_shares'])
+    return pack

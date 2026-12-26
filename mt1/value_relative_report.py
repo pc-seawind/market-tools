@@ -94,7 +94,12 @@ def describe(pack):
     )
 
 
-def report(source, work, dest, *, growth_at=None):
+def report(source, work, dest, *, growth_at=None, intrinsic_at=None):
+    if intrinsic_at is not None:
+        if growth_at is not None:
+            raise ValueError('只指定一个截点')
+        from .value_intrinsic_report import render
+        growth_at = intrinsic_at
     source = source.resolve()
     root = source.parents[2]
     if dest.resolve().is_relative_to(root) or not dest.resolve().is_relative_to(work.resolve()):
@@ -125,7 +130,8 @@ def report(source, work, dest, *, growth_at=None):
         item = dict(
             code=code, selection=dict(cohort=str(source), status='outside' if code == OUTSIDE else row['v2'])
         )
-        pack = value_shadow.company_pack(root, ready, item, research_at=at)
+        context = (previous[code], work, cached[code]) if intrinsic_at is not None else None
+        pack = value_shadow.company_pack(root, ready, item, research_at=at, intrinsic=context)
         pack['relative_frozen'] = row
         pack['research_orgs'] = seller(pack['forecast_reports'], day, pack['evidence_at'])
         risk = pack['risk']
@@ -134,7 +140,11 @@ def report(source, work, dest, *, growth_at=None):
             lines.append('；'.join(risk['reasons']))
         lines.append('冻结：' + describe(row))
         if growth_at is not None:
-            lines.extend(attach(pack, previous[code], work, at, cached[code]))
+            if intrinsic_at is None:
+                lines.extend(attach(pack, previous[code], work, at, cached[code]))
+            else:
+                lines.extend(pack.pop('growth_lines'))
+                lines.extend(render(pack))
             output.append(pack)
             continue
         if code == OUTSIDE:
@@ -160,12 +170,29 @@ def report(source, work, dest, *, growth_at=None):
                     f'直接值减代理 {check["delta_shares"]:.6f} 股。'
                 )
         output.append(pack)
+    appendix = {}
+    if intrinsic_at is not None:
+        from .value_intrinsic_pool import counts
+        pool = read(work.parent / 'value-6c35/pool.json')
+        stats = counts(pool)
+        appendix['pool'] = dict(total=len(pool), **stats)
+        appendix['intrinsic'] = {}
+        for p in output:
+            data = p['intrinsic_research']
+            cells = sum(len(f['grid']) for c in data.get('cases', {}).values() for f in c['scenarios'])
+            appendix['intrinsic'][p['code']] = dict(gaps=data['gaps'], cells=cells)
+        lines.insert(1, f"12/25原池 {len(pool)} 家：正价格 {stats['price']}，代理股数 {stats['proxy_shares']}，"
+                     f"购建 {stats['capex']}，存货 {stats['inventory']}，四项交集 {stats['thin']}，"
+                     f"滚动股息率 {stats['yield_ttm']}（不是逐次派息）。"
+                     f"完整FCFF字段 {stats['fcff_inputs']}，权益桥 {stats['bridge']}，派息记录 {stats['dividend']}。"
+                     "原公司包缺调整EBIT、折摊、两期经营WC明细及直接股数。不外推样本、不重排。")
     dest.mkdir(parents=True, exist_ok=False)
     atomic_json(dest / 'company-packs.json', output)
     if growth_at is not None:
         atomic_json(dest / 'receipt.json', dict(
             source=str(source), research_at=at.isoformat(), price_day=day,
             reader='value_shadow.company_pack', sample=str(work.parent / 'value-6e4c/sample.json'),
+            **appendix,
             cases={p['code']: dict(gaps=p['growth_research']['gaps'],
                                    cells=sum(len(s['grid']) for s in
                                              p['growth_research'].get('cases', {}).values()))
@@ -178,4 +205,5 @@ if __name__ == '__main__':
     for arg in ('source', 'work', 'dest'):
         parser.add_argument(arg, type=Path)
     parser.add_argument('--growth-at', type=datetime.fromisoformat)
+    parser.add_argument('--intrinsic-at', type=datetime.fromisoformat)
     report(**vars(parser.parse_args()))
