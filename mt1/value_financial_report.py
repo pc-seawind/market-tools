@@ -7,8 +7,10 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from .candidates import day
 from .data import atomic_json
 from .research_work import read
+from .review_time import instant
 
 LABELS = {
     'statements': '同期三表有原始行', 'full': '三表全字段且完整分页', 'notes': '附注原件',
@@ -60,11 +62,58 @@ def describe(facts):
     return status
 
 
+def published_note(root, ready, code, at):
+    """只读协调端登记的当前版本，不从人工底稿或旧版补缺。"""
+    directory = root / 'financial' / ready['scope_epoch'] / 'v25'
+    path = directory / 'companies' / (code + '.json')
+    if not path.exists():
+        return None
+    summary = read(directory / 'summary.json')
+    note = read(path)
+    cut = min(instant(at), instant(summary['at']))
+    price_day = day(ready['price_asof'])
+    if instant(note['at']) > cut or price_day.isoformat() < summary['asof']:
+        return None
+    if note['ann_date'] and day(note['ann_date']) >= price_day:
+        return None
+    label = dict(origin_asof=summary['asof'], frozen_at=summary['frozen_at'])
+    if not note['first_seen_at'] or not note['ann_date']:
+        return dict(label, at=note['at'], status=note['status'], gaps=note['gaps'])
+    if instant(note['first_seen_at']) > cut:
+        return None
+    return dict(note, **label)
+
+
+def _note_line(note):
+    parts = [f"V2.5独立补证（{note['origin_asof']}冻结，{note['at']}登记，非推荐）：{note['status']}"]
+    if note.get('history'):
+        h = note['history']
+        parts.append(f"{note['period']} 半年累计历史FCFF {h['fcff']:,.2f}元")
+        if 'fcff_after_bills' in h:
+            parts.append(f"另扣背书购建 {h['noncash_purchase']:,.2f}元后 {h['fcff_after_bills']:,.2f}元")
+    elif note.get('proxy') is not None:
+        parts.append(f"{note['period']} 半年累计CFO减购建 {note['proxy']:,.2f}元，不是FCFF")
+    if note.get('bridge') and note['bridge']['net_debt'] is not None:
+        parts.append(f"{note['period']} 债减现等 {note['bridge']['net_debt']:,.2f}元")
+    if note['gaps']:
+        parts.append('待补：' + '、'.join(note['gaps']))
+    if note.get('source'):
+        parts.append(f"原件：{note['source']}（公告 {note['ann_date']}，首见 {note['first_seen_at']}）")
+    return '；'.join(parts)
+
+
 def company_line(pack):
+    lines = []
     if 'financial_error' in pack:
-        return '财务证据读取失败：' + pack['financial_error']
-    if 'financial_facts' in pack:
-        return '财务研究（不回填冻结）：' + describe(pack['financial_facts'])
+        lines.append('财务证据读取失败：' + pack['financial_error'])
+    elif 'financial_facts' in pack:
+        lines.append('财务研究（不回填冻结）：' + describe(pack['financial_facts']))
+    if 'note_error' in pack:
+        lines.append('V2.5补证读取失败：' + pack['note_error'])
+    elif 'note_research' in pack:
+        lines.append(_note_line(pack['note_research']))
+    if lines:
+        return '；'.join(lines)
 
 
 def _issues(label, state):
@@ -220,9 +269,19 @@ def material(root, epoch):
         entry = read(pointer)
         summary = read(Path(entry['path']) / 'summary.json')
         text = '\n\n'.join([render_material(summary), *summary['examples'][:2]])
-        return dict(scope_epoch=epoch, path=entry['path'], text=text, **summary)
+        result = dict(scope_epoch=epoch, path=entry['path'], text=text, **summary)
     except (OSError, ValueError, KeyError) as exc:
         return dict(error=str(exc), text=f'财务证据读取失败：{exc}')
+    notes = pointer.parent / 'v25' / 'summary.json'
+    if notes.exists():
+        try:
+            study = read(notes)
+            result['text'] += '\n\n' + study['text']
+            result['note_audit'] = study
+        except (OSError, ValueError, KeyError) as exc:
+            result['note_error'] = str(exc)
+            result['text'] += f'\n\nV2.5补证读取失败：{exc}'
+    return result
 
 
 def replay(dest, codes):
@@ -241,37 +300,46 @@ def replay(dest, codes):
     audit = summary['financial_audit']
     if 'error' in audit:
         raise ValueError(audit['error'])
-    source = ROOT / 'forward' / audit['scope_epoch'] / audit['asof']
+    if 'note_error' in audit:
+        raise ValueError(audit['note_error'])
+    study = audit.get('note_audit', audit)
+    source = ROOT / 'forward' / audit['scope_epoch'] / study['asof']
     ready = read(source / 'receipt.json')['registered']
     status = read(source / 'coverage.json')['status']
     observed, lines = {}, []
     for cut, stamp, filename in [('before', 'frozen_at', 'company-packs-frozen.json'),
                                  ('after', 'at', 'company-packs.json')]:
         packs, observed[cut] = [], {}
-        at = datetime.fromisoformat(audit[stamp])
+        at = datetime.fromisoformat(study[stamp])
         for code in codes:
             item = dict(code=code, selection=dict(cohort=str(source), status=status.get(code, 'outside')))
             pack = company_pack(ROOT, ready, item, research_at=at)
             if 'financial_error' in pack:
                 raise ValueError(pack['financial_error'])
+            if 'note_error' in pack:
+                raise ValueError(pack['note_error'])
             packs.append(pack)
             facts = pack['financial_facts']
             h, b = facts['history'], facts['bridge']
             observed[cut][code] = dict(sources=len(facts['sources']), flags=facts['flags'],
                                        fcff=h and h['fcff'], net_debt=b and b['net_debt'])
+            if 'note_research' in pack:
+                observed[cut][code]['note_research'] = pack['note_research']
             if cut == 'after':
-                lines.append(f"**{code}｜{item['selection']['status']}** " + describe(facts))
+                lines.append(f"**{code}｜{item['selection']['status']}** " + company_line(pack))
         atomic_json(dest / filename, packs)
     section, empty = dest / 'companies.md', dest / 'empty.md'
     section.write_text('\n\n'.join(lines))
     empty.write_text('')
     report = report_sections(empty, empty, section, tracking=summary)
     (dest / 'original-report.md').write_text(report)
-    receipt = dict(source=str(source), audit=audit['path'], at=audit['at'], frozen_at=audit['frozen_at'],
+    receipt = dict(source=str(source), audit=audit['path'], at=study['at'], frozen_at=study['frozen_at'],
                    not_published=True, observed=observed,
                    readers=['value_shadow.company_pack', 'action_integration.value_material',
                             'action_report.report_sections'], companies=codes,
                    pool=audit['pool'], hits=audit['hits'], empty_sections=['first', 'second'])
+    if 'note_audit' in audit:
+        receipt.update(note_audit=study, financial_audit_at=audit['at'], financial_asof=audit['asof'])
     atomic_json(dest / 'receipt.json', receipt)
     return receipt
 

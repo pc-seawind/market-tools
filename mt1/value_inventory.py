@@ -98,11 +98,34 @@ def launch(root, result, scope):
            '--property=RuntimeMaxSec=330', '--property=Nice=10', '--property=UMask=0077',
            '--working-directory=' + str(HERE), sys.executable, str(HERE / 'mt1_job.py'),
            '--scope', str(Path(scope).resolve()), 'value-idle', '--asof', asof]
+    return _submit(cmd)
+
+
+def launch_notes(root, epoch):
+    """独立续接原冻结名单；不进 idle 锁、供应商凭据或请求预算。"""
+    try:
+        active = read(root / 'financial' / epoch / 'v25' / 'active.json')
+        if not active['pending']:
+            return 'already_closed'
+    except FileNotFoundError:
+        return 'not_active'
+    except (OSError, ValueError, KeyError) as exc:
+        return 'dispatch_error: ' + str(exc)
+    return _submit([
+        'systemd-run', '--user', '--no-block', '--collect', '--unit=mt1-value-notes',
+        '--property=RuntimeMaxSec=720', '--property=Nice=10', '--property=UMask=0077',
+        '--working-directory=' + str(HERE), '--setenv=PYTHONPATH=' + str(HERE),
+        sys.executable, '-m', 'mt1.value_notes', '--root', str(root), '--epoch', epoch,
+        '--seconds', '600', '--limit', '60',
+    ])
+
+
+def _submit(cmd):
     try:
         subprocess.run(cmd, check=True, timeout=5, capture_output=True, text=True)
     except subprocess.CalledProcessError as exc:
         return 'not_started: ' + exc.stderr[-300:]
-    except (FileNotFoundError, subprocess.TimeoutExpired) as exc:
+    except (OSError, subprocess.TimeoutExpired) as exc:
         return 'dispatch_error: ' + str(exc)
     return 'submitted'
 

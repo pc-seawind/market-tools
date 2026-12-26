@@ -94,13 +94,14 @@ def main():
         result=value_daily(args.state_dir,args.scope)
         if args.with_shadow:
             from mt1.value_daily import ROOT, shadow
-            from mt1.value_inventory import launch
+            from mt1.value_inventory import launch, launch_notes
             result['shadow']=shadow(result,args.state_dir,args.scope,seed=args.seed)
             if not result['shadow']['provider_errors']:
                 from mt1.value_priority import publish_priority
                 result['priority']=publish_priority(args.state_dir,result['scan']['scope_epoch'],ROOT,
                                                     completed=result['scan'])
             result['idle_dispatch']=launch(ROOT,result,args.scope)
+            result['notes_dispatch']=launch_notes(ROOT,result['scan']['scope_epoch'])
         print(json.dumps(result, ensure_ascii=False))
         if result.get('shadow',{}).get('provider_errors'):
             raise SystemExit(75)

@@ -406,4 +406,11 @@ def company_pack(root, ready, item, *, research_at=None, intrinsic=None):
             pack['financial_facts'] = facts
     except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
         pack['financial_error'] = f'{type(exc).__name__}: {exc}'
+    from .value_financial_report import published_note
+    try:
+        note = published_note(root, ready, code, research_at)
+        if note is not None:
+            pack['note_research'] = note
+    except (OSError, ValueError, KeyError) as exc:
+        pack['note_error'] = f'{type(exc).__name__}: {exc}'
     return pack
