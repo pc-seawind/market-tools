@@ -88,3 +88,24 @@ D=~/work/data/market-tools
 python3 -m mt1.value_growth "$D" "$D/value-6e4c-replay"
 python3 -m pytest -q tests/test_value_growth.py tests/test_value_relative.py
 ```
+
+## R3：原公司包隔离读出与双时点回执
+
+复用已完成的样本，不执行上节全池命令。使用 V2.1 的报告入口显式选择两家公司，逐家调用原 `value_shadow.company_pack`，旧模型仍由原消费者给出，V2.1 冻结对照取自 r2/consumer 原件。V2.2 只附在 `growth_research`，不登记正式经营底稿。腾景批外，原模型和原证据时间为空，不用事后值填空。
+
+```bash
+D=~/work/data/market-tools
+W=$D/value-f559
+F=$D/value-v2/forward/user-reset-20260911T120928Z/2026-12-25
+python3 -m mt1.value_relative_report "$F" "$W" "$W/r3-replay/2026-12-25" --growth-at 2026-12-25T16:47:57.313329+08:00
+python3 -m mt1.value_relative_report "$F" "$W" "$W/r3-replay/2026-12-26" --growth-at 2026-12-26T13:40:00+08:00
+```
+
+实际产物在 `$W/r3/<日期>/`，各含 company-packs.json、company-report.md、receipt.json。研究截点不是脚本执行时间。25日回放只列阻断原因及本次审计所知的可见时间，不附未来数值。
+
+|北京时间|重庆啤酒|腾景科技|
+|---|---|---|
+|12/25 16:47:57.313329|0格，缺股数补查及三季报 PDF|0格，缺收入、股数补查及两份 PDF|
+|12/26 13:40:00|36格|36格|
+
+PDF 没有独立首见日志，以本次下载原文件写完时刻向上取整至微秒作保守本地可用时间，不是交易所披露时间。12/26 腾景中报 13:35:33.830387、三季报 13:35:35.724425，重啤三季报 13:35:55.085811。开发取证一次登记于 value_growth.PDF，不在运行中读取文件属性。报表、行情和已缓存样本所用原表均按取得时点隔离；首见未知、无时区或晚于研究截点时无情景输出。两次读出旧模型、冻结对照、数据日期、经营包、风险及卖方记录与原件相同；补证后六条路径与已交样本逐字段一致。核对记录在 `$D/value-6e4c/r3-verify.log` 和 `r3-tests.log`。仅本机读这两份已有登记包及其依赖，不重新分发已完成的四机全池计算。

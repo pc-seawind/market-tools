@@ -94,21 +94,34 @@ def describe(pack):
     )
 
 
-def report(source, work, dest):
+def report(source, work, dest, *, growth_at=None):
     source = source.resolve()
     root = source.parents[2]
     if dest.resolve().is_relative_to(root) or not dest.resolve().is_relative_to(work.resolve()):
         raise ValueError('研究输出必须在正式数据根目录外')
     ready = read(source / 'receipt.json')['registered']
     day = ready['price_asof']
-    at = datetime.now(BJ)
-    frozen = read(work / 'research/companies.json')
-    case = read(work / f'{OUTSIDE}.json')
+    at = growth_at or datetime.now(BJ)
+    codes = ('600132.SH', '600377.SH', '600519.SH', OUTSIDE)
+    if growth_at is not None:
+        from .value_growth_pool import CUT
+        from .value_growth_report import attach
+        if at.tzinfo is None or at < CUT or day != '20261225':
+            raise ValueError('须使用12/25冻结及以后的带时区研究时点')
+        codes = ('600132.SH', OUTSIDE)
+        previous = {p['code']: p for p in read(work / 'r2/consumer/company-packs.json')}
+        cached = read(work.parent / 'value-6e4c/sample.json')
+    else:
+        frozen = read(work / 'research/companies.json')
+        case = read(work / f'{OUTSIDE}.json')
     raw = work / 'r2/raw'
     output = []
     lines = [f'研究对照，非推荐。价格日 {day}；研究时间 {at.isoformat()}。风险 unknown 表示待核。']
-    for code in ('600132.SH', '600377.SH', '600519.SH', OUTSIDE):
-        row = case if code == OUTSIDE else frozen[code]
+    for code in codes:
+        if growth_at is not None:
+            row = previous[code]['relative_frozen']
+        else:
+            row = case if code == OUTSIDE else frozen[code]
         item = dict(
             code=code, selection=dict(cohort=str(source), status='outside' if code == OUTSIDE else row['v2'])
         )
@@ -120,6 +133,10 @@ def report(source, work, dest):
         if risk['reasons']:
             lines.append('；'.join(risk['reasons']))
         lines.append('冻结：' + describe(row))
+        if growth_at is not None:
+            lines.extend(attach(pack, previous[code], work, at, cached[code]))
+            output.append(pack)
+            continue
         if code == OUTSIDE:
             extra = supplement(raw, root / 'evidence/raw' / source.name, day, at)
             pack['post_freeze'] = extra
@@ -145,6 +162,14 @@ def report(source, work, dest):
         output.append(pack)
     dest.mkdir(parents=True, exist_ok=False)
     atomic_json(dest / 'company-packs.json', output)
+    if growth_at is not None:
+        atomic_json(dest / 'receipt.json', dict(
+            source=str(source), research_at=at.isoformat(), price_day=day,
+            reader='value_shadow.company_pack', sample=str(work.parent / 'value-6e4c/sample.json'),
+            cases={p['code']: dict(gaps=p['growth_research']['gaps'],
+                                   cells=sum(len(s['grid']) for s in
+                                             p['growth_research'].get('cases', {}).values()))
+                   for p in output}))
     (dest / 'company-report.md').write_text('\n\n'.join(lines) + '\n')
 
 
@@ -152,4 +177,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('source', 'work', 'dest'):
         parser.add_argument(arg, type=Path)
+    parser.add_argument('--growth-at', type=datetime.fromisoformat)
     report(**vars(parser.parse_args()))

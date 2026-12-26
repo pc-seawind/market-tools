@@ -1,10 +1,10 @@
 """V2.2 研究专用。金额元、股数股；经营假设的变动单位为百分点。"""
 import json
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 import sys
 
-from .value_growth_pool import audit, inputs
+from .value_growth_pool import CUT, audit, inputs
 
 DAY = date(2026, 12, 25)
 YEARS = [2027, 2028, 2029]
@@ -94,7 +94,34 @@ def reported(rows, end):
     return pair
 
 
-def sample(root, code):
+# 开发取证登记：原 PDF 本地写完时刻，非公告时间，不在运行期扫描文件。
+PDF = {
+    "688195.SH": {
+        "1225531148.pdf": ("2026-08-29", "2026-12-26T13:35:33.830387+08:00"),
+        "1225619065.pdf": ("2026-10-24", "2026-12-26T13:35:35.724425+08:00"),
+    },
+    "600132.SH": {"beer.pdf": ("2026-10-30", "2026-12-26T13:35:55.085811+08:00")},
+}
+
+
+def unavailable(seen, at):
+    if at.utcoffset() is None:
+        raise ValueError("研究时点须有时区")
+    gaps = []
+    for key, stamp in seen.items():
+        try:
+            t = datetime.fromisoformat(stamp) if stamp else None
+        except ValueError:
+            gaps.append(key + " 首见时间格式错误")
+            continue
+        if t is None or t.utcoffset() is None:
+            gaps.append(key + " 首见未知")
+        elif t > at:
+            gaps.append(key + " 尚不可见")
+    return gaps
+
+
+def sample(root, code, *, at, cached=None):
     raw = root / "value-f559/r2/raw"
     folder = raw if code == "688195.SH" else root/"value-v2/evidence/raw/2026-12-14"
     income = json.loads((folder/f"income-{code}.json").read_text())
@@ -102,13 +129,26 @@ def sample(root, code):
         return reported(income["rows"], end)
 
     quote = json.loads((raw/f"daily_basic-{code}.json").read_text())
+    seen = {"income": income.get("fetched_at"), "quote": quote.get("fetched_at")}
+    seen.update({name: stamp for name, (_, stamp) in PDF[code].items()})
+    if cached is not None:
+        seen.update(cache_income=cached.get("income_seen"), cache_quote=cached.get("quote_seen"))
+    gaps = unavailable(seen, at)
+    if at < CUT:
+        gaps.append("原冻结尚不可见")
+    meta = dict(research_at=at.isoformat(), seen=seen, gaps=gaps,
+                disclosures={k: v[0] for k, v in PDF[code].items()})
+    if gaps:
+        return meta
+    if cached is not None:
+        return {**cached, **meta}
     price, shares = next((r["close"], r["total_share"]*10000) for r in quote["rows"]
                          if r["trade_date"] == "20261225")
     actual = values("20260930")
     anchor = (actual[0]-values("20260630")[0] if code == "688195.SH"
               else values("20251231")[0]-values("20250930")[0])
     lines, multiples, cases = CASES[code]
-    return dict(price=price, income_seen=income["fetched_at"], quote_seen=quote["fetched_at"],
+    return dict(**meta, price=price, income_seen=income["fetched_at"], quote_seen=quote["fetched_at"],
                 cases={name: scenario(actual, anchor, shares, price, lines, multiples, a)
                        for name, a in zip(["熊", "基", "牛"], cases, strict=True)})
 
@@ -116,10 +156,11 @@ def sample(root, code):
 if __name__ == "__main__":
     root, dest = map(Path, sys.argv[1:])
     dest.mkdir()
+    at = datetime.now(timezone.utc)
     pool, rows = inputs(root)
     for name, data in [
         ("pool", {c: audit(*args) for c, args in pool.items()}),
         ("seller", rows),
-        ("sample", {c: sample(root, c) for c in CASES}),
+        ("sample", {c: sample(root, c, at=at) for c in CASES}),
     ]:
         (dest/f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, allow_nan=False))

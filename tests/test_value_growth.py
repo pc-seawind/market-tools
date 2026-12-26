@@ -62,3 +62,69 @@ def test_later_restatement_not_backfilled():
     assert reported([r, dict(r, f_ann_date="20261226", revenue=110)], "20260930") == (100, 10)
     with pytest.raises(ValueError):
         reported([r], "20261231")
+
+
+@pytest.mark.parametrize("cached", [None, {"income_seen": "2026-12-26T13:23:53+08:00",
+                                         "quote_seen": "2026-12-26T13:23:51+08:00",
+                                         "cases": {"基": {}}}])
+@pytest.mark.parametrize("source", ["income", "quote", "1225531148.pdf", "1225619065.pdf"])
+@pytest.mark.parametrize("stamp", [None, "", "2026-12-26T13:00:00", "2026-12-27T00:00:00+08:00"])
+def test_growth_vintage(tmp_path, monkeypatch, cached, source, stamp):
+    from datetime import datetime
+    from mt1 import value_growth as growth
+    from mt1.data import atomic_json
+    code = "688195.SH"
+    raw = tmp_path / "value-f559/r2/raw"
+    for label, file in [('income', 'income'), ('quote', 'daily_basic')]:
+        atomic_json(raw/f"{file}-{code}.json",
+                    dict(fetched_at=stamp if source == label else "2026-12-26T13:24:00+08:00"))
+    if source.endswith(".pdf"):
+        monkeypatch.setitem(growth.PDF[code], source, (growth.PDF[code][source][0], stamp))
+    data = growth.sample(tmp_path, code, at=datetime.fromisoformat("2026-12-26T13:40:00+08:00"),
+                         cached=cached)
+    assert data["gaps"][0].startswith(source)
+    assert "cases" not in data and "price" not in data
+
+
+def test_growth_company_reader(tmp_path):
+    from datetime import datetime
+    from pathlib import Path
+    from mt1.data import atomic_json
+    from mt1.research_work import read
+    from mt1.value_relative_report import report
+    from mt1.value_growth_pool import CUT
+    source = tmp_path / "value-v2/forward/epoch/2026-12-25"
+    work = tmp_path / "value-f559"
+    atomic_json(source/"receipt.json", dict(registered=dict(scope_epoch="epoch", price_asof="20261225")))
+    atomic_json(source/"evidence.json", {})
+    finding = dict(routes={}, risk=dict(status="unknown", reasons=[]), questions=[],
+                   valuation=dict(basis="原模型"))
+    atomic_json(source/"value_v2_shadow.json", dict(findings={"600132.SH": finding}))
+    cached = read(Path(__file__).parents[1]/"docs/value-growth-sample.json")
+    atomic_json(tmp_path/"value-6e4c/sample.json", cached)
+    old = []
+    for c, data in cached.items():
+        raw = work/"r2/raw"
+        folder = raw if c == "688195.SH" else tmp_path/"value-v2/evidence/raw/2026-12-14"
+        atomic_json(folder/f"income-{c}.json", dict(fetched_at=data["income_seen"]))
+        atomic_json(raw/f"daily_basic-{c}.json", dict(fetched_at=data["quote_seen"]))
+        old.append(dict(code=c, relative_frozen=dict(v2="hit", relative=None, gaps=["缺锚"]),
+                        post_freeze_shares=dict(seen=data["quote_seen"])))
+    atomic_json(work/"r2/consumer/company-packs.json", old)
+    before = {p: p.read_bytes() for p in source.iterdir()}
+    for at, n in [(CUT, 0), (datetime.fromisoformat("2026-12-26T13:40:00+08:00"), 36)]:
+        dest = work/str(n)
+        report(source, work, dest, growth_at=at)
+        packs = read(dest/"company-packs.json")
+        assert len(packs) == 2 and packs[0]["valuation_model"] == finding["valuation"]
+        assert packs[1]["selection"]["status"] == "outside"
+        text = (dest/"company-report.md").read_text()
+        assert ("盈利CAGR" in text) == bool(n)
+        for p in packs:
+            assert ("post_freeze_shares" in p) == bool(n)
+            assert read(dest/"receipt.json")["cases"][p["code"]]["cells"] == n
+            if n:
+                assert p["growth_research"]["cases"] == cached[p["code"]]["cases"]
+            else:
+                assert "cases" not in p["growth_research"]
+    assert before == {p: p.read_bytes() for p in source.iterdir()}
