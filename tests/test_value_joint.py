@@ -178,3 +178,23 @@ def test_unfunded_transition_keeps_grid_and_relative(case):
     assert base["reverse"]["status"] == "不适用"
     assert len(base["grid"]) == 36
     assert result["extension"]["relative"]["peer"]["value"] is not None
+
+
+def test_later_peer_only_column(case):
+    from mt1.value_joint_peers import calculate as peer_update
+
+    x, a, b, r = case
+    x["saved"] = r["extension"]
+    x["peer_planned"] = True
+    assert (
+        peer_update(x, flow, perpetuity)["parameters"]["再杠杆"]["reason"]
+        == "同口径样本不足三家"
+    )
+    x["levered"] = [dict(beta=1.3, asset=1, de=0.40)] * 3
+    later = peer_update(x, flow, perpetuity)
+    exp = 1 + (1 - a["tax"]) * a["interest_base"] / x["market_equity"]
+    assert later["adjusted"]["beta"] == pytest.approx(exp)
+    assert later["peer_joint"]["dcf"]["wacc"] == pytest.approx(
+        later["parameters"]["再杠杆"]["wacc"] + 0.01
+    )
+    assert "extension" not in later and "tests" not in later

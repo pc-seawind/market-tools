@@ -83,19 +83,33 @@ def financing(x, a):
     for n, window in x["windows"].items():
         put("个股" + n, window["beta"])
         put("同业" + n, window["median"])
+    more = peer_cost(x, a)
+    out.update(more["parameters"])
+    return dict(parameters=out, adjusted=more["adjusted"], annual_interest=implied)
+
+
+def peer_cost(x, a):
     # 同一批同行、同窗逐步替换。以市值代表普通股、账面代表有息债，两边一致。
+    d, mv, t = a["interest_base"], x["market_equity"], a["tax"]
     peers = x["levered"]
     adjusted = relever(peers, d / mv, t)
     if not x["peer_planned"]:
         adjusted["reason"] = "本期未登记杠杆样本"
-    if adjusted["beta"] is not None:
-        put("同批权益", median(p["beta"] for p in peers))
-        put("同批市场", median(p["beta"] for p in peers), mv)
-        put("同行资产", adjusted["asset"], mv)
-        put("再杠杆", adjusted["beta"], mv)
-    else:
-        out["再杠杆"] = dict(reason=adjusted["reason"])
-    return dict(parameters=out, adjusted=adjusted, annual_interest=implied)
+    if adjusted["beta"] is None:
+        return dict(
+            parameters={"再杠杆": dict(reason=adjusted["reason"])}, adjusted=adjusted
+        )
+    raw = median(p["beta"] for p in peers)
+    out = {
+        k: weighted(x["rates"], b, d, equity, a["kd"], t)
+        for k, b, equity in [
+            ("同批权益", raw, x["equity"]),
+            ("同批市场", raw, mv),
+            ("同行资产", adjusted["asset"], mv),
+            ("再杠杆", adjusted["beta"], mv),
+        ]
+    }
+    return dict(parameters=out, adjusted=adjusted)
 
 
 def scenario(
@@ -219,6 +233,10 @@ def calculate(x, flow, perpetuity):
     if "dcf" not in main:
         return dict(output, reason=main["reason"])
     output.update(joint(x, a, main))
+    return reprice(x, a, main, cost, output, perpetuity)
+
+
+def reprice(x, a, main, cost, output, perpetuity):
     # WACC单独替换，及稳态回报同步替换；前者仅折现，不改已经算过的现金流。
     for k, col in cost["parameters"].items():
         if "wacc" not in col:
