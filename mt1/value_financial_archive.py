@@ -75,6 +75,8 @@ def _capture(root, book, entries, asof):
         path = root / 'evidence/raw' / asof / 'market.json'
         g = _add(book['market'].setdefault(asof, []), path, read(path))
         capture_gap(asof, 'daily_basic', path, g)
+        if g['missing'] or g['more'] or not g['count']:
+            book.setdefault('market_pending', []).append(asof)
     return gaps
 
 
@@ -107,10 +109,8 @@ def _plan(book, ranked, status, asof, preferred):
         queue.append(book['resume'])
     for i in range(max(map(len, orders))):
         queue.extend(order[i] for order in orders if i < len(order))
-    todo = []
-    market = book['market'][asof][-1]
-    if market['missing'] or market['more']:
-        todo.append((asof, 'daily_basic'))
+    # A new price day does not replace an unfinished older cross-section.
+    todo = [(key, 'daily_basic') for key in reversed(book.get('market_pending', []))]
     # Implementation dates include intervening weekends. Alternate the
     # additional catch-up slot so history continues even during a backlog.
     cursor = date.fromisoformat(book['next_event'])
@@ -163,6 +163,75 @@ def _series(book, key, api):
     return book['issuers'][key].setdefault(api, [])
 
 
+def _record(book, stats, queue, asof, status, page, error):
+    """Apply one reserved request. The catalog can be one commit ahead of progress."""
+    pending = stats.pop('pending')
+    key, api = queue[stats['cursor']]
+    path = pending['path']
+    if page is not None and page['has_more'] and not page['rows']:
+        error = '空的未完分页'
+    if error is not None:
+        errors = book['errors'].setdefault(key, [])
+        if not errors or errors[-1]['path'] != path:
+            seen = page['fetched_at'] if page is not None else datetime.now(CN).isoformat()
+            errors.append(dict(api='dividend' if api == 'events' else api, path=path, error=error,
+                               fetched_at=seen, has_more=page is not None and page['has_more'], rows=[]))
+        stats['errors'].append(dict(key=key, **errors[-1]))
+        if key in book['issuers']:
+            book.pop('resume', None)
+        stats['cursor'] += 1
+    else:
+        series = _series(book, key, api)
+        if not series or path not in series[-1]['paths']:
+            _add(series, path, page, base=pending['origin'], offset=pending['params'].get('offset', 0))
+        last = series[-1]
+        if not last['more']:
+            if last['missing'] or not last['count']:
+                stats['gaps'].append(dict(api=api, key=key, missing=last['missing'], rows=last['count']))
+            elif api == 'daily_basic' and key in book['market_pending']:
+                book['market_pending'].remove(key)
+            if api == 'events':
+                book['next_event'] = (date.fromisoformat(key) + timedelta(days=1)).isoformat()
+            stats['completed'].append([key, api])
+            stats['cursor'] += 1
+        if key in book['issuers']:
+            nxt = stats['cursor']
+            book['resume'] = key if nxt < len(queue) and queue[nxt][0] == key else None
+    if key in book['issuers']:
+        book['last'][key] = asof
+        book['next_other'] = status[key] == 'hit'
+
+
+def _recover_pending(book, base, catalog):
+    """Only the idle owner replays its one open checkpoint, before capturing newer revisions."""
+    if 'active_side' not in book:
+        return
+    side = Path(book['active_side'])
+    progress = side / 'progress.json'
+    if (side / 'receipt.json').exists() or not progress.exists():
+        return
+    stats = read(progress)
+    if 'pending' not in stats:
+        return
+    queue = read(side / 'selection.json')
+    key, _ = queue[stats['cursor']]
+    path = stats['pending']['path']
+    errors = book['errors'].get(key)
+    if errors and errors[-1]['path'] == path:
+        page, error = None, errors[-1]['error']
+    elif Path(path).exists():
+        page, error = read(Path(path)), None
+    else:
+        # Nothing on disk: the next owner issues it under its own budget.
+        if key in book['issuers']:
+            book['resume'] = key
+        return
+    prior = side.parent.name
+    _record(book, stats, queue, prior, read(base / prior / 'coverage.json')['status'], page, error)
+    atomic_json(catalog, book)
+    atomic_json(progress, stats)
+
+
 def extend(root, base, asof, side, coverage, fetch):
     receipt = side / 'receipt.json'
     if receipt.exists():
@@ -174,6 +243,19 @@ def extend(root, base, asof, side, coverage, fetch):
     selection = side / 'selection.json'
     book = read(catalog) if catalog.exists() else dict(
         issuers={}, market={}, last={}, errors={}, events={}, next_event=asof)
+
+    def owner():
+        if read(base / 'registry.json')[-1] != asof:
+            raise BlockingIOError('价格批次已交接')
+
+    with lock(base / 'acquisition', blocking=False):
+        owner()
+        new = not selection.exists()
+        if new:
+            entries = inventory(base)
+        elif book.get('active_side') != str(side):
+            raise BlockingIOError('研究批次已交接')
+    _recover_pending(book, base, catalog)
     stats = read(progress) if progress.exists() else dict(
         calls={}, elapsed=coverage['elapsed'], completed=[], errors=[], gaps=[], cursor=0)
     spent = stats['elapsed']
@@ -185,30 +267,23 @@ def extend(root, base, asof, side, coverage, fetch):
                      total_calls=regular + sum(calls.values()))
         atomic_json(progress, stats)
 
-    def owner():
-        if read(base / 'registry.json')[-1] != asof:
-            raise BlockingIOError('价格批次已交接')
-
     status = read(directory / 'coverage.json')['status']
-    if not selection.exists():
-        with lock(base / 'acquisition', blocking=False):
-            owner()
-            entries = inventory(base)
+    if new:
         stats['new_source_gaps'] = _capture(root, book, entries, asof)
         ranked = read(Path(read(directory / 'receipt.json')['registered']['batch']))
         # The one-off study used the existing supplement slot, not another timer.
         preferred = read(side / 'preferred.json') if (side / 'preferred.json').exists() else []
         queue = _plan(book, ranked, status, asof, preferred)
         book['catch_up'] = not book.get('catch_up', False)
+        book['active_side'] = str(side)
         atomic_json(catalog, book)
         save()
         atomic_json(selection, queue)
     queue = read(selection)
     reason = 'complete'
-    event_error = False
     while stats['cursor'] < len(queue):
         key, api = queue[stats['cursor']]
-        if api == 'events' and (event_error or key != book['next_event']):
+        if api == 'events' and key != book['next_event']:
             stats.pop('pending', None)
             stats['cursor'] += 1
             continue
@@ -233,36 +308,10 @@ def extend(root, base, asof, side, coverage, fetch):
                 save(reserve=26)
         try:
             page = fetch(path, endpoint, **params)
-            if page['has_more'] and not page['rows']:
-                raise RuntimeError('空的未完分页')
         except PROVIDER_ERRORS as exc:
-            if api == 'events':
-                event_error = True
-            failure = dict(api=endpoint, path=str(path), error=str(exc),
-                           fetched_at=datetime.now(CN).isoformat(), has_more=False, rows=[])
-            stats['errors'].append(dict(key=key, **failure))
-            book['errors'].setdefault(key, []).append(failure)
-            if key in book['issuers']:
-                book.pop('resume', None)
-            stats['cursor'] += 1
+            _record(book, stats, queue, asof, status, None, str(exc))
         else:
-            if not series or str(path) not in series[-1]['paths']:
-                _add(series, path, page, base=pending['origin'], offset=params.get('offset', 0))
-            last = series[-1]
-            if not last['more']:
-                if last['missing'] or not last['count']:
-                    stats['gaps'].append(dict(api=api, key=key, missing=last['missing'], rows=last['count']))
-                if api == 'events':
-                    book['next_event'] = (date.fromisoformat(key) + timedelta(days=1)).isoformat()
-                stats['completed'].append([key, api])
-                stats['cursor'] += 1
-            if key in book['issuers']:
-                next_item = stats['cursor']
-                book['resume'] = key if next_item < len(queue) and queue[next_item][0] == key else None
-        if key in book['issuers']:
-            book['last'][key] = asof
-            book['next_other'] = status[key] == 'hit'
-        del stats['pending']
+            _record(book, stats, queue, asof, status, page, None)
         atomic_json(catalog, book)
         save()
     save()
