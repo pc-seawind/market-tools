@@ -3,6 +3,8 @@
 这是既有 mt1 价值研究交接的补充输入。既不写 V1 排名、研究处置、推荐和持仓，也不在报告投递时现场抓数。
 数据落在 home-ubuntu 的 `~/work/data/market-tools/value-v2/evidence/`（下称 root）。
 
+日批和空闲采集的新公司、披露更新在原请求中保留供应商合并三表全列；`FINANCE` 仍是正式 V2 投影。旧页不覆盖，增补只用原覆盖后的余额。[双截面审计、逐股清单及增量接续](value-financial-20261225/README.md)。
+
 - `mt1.value_evidence.seller_codes(root, asof)`：同步报告日增量，返回近七个自然日披露的当年及后两年盈利预测覆盖名单。以机构数、最新报告日、代码定序，只用于选取覆盖样本。
 - `mt1.value_evidence.collect(root, asof, codes, sweep=...)`：`asof` 是 YYYY-MM-DD，`sweep` 是该日已完成快照目录。按代码读取已落盘结果，缺项才采集。输出 `root/<asof>/<code>.json`；`rolling/` 仅保存增量断点，不可作为冻结研究样本。
 - `raw/<asof>/` 保留接口响应字段、真实取数时间和参数；`sources` 指向原件。只用当前授权，不买权限。原始资料为供应商结构化数据，不能代替券商研报全文、交易所公告原文或独立核实。
