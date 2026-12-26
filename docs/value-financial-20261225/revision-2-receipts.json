@@ -1,0 +1,261 @@
+{
+  "isolated": true,
+  "real_provider_calls": 0,
+  "production_replays": 0,
+  "700261c": {
+    "offsets": [
+      {
+        "slot": "idle",
+        "more": false,
+        "offsets": [
+          0,
+          0
+        ],
+        "day1_charged": 1,
+        "day2_charged": 5,
+        "original_in_catalog": false,
+        "first_seen": "2026-01-06T19:00:00+08:00"
+      },
+      {
+        "slot": "supplement",
+        "more": false,
+        "offsets": [
+          0,
+          0
+        ],
+        "day1_charged": 1,
+        "day2_charged": 5,
+        "original_in_catalog": false,
+        "first_seen": "2026-01-06T19:00:00+08:00"
+      },
+      {
+        "slot": "idle",
+        "more": true,
+        "offsets": [
+          0,
+          0
+        ],
+        "day1_charged": 1,
+        "day2_charged": 5,
+        "original_in_catalog": false,
+        "first_seen": "2026-01-06T19:00:00+08:00"
+      },
+      {
+        "slot": "supplement",
+        "more": true,
+        "offsets": [
+          0,
+          0
+        ],
+        "day1_charged": 1,
+        "day2_charged": 5,
+        "original_in_catalog": false,
+        "first_seen": "2026-01-06T19:00:00+08:00"
+      }
+    ],
+    "readers": [
+      {
+        "stream": "sections",
+        "asof": "2026-01-05",
+        "not_published": true,
+        "company_failed": false,
+        "audit_failed_companies": 0,
+        "report": [
+          "增补后：采集失败 0，分页未完 0，数值冲突 0，金融不适用 0 家。"
+        ]
+      },
+      {
+        "stream": "sections",
+        "asof": "2026-01-06",
+        "not_published": true,
+        "company_failed": false,
+        "audit_failed_companies": 0,
+        "report": [
+          "增补后：采集失败 0，分页未完 0，数值冲突 0，金融不适用 0 家。"
+        ]
+      },
+      {
+        "stream": "sections",
+        "asof": "2026-01-07",
+        "not_published": true,
+        "company_failed": false,
+        "audit_failed_companies": 0,
+        "report": [
+          "增补后：采集失败 0，分页未完 0，数值冲突 0，金融不适用 0 家。"
+        ]
+      },
+      {
+        "stream": "collection",
+        "asof": "2026-01-05",
+        "not_published": true,
+        "company_failed": true,
+        "audit_failed_companies": 1,
+        "report": [
+          "增补后：采集失败 1，分页未完 0，数值冲突 0，金融不适用 0 家。"
+        ]
+      },
+      {
+        "stream": "collection",
+        "asof": "2026-01-06",
+        "not_published": true,
+        "company_failed": true,
+        "audit_failed_companies": 1,
+        "report": [
+          "增补后：采集失败 1，分页未完 0，数值冲突 0，金融不适用 0 家。"
+        ]
+      },
+      {
+        "stream": "collection",
+        "asof": "2026-01-07",
+        "not_published": true,
+        "company_failed": true,
+        "audit_failed_companies": 1,
+        "report": [
+          "增补后：采集失败 1，分页未完 0，数值冲突 0，金融不适用 0 家。"
+        ]
+      }
+    ]
+  },
+  "eda5201": {
+    "offsets": [
+      {
+        "slot": "idle",
+        "more": false,
+        "offsets": [
+          0
+        ],
+        "day1_charged": 1,
+        "day2_charged": 4,
+        "original_in_catalog": true,
+        "first_seen": "2026-01-06T09:00:00+08:00"
+      },
+      {
+        "slot": "supplement",
+        "more": false,
+        "offsets": [
+          0
+        ],
+        "day1_charged": 1,
+        "day2_charged": 4,
+        "original_in_catalog": true,
+        "first_seen": "2026-01-06T09:00:00+08:00"
+      },
+      {
+        "slot": "idle",
+        "more": true,
+        "offsets": [
+          0,
+          1
+        ],
+        "day1_charged": 1,
+        "day2_charged": 5,
+        "original_in_catalog": true,
+        "first_seen": "2026-01-06T09:00:00+08:00"
+      },
+      {
+        "slot": "supplement",
+        "more": true,
+        "offsets": [
+          0,
+          1
+        ],
+        "day1_charged": 1,
+        "day2_charged": 5,
+        "original_in_catalog": true,
+        "first_seen": "2026-01-06T09:00:00+08:00"
+      }
+    ],
+    "readers": [
+      {
+        "stream": "sections",
+        "asof": "2026-01-05",
+        "not_published": true,
+        "company_failed": false,
+        "audit_failed_companies": 0,
+        "report": [
+          "截面请求：未恢复 0，分页未完 0；历史失败 0 次，已恢复 0 次。",
+          "逐股请求：未恢复 0，分页未完 0；历史失败 0 次，已恢复 0 次。",
+          "增补后：逐股未恢复 0 家，逐股分页未完 0 家，数值冲突 0，金融不适用 0 家。"
+        ],
+        "outstanding": 0,
+        "history": 0,
+        "restored": 0
+      },
+      {
+        "stream": "sections",
+        "asof": "2026-01-06",
+        "not_published": true,
+        "company_failed": false,
+        "audit_failed_companies": 0,
+        "report": [
+          "截面请求：未恢复 1，分页未完 0；历史失败 1 次，已恢复 0 次。dividend 实施日 2026-01-05 未恢复：error-events",
+          "逐股请求：未恢复 0，分页未完 0；历史失败 0 次，已恢复 0 次。",
+          "增补后：逐股未恢复 0 家，逐股分页未完 0 家，数值冲突 0，金融不适用 0 家。"
+        ],
+        "outstanding": 1,
+        "history": 1,
+        "restored": 0
+      },
+      {
+        "stream": "sections",
+        "asof": "2026-01-07",
+        "not_published": true,
+        "company_failed": false,
+        "audit_failed_companies": 0,
+        "report": [
+          "截面请求：未恢复 0，分页未完 0；历史失败 1 次，已恢复 1 次。",
+          "逐股请求：未恢复 0，分页未完 0；历史失败 0 次，已恢复 0 次。",
+          "增补后：逐股未恢复 0 家，逐股分页未完 0 家，数值冲突 0，金融不适用 0 家。"
+        ],
+        "outstanding": 0,
+        "history": 1,
+        "restored": 1
+      },
+      {
+        "stream": "collection",
+        "asof": "2026-01-05",
+        "not_published": true,
+        "company_failed": true,
+        "audit_failed_companies": 1,
+        "report": [
+          "截面请求：未恢复 0，分页未完 0；历史失败 0 次，已恢复 0 次。",
+          "逐股请求：未恢复 1，分页未完 0；历史失败 1 次，已恢复 0 次。dividend 000100.SZ 未恢复：error-issuer",
+          "增补后：逐股未恢复 1 家，逐股分页未完 0 家，数值冲突 0，金融不适用 0 家。"
+        ],
+        "outstanding": 1,
+        "history": 1,
+        "restored": 0
+      },
+      {
+        "stream": "collection",
+        "asof": "2026-01-06",
+        "not_published": true,
+        "company_failed": false,
+        "audit_failed_companies": 0,
+        "report": [
+          "截面请求：未恢复 0，分页未完 0；历史失败 0 次，已恢复 0 次。",
+          "逐股请求：未恢复 0，分页未完 0；历史失败 1 次，已恢复 1 次。",
+          "增补后：逐股未恢复 0 家，逐股分页未完 0 家，数值冲突 0，金融不适用 0 家。"
+        ],
+        "outstanding": 0,
+        "history": 1,
+        "restored": 1
+      },
+      {
+        "stream": "collection",
+        "asof": "2026-01-07",
+        "not_published": true,
+        "company_failed": false,
+        "audit_failed_companies": 0,
+        "report": [
+          "截面请求：未恢复 0，分页未完 0；历史失败 0 次，已恢复 0 次。",
+          "逐股请求：未恢复 0，分页未完 0；历史失败 1 次，已恢复 1 次。",
+          "增补后：逐股未恢复 0 家，逐股分页未完 0 家，数值冲突 0，金融不适用 0 家。"
+        ],
+        "outstanding": 0,
+        "history": 1,
+        "restored": 1
+      }
+    ]
+  }
+}
