@@ -93,7 +93,7 @@ def parse(code, text, statements, notes):
     if error:
         return dict(host=socket.gethostname(), error=error)
     main = statements(text)
-    extra = notes(text)
+    extra = notes(text, main["cells"])
     return dict(
         host=socket.gethostname(),
         cells={**main["cells"], **extra["cells"], **share_cells(text, main["cells"])},

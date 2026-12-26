@@ -106,7 +106,7 @@ def _table(rows, name, header, end):
             if unit and re.search(header, s):
                 data = []
                 for item in rows[j+1:]:
-                    if re.match(r"^\d+、(?!将净利润|期初|期末|本期)|^其他说明[:：]|^单位[:：]", item.label):
+                    if re.match(r"^\d+、(?!将净利润|不涉及现金收支|期初|期末|本期)|^其他说明[:：]|^单位[:：]", item.label):
                         break
                     data.append(item)
                     if re.match(end, item.label):
@@ -122,10 +122,11 @@ def _label(row):
     return "".join(AMOUNT.split(s)[0].split())
 
 
+CF_HEADER = "本期.*(?:上期|上年同期)|截至2026年6月30日截至2025年6月30日"
+
+
 def _supplement(rows, cells):
-    table = _table(rows, "现金流量表补充资料",
-                   "本期.*(?:上期|上年同期)|截至2026年6月30日截至2025年6月30日",
-                   "经营活动产生的现金流量净额")
+    table = _table(rows, "现金流量表补充资料", CF_HEADER, "经营活动产生的现金流量净额")
     if not table:
         return
     names = {
@@ -258,40 +259,94 @@ def _assets(rows, cells, conflicts, rou):
         conflicts.append("使用权资产原值增加与新租、变更、汇兑分项未勾平")
 
 
-def _payables(rows, cells, conflicts):
+def _payables(rows, cells, conflicts, main):
     table = _table(rows, "应付账款列示", r"项目.*(?:期末|期初).*余额", "合计")
     if not table:
         return
     grouped = {}
+    purchases_only = True
     for r in table.rows:
         label = _label(r)
         if label == "合计":
             kind = "ap_total"
-        elif re.search("工程|设备|固定资产|基建", label):
+        elif re.search("工程|设备|固定资产|基建|长期资产购置", label):
             if re.search("原料|材料|货款", label.replace("工程材料", "")):
                 return
             kind = "ap_project"
-        elif re.search("材料|原料|货款|采购款|商品款|服务|劳务|加工|运输|运费|修理费|经营类|费用款|^其他$", label):
+        elif label in ("其他", "其它"):
+            kind = "ap_other"
+        elif re.search(
+            "材料|原料|货款|采购款|商品款|服务|劳务|加工|运输|运费|修理费|经营类|费用款|^应付费用$|广告费", label
+        ):
             kind = "ap_operating"
         elif AMOUNT.search(r.text):
             return  # 账龄分段、性质不明等不能替代工程设备拆分
         else:
             continue
-        for prefix, item in table.pair(r, label).items():
+        pair = table.pair(r, label)
+        if not pair and AMOUNT.search(r.text):
+            return  # 有数字却无法按两期归列，不制造空格
+        if kind != "ap_total" and not re.fullmatch(
+            r"(?:应付)?(?:货款|材料款|原料款|采购款|商品款|服务费|劳务费)(?:及(?:服务费|劳务费))?", label
+        ):
+            purchases_only = False
+        if len(pair) < 2:
+            # 明列的空格留空，即使同列其余项目已勾平也不补数。
+            purchases_only = False
+            for prefix, col in (("", "期末余额"), ("opening.", "期初余额")):
+                if prefix not in pair:
+                    cells[prefix+"ap_blank."+label] = _cell(table.name, r, label, col, "", table.unit)
+        for prefix, item in pair.items():
             grouped.setdefault(prefix+kind, []).append(item)
+
+    def subtotal(parts):
+        return parts[0] if len(parts) == 1 else _combined(parts, "+".join(p["row"] for p in parts))
+
     for prefix in ("", "opening."):
         values = grouped.get(prefix+"ap_total")
         if not values:
             continue
         cells[prefix+"ap_total"] = values[0]
-        project, operating = [grouped.get(prefix+k, []) for k in ("ap_project", "ap_operating")]
-        if not project or not operating:
+        project, operating, other = [grouped.get(prefix+k, []) for k in ("ap_project", "ap_operating", "ap_other")]
+        if other:
+            cells[prefix+"ap_other"] = subtotal(other)
+            if operating:
+                cells[prefix+"ap_known_operating"] = subtotal(operating)
+        if not operating or (not project and not purchases_only):
             continue
-        if _total(project + operating) != _total(values):
+        if _total(project + operating + other) != _total(values):
             conflicts.append(prefix+"应付材料与工程设备分项未勾平")
             continue
-        for k, parts in (("ap_project", project), ("ap_operating", operating)):
-            cells[prefix+k] = parts[0] if len(parts) == 1 else _combined(parts, "+".join(p["row"] for p in parts))
+        if project:
+            cells[prefix+"ap_project"] = subtotal(project)
+        if other:
+            cells[prefix+"ap_operating"] = _combined(operating + other, "剔除明列购建后余款（含其他，性质未明）")
+        else:
+            cells[prefix+"ap_operating"] = subtotal(operating)
+
+    # 只在两期逐项均为明确采购、服务款，且都能与合并表对上时排除未列的工程设备款。
+    if not purchases_only or not main:
+        return
+    for prefix in ("", "opening."):
+        if prefix+"ap_operating" not in cells or (
+            main.get(prefix+"acct_payable", {}).get("value") != cells[prefix+"ap_total"]["value"]
+        ):
+            return
+    for prefix in ("", "opening."):
+        total = cells[prefix+"ap_total"]
+        parts = grouped[prefix+"ap_operating"] + [total, main[prefix+"acct_payable"]]
+        cells[prefix+"ap_project"] = dict(
+            total, row="工程设备款（未另列）", value=None, raw="", components=parts,
+            evidence="\n".join(p["evidence"] for p in parts),
+            excluded="两期明列采购及服务款之和均与附注合计、合并报表一致，未另列工程设备款",
+        )
+
+
+def extract_payables(text, main):
+    """复用同份中报已登记的合并表，仅补应付列示。"""
+    cells, conflicts = {}, []
+    _payables(list(_rows(text)), cells, conflicts, main)
+    return dict(cells=cells, conflicts=conflicts)
 
 
 def _balances(rows, cells):
@@ -317,6 +372,30 @@ def _balances(rows, cells):
             if key:
                 for prefix, value in table.pair(row, label).items():
                     cells[prefix+key] = value
+
+
+def _debt_purchase(rows, cells):
+    # 本期披露可能与工程应付余额重叠，不作为背书购建或现金支出再扣。
+    table = _table(rows, "现金流量表补充资料", CF_HEADER, TITLE + "现金及现金等价物净变动")
+    if not table:
+        return
+    section = None
+    for row in table.rows:
+        label = _label(row)
+        if label.startswith("不涉及现金收支"):
+            section = row
+        elif section and label == "以债务购建固定资产":
+            item = table.pair(row, label).get("")
+            if not item:
+                return
+            item.update(header_page=table.head.page, evidence="\n".join(
+                r.text for r in (table.head, section, row)), note="非现金债务购建单列，不另扣")
+            ap = cells.get("ap_project")
+            if ap and item["value"] and ap["value"] == item["value"]:
+                item.update(overlap_with="ap_project",
+                            note=f"与 p{ap['page']} 期末{ap['row']}同额，可能重叠；非现金债务购建单列，不另扣")
+            cells["noncash_debt_purchase"] = item
+            return
 
 
 def _cash(rows, cells):
@@ -353,13 +432,24 @@ def _cash(rows, cells):
             break
 
 
-def extract(text):
+def extract_gap(text, kind, main):
+    if kind == "payables":
+        return extract_payables(text, main)
+    if kind == "debt_purchase":
+        cells = dict(main)
+        _debt_purchase(list(_rows(text)), cells)
+        return dict(cells={k: v for k, v in cells.items() if k not in main}, conflicts=[])
+    raise ValueError(kind)
+
+
+def extract(text, main=None):
     rows = list(_rows(text))
     cells, conflicts = {}, []
     _supplement(rows, cells)
     _assets(rows, cells, conflicts, rou=True)
     _assets(rows, cells, conflicts, rou=False)
-    _payables(rows, cells, conflicts)
+    _payables(rows, cells, conflicts, main)
+    _debt_purchase(rows, cells)
     _balances(rows, cells)
     _cash(rows, cells)
     return dict(cells=cells, conflicts=conflicts)

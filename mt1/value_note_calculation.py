@@ -16,7 +16,7 @@ CORE = sum((GROUPS[k] for k in ("h1", "da", "opening", "june")), ())
 BRIDGE = (*GROUPS["assets"], *GROUPS["claims"], "current_lease", "excluded_total")
 
 
-def calculate(extracted):
+def calculate(extracted, *, history_only=False):
     cells = extracted["cells"]
     values = {k: c["value"] for k, c in cells.items() if c["value"] is not None}
     excluded = {k: c["excluded"] for k, c in cells.items() if c.get("excluded") and c["value"] is None}
@@ -32,6 +32,8 @@ def calculate(extracted):
 
     for prefix in ("", "opening."):
         reconcile(prefix + "acct_payable", prefix + "ap_total", conflicts)
+        if values.get(prefix + "ap_other"):
+            conflicts.append(prefix + "应付其他款性质未明，明列购建以外的余额不能全作材料服务款")
         if all(prefix + k in calc for k in ("ap_project", "ap_operating", "acct_payable")):
             residual = (
                 calc[prefix + "acct_payable"] - calc[prefix + "ap_project"] - calc[prefix + "ap_operating"]
@@ -59,6 +61,8 @@ def calculate(extracted):
             h.update(noncash_purchase=bills, fcff_after_bills=h["fcff"] - bills)
         if "rou_accrued" in values and abs(values[DA[1]] - values["rou_accrued"]) > 0.005:
             h["alternative_rou"] = h["fcff"] + values["rou_accrued"] - values[DA[1]]
+    if history_only:
+        return dict(raw=raw, excluded=excluded, history=h, missing=missing, conflicts=list(dict.fromkeys(conflicts)))
     cash_items = {k: v for k, v in values.items() if k.startswith("excluded_cash.")}
     if all(k in calc for k in ("money_cap", "c_cash_equ_end_period", "excluded_total")):
         if abs(calc["money_cap"] - calc["c_cash_equ_end_period"] - calc["excluded_total"]) > 0.005:
