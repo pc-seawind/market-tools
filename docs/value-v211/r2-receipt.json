@@ -1,0 +1,580 @@
+{
+  "work_id": "work_a0a5c2ff207b7dac641d",
+  "version": "mt1.v2.11.1",
+  "implementation": "984b5f3e29e49185be0ed4ff055225173dbb6c59",
+  "tests": {
+    "log": "mt-v211-r2-1798350011.log",
+    "passed": 373
+  },
+  "publication": {
+    "version": "mt1.v2.11.1",
+    "registered_at": "2026-12-27T13:36:56.377363+08:00",
+    "parent": "/home/emox/work/data/market-tools/value-a0a5/study/published.json",
+    "parent_at": "2026-12-27T13:02:44.098508+08:00",
+    "parent_registered_at": "2026-12-27T13:02:30.674147+08:00",
+    "observation_start": "2026-12-27T13:02:44.098508+08:00",
+    "published_at": "2026-12-27T13:36:56.381006+08:00",
+    "projection": "/home/emox/work/data/market-tools/value-a0a5/v211-r2/study/published.json",
+    "focus": {
+      "codes": [
+        "000680.SZ",
+        "000729.SZ",
+        "600309.SH"
+      ],
+      "combinations": 9,
+      "cells": 972,
+      "missing_reasons": {
+        "缺增量回报": 240,
+        "WACC≤g": 36
+      },
+      "base": {
+        "valid": 9,
+        "missing": 0,
+        "covers": 9,
+        "smallest": 18.576580564963898,
+        "largest": 305.79681801144557
+      },
+      "sensitivity": {
+        "valid": 696,
+        "missing": 276,
+        "covers": 628,
+        "smallest": 4.704572744856102,
+        "largest": 13335.600134499873
+      }
+    },
+    "changes": {
+      "000680.SZ": {
+        "previous": {
+          "version": "mt1.v2.10.1",
+          "base": {
+            "valid": 2,
+            "missing": 0,
+            "covers": 2,
+            "smallest": 28.28891143525951,
+            "largest": 29.1738945182379
+          },
+          "sensitivity": {
+            "valid": 216,
+            "missing": 0,
+            "covers": 216,
+            "smallest": 14.586465169161873,
+            "largest": 62.33926853669344
+          },
+          "source": "/home/emox/work/data/market-tools/value-0541/v210-r2/study/matrix/000680.SZ.json"
+        },
+        "current": {
+          "version": "mt1.v2.11.1",
+          "base": {
+            "valid": 2,
+            "missing": 0,
+            "covers": 2,
+            "smallest": 18.576580564963898,
+            "largest": 19.44705443622991
+          },
+          "sensitivity": {
+            "valid": 216,
+            "missing": 0,
+            "covers": 216,
+            "smallest": 8.438911624267265,
+            "largest": 44.77300062011912
+          },
+          "source": "/home/emox/work/data/market-tools/value-a0a5/v211-r2/study/matrix/000680.SZ.json"
+        }
+      },
+      "000729.SZ": {
+        "previous": {
+          "version": "mt1.v2.10.0",
+          "base": {
+            "valid": 4,
+            "missing": 0,
+            "covers": 4,
+            "smallest": 54.170619235027296,
+            "largest": 54.181638727052665
+          },
+          "sensitivity": {
+            "valid": 288,
+            "missing": 144,
+            "covers": 288,
+            "smallest": 13.014205235977988,
+            "largest": 2142.014521897735
+          },
+          "source": "/home/emox/work/data/market-tools/value-0541/study/matrix/000729.SZ.json"
+        },
+        "current": {
+          "version": "mt1.v2.11.1",
+          "base": {
+            "valid": 4,
+            "missing": 0,
+            "covers": 4,
+            "smallest": 25.688035837177885,
+            "largest": 25.698844883364234
+          },
+          "sensitivity": {
+            "valid": 264,
+            "missing": 168,
+            "covers": 196,
+            "smallest": 4.704572744856102,
+            "largest": 13335.600134499873
+          },
+          "source": "/home/emox/work/data/market-tools/value-a0a5/v211-r2/study/matrix/000729.SZ.json"
+        }
+      },
+      "600309.SH": {
+        "previous": {
+          "version": "mt1.v2.10.1",
+          "base": {
+            "valid": 3,
+            "missing": 0,
+            "covers": 3,
+            "smallest": 162.39404663312635,
+            "largest": 170.173153351399
+          },
+          "sensitivity": {
+            "valid": 216,
+            "missing": 108,
+            "covers": 216,
+            "smallest": 89.51235063284311,
+            "largest": 4687.679121178258
+          },
+          "cash_stress": {
+            "600309.SH-mix-0": {
+              "不认剩余现等·假设未付": {
+                "value": 151.4201578867652,
+                "safety": 0.5598340344497454,
+                "upside": 1.271870335885449,
+                "covers": true,
+                "assumed_paid": false,
+                "surplus": 34353447347.36431,
+                "shares": 3130471626
+              },
+              "不认剩余现等·假设已付": {
+                "value": 151.64635630369025,
+                "safety": 0.560490593875363,
+                "upside": 1.2752641605955026,
+                "covers": true,
+                "assumed_paid": true,
+                "surplus": 33645339621.334312,
+                "shares": 3130471626
+              }
+            },
+            "600309.SH-mix-1": {
+              "不认剩余现等·假设未付": {
+                "value": 157.88623495853548,
+                "safety": 0.5778606031266512,
+                "upside": 1.3688857458144859,
+                "covers": true,
+                "assumed_paid": false,
+                "surplus": 34353447347.36431,
+                "shares": 3130471626
+              },
+              "不认剩余现等·假设已付": {
+                "value": 158.11243337546054,
+                "safety": 0.5784645231426546,
+                "upside": 1.372279570524539,
+                "covers": true,
+                "assumed_paid": true,
+                "surplus": 33645339621.334312,
+                "shares": 3130471626
+              }
+            },
+            "600309.SH-mix-2": {
+              "不认剩余现等·假设未付": {
+                "value": 159.19926460503785,
+                "safety": 0.5813422871936378,
+                "upside": 1.3885861156044688,
+                "covers": true,
+                "assumed_paid": false,
+                "surplus": 34353447347.36431,
+                "shares": 3130471626
+              },
+              "不认剩余现等·假设已付": {
+                "value": 159.4254630219629,
+                "safety": 0.5819362933835851,
+                "upside": 1.3919799403145223,
+                "covers": true,
+                "assumed_paid": true,
+                "surplus": 33645339621.334312,
+                "shares": 3130471626
+              }
+            }
+          },
+          "source": "/home/emox/work/data/market-tools/value-0541/v210-r2/study/matrix/600309.SH.json"
+        },
+        "current": {
+          "version": "mt1.v2.11.1",
+          "base": {
+            "valid": 3,
+            "missing": 0,
+            "covers": 3,
+            "smallest": 294.813518805754,
+            "largest": 305.79681801144557
+          },
+          "sensitivity": {
+            "valid": 216,
+            "missing": 108,
+            "covers": 216,
+            "smallest": 71.34456593001131,
+            "largest": 1806.1647565457374
+          },
+          "cash_stress": {
+            "600309.SH-mix-0": {
+              "不认剩余现等·假设未付": {
+                "value": 283.7822909675174,
+                "safety": 0.7651368597639908,
+                "upside": 3.257798814216314,
+                "covers": true,
+                "assumed_paid": false,
+                "surplus": 34532945747.54097,
+                "shares": 3130471626
+              },
+              "不认剩余现等·假设已付": {
+                "value": 284.00848938444244,
+                "safety": 0.7653239163925816,
+                "upside": 3.261192638926368,
+                "covers": true,
+                "assumed_paid": true,
+                "surplus": 33824838021.51097,
+                "shares": 3130471626
+              }
+            },
+            "600309.SH-mix-1": {
+              "不认剩余现等·假设未付": {
+                "value": 292.91251376380364,
+                "safety": 0.7724576558933065,
+                "upside": 3.394786403057819,
+                "covers": true,
+                "assumed_paid": false,
+                "surplus": 34532945747.54097,
+                "shares": 3130471626
+              },
+              "不认剩余现等·假设已付": {
+                "value": 293.1387121807287,
+                "safety": 0.7726332373360899,
+                "upside": 3.398180227767872,
+                "covers": true,
+                "assumed_paid": true,
+                "surplus": 33824838021.51097,
+                "shares": 3130471626
+              }
+            },
+            "600309.SH-mix-2": {
+              "不认剩余现等·假设未付": {
+                "value": 294.765590173209,
+                "safety": 0.7738881259483666,
+                "upside": 3.4225894999731272,
+                "covers": true,
+                "assumed_paid": false,
+                "surplus": 34532945747.54097,
+                "shares": 3130471626
+              },
+              "不认剩余现等·假设已付": {
+                "value": 294.99178859013404,
+                "safety": 0.7740615075472338,
+                "upside": 3.4259833246831812,
+                "covers": true,
+                "assumed_paid": true,
+                "surplus": 33824838021.51097,
+                "shares": 3130471626
+              }
+            }
+          },
+          "source": "/home/emox/work/data/market-tools/value-a0a5/v211-r2/study/matrix/600309.SH.json"
+        }
+      }
+    },
+    "diagnostic_codes": [
+      "601579.SH",
+      "300832.SZ",
+      "600210.SH",
+      "600699.SH",
+      "002304.SZ",
+      "000025.SZ",
+      "300017.SZ",
+      "001216.SZ",
+      "001359.SZ",
+      "603611.SH",
+      "000411.SZ",
+      "000419.SZ",
+      "600143.SH",
+      "000715.SZ",
+      "000788.SZ",
+      "002562.SZ",
+      "300740.SZ",
+      "301181.SZ",
+      "601999.SH",
+      "605060.SH",
+      "688029.SH",
+      "688612.SH",
+      "000680.SZ",
+      "000729.SZ",
+      "688041.SH",
+      "000677.SZ",
+      "002139.SZ",
+      "603015.SH",
+      "002415.SZ",
+      "600309.SH"
+    ],
+    "added_codes": [
+      "001339.SZ",
+      "000810.SZ",
+      "002531.SZ",
+      "002999.SZ",
+      "601798.SH",
+      "688183.SH",
+      "688580.SH"
+    ],
+    "added_at": "2026-12-27T13:11:55.469894+08:00",
+    "added_receipt": "/home/emox/work/data/market-tools/value-a0a5/study/added-cost/receipt.json",
+    "requests": 0,
+    "model_runs": 0,
+    "external_delivery": false
+  },
+  "consumers": {
+    "version": "mt1.v2.11.1",
+    "cases": {
+      "000680.SZ": {
+        "source": "/home/emox/work/data/market-tools/value-a0a5/v211-r2/study/matrix/000680.SZ.json",
+        "base": {
+          "valid": 2,
+          "missing": 0,
+          "covers": 2,
+          "smallest": 18.576580564963898,
+          "largest": 19.44705443622991
+        },
+        "sensitivity": {
+          "valid": 216,
+          "missing": 0,
+          "covers": 216,
+          "smallest": 8.438911624267265,
+          "largest": 44.77300062011912
+        },
+        "missing_reasons": {}
+      },
+      "000729.SZ": {
+        "source": "/home/emox/work/data/market-tools/value-a0a5/v211-r2/study/matrix/000729.SZ.json",
+        "base": {
+          "valid": 4,
+          "missing": 0,
+          "covers": 4,
+          "smallest": 25.688035837177885,
+          "largest": 25.698844883364234
+        },
+        "sensitivity": {
+          "valid": 264,
+          "missing": 168,
+          "covers": 196,
+          "smallest": 4.704572744856102,
+          "largest": 13335.600134499873
+        },
+        "missing_reasons": {
+          "缺增量回报": 132,
+          "WACC≤g": 36
+        }
+      },
+      "600309.SH": {
+        "source": "/home/emox/work/data/market-tools/value-a0a5/v211-r2/study/matrix/600309.SH.json",
+        "base": {
+          "valid": 3,
+          "missing": 0,
+          "covers": 3,
+          "smallest": 294.813518805754,
+          "largest": 305.79681801144557
+        },
+        "sensitivity": {
+          "valid": 216,
+          "missing": 108,
+          "covers": 216,
+          "smallest": 71.34456593001131,
+          "largest": 1806.1647565457374
+        },
+        "missing_reasons": {
+          "缺增量回报": 108
+        }
+      }
+    },
+    "added": [
+      "001339.SZ",
+      "000810.SZ",
+      "002531.SZ",
+      "002999.SZ",
+      "601798.SH",
+      "688183.SH",
+      "688580.SH"
+    ],
+    "sets": {
+      "450": {
+        "n": 450,
+        "layers": {
+          "完整基档": 22,
+          "仅财务": 118,
+          "不可估": 302,
+          "每股条件": 8
+        },
+        "protected": 16,
+        "study": 26,
+        "base": 22,
+        "rankable": 21,
+        "historical": 53,
+        "bridge": 131,
+        "both": 36,
+        "new_bridge": 7,
+        "after_bridge": 138,
+        "after_both": 43
+      },
+      "431": {
+        "n": 431,
+        "layers": {
+          "完整基档": 22,
+          "仅财务": 114,
+          "不可估": 287,
+          "每股条件": 8
+        },
+        "protected": 16,
+        "study": 26,
+        "base": 22,
+        "rankable": 21,
+        "historical": 49,
+        "bridge": 127,
+        "both": 32,
+        "new_bridge": 7,
+        "after_bridge": 134,
+        "after_both": 39
+      }
+    },
+    "published": {
+      "at": "2026-12-27T13:36:56.381005+08:00",
+      "visible": "2026-12-27T13:36:56.381006+08:00",
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "not_published": true,
+      "companies": [
+        "000680.SZ",
+        "000729.SZ",
+        "688041.SH",
+        "000677.SZ",
+        "002139.SZ",
+        "603015.SH",
+        "002415.SZ",
+        "600309.SH",
+        "001339.SZ",
+        "000810.SZ",
+        "002531.SZ",
+        "002999.SZ",
+        "601798.SH",
+        "688183.SH",
+        "688580.SH",
+        "601579.SH",
+        "000425.SZ",
+        "000028.SZ"
+      ],
+      "matched": {
+        "condition": 8,
+        "capital": 16,
+        "observation": 18,
+        "recheck": 17,
+        "outlook": 1
+      }
+    },
+    "resumed": {
+      "at": "2026-12-27T13:37:22.124613+08:00",
+      "visible": "2026-12-27T13:37:22.124614+08:00",
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "not_published": true,
+      "companies": [
+        "000680.SZ",
+        "000729.SZ",
+        "688041.SH",
+        "000677.SZ",
+        "002139.SZ",
+        "603015.SH",
+        "002415.SZ",
+        "600309.SH",
+        "001339.SZ",
+        "000810.SZ",
+        "002531.SZ",
+        "002999.SZ",
+        "601798.SH",
+        "688183.SH",
+        "688580.SH",
+        "601579.SH",
+        "000425.SZ",
+        "000028.SZ"
+      ],
+      "matched": {
+        "condition": 8,
+        "capital": 16,
+        "observation": 18,
+        "recheck": 17,
+        "outlook": 1
+      }
+    },
+    "observations": {
+      "visible_at": "2026-12-27T13:02:44.098508+08:00",
+      "asof": "2026-12-27T13:37:22.124614+08:00",
+      "counts": {
+        "有估值": 22,
+        "缺估值": 420,
+        "条件": 8
+      },
+      "targets": 3022,
+      "anchors": 0,
+      "errors": 0,
+      "invalid": 0,
+      "horizons": {
+        "20d": {
+          "not_matured": 450
+        },
+        "40d": {
+          "not_matured": 450
+        },
+        "60d": {
+          "not_matured": 450
+        },
+        "6m": {
+          "not_matured": 450
+        },
+        "12m": {
+          "not_matured": 450
+        }
+      }
+    },
+    "checks": {
+      "hosts": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 8,
+        "DESKTOP-OAE94K7": 8
+      },
+      "seconds": 0.0004521070295595564,
+      "grid": 972,
+      "tests": 93,
+      "capital": 35
+    },
+    "requests": 0,
+    "model_runs": 0,
+    "external_delivery": false
+  },
+  "archive": {
+    "checked_at": "2026-12-27T13:40:32.524442+08:00",
+    "initial": "2026-12-27T13:02:44.098508+08:00",
+    "old_read": "2026-12-27T13:13:08.612036+08:00",
+    "old_count": 9,
+    "R1_files": 1148,
+    "R1_diff": 0,
+    "previous_archive": 2702,
+    "archive_changes": [],
+    "revision": "2026-12-27T13:36:56.381006+08:00",
+    "reentry_same": true,
+    "first_reader": "2026-12-27T13:36:56.520164+08:00",
+    "resumed": "2026-12-27T13:37:22.124614+08:00",
+    "before_visible": 0,
+    "conditions_and_capital_unchanged_after_resume": true,
+    "models": 0,
+    "requests": 0
+  }
+}
