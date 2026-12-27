@@ -117,6 +117,63 @@ ACTIONS = {
 }
 
 
+# 本次七份合并底稿的人工判断，非跨期证券名单。卖方齐备与否不决定分层。
+# 每项分别登记已能解释的桥、仍阻断基档的风险；可证伪但已能量化的情形另列。
+REVIEWS = {
+    "001339.SZ": (
+        "七月注销款已入九月，按智算分部拆量；备货和购建不能当稳定周转。",
+        "Q3经营净流出约18亿，交付/出租率、投产折旧与少数权益归属不足以确定正常现金流。",
+    ),
+    "000810.SZ": (
+        "十二月注销股数与实付款可桥接，终端增长有分部依据。",
+        "9M存货约61亿，去化、备货融资与到期质保拆分未明，牛档购建分摊无解。",
+    ),
+    "002531.SZ": (
+        "仅注册未交割；两机构三字段齐备，可列隐含Q4和交付情景。",
+        "海工验收和回租付款未定，信用减值转回不宜持续，剔除后与发电变化联合可转负。",
+    ),
+    "002999.SZ": (
+        "直股与两期相符，能从化肥分部和应付重建旺季占款。",
+        "价差、回款周期及新增长期应付性质未定，现有留存缺口不能按常态外推。",
+    ),
+    "601798.SH": (
+        "仅采同控重述比较列，保留九月净债。",
+        "缺中国空分同范围的H1、FY25及折摊和验收桥，不能拼接旧期。",
+    ),
+    "688183.SH": (
+        "九月登记与扣费后募资已入表，另列十一月末累计回购实付。",
+        "HDI投产良率、设备应付与专户可动用额及十二月回购未闭合，集团毛利不代表PCB。",
+    ),
+    "688580.SH": (
+        "H1分部、9M合并经营现金流与上年Q4可接；剔除处置收益后仍有经营利润。"
+        "两期与12/25直接股数相符，已付分红不重扣，剩余激励可测稀释；"
+        "无少数权益，租赁及到期债已列，六月工程应付代理为零，余现不认另测。"
+        "收入可用独立季节桥交叉验证，非个股策略并非准入依据。",
+        None,
+    ),
+}
+
+
+def admission(paper, review):
+    support, blocker = review
+    bridge = paper["bridge"]
+    if bridge.get("restated"):
+        layer = "仅财务"
+    elif blocker:
+        layer = "每股条件"
+    else:
+        layer = "完整基档"
+    return dict(
+        layer=layer,
+        support=support,
+        blocker=blocker,
+        falsifier=paper["driver"]["fail"],
+        reviewed_at=paper["reviewed_at"],
+        cash_reviewed_at=paper["cash_reviewed_at"],
+        prior_gate=paper["prior_gate"],
+    )
+
+
 def tables(text):
     lines = [
         (p, i, line)
@@ -362,27 +419,24 @@ def paper(entry, intake, extra, raw, relative):
             restated_9m25=previous["revenue"],
             old_9m25=periods["20250930"]["revenue"],
         )
-        result.update(layer="仅财务", reason=fail)
-        return result
-    bridge.update(
-        project_proxy=project,
-        wc=gross_wc + project,
-        wc_h1=hist["end_wc"],
-        ap_ratio=project / h1["ap_total"],
-        project_scaled=a["acct_payable"] * project / h1["ap_total"],
-        q3={
-            k: a[k] - h1[k]
-            for k in ("revenue", "n_income_attr_p", CAPEX, "n_cashflow_act")
-        },
-        q4_25=periods["20251231"]["revenue"] - previous["revenue"],
-        prior9=previous["revenue"],
-        wc_change=gross_wc + project - hist["end_wc"],
-    )
-    result.update(
-        layer="完整基档" if c == "688580.SH" else "每股条件",
-        reason=fail,
-        relative=relative,
-    )
+    else:
+        bridge.update(
+            project_proxy=project,
+            wc=gross_wc + project,
+            wc_h1=hist["end_wc"],
+            ap_ratio=project / h1["ap_total"],
+            project_scaled=a["acct_payable"] * project / h1["ap_total"],
+            q3={
+                k: a[k] - h1[k]
+                for k in ("revenue", "n_income_attr_p", CAPEX, "n_cashflow_act")
+            },
+            q4_25=periods["20251231"]["revenue"] - previous["revenue"],
+            prior9=previous["revenue"],
+            wc_change=gross_wc + project - hist["end_wc"],
+        )
+        result["relative"] = relative
+    decision = admission(result, REVIEWS[c])
+    result.update(layer=decision["layer"], reason=fail, admission=decision)
     return result
 
 

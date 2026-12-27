@@ -75,7 +75,7 @@ def projection(dest, k, z):
     return ref
 
 
-def describe(k, p):
+def describe(k, p, coverage=None):
     t = p["tests"]
     b = t["基档"]
     u = p["grid"]
@@ -94,7 +94,7 @@ def describe(k, p):
         f"{k} {prior_text}基档 {fmt(b['value'])}，WACC {fmt(b['wacc'])}，{verdict} {fmt(p['price'])}，"
         f"边际 {fmt(b['safety'])}，单压 {fmt(t['单压']['value'])}，联合 {fmt(t['联合']['value'])}，"
         f"专项 {fmt(t['专项']['value'])}，专项联合 {fmt(t['专项联合']['value'])}，"
-        f"敏感性 有效{u['valid']}/缺{u['missing']}/覆盖{u['covers']}。"
+        + (coverage or f"敏感性 有效{u['valid']}/缺{u['missing']}/覆盖{u['covers']}。")
         + b.get("reason", "")
         + other
         + (

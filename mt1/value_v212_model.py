@@ -270,6 +270,51 @@ def delta(x, y):
     return x - y if x is not None and y is not None else None
 
 
+def coordinates(label, rate, x, a):
+    """先定计划坐标。缺折现率、缺同行回报都不能删去规则。"""
+    broad = label in (
+        "全窗",
+        "行业",
+        "收缩",
+        "稳健",
+        "周频",
+        "同阶段",
+    ) or label.startswith("再杠杆")
+    g = x["rates"]["rf"]
+    if not broad:
+        yield "基", g, "联动", rate
+        return
+    for side in ("熊", "基", "牛"):
+        for growth in (0, g, x["rates"]["long"]):
+            yield side, growth, "联动", rate
+            yield side, growth, "存量", a["roic_proxy"]
+            yield side, growth, "同行FY25", x["risk_sample"]["peer_roic"]
+
+
+def no_wacc(label, curve, risk, side, growth, rule, roc):
+    sample = curve.get("calculation")
+    if label in ("行业", "收缩"):
+        sample = risk["industry"]
+    return dict(
+        cost=label,
+        side=side,
+        g=growth,
+        rule=rule,
+        roic=roc,
+        wacc=None,
+        value=None,
+        covers=None,
+        safety=None,
+        upside=None,
+        computed=False,
+        state="no_wacc",
+        reason="无WACC未能计算",
+        cause=curve["reason"],
+        sample_n=sample["n"] if sample else None,
+        detail=sample["reason"] if sample else curve["reason"],
+    )
+
+
 def calculate(job, flow, perpetuity):
     x, risk = job["x"], job["risk"]
     old = job.get("old")
@@ -300,44 +345,27 @@ def calculate(job, flow, perpetuity):
         "熊": cell(job, w, g, w, "熊", full=True),
         "牛": cell(job, w, g, w, "牛", full=True),
     }
-    grid = []
+    grid, uncomputed = [], []
     for label, curve in curves.items():
-        if "wacc" not in curve:
-            continue
-        rate = curve["wacc"]
-        if old:
+        rate = curve.get("wacc")
+        if old and rate is not None:
             curve["pure"] = cell(job, rate, g, old["roic"], fixed=True)
-        broad = label in (
-            "全窗",
-            "行业",
-            "收缩",
-            "稳健",
-            "周频",
-            "同阶段",
-        ) or label.startswith("再杠杆")
-        for side in ("熊", "基", "牛") if broad else ("基",):
-            for growth in (0, g, x["rates"]["long"]) if broad else (g,):
-                for rule, roc in (
-                    [
-                        ("联动", rate),
-                        ("存量", a["roic_proxy"]),
-                        ("同行FY25", x["risk_sample"]["peer_roic"]),
-                    ]
-                    if broad
-                    else [("联动", rate)]
-                ):
-                    primary = rule == "联动" and growth == g and side == "基"
-                    if primary and label == "全窗":
-                        z = {
-                            k: v
-                            for k, v in base.items()
-                            if k not in ("flows", "paths", "pv", "payments")
-                        }
-                    else:
-                        z = cell(job, rate, growth, roc, side)
-                    if primary:
-                        curve["linked"] = z
-                    grid.append(dict(z, cost=label, side=side, rule=rule))
+        for side, growth, rule, roc in coordinates(label, rate, x, a):
+            if rate is None:
+                uncomputed.append(no_wacc(label, curve, risk, side, growth, rule, roc))
+                continue
+            primary = rule == "联动" and growth == g and side == "基"
+            if primary and label == "全窗":
+                z = {
+                    k: v
+                    for k, v in base.items()
+                    if k not in ("flows", "paths", "pv", "payments")
+                }
+            else:
+                z = cell(job, rate, growth, roc, side)
+            if primary:
+                curve["linked"] = z
+            grid.append(dict(z, cost=label, side=side, rule=rule))
     effects = {}
     if old:
         pure = curves["全窗"]["pure"]["value"]
@@ -434,6 +462,7 @@ def calculate(job, flow, perpetuity):
         specific=job["stress"],
         tests=tests,
         grid=grid,
+        uncomputed=uncomputed,
         sides=sides,
         relative=old["relative"] if old else relative(x),
     )

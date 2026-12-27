@@ -9,7 +9,7 @@ from .value_daily import ROOT
 from .value_forward import CONTRACT, observe
 from .value_note_source import now
 from .value_v211_forward import forecasts, record, score, statistics
-from .value_v212_samples import VERSION
+from .value_v212_samples import REVISION, VERSION
 
 
 def freeze(dest, rows, results, old):
@@ -73,7 +73,7 @@ def freeze(dest, rows, results, old):
 
 def progress(dest, append=(), session_dir=None):
     v = read(dest / "published.json")
-    if v["version"] != VERSION or v.get("reader"):
+    if v["version"] not in (VERSION, REVISION) or v.get("reader"):
         raise ValueError("从V2.12首发目录续读")
     registry = dest / "forward"
     with lock(registry):
@@ -100,29 +100,35 @@ def progress(dest, append=(), session_dir=None):
             if start < p.stem <= today and (p.stem != today or clock.hour >= 15)
         ]
         asof = sessions[-1]["date"] if sessions else start
-        rows = {}
+        # 勘误未新增交易日、未录新事件时，直接延用已发布观察，不重新打分。
+        inherited = v["version"] == REVISION and not sessions and not events
+        rows = read(Path(obs["inherited_progress"]))["items"] if inherited else {}
         for c, item in obs["items"].items():
-            frozen = read(Path(item["source"]))
-            market = observe(
-                c,
-                published,
-                asof,
-                sessions,
-                sw=frozen["sw"],
-                peers=frozen["peers"],
-                peer_since=published,
-            )
-            r = rows[c] = dict(
-                status=item["status"],
-                market=market,
-                **score(frozen, by[c], published, stamp),
-            )
+            if inherited:
+                r = rows[c]
+                market = r["market"]
+            else:
+                frozen = read(Path(item["source"]))
+                market = observe(
+                    c,
+                    published,
+                    asof,
+                    sessions,
+                    sw=frozen["sw"],
+                    peers=frozen["peers"],
+                    peer_since=published,
+                )
+                r = rows[c] = dict(
+                    status=item["status"],
+                    market=market,
+                    **score(frozen, by[c], published, stamp),
+                )
             item.update(asof=stamp, progress=r)
             item["text"] += (
                 f"截至{stamp}，起点{market['anchor_date'] or '—'}，误差{len(r['errors'])}条，失效{len(r['invalid'])}条。"
             )
         summary = dict(
-            version=VERSION,
+            version=v["version"],
             visible_at=published,
             asof=stamp,
             latest_session=sessions[-1]["date"] if sessions else None,

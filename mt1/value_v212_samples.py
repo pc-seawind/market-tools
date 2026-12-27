@@ -9,6 +9,7 @@ from .value_v211_compare import NEAR
 from .value_note_source import now
 
 VERSION = "mt1.v2.12.0"
+REVISION = "mt1.v2.12.1"
 
 
 def panel(dest, codes):
