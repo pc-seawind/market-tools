@@ -56,7 +56,7 @@ def test_cycle():
     assert pivot(dict(x, wacc=0.06, last=0), last, 0, 100, 1)["status"] == "稳态非正"
 
 
-def old_cut(root):
+def old_cut(root, codes=None):
     from mt1.action_integration import value_material
     from mt1.action_report import report_sections
     from mt1.value_daily import ROOT
@@ -75,7 +75,7 @@ def old_cut(root):
     src = ROOT / "forward" / a["scope_epoch"] / a["note_audit"]["asof"]
     ready = read(src / "receipt.json")["registered"]
     status = read(src / "coverage.json")["status"]
-    codes = [
+    codes = codes or [
         TC,
         ZJ,
         "600309.SH",
@@ -107,7 +107,7 @@ def old_cut(root):
     body = folder / "companies.md"
     body.write_text("\n".join(lines))
     report = report_sections(empty, empty, body, tracking=s)
-    assert VERSION not in report + (folder / "value-tracking.md").read_text()
+    assert view["version"] not in report + (folder / "value-tracking.md").read_text()
     (folder / "original-report.md").write_text(report)
     atomic_json(
         folder / "receipt.json",

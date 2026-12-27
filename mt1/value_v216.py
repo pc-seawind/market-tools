@@ -17,7 +17,7 @@ VERSION = "mt1.v2.16.0"
 TC, ZJ = "000419.SZ", "600210.SH"
 
 
-def dispatch(root, stage, worker, jobs, *, layers=()):
+def dispatch(root, stage, worker, jobs, *, layers=(), version=VERSION):
     base = root / stage
     started = now()
     with lock(base, blocking=False):
@@ -28,7 +28,7 @@ def dispatch(root, stage, worker, jobs, *, layers=()):
             if not p.exists():
                 atomic_json(
                     p,
-                    dict(at=now(), facts=dict(facts, code=key, model_version=VERSION)),
+                    dict(at=now(), facts=dict(facts, code=key, model_version=version)),
                 )
         compute(base, codes, extension=worker, layers=layers)
         results = {c: read(base / "results" / (c + ".json")) for c in codes}
