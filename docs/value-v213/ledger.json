@@ -1,0 +1,71 @@
+{
+  "version": "mt1.v2.13.0",
+  "at": "2026-12-27T21:32:54.290290+08:00",
+  "policy": "12/24止；主对照3年日频兼顾结构变化与样本量，5年跨周期，完整周复利减非同步，日历中点分半，短窗引用原结果。个股收盘乘因子，沪深300用原价格指数pct_chg，均简单收益百分点，非同一分红口径；另列未复权。上市不足不当满窗，不跨缺日。行业为既有资本/阶段组加原行业代码序前5的并集与行业交集；要求同窗完整，三家沿旧定义。",
+  "excluded": {
+    "20260912": 2.671
+  },
+  "source": "/home/emox/work/data/market-tools/value-eb76/v213",
+  "requests": {
+    "daily": 252,
+    "adj_factor": 251,
+    "suspend_d": 56
+  },
+  "bytes": 18373549,
+  "first": "2026-12-27T21:07:15.651804+08:00",
+  "last": "2026-12-27T21:29:01.347342+08:00",
+  "jobs": {
+    "risk": {
+      "emox-OMEN-30L-Desktop-GT13-0xxx": 66,
+      "s-Z890-AERO-G": 65,
+      "aaa-System-Product-Name": 65,
+      "DESKTOP-OAE94K7": 65
+    },
+    "model": {
+      "emox-OMEN-30L-Desktop-GT13-0xxx": 15,
+      "s-Z890-AERO-G": 11,
+      "aaa-System-Product-Name": 13,
+      "DESKTOP-OAE94K7": 11
+    }
+  },
+  "resume": {
+    "version": "mt1.v2.13.0",
+    "asof": "2026-12-27T21:21:39.745410+08:00",
+    "visible_at": "2026-12-27T16:30:56.983010+08:00",
+    "targets": 1702,
+    "counts": {
+      "未到期": 1702,
+      "期末已过缺披露": 0,
+      "失效": 0,
+      "已兑现": 0
+    },
+    "basis": {
+      "FY": 1426,
+      "Q4": 276
+    },
+    "companies": 450,
+    "issuers": 35,
+    "metrics": [],
+    "events": 0,
+    "anchors": 0,
+    "latest_session": null,
+    "cache_tail": "2026-12-25",
+    "horizons": {
+      "20d": {
+        "not_matured": 450
+      },
+      "40d": {
+        "not_matured": 450
+      },
+      "60d": {
+        "not_matured": 450
+      },
+      "6m": {
+        "not_matured": 450
+      },
+      "12m": {
+        "not_matured": 450
+      }
+    }
+  }
+}

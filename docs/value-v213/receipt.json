@@ -1,0 +1,132 @@
+{
+  "version": "mt1.v2.13.0",
+  "prior_model": "mt1.v2.12.0",
+  "prior_reader": "2026-12-27T17:01:49.309484+08:00",
+  "old_grid": {
+    "planned": 7415,
+    "computed": 7226,
+    "valid": 5283,
+    "computed_missing": 1943,
+    "uncomputed": 189,
+    "missing": 2132,
+    "covers": 2500
+  },
+  "before": {
+    "450": {
+      "layers": {
+        "完整基档": 22,
+        "仅财务": 112,
+        "不可估": 302,
+        "每股条件": 13,
+        "资本缺格": 1
+      },
+      "rankable": 21,
+      "protected": 16,
+      "both": 43
+    },
+    "431": {
+      "layers": {
+        "完整基档": 22,
+        "仅财务": 108,
+        "不可估": 287,
+        "每股条件": 13,
+        "资本缺格": 1
+      },
+      "rankable": 21,
+      "protected": 16,
+      "both": 39
+    }
+  },
+  "after": {
+    "450": {
+      "n": 450,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 112,
+        "不可估": 302,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 43,
+      "protected": 16
+    },
+    "431": {
+      "n": 431,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 108,
+        "不可估": 287,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 39,
+      "protected": 16
+    }
+  },
+  "recovered": [
+    "300832.SZ"
+  ],
+  "new": [],
+  "attempted": [
+    "000529.SZ",
+    "300851.SZ",
+    "301563.SZ"
+  ],
+  "grid": {
+    "planned": 15264,
+    "computed": 14236,
+    "valid": 10681,
+    "uncomputed": 1028,
+    "invalid": {
+      "增量回报≤g，再投资不可持续": 618,
+      "缺增量回报": 2295,
+      "过渡期再投资不可按正购建分摊": 118,
+      "稳态利润非正": 524
+    },
+    "nonpositive": 1003,
+    "covers": 4020
+  },
+  "registered": "2026-12-27T21:06:59.213308+08:00",
+  "external_delivery": false,
+  "published_at": "2026-12-27T21:21:29.150660+08:00",
+  "initial": {
+    "version": "mt1.v2.13.0",
+    "asof": "2026-12-27T21:21:29.096210+08:00",
+    "visible_at": "2026-12-27T16:30:56.983010+08:00",
+    "targets": 1702,
+    "counts": {
+      "未到期": 1702,
+      "期末已过缺披露": 0,
+      "失效": 0,
+      "已兑现": 0
+    },
+    "basis": {
+      "FY": 1426,
+      "Q4": 276
+    },
+    "companies": 450,
+    "issuers": 35,
+    "metrics": [],
+    "events": 0,
+    "anchors": 0,
+    "latest_session": null,
+    "cache_tail": "2026-12-25",
+    "horizons": {
+      "20d": {
+        "not_matured": 450
+      },
+      "40d": {
+        "not_matured": 450
+      },
+      "60d": {
+        "not_matured": 450
+      },
+      "6m": {
+        "not_matured": 450
+      },
+      "12m": {
+        "not_matured": 450
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-27T21:03:45.914813+08:00",
+  "approved_source": "investment #3595",
+  "version": "mt1.v2.12.1",
+  "base": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study",
+  "base_reader": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/forward/reader",
+  "prior_models": "/home/emox/work/data/market-tools/value-ca71/study",
+  "frozen_observations": "/home/emox/work/data/market-tools/value-ca71/study/forward/frozen",
+  "progress": {
+    "frozen": "2026-12-27T16:30:56.983010+08:00",
+    "asof": "2026-12-27T17:01:49.309484+08:00",
+    "issuers_with_targets": 35,
+    "basis": {
+      "FY": 1426,
+      "Q4": 276
+    },
+    "method": {
+      "模型": 1702
+    },
+    "horizons": {
+      "20d": {
+        "not_matured": 450
+      },
+      "40d": {
+        "not_matured": 450
+      },
+      "60d": {
+        "not_matured": 450
+      },
+      "6m": {
+        "not_matured": 450
+      },
+      "12m": {
+        "not_matured": 450
+      }
+    },
+    "anchors": 0,
+    "targets": 1702
+  },
+  "benchmark": {
+    "ts_code": "000300.SH",
+    "local_source": "/home/emox/.homespace/data/market-tools/index_daily/index_daily.parquet",
+    "extracted_at": "2026-12-27T21:03:45.914813+08:00",
+    "source_first_seen": null,
+    "scope": "仅缓存事后研究：trade_date为交易日，非采集日。pct_chg为百分数，与旧沪深300价格指数口径核对，非全收益。",
+    "rows": 1473,
+    "start": "20201201",
+    "end": "20261224",
+    "dates": 1473,
+    "nonnull": 1473,
+    "old_overlap": 189,
+    "old_disagreements": 0
+  },
+  "panel": "/home/emox/work/data/market-tools/value-ca71/study/beta/panel.json",
+  "cohort": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/cohort.csv",
+  "profiles": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/profiles.csv",
+  "references": "/home/emox/work/data/market-tools/value-v213-intake-471wa36q/references.json",
+  "external_calls": 0
+}

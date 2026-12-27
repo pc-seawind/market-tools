@@ -1,0 +1,130 @@
+{
+  "documents": [
+    {
+      "code": "000419.SZ",
+      "doc": "1225489506",
+      "ann_date": "20260822",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225489506.PDF",
+      "first_seen_at": "2026-12-26T22:09:54.785903+08:00",
+      "pdf": "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/pdf/1225489506.pdf",
+      "text": "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/pdf/1225489506.txt",
+      "title": "2026年半年度报告"
+    },
+    {
+      "code": "000419.SZ",
+      "doc": "1225619568",
+      "ann_date": "20261024",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-24/1225619568.PDF",
+      "first_seen_at": "2026-12-27T02:38:38.545690+08:00",
+      "pdf": "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf/1225619568.pdf",
+      "text": "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf/1225619568.txt",
+      "title": "2026年三季度报告"
+    },
+    {
+      "code": "000419.SZ",
+      "doc": "1225590074",
+      "ann_date": "20261008",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-08/1225590074.PDF",
+      "first_seen_at": "2026-12-27T02:39:09.657444+08:00",
+      "pdf": "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf/1225590074.pdf",
+      "text": "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf/1225590074.txt",
+      "title": "通程控股关于收到长沙银行现金分红款的公告"
+    },
+    {
+      "code": "600210.SH",
+      "doc": "1225516247",
+      "ann_date": "20260828",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225516247.PDF",
+      "first_seen_at": "2026-12-26T21:57:23.934929+08:00",
+      "pdf": "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/pdf/1225516247.pdf",
+      "text": "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/pdf/1225516247.txt",
+      "title": "上海紫江企业集团股份有限公司2026年半年度报告"
+    },
+    {
+      "code": "600210.SH",
+      "doc": "1225628118",
+      "ann_date": "20261028",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225628118.PDF",
+      "first_seen_at": "2026-12-27T02:38:18.556800+08:00",
+      "pdf": "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf/1225628118.pdf",
+      "text": "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf/1225628118.txt",
+      "title": "上海紫江企业集团股份有限公司2026年第三季度报告"
+    },
+    {
+      "code": "600210.SH",
+      "doc": "1225628128",
+      "ann_date": "20261028",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225628128.PDF",
+      "first_seen_at": "2026-12-27T02:38:59.699861+08:00",
+      "pdf": "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf/1225628128.pdf",
+      "text": "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf/1225628128.txt",
+      "title": "上海紫江企业集团股份有限公司2026年第三季度主要经营数据公告"
+    },
+    {
+      "code": "600210.SH",
+      "doc": "1225628126",
+      "ann_date": "20261028",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225628126.PDF",
+      "first_seen_at": "2026-12-27T02:39:04.697575+08:00",
+      "pdf": "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf/1225628126.pdf",
+      "text": "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf/1225628126.txt",
+      "title": "上海紫江企业集团股份有限公司关于控股子公司向参股公司提供财务资助的公告"
+    }
+  ],
+  "bank": [
+    {
+      "path": "/home/emox/work/projects/market-tools/.cron_state/mt1/parallel-panels/2026-09-11/daily-20260630.json",
+      "fetched_at": "2026-09-10T23:15:52.276845+00:00",
+      "row": {
+        "ts_code": "601577.SH",
+        "trade_date": "20260630",
+        "open": "8.84",
+        "high": "8.85",
+        "low": "8.62",
+        "close": "8.71",
+        "pre_close": "8.9",
+        "change": "-0.19",
+        "pct_chg": "-2.1348",
+        "vol": "187639.11",
+        "amount": "163212.153"
+      },
+      "held_shares_reference": "1225590074",
+      "bank_market_value_if_shares_unchanged": "1074128514.29",
+      "plus_unlisted_H1_carry_scenario": "1217593714.29"
+    },
+    {
+      "path": "/home/emox/work/projects/market-tools/.cron_state/mt1/parallel-panels/2026-12-25/daily-20260930.json",
+      "fetched_at": "2026-12-24T23:19:14.465365+00:00",
+      "row": {
+        "ts_code": "601577.SH",
+        "trade_date": "20260930",
+        "open": "9.51",
+        "high": "9.73",
+        "low": "9.48",
+        "close": "9.71",
+        "pre_close": "9.48",
+        "change": "0.23",
+        "pct_chg": "2.4262",
+        "vol": "218685.63",
+        "amount": "210683.227"
+      },
+      "held_shares_reference": "1225590074",
+      "bank_market_value_if_shares_unchanged": "1197449813.29",
+      "plus_unlisted_H1_carry_scenario": "1340915013.29"
+    },
+    {
+      "path": "/home/emox/work/data/market-tools/value-v2/market/2026-12-25/daily-20261225.json",
+      "fetched_at": "2026-12-25T08:45:19.503887+00:00",
+      "row": {
+        "ts_code": "601577.SH",
+        "trade_date": "20261225",
+        "close": "10.24",
+        "vol": "173131.0"
+      },
+      "held_shares_reference": "1225590074",
+      "bank_market_value_if_shares_unchanged": "1262810101.76",
+      "plus_unlisted_H1_carry_scenario": "1406275301.76"
+    }
+  ],
+  "scope": "期末余额核对线索。股数未变、非上市资产沿用中报均为假设，不等于可动用现款，12/25仅用作研究情景。"
+}

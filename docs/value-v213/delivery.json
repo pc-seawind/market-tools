@@ -1,0 +1,69 @@
+{
+  "work_id": "work_eb769446d1a7bb5da822",
+  "stage": "开发交付，待来源独立验收",
+  "version": "mt1.v2.13.0",
+  "base_git": "e2f2b32a4db0d633c6d36e6c16658f90acb77e70",
+  "code_git": "713a097471ce81dc8c5d02212df6bf2718feb489",
+  "clocks": {
+    "at": "2026-12-27T21:38:11.871415+08:00",
+    "protected_before": "2026-12-27T21:08:42.641599+08:00",
+    "protected_after": "2026-12-27T21:37:48.319884+08:00"
+  },
+  "inputs": "/home/emox/work/data/market-tools/value-v213-intake-471wa36q",
+  "outputs": "/home/emox/work/data/market-tools/value-eb76/v213",
+  "counts": {
+    "cohort": 450,
+    "profiles": 200,
+    "risk": 522,
+    "fields": 291,
+    "work": 311,
+    "assets": 2470,
+    "requests": 559,
+    "grid": 15264,
+    "stress": 19392
+  },
+  "requests": {
+    "daily": 252,
+    "adj_factor": 251,
+    "suspend_d": 56
+  },
+  "evidence": "ledger.json, work.csv, requests.csv, verification.json, receipt.json",
+  "protected": {
+    "n": 4644,
+    "changed": [],
+    "roots": {
+      "value-a0a5": 1158,
+      "value-ca71": 749,
+      "value-0541": 1128,
+      "value-v2": 1140,
+      "value-433e": 196,
+      "other": 5,
+      "value-6578": 86,
+      "value-v212-intake-wBGsHTPY": 35,
+      "value-a56f": 101,
+      "value-9b86": 36,
+      "value-97fe": 6,
+      "value-v210-intake-Chg67Mpp": 2,
+      "value-6c35": 2
+    },
+    "manifest": "/home/emox/work/data/market-tools/value-eb76/before.json",
+    "scope": "沿用前序保护范围，另全量纳入R2；开发阶段前后比对，非运行闸门"
+  },
+  "tests": [
+    "407 passed in 5.19s; tests/test_value*.py (systemd-run --user eb76-tests)",
+    "其中 test_value_v213.py 14 项；独立 tests/test_value_v213_delivery.py 复核原页、联压各窗、旧新时点、排名、误差和原预测定位",
+    "Ruff checks passed；四个行情重入入口本次调用0，未完成0；估值重入缺上游0、未发新分片"
+  ],
+  "initial_timeout": [
+    "000729.SZ-0-0",
+    "600309.SH-mix-0",
+    "300832.SZ"
+  ],
+  "pending_execution": [],
+  "boundary": [
+    "仅研究，未修改正式主链、交易或指派，无投递、定时、付费或新预测登记",
+    "原13条件和112仅财务未提升；补三家均无基档；仅新产业恢复",
+    "同行为子样，未确证维护资本开支、资助实付及股权变现",
+    "1,702未到期，无新锚；显式追加披露，不自动轮询"
+  ]
+}
