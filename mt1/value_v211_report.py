@@ -8,6 +8,7 @@ from .value_range_report import csv_rows, originals
 from .value_range_debt import quoted
 from .value_v211_books import locations
 from .value_v211_coverage import FOCUS, VERSION
+from .value_v211_projection import project_conditions
 from .value_note_source import now
 
 COMMENT = {
@@ -155,10 +156,6 @@ def paper(dest, c, risk, results, compare):
                 for z in rows
             },
         ),
-    )
-    return "；".join(
-        f"{z['code']} {z['effects']['old']:.4f}→{z['effects']['new']:.4f}，联合{z['tests']['联合']['value']:.4f}，专项联合{z['tests']['专项联合']['value']:.4f}"
-        for z in rows
     )
 
 
@@ -317,14 +314,7 @@ def publish(dest, v, supp, unions, results, compare, registry, request, source):
             previous=cap["items"].get(c),
         )
         if c in FOCUS:
-            msg = paper(dest, c, risk, results, compare)
-            item = v["condition"]["items"][c]
-            item.update(
-                version=VERSION,
-                previous_text=item["text"],
-                text="V2.11每股条件｜" + msg,
-                contrast=str(folder / (c + ".json")),
-            )
+            paper(dest, c, risk, results, compare)
     cap["codes"] = list(cap["items"])
     cells = []
     for c, r in supp.items():
@@ -370,12 +360,15 @@ def publish(dest, v, supp, unions, results, compare, registry, request, source):
     observation = dict(registry, version=VERSION, items=items, codes=list(items))
     text = f"V2.11独立研究｜原450/431；118仅财务补{len(summary['bridges'])}家账面桥、{len(summary['historical_conditions'])}家历史条件，新增完整/可比0。三家9组合仅条件。事前观察450，未用原价起算。"
     stamp = now()
+    project_conditions(dest, dest, v, v["condition"]["items"], VERSION, stamp)
     for layer in (checks, cap, v["condition"], observation):
         layer.update(published_at=stamp, version=VERSION)
     checks["text"] = text
     v.update(
         version=VERSION,
         registered_at=request["registered_at"],
+        parent_registered_at=v["registered_at"],
+        revised_codes=list(FOCUS),
         parent_at=v["published_at"],
         published_at=stamp,
         parent=request["base"],

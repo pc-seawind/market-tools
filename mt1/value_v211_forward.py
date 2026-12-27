@@ -15,6 +15,7 @@ from .value_note_source import now
 from .value_panel_inputs import revisions
 from .value_v211_capital import load_old, old_profiles
 from .value_v211_coverage import VERSION, FOCUS
+from .value_v211_projection import REVISION
 
 UNITS = {
     "revenue": "CNY",
@@ -319,15 +320,23 @@ def statistics(items):
 
 def progress(dest, append=(), session_dir=None):
     v = read(dest / "published.json")
-    if v["version"] != VERSION:
+    # 兼容原续接命令；资本切片落定后只续更正读本，不向初版回填。
+    if v["version"] == VERSION and (dest / "added-cost/receipt.json").exists():
+        from .value_v211_r2 import publish
+
+        dest = publish(dest)
+        v = read(dest / "published.json")
+    if v["version"] not in (VERSION, REVISION):
         raise ValueError("不写旧观察")
     registry = dest / "forward"
+    revision = v["version"] == REVISION
+    frozen_registry = Path(v["observation"]["registry"]) if revision else registry
     with lock(registry):
         clock = now()
-        published = v["published_at"]
+        published = v["observation_start"] if revision else v["published_at"]
         items = v["observation"]["items"]
-        terms = registry / "measurement.json"
-        if not terms.exists():
+        terms = frozen_registry / "measurement.json"
+        if not revision and not terms.exists():
             atomic_json(
                 terms,
                 dict(
@@ -359,8 +368,8 @@ def progress(dest, append=(), session_dir=None):
         ]
         asof = sessions[-1]["date"] if sessions else start
         rows = {}
-        ledger = registry / "measurements.json"
-        if ledger.exists():
+        ledger = frozen_registry / "measurements.json"
+        if revision or ledger.exists():
             register = read(ledger)["items"]
         else:
             register = {}
@@ -400,7 +409,7 @@ def progress(dest, append=(), session_dir=None):
                 **score(frozen, by[c], published, clock),
             )
         summary = dict(
-            version=VERSION,
+            version=v["version"],
             visible_at=published,
             asof=clock,
             session_dir=str(folder),
@@ -439,6 +448,13 @@ def progress(dest, append=(), session_dir=None):
         v["observation"].update(
             visible_at=published, published_at=clock, summary=summary
         )
+        if revision:
+            v["observation"].update(version=REVISION, registration_version=VERSION)
+            v.update(
+                parent=str(dest / "published.json"),
+                parent_at=v["published_at"],
+                parent_registered_at=v["registered_at"],
+            )
         v.update(published_at=clock, observation_start=published)
         atomic_json(registry / "reader/published.json", v)
         return summary
