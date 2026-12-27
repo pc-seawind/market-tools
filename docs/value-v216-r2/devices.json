@@ -1,0 +1,72 @@
+{
+  "hosts": {
+    "local": {
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 52933880,
+      "load": 5.8876953125,
+      "cores": 20,
+      "eligible": true,
+      "lease_lines": 6,
+      "windows": 60,
+      "updates": 12,
+      "cpu_wall_sum_seconds": 0.0007428675889968872,
+      "last_received": "2026-12-28T05:43:15.369163+08:00"
+    },
+    "wsl": {
+      "host": "DESKTOP-OAE94K7",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 47933144,
+      "load": 0.080078125,
+      "cores": 16,
+      "eligible": true,
+      "lease_lines": 0,
+      "windows": 60,
+      "updates": 12,
+      "cpu_wall_sum_seconds": 0.0006743870471836999,
+      "last_received": "2026-12-28T05:43:18.730760+08:00"
+    },
+    "5090": {
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 120324236,
+      "load": 5.07421875,
+      "cores": 32,
+      "eligible": true,
+      "lease_lines": 0,
+      "windows": 60,
+      "updates": 12,
+      "cpu_wall_sum_seconds": 0.00036673806607723236,
+      "last_received": "2026-12-28T05:43:23.326739+08:00"
+    },
+    "Dual5090": {
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120201348,
+      "load": 1.97216796875,
+      "cores": 24,
+      "eligible": true,
+      "lease_lines": 0,
+      "windows": 60,
+      "updates": 12,
+      "cpu_wall_sum_seconds": 0.0004939764039590955,
+      "last_received": "2026-12-28T05:43:23.864597+08:00"
+    }
+  },
+  "runs": [
+    {
+      "started": "2026-12-28T05:43:02.831346+08:00",
+      "finished": "2026-12-28T05:43:23.884419+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 60,
+        "DESKTOP-OAE94K7": 60,
+        "aaa-System-Product-Name": 60,
+        "s-Z890-AERO-G": 60
+      },
+      "new": 240
+    }
+  ],
+  "error_files": [],
+  "lease_source": "/home/emox/work/data/market-tools/value-82e7-r2/delta/hosts",
+  "compute": "flock -n .mt1-v25-cpu.lock; timeout 25 nice python3 -I; transport 38s"
+}

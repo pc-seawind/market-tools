@@ -1,0 +1,128 @@
+{
+  "version": "mt1.v2.16.1",
+  "code": "d6e7b1144aa8ae4020ab6946f51c3f10932fe411",
+  "parent": "f83b08bb843364705764da06d51ac00f19a17610",
+  "root": "/home/emox/work/data/market-tools/value-82e7-r2",
+  "proof_at": "2026-12-28T05:50:38.674677+08:00",
+  "tests": "74 passed in 7.55s",
+  "review": "/home/emox/work/data/market-tools/review-invest-v216-r1-ibfD9LQa",
+  "coverage": {
+    "450": {
+      "n": 450,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 112,
+        "不可估": 302,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 43,
+      "protected": 16
+    },
+    "431": {
+      "n": 431,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 108,
+        "不可估": 287,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 39,
+      "protected": 16
+    }
+  },
+  "readers": {
+    "cut": {
+      "codes": 25,
+      "not_published": true,
+      "joint_complete": 0,
+      "joint_failed": 0,
+      "base_failed": 0,
+      "visible": false,
+      "at": "2026-12-28T05:20:00.827214+08:00"
+    },
+    "first": {
+      "codes": 25,
+      "not_published": true,
+      "joint_complete": 0,
+      "joint_failed": 12,
+      "base_failed": 12,
+      "at": "2026-12-28T05:44:48.389222+08:00",
+      "published_at": "2026-12-28T05:44:48.465719+08:00",
+      "parent_at": "2026-12-28T05:20:00.827214+08:00",
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "packs": {
+        "outlook": 7,
+        "recheck": 25,
+        "capital": 17,
+        "observation": 25,
+        "condition": 4
+      }
+    },
+    "next": {
+      "codes": 25,
+      "not_published": true,
+      "joint_complete": 0,
+      "joint_failed": 12,
+      "base_failed": 12,
+      "at": "2026-12-28T05:44:52.172268+08:00",
+      "published_at": "2026-12-28T05:44:52.216922+08:00",
+      "parent_at": "2026-12-28T05:44:48.465719+08:00",
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "packs": {
+        "outlook": 7,
+        "recheck": 25,
+        "capital": 17,
+        "observation": 25,
+        "condition": 4
+      }
+    }
+  },
+  "originals": 792,
+  "before_after_equal": true,
+  "r1_files": 721,
+  "actual_assignments": 23,
+  "requests": 0,
+  "gate": {
+    "day": "2026-12-28",
+    "count": 449,
+    "next": 1798404420.1968882
+  },
+  "charge": 0,
+  "original_models_run": 0,
+  "slots": 240,
+  "separate_equity": 206,
+  "partial": 18,
+  "pressure_missing_given_base": 12,
+  "weight_max": "1.130879844056E-16",
+  "per_share_max": "1.59832444365E-14",
+  "reverse_max": 1.7763568394002505e-15,
+  "assets_review_max_yuan": "0.00000141",
+  "matches_review": {
+    "overlap": 48,
+    "mixed": 206,
+    "missing": 12,
+    "assets": 20
+  },
+  "development_open": [],
+  "execution_open": [],
+  "external": [
+    "网邻分项、股东簿、限制、费用与实收上划",
+    "稀释、重述明细、借金与套保、两期台账和结算",
+    "有效样本及可比分部"
+  ],
+  "not_due": {
+    "FY": 1426,
+    "Q4": 276,
+    "anchors": 0
+  }
+}
