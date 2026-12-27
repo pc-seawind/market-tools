@@ -1,0 +1,520 @@
+{
+  "code": "89a22b902bb548b10fd07206ad86b52f5858232a",
+  "work_id": "work_ca71282408311bf849fe",
+  "base": "2e0859fd25c706d6c33ce022ff8e4c3f9527cc6f",
+  "study": "/home/emox/work/data/market-tools/value-ca71/study",
+  "receipt": {
+    "before": {
+      "450": {
+        "n": 450,
+        "layers": {
+          "完整基档": 22,
+          "仅财务": 118,
+          "不可估": 302,
+          "每股条件": 8
+        },
+        "protected": 16,
+        "study": 26,
+        "base": 22,
+        "rankable": 21,
+        "historical": 53,
+        "bridge": 131,
+        "both": 36,
+        "new_bridge": 7,
+        "after_bridge": 138,
+        "after_both": 43
+      },
+      "431": {
+        "n": 431,
+        "layers": {
+          "完整基档": 22,
+          "仅财务": 114,
+          "不可估": 287,
+          "每股条件": 8
+        },
+        "protected": 16,
+        "study": 26,
+        "base": 22,
+        "rankable": 21,
+        "historical": 49,
+        "bridge": 127,
+        "both": 32,
+        "new_bridge": 7,
+        "after_bridge": 134,
+        "after_both": 39
+      }
+    },
+    "after": {
+      "450": {
+        "layers": {
+          "完整基档": 22,
+          "仅财务": 112,
+          "不可估": 302,
+          "每股条件": 13,
+          "资本缺格": 1
+        },
+        "rankable": 21,
+        "protected": 16,
+        "both": 43
+      },
+      "431": {
+        "layers": {
+          "完整基档": 22,
+          "仅财务": 108,
+          "不可估": 287,
+          "每股条件": 13,
+          "资本缺格": 1
+        },
+        "rankable": 21,
+        "protected": 16,
+        "both": 39
+      }
+    },
+    "profiles": 47,
+    "issuers": 36,
+    "newly_comparable": [
+      "688580.SH"
+    ],
+    "observation": {
+      "有估值": 22,
+      "缺估值": 415,
+      "条件": 13
+    },
+    "comparison": "/home/emox/work/data/market-tools/value-ca71/study/comparison.json",
+    "driver_receipt": "/home/emox/work/data/market-tools/value-ca71/study/drivers/receipt.json",
+    "observation_start": "2026-12-27T16:30:56.983010+08:00",
+    "version": "mt1.v2.12.0",
+    "published_at": "2026-12-27T16:41:01.448290+08:00",
+    "projection": "/home/emox/work/data/market-tools/value-ca71/study/published.json",
+    "external_delivery": false,
+    "requests": 0,
+    "models": {
+      "beta": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": {
+          "n": 19,
+          "seconds": 0.33307117549702525
+        },
+        "DESKTOP-OAE94K7": {
+          "n": 18,
+          "seconds": 0.20352158701280132
+        }
+      },
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": {
+          "n": 24,
+          "seconds": 0.13884421531111002
+        },
+        "DESKTOP-OAE94K7": {
+          "n": 23,
+          "seconds": 0.10583002999192104
+        }
+      }
+    }
+  },
+  "drivers": {
+    "version": "mt1.v2.12.0",
+    "at": "2026-12-27T16:35:17.288473+08:00",
+    "codes": [
+      "000810.SZ",
+      "001339.SZ",
+      "002531.SZ",
+      "002999.SZ",
+      "688183.SH",
+      "688580.SH"
+    ],
+    "base_projection": "/home/emox/work/data/market-tools/value-ca71/study/published.json",
+    "hosts": {
+      "000810.SZ": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "001339.SZ": "DESKTOP-OAE94K7",
+      "002531.SZ": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "002999.SZ": "DESKTOP-OAE94K7",
+      "688183.SH": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "688580.SH": "DESKTOP-OAE94K7"
+    },
+    "seconds": 0.0009705252159619704,
+    "scope": "仅经营反事实；不写回观察、读本、资本假设或队列"
+  },
+  "development": {
+    "at": "2026-12-27T16:42:25.806570+08:00",
+    "filings": {
+      "drivers": 8,
+      "raw": 9,
+      "distinct": 9,
+      "complete": 6,
+      "companies": 7,
+      "sources": 36,
+      "fields": 287
+    },
+    "matrix": {
+      "status": {
+        "grid": 7226,
+        "valid": 5283,
+        "无解": 27,
+        "唯一": 369,
+        "payment_branches": 8,
+        "nonpositive": 475,
+        "r2_tests": 63
+      },
+      "missing": {
+        "增量回报≤g，再投资不可持续": 273,
+        "WACC≤g": 489,
+        "缺增量回报": 966,
+        "稳态利润非正": 190,
+        "过渡期再投资不可按正购建分摊": 25
+      }
+    },
+    "previous": 40,
+    "published": 40,
+    "latest": 40,
+    "independent": {
+      "matched": 15,
+      "hosts": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 8,
+        "DESKTOP-OAE94K7": 7
+      },
+      "seconds": 0.001395772967953235
+    }
+  },
+  "protections": {
+    "total": 3895,
+    "changed": []
+  },
+  "readers": {
+    "replay-r2": {
+      "outlook_at": "2026-12-27T13:37:22.124614+08:00",
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "companies": [
+        "000025.SZ",
+        "000680.SZ",
+        "002415.SZ",
+        "000729.SZ",
+        "300017.SZ",
+        "001216.SZ",
+        "001339.SZ",
+        "001359.SZ",
+        "600309.SH",
+        "603611.SH",
+        "000411.SZ",
+        "000419.SZ",
+        "688041.SH",
+        "600143.SH",
+        "600699.SH",
+        "601579.SH",
+        "000677.SZ",
+        "000715.SZ",
+        "000788.SZ",
+        "000810.SZ",
+        "002139.SZ",
+        "002304.SZ",
+        "002531.SZ",
+        "002562.SZ",
+        "002999.SZ",
+        "300740.SZ",
+        "300832.SZ",
+        "301181.SZ",
+        "600210.SH",
+        "601798.SH",
+        "601999.SH",
+        "603015.SH",
+        "605060.SH",
+        "688029.SH",
+        "688183.SH",
+        "688580.SH",
+        "688612.SH",
+        "000028.SZ",
+        "000425.SZ",
+        "000529.SZ"
+      ],
+      "not_published": true,
+      "outlook": "/home/emox/work/data/market-tools/value-a0a5/v211-r2/study/forward/reader"
+    },
+    "replay": {
+      "outlook_at": "2026-12-27T16:41:01.448290+08:00",
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "companies": [
+        "000025.SZ",
+        "000680.SZ",
+        "002415.SZ",
+        "000729.SZ",
+        "300017.SZ",
+        "001216.SZ",
+        "001339.SZ",
+        "001359.SZ",
+        "600309.SH",
+        "603611.SH",
+        "000411.SZ",
+        "000419.SZ",
+        "688041.SH",
+        "600143.SH",
+        "600699.SH",
+        "601579.SH",
+        "000677.SZ",
+        "000715.SZ",
+        "000788.SZ",
+        "000810.SZ",
+        "002139.SZ",
+        "002304.SZ",
+        "002531.SZ",
+        "002562.SZ",
+        "002999.SZ",
+        "300740.SZ",
+        "300832.SZ",
+        "301181.SZ",
+        "600210.SH",
+        "601798.SH",
+        "601999.SH",
+        "603015.SH",
+        "605060.SH",
+        "688029.SH",
+        "688183.SH",
+        "688580.SH",
+        "688612.SH",
+        "000028.SZ",
+        "000425.SZ",
+        "000529.SZ"
+      ],
+      "not_published": true,
+      "outlook": "/home/emox/work/data/market-tools/value-ca71/study"
+    },
+    "replay-latest": {
+      "outlook_at": "2026-12-27T16:41:02.894625+08:00",
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "companies": [
+        "000025.SZ",
+        "000680.SZ",
+        "002415.SZ",
+        "000729.SZ",
+        "300017.SZ",
+        "001216.SZ",
+        "001339.SZ",
+        "001359.SZ",
+        "600309.SH",
+        "603611.SH",
+        "000411.SZ",
+        "000419.SZ",
+        "688041.SH",
+        "600143.SH",
+        "600699.SH",
+        "601579.SH",
+        "000677.SZ",
+        "000715.SZ",
+        "000788.SZ",
+        "000810.SZ",
+        "002139.SZ",
+        "002304.SZ",
+        "002531.SZ",
+        "002562.SZ",
+        "002999.SZ",
+        "300740.SZ",
+        "300832.SZ",
+        "301181.SZ",
+        "600210.SH",
+        "601798.SH",
+        "601999.SH",
+        "603015.SH",
+        "605060.SH",
+        "688029.SH",
+        "688183.SH",
+        "688580.SH",
+        "688612.SH",
+        "000028.SZ",
+        "000425.SZ",
+        "000529.SZ"
+      ],
+      "not_published": true,
+      "outlook": "/home/emox/work/data/market-tools/value-ca71/study/forward/reader"
+    }
+  },
+  "observations": {
+    "first": {
+      "version": "mt1.v2.12.0",
+      "visible_at": "2026-12-27T16:30:56.983010+08:00",
+      "asof": "2026-12-27T16:41:02.149170+08:00",
+      "latest_session": null,
+      "anchors": 0,
+      "targets": 1702,
+      "counts": {
+        "有估值": 22,
+        "缺估值": 415,
+        "条件": 13
+      },
+      "errors": 0,
+      "invalid": 0,
+      "horizons": {
+        "20d": {
+          "not_matured": 450
+        },
+        "40d": {
+          "not_matured": 450
+        },
+        "60d": {
+          "not_matured": 450
+        },
+        "6m": {
+          "not_matured": 450
+        },
+        "12m": {
+          "not_matured": 450
+        }
+      }
+    },
+    "latest": {
+      "version": "mt1.v2.12.0",
+      "visible_at": "2026-12-27T16:30:56.983010+08:00",
+      "asof": "2026-12-27T16:41:02.894625+08:00",
+      "latest_session": null,
+      "anchors": 0,
+      "targets": 1702,
+      "counts": {
+        "有估值": 22,
+        "缺估值": 415,
+        "条件": 13
+      },
+      "errors": 0,
+      "invalid": 0,
+      "horizons": {
+        "20d": {
+          "not_matured": 450
+        },
+        "40d": {
+          "not_matured": 450
+        },
+        "60d": {
+          "not_matured": 450
+        },
+        "6m": {
+          "not_matured": 450
+        },
+        "12m": {
+          "not_matured": 450
+        }
+      }
+    }
+  },
+  "requests": {
+    "reused": 18,
+    "incremental": 18,
+    "new_cninfo": 0,
+    "new_seller": 0,
+    "new_market": 0
+  },
+  "worker_receipts": {
+    "/home/emox/work/data/market-tools/value-ca71/study/beta/hosts/2026-12-27T16:17:22.050268+08:00.json": {
+      "local": {
+        "eligible": true,
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 57348512,
+        "cores": 20,
+        "load": 1.3779296875
+      },
+      "wsl": {
+        "eligible": true,
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 48007636,
+        "cores": 16,
+        "load": 0.0
+      },
+      "5090": {
+        "eligible": false,
+        "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+      },
+      "Dual5090": {
+        "eligible": false,
+        "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+      }
+    },
+    "/home/emox/work/data/market-tools/value-ca71/study/hosts/2026-12-27T16:23:48.549484+08:00.json": {
+      "local": {
+        "eligible": true,
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 57604356,
+        "cores": 20,
+        "load": 0.326171875
+      },
+      "wsl": {
+        "eligible": true,
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 47999224,
+        "cores": 16,
+        "load": 0.00146484375
+      },
+      "5090": {
+        "eligible": false,
+        "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+      },
+      "Dual5090": {
+        "eligible": false,
+        "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+      }
+    },
+    "/home/emox/work/data/market-tools/value-ca71/study/drivers/hosts/2026-12-27T16:35:12.283428+08:00.json": {
+      "local": {
+        "eligible": true,
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 57723628,
+        "cores": 20,
+        "load": 0.52783203125
+      },
+      "wsl": {
+        "eligible": true,
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 47999760,
+        "cores": 16,
+        "load": 0.02392578125
+      },
+      "5090": {
+        "eligible": false,
+        "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+      },
+      "Dual5090": {
+        "eligible": false,
+        "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+      }
+    },
+    "/home/emox/work/data/market-tools/value-ca71/check/hosts/2026-12-27T16:33:17.554130+08:00.json": {
+      "local": {
+        "eligible": true,
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 57827908,
+        "cores": 20,
+        "load": 0.7421875
+      },
+      "wsl": {
+        "eligible": true,
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 47977416,
+        "cores": 16,
+        "load": 0.0390625
+      },
+      "5090": {
+        "eligible": false,
+        "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+      },
+      "Dual5090": {
+        "eligible": false,
+        "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+      }
+    }
+  },
+  "tests": "385 passed in 5.23s"
+}
