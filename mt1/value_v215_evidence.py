@@ -22,6 +22,63 @@ ACT = re.compile(
 )
 
 
+def merge_record(records, item):
+    code, doc = item["code"], item["doc"]
+    if code not in records or not "20261001" <= item["ann_date"] <= "20261225":
+        return
+    # 同一公告从多股页、单股页和按 ID 归档的正文合流。目录与正文各取首次。
+    old = records[code].setdefault(doc, {})
+    for k, t in (("index", "index_seen"), ("pdf", "first_seen_at")):
+        if old.get(t) and (not item.get(t) or old[t] <= item[t]):
+            item = {
+                x: y
+                for x, y in item.items()
+                if x not in (k, t)
+                and not (k == "pdf" and x == "text" and "text" in old)
+            }
+    old.update(item)
+
+
+def archived_actions(records, dirs):
+    codes = {c[:6]: c for c in records}
+    for d in dict.fromkeys(dirs):
+        paths = [
+            *d.glob("*.json"),
+            *(d / "index").glob("*.json"),
+            *(d / "documents").glob("*.json"),
+        ]
+        for path in sorted(paths):
+            r = read(path)
+            if not isinstance(r, dict):
+                continue
+            if "doc" in r and "text" in r and "code" in r:
+                merge_record(records, r)
+            elif "response" in r:
+                for row in r["response"]["announcements"] or []:
+                    c = codes.get(row["secCode"])
+                    url = row["adjunctUrl"]
+                    if c and url and url.startswith("finalpage/"):
+                        merge_record(
+                            records,
+                            dict(
+                                code=c,
+                                doc=row["announcementId"],
+                                title=row["announcementTitle"],
+                                ann_date=url.split("/")[1].replace("-", ""),
+                                source="https://static.cninfo.com.cn/" + url,
+                                index=str(path),
+                                index_seen=r["request"]["received_at"],
+                            ),
+                        )
+        ledger = d / "study/actions.json"
+        if ledger.exists():
+            for v in read(ledger).values():
+                merge_record(
+                    records,
+                    dict(v, ann_date=v["day"].replace("-", ""), ledger=str(ledger)),
+                )
+
+
 def directory(intake, root, codes):
     config = read(intake / "intake.json")
     prior = Path(config["prior_r1"])
@@ -76,6 +133,9 @@ def directory(intake, root, codes):
             r = read(path)
         docs[r["doc"]] = r
         records[c][r["doc"]] = r
+    archived_actions(records, [*dirs, q])
+    for rec in records.values():
+        docs.update({doc: r for doc, r in rec.items() if r.get("text")})
     for path in (root / "scans").glob("*.json"):
         info = read(path)
         for c, rec in records.items():
