@@ -1,0 +1,395 @@
+{
+  "work_id": "work_eb769446d1a7bb5da822",
+  "stage": "R2 开发交付，待来源独立验收",
+  "at": "2026-12-27T21:50:24.201890+08:00",
+  "code_git": "30bd542c8ea0fc83728c65f8827c117f78ee4269",
+  "prior_git": "1965898970936bb58f6505e49209fd0e85666df8",
+  "version": "mt1.v2.13.0",
+  "scope": "仅独立续读；全部新增测试输入和结果均为合成，不是原450家实绩",
+  "root": "/home/emox/work/data/market-tools/value-eb76/r2-8YPDOU",
+  "new_requests": 0,
+  "new_valuations": 0,
+  "real_resume_calls": 0,
+  "synthetic_input": {
+    "start": "2026-12-27T16:30:56.983010+08:00",
+    "anchor": "2026-12-28",
+    "code": "A",
+    "horizon": "20d",
+    "closes": "100+i",
+    "factor": 1,
+    "entry_bps": 10,
+    "exit_bps": 10
+  },
+  "r1_reproduction": {
+    "test": "test_cross_batch_late_and_reentry",
+    "actual_review": "old",
+    "incorrect_net_return": 0.19760239760239773,
+    "log": "red.log"
+  },
+  "rules": [
+    "seen、checked_at 同时不晚于截点，按真实核查时刻倒序，不按到达序",
+    "同刻非解除类优先；同类用不可变 ID 倒序；每期独立选择首个闭区间重叠件",
+    "不拼接局部核查，完整窗口与费用仍由原 interval 处理"
+  ],
+  "tests": {
+    "count": 6,
+    "admission_at": "2026-12-27T21:48:48.922233+08:00",
+    "probes": {
+      "local": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "eligible": true,
+        "available_kib": 57514724,
+        "cores": 20,
+        "load": 0.52294921875,
+        "python": "3.12.3",
+        "cpu_slot_occupied": false
+      },
+      "wsl": {
+        "host": "DESKTOP-OAE94K7",
+        "eligible": true,
+        "available_kib": 48002312,
+        "cores": 16,
+        "load": 0.0,
+        "python": "3.12.3",
+        "cpu_slot_occupied": false
+      },
+      "5090": {
+        "host": "aaa-System-Product-Name",
+        "eligible": true,
+        "available_kib": 115079784,
+        "cores": 32,
+        "load": 9.7724609375,
+        "python": "3.14.6",
+        "cpu_slot_occupied": false
+      },
+      "Dual5090": {
+        "host": "s-Z890-AERO-G",
+        "eligible": true,
+        "available_kib": 120382176,
+        "cores": 24,
+        "load": 2.5849609375,
+        "python": "3.12.3",
+        "cpu_slot_occupied": false
+      }
+    },
+    "lock": ".mt1-v25-cpu.lock (flock -n)",
+    "local": {
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3",
+      "status": "3 passed in 0.38s",
+      "log": "green.log",
+      "cases": [
+        "test_cross_batch_late_and_reentry",
+        "test_visible_at_cut_and_input_boundary",
+        "test_resume_to_three_isolated_readers"
+      ]
+    },
+    "remote": [
+      {
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3",
+        "test": "test_batch_order_and_timezone",
+        "passed": true,
+        "trace": [
+          [
+            "new",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "new",
+            null,
+            0.19999999999999996
+          ]
+        ],
+        "at": "2026-12-27T13:49:23.647668+00:00",
+        "received": "2026-12-27T21:49:25.039434+08:00"
+      },
+      {
+        "host": "aaa-System-Product-Name",
+        "python": "3.14.6",
+        "test": "test_equal_instant_conflict",
+        "passed": true,
+        "trace": [
+          [
+            "a",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "clear",
+            0.19760239760239773,
+            0.19999999999999996
+          ],
+          [
+            "a",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "clear",
+            0.19760239760239773,
+            0.19999999999999996
+          ],
+          [
+            "a",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "clear",
+            0.19760239760239773,
+            0.19999999999999996
+          ],
+          [
+            "a",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "clear",
+            0.19760239760239773,
+            0.19999999999999996
+          ],
+          [
+            "a",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "clear",
+            0.19760239760239773,
+            0.19999999999999996
+          ],
+          [
+            "a",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "clear",
+            0.19760239760239773,
+            0.19999999999999996
+          ],
+          [
+            "a",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "clear",
+            0.19760239760239773,
+            0.19999999999999996
+          ],
+          [
+            "a",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "clear",
+            0.19760239760239773,
+            0.19999999999999996
+          ]
+        ],
+        "at": "2026-12-27T13:49:22.811501+00:00",
+        "received": "2026-12-27T21:49:23.508087+08:00"
+      },
+      {
+        "host": "s-Z890-AERO-G",
+        "python": "3.12.3",
+        "test": "test_per_window_overlap_and_release",
+        "passed": true,
+        "trace": [
+          [
+            "old",
+            0.19760239760239773,
+            0.19999999999999996
+          ],
+          [
+            "edge",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "partial",
+            null,
+            0.19999999999999996
+          ],
+          [
+            "clear",
+            0.19760239760239773,
+            0.19999999999999996
+          ]
+        ],
+        "at": "2026-12-27T13:49:18.564889+00:00",
+        "received": "2026-12-27T21:49:18.780429+08:00"
+      }
+    ],
+    "remote_trace_order": [
+      "review_id",
+      "net_return",
+      "price_return"
+    ],
+    "reader_replay": [
+      {
+        "synthetic_clock": "2027-04-01T16:00:00+08:00",
+        "readers": [
+          "value_shadow.company_pack",
+          "action_integration.value_material",
+          "action_report.report_sections"
+        ],
+        "not_published": true,
+        "frozen_visible": false,
+        "structured_equal": true,
+        "report_contains_observation_text": true,
+        "review": {
+          "id": "new",
+          "code": "A",
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-25",
+          "checked_at": "2027-02-03T16:00:00+08:00",
+          "actions_status": "unresolved",
+          "suspension_status": "none_verified",
+          "listing_status": "listed",
+          "sources": [
+            "合成核查"
+          ]
+        },
+        "market": {
+          "end": "2027-01-25",
+          "end_close": 120,
+          "price_return": 0.19999999999999996,
+          "max_drawdown": 0.0,
+          "price_excess": {
+            "csi300": 0.09999999999999987,
+            "industry": 0.19999999999999996
+          },
+          "index_return": {
+            "csi300": 0.10000000000000009,
+            "industry": 0.0
+          },
+          "corporate_actions": "not_verified",
+          "net_return": null,
+          "price_return_after_fees": null
+        },
+        "receipt": "/home/emox/work/data/market-tools/value-eb76/r2-8YPDOU/green/test_resume_to_three_isolated_0-new/receipt.json"
+      },
+      {
+        "synthetic_clock": "2027-04-02T16:00:00+08:00",
+        "readers": [
+          "value_shadow.company_pack",
+          "action_integration.value_material",
+          "action_report.report_sections"
+        ],
+        "not_published": true,
+        "frozen_visible": false,
+        "structured_equal": true,
+        "report_contains_observation_text": true,
+        "review": {
+          "id": "clear",
+          "code": "A",
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-25",
+          "checked_at": "2027-03-02T16:00:00+08:00",
+          "actions_status": "none_verified",
+          "suspension_status": "none_verified",
+          "listing_status": "listed",
+          "sources": [
+            "合成核查"
+          ]
+        },
+        "market": {
+          "end": "2027-01-25",
+          "end_close": 120,
+          "price_return": 0.19999999999999996,
+          "max_drawdown": 0.0,
+          "price_excess": {
+            "csi300": 0.09999999999999987,
+            "industry": 0.19999999999999996
+          },
+          "index_return": {
+            "csi300": 0.10000000000000009,
+            "industry": 0.0
+          },
+          "corporate_actions": "none_verified",
+          "net_return": 0.19760239760239773,
+          "price_return_after_fees": 0.19760239760239773
+        },
+        "receipt": "/home/emox/work/data/market-tools/value-eb76/r2-8YPDOU/green/test_resume_to_three_isolated_0-clear/receipt.json"
+      }
+    ]
+  },
+  "protection": {
+    "before": "2026-12-27T21:47:00.835905+08:00",
+    "after": "2026-12-27T21:49:32.300679+08:00",
+    "counts": {
+      "formal": 5,
+      "frozen": 450,
+      "reader": 7
+    },
+    "changed": []
+  },
+  "prior_artifacts": [
+    "delivery.json",
+    "ledger.json",
+    "receipt.json",
+    "verification.json",
+    "references.json",
+    "cohort.csv",
+    "profiles.csv",
+    "risk.csv",
+    "fields.csv",
+    "comparison.json",
+    "assets.csv",
+    "grid.csv.gz",
+    "stress.csv.gz"
+  ],
+  "pending_development": [],
+  "unrecovered_execution_failures": [],
+  "evidence_limits": [
+    "13条件和112仅财务不提级，仅新产业恢复；广弘、交大思诺稳态利润非正，云汉过渡购建不可行。未穷尽其余公告。",
+    "同行是固定子样，价格指数与复权个股红利口径不同，行情缓存无逐日首见；额度未另查。",
+    "PET 耗量、调价时差、资助实付、工程应付明细、维护及扩张拆分、未上市资产退出、税费、少数及资金上划条件未完全确证。"
+  ],
+  "maturity": {
+    "version": "mt1.v2.13.0",
+    "asof": "2026-12-27T21:21:39.745410+08:00",
+    "visible_at": "2026-12-27T16:30:56.983010+08:00",
+    "targets": 1702,
+    "counts": {
+      "未到期": 1702,
+      "期末已过缺披露": 0,
+      "失效": 0,
+      "已兑现": 0
+    },
+    "basis": {
+      "FY": 1426,
+      "Q4": 276
+    },
+    "companies": 450,
+    "issuers": 35,
+    "metrics": [],
+    "events": 0,
+    "anchors": 0,
+    "latest_session": null,
+    "cache_tail": "2026-12-25",
+    "horizons": {
+      "20d": {
+        "not_matured": 450
+      },
+      "40d": {
+        "not_matured": 450
+      },
+      "60d": {
+        "not_matured": 450
+      },
+      "6m": {
+        "not_matured": 450
+      },
+      "12m": {
+        "not_matured": 450
+      }
+    }
+  }
+}
