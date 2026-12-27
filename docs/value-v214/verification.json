@@ -1,0 +1,2108 @@
+{
+  "legacy": {
+    "600210.SH": [
+      {
+        "wacc": 0.04828414811958009,
+        "free": -41523314.78335035,
+        "explicit": 3199322199.353737,
+        "terminal_pv": 10521834545.23841,
+        "required": 976116376.3612039,
+        "ev": 13721156744.592148,
+        "value": 7.4014536527181525,
+        "covers": true,
+        "认余现": {
+          "net": 1519382056.05,
+          "required": 976116376.3612039,
+          "price": 7.218180740152696,
+          "margin": 543265679.688796
+        },
+        "不认余现": {
+          "net": 1519382056.05,
+          "required": 976116376.3612039,
+          "price": 7.218180740152696,
+          "margin": 543265679.688796
+        }
+      },
+      {
+        "wacc": 0.050785410464942164,
+        "free": -41523314.78335035,
+        "explicit": 3188204120.182922,
+        "terminal_pv": 10052310468.022305,
+        "required": 1456758532.7481248,
+        "ev": 13240514588.205227,
+        "value": 7.0845612559411775,
+        "covers": true,
+        "认余现": {
+          "net": 1519382056.05,
+          "required": 1456758532.7481248,
+          "price": 6.901288343375721,
+          "margin": 62623523.301875114
+        },
+        "不认余现": {
+          "net": 1519382056.05,
+          "required": 1456758532.7481248,
+          "price": 6.901288343375721,
+          "margin": 62623523.301875114
+        }
+      },
+      {
+        "wacc": 0.054462933465110865,
+        "free": -41523314.78335035,
+        "explicit": 3170096284.770252,
+        "terminal_pv": 9408188469.783752,
+        "required": 2118988366.399347,
+        "ev": 12578284754.554005,
+        "value": 6.647946205816407,
+        "covers": false,
+        "认余现": {
+          "net": 1519382056.05,
+          "required": 2118988366.399347,
+          "price": 6.46467329325095,
+          "margin": -599606310.3493471
+        },
+        "不认余现": {
+          "net": 1519382056.05,
+          "required": 2118988366.399347,
+          "price": 6.46467329325095,
+          "margin": -599606310.3493471
+        }
+      },
+      {
+        "wacc": 0.054381901298816517,
+        "free": -41523314.78335035,
+        "explicit": 3170514772.077387,
+        "terminal_pv": 9421798377.677214,
+        "required": 2104959971.1987512,
+        "ev": 12592313149.7546,
+        "value": 6.657195273379412,
+        "covers": false,
+        "认余现": {
+          "net": 1519382056.05,
+          "required": 2104959971.1987512,
+          "price": 6.473922360813956,
+          "margin": -585577915.1487513
+        },
+        "不认余现": {
+          "net": 1519382056.05,
+          "required": 2104959971.1987512,
+          "price": 6.473922360813956,
+          "margin": -585577915.1487513
+        }
+      }
+    ],
+    "000419.SZ": [
+      {
+        "wacc": 0.04859026543615196,
+        "free": 930091011.3962513,
+        "explicit": 295806457.4268492,
+        "terminal_pv": 1005776808.044589,
+        "required": 1118510831.7823107,
+        "ev": 1301583265.4714382,
+        "value": 4.899145103255161,
+        "covers": true,
+        "认余现": {
+          "net": 1141514897.02,
+          "required": 1118510831.7823107,
+          "price": 4.532319351116326,
+          "margin": 23004065.237689257,
+          "critical": 9.99128313411955
+        },
+        "不认余现": {
+          "net": 1141514897.02,
+          "required": 2048601843.1785622,
+          "price": 2.82128055537651,
+          "margin": -907086946.1585622,
+          "critical": 20.047302318026585
+        }
+      },
+      {
+        "wacc": 0.0479536210651656,
+        "free": 930091011.3962513,
+        "explicit": 296008631.5390586,
+        "terminal_pv": 1017579816.9772949,
+        "required": 1106505648.7373953,
+        "ev": 1313588448.5163536,
+        "value": 4.921230397799585,
+        "covers": true,
+        "认余现": {
+          "net": 1141514897.02,
+          "required": 1106505648.7373953,
+          "price": 4.5544046456607505,
+          "margin": 35009248.282604694,
+          "critical": 9.861484706302521
+        },
+        "不认余现": {
+          "net": 1141514897.02,
+          "required": 2036596660.1336465,
+          "price": 2.8433658499209353,
+          "margin": -895081763.1136465,
+          "critical": 19.917503890209552
+        }
+      },
+      {
+        "wacc": 0.04658020157139537,
+        "free": 930091011.3962513,
+        "explicit": 296417545.74564457,
+        "terminal_pv": 1043575173.3047296,
+        "required": 1080101378.2033749,
+        "ev": 1339992719.050374,
+        "value": 4.969804925134384,
+        "covers": true,
+        "认余现": {
+          "net": 1141514897.02,
+          "required": 1080101378.2033749,
+          "price": 4.60297917299555,
+          "margin": 61413518.81662512,
+          "critical": 9.576005277113564
+        },
+        "不认余现": {
+          "net": 1141514897.02,
+          "required": 2010192389.599626,
+          "price": 2.891940377255735,
+          "margin": -868677492.5796261,
+          "critical": 19.632024461020595
+        }
+      },
+      {
+        "wacc": 0.039788222441504525,
+        "free": 930091011.3962513,
+        "explicit": 297753547.6407992,
+        "terminal_pv": 1181498241.360353,
+        "required": 940842308.2525966,
+        "ev": 1479251789.0011523,
+        "value": 5.2259924040206975,
+        "covers": true,
+        "认余现": {
+          "net": 1141514897.02,
+          "required": 940842308.2525966,
+          "price": 4.859166651881862,
+          "margin": 200672588.76740336,
+          "critical": 8.07035490333368
+        },
+        "不认余现": {
+          "net": 1141514897.02,
+          "required": 1870933319.648848,
+          "price": 3.148127856142047,
+          "margin": -729418422.6288481,
+          "critical": 18.126374087240713
+        }
+      }
+    ],
+    "300832.SZ": [
+      {
+        "wacc": 0.04428864988961133,
+        "free": 128446825.82498398,
+        "explicit": 8747486751.31919,
+        "terminal_pv": 37713519812.62863,
+        "required": 1648448294.337195,
+        "ev": 46461006563.94782,
+        "value": 61.277256361145554,
+        "covers": false
+      },
+      {
+        "wacc": 0.04299957467474659,
+        "free": 128446825.82498398,
+        "explicit": 8756537796.481344,
+        "terminal_pv": 38616791030.70304,
+        "required": 736126031.1006304,
+        "ev": 47373328827.18439,
+        "value": 62.438387138025945,
+        "covers": true
+      },
+      {
+        "wacc": 0.04582785673344752,
+        "free": 128446825.82498398,
+        "explicit": 8734844317.925299,
+        "terminal_pv": 36660536330.82744,
+        "required": 2714074209.5322785,
+        "ev": 45395380648.75274,
+        "value": 59.92101296269469,
+        "covers": false
+      },
+      {
+        "wacc": 0.03558830472991657,
+        "free": 128446825.82498398,
+        "explicit": 8772423783.9252,
+        "terminal_pv": 44013318856.08262,
+        "required": -4676287781.722802,
+        "ev": 52785742640.00782,
+        "value": 69.32687436290938,
+        "covers": true
+      }
+    ]
+  },
+  "trials": {
+    "000028.SZ-0": {
+      "基档": {
+        "wacc": 0.044693447962186675,
+        "free": -98733074.39615059,
+        "explicit": 5366856201.631384,
+        "terminal_pv": 23233363464.870358,
+        "required": -9632925047.72559,
+        "ev": 28600219666.50174,
+        "value": 42.27732941041751,
+        "reverse": 0.012315104270595094
+      },
+      "联合": {
+        "wacc": 0.044693447962186675,
+        "free": -6259874057.809495,
+        "explicit": 3055845541.7433243,
+        "terminal_pv": 9228067424.810818,
+        "required": 12844522635.635351,
+        "ev": 12283912966.554142,
+        "value": 5.562766789964475,
+        "reverse": null
+      }
+    },
+    "000028.SZ-1": {
+      "基档": {
+        "wacc": 0.044693447962186675,
+        "free": -304123924.35419655,
+        "explicit": 5352536903.033656,
+        "terminal_pv": 23233363464.870358,
+        "required": -9413214899.169819,
+        "ev": 28585900367.904015,
+        "value": 41.91845583539541,
+        "reverse": 0.012491395945696076
+      },
+      "联合": {
+        "wacc": 0.044693447962186675,
+        "free": -6465264907.767541,
+        "explicit": 3041528485.4105253,
+        "terminal_pv": 9228067424.810818,
+        "required": 13064230541.926195,
+        "ev": 12269595910.221344,
+        "value": 5.203896877447892,
+        "reverse": null
+      }
+    },
+    "000568.SZ": {
+      "基档": {
+        "wacc": 0.061970220814515635,
+        "free": 22202578918.62049,
+        "explicit": 24581680955.0665,
+        "terminal_pv": 86240242539.20837,
+        "required": 10215965542.904652,
+        "ev": 110821923494.27487,
+        "value": 88.90792357359412,
+        "reverse": 0.5049293319891182
+      },
+      "联合": {
+        "wacc": 0.061970220814515635,
+        "free": 20764730964.008476,
+        "explicit": 23384525621.69135,
+        "terminal_pv": 66293001461.491264,
+        "required": 32798209908.60892,
+        "ev": 89677527083.18262,
+        "value": 73.56569793324617,
+        "reverse": null
+      }
+    },
+    "000737.SZ": {
+      "基档": {
+        "wacc": 0.08060870733494795,
+        "free": -2519870606.7256618,
+        "explicit": -15189018999.615374,
+        "terminal_pv": 97617368114.10149,
+        "required": -53098087887.840454,
+        "ev": 82428349114.48611,
+        "value": 37.105913494199704,
+        "reverse": 0.04503931584348175
+      },
+      "联合": {
+        "wacc": 0.08060870733494795,
+        "free": -5892711211.87775,
+        "explicit": -18987599804.11376,
+        "terminal_pv": 70299985453.74062,
+        "required": -18609283817.8291,
+        "ev": 51312385649.626854,
+        "value": 18.998859112631692,
+        "reverse": null
+      }
+    },
+    "000852.SZ": {
+      "基档": {
+        "wacc": 0.03271912956271261,
+        "free": 136168858.54026318,
+        "explicit": 781937599.0248871,
+        "terminal_pv": 208395417.69770774,
+        "required": 6154264246.517141,
+        "ev": 990333016.7225949,
+        "value": -2.010609606075056,
+        "reverse": 0.2830020061297783
+      },
+      "联合": {
+        "wacc": 0.03271912956271261,
+        "free": -422110439.39494133,
+        "explicit": 739141815.5812854,
+        "terminal_pv": 7999438.049292808,
+        "required": 6955735307.544363,
+        "ev": 747141253.6305782,
+        "value": -2.8536529928875383,
+        "reverse": null
+      }
+    },
+    "002241.SZ": {
+      "基档": {
+        "wacc": 0.07138610358396731,
+        "free": 2148469439.4754124,
+        "explicit": 1613757256.5935185,
+        "terminal_pv": 46436213764.81853,
+        "required": 55711081725.60254,
+        "ev": 48049971021.41205,
+        "value": 8.96787180760752,
+        "reverse": 0.05647371024594831
+      },
+      "联合": {
+        "wacc": 0.07138610358396731,
+        "free": -6064948420.492826,
+        "explicit": -3257801309.0350347,
+        "terminal_pv": 25931330790.256226,
+        "required": 89300941125.76164,
+        "ev": 22673529481.22119,
+        "value": -0.44267078865574927,
+        "reverse": null
+      }
+    },
+    "600132.SH": {
+      "基档": {
+        "wacc": 0.0484877614458207,
+        "free": 1491171535.4852853,
+        "explicit": 10222100089.00973,
+        "terminal_pv": 43431785553.91559,
+        "required": -32382896351.0806,
+        "ev": 53653885642.925316,
+        "value": 110.66696785605123,
+        "reverse": 0.08783260942407486
+      },
+      "联合": {
+        "wacc": 0.0484877614458207,
+        "free": 325054200.31027555,
+        "explicit": 9510966079.272161,
+        "terminal_pv": 30383076549.356663,
+        "required": -17456936001.609097,
+        "ev": 39894042628.62882,
+        "value": 79.82637153306197,
+        "reverse": null
+      }
+    },
+    "600276.SH": {
+      "基档": {
+        "wacc": 0.04574031459439823,
+        "free": 41742564897.63376,
+        "explicit": 34700914794.20007,
+        "terminal_pv": 205750572267.6791,
+        "required": 5610273590.767029,
+        "ev": 240451487061.87918,
+        "value": 42.5031258237068,
+        "reverse": 0.2506324189709371
+      },
+      "联合": {
+        "wacc": 0.04574031459439823,
+        "free": 38960778381.172806,
+        "explicit": 32041286577.142056,
+        "terminal_pv": 141416808071.0993,
+        "required": 75385452520.8658,
+        "ev": 173458094648.24136,
+        "value": 31.99038245983282,
+        "reverse": null
+      }
+    },
+    "600630.SH": {
+      "基档": {
+        "wacc": 0.04757715161060775,
+        "free": 179507084.81847578,
+        "explicit": 66323232.44830344,
+        "terminal_pv": 417280360.58879393,
+        "required": 1969262002.5744267,
+        "ev": 483603593.0370974,
+        "value": 0.9661040062078692,
+        "reverse": 0.08188790117378811
+      },
+      "联合": {
+        "wacc": 0.04757715161060775,
+        "free": 23990762.144481868,
+        "explicit": 9986551.186750514,
+        "terminal_pv": 123644259.98495358,
+        "required": 2474751107.113814,
+        "ev": 133630811.1717041,
+        "value": -0.22366957678647065,
+        "reverse": null
+      }
+    },
+    "688818.SH": {
+      "基档": {
+        "wacc": 0.09407313572934638,
+        "free": 457735879.68992394,
+        "explicit": -2006956014.0120075,
+        "terminal_pv": 3229356092.4240522,
+        "required": 59094655973.53803,
+        "ev": 1222400078.4120448,
+        "value": 1.0110202167476483,
+        "reverse": 0.6559414433979531
+      },
+      "联合": {
+        "wacc": 0.09407313572934638,
+        "free": 124110470.12043619,
+        "explicit": -2254752177.68321,
+        "terminal_pv": 2158899171.367596,
+        "required": 60746534467.83518,
+        "ev": -95853006.31561375,
+        "value": 0.059983442017613374,
+        "reverse": null
+      }
+    }
+  },
+  "readers": [
+    {
+      "outlook_at": "2026-12-27T21:21:39.790186+08:00",
+      "frozen_at": "2026-12-25T08:47:57.313329+00:00",
+      "recheck_version": "mt1.v2.13.0",
+      "not_published": true,
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "companies": [
+        "000025.SZ",
+        "000680.SZ",
+        "002415.SZ",
+        "000729.SZ",
+        "300017.SZ",
+        "001216.SZ",
+        "001339.SZ",
+        "001359.SZ",
+        "600309.SH",
+        "603611.SH",
+        "000411.SZ",
+        "000419.SZ",
+        "688041.SH",
+        "600143.SH",
+        "000529.SZ",
+        "600699.SH",
+        "601579.SH",
+        "000677.SZ",
+        "000715.SZ",
+        "000788.SZ",
+        "000810.SZ",
+        "002139.SZ",
+        "002304.SZ",
+        "002531.SZ",
+        "002562.SZ",
+        "002999.SZ",
+        "300740.SZ",
+        "300832.SZ",
+        "300851.SZ",
+        "301181.SZ",
+        "301563.SZ",
+        "600210.SH",
+        "601798.SH",
+        "601999.SH",
+        "603015.SH",
+        "605060.SH",
+        "688029.SH",
+        "688183.SH",
+        "688580.SH",
+        "688612.SH",
+        "000028.SZ",
+        "002241.SZ",
+        "600276.SH",
+        "000568.SZ",
+        "000737.SZ",
+        "000852.SZ",
+        "600132.SH",
+        "600630.SH",
+        "688818.SH",
+        "000425.SZ",
+        "000856.SZ",
+        "688613.SH",
+        "000030.SZ",
+        "600916.SH",
+        "688002.SH"
+      ],
+      "after": {
+        "000025.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000680.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "002415.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000729.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "300017.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "001216.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "001339.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "001359.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "600309.SH": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "603611.SH": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000411.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000419.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "688041.SH": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "600143.SH": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000529.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "600699.SH": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "601579.SH": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000677.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000715.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000788.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000810.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "002139.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "002304.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "002531.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "002562.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "002999.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "300740.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "300832.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "300851.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "301181.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "301563.SZ": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "600210.SH": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "601798.SH": {
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "601999.SH": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "603015.SH": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "605060.SH": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "688029.SH": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "688183.SH": {
+          "recheck": "mt1.v2.13.0",
+          "condition": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "688580.SH": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "688612.SH": {
+          "outlook": "mt1.v2.13.0",
+          "recheck": "mt1.v2.13.0",
+          "capital": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000028.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "002241.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "600276.SH": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000568.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000737.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000852.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "600132.SH": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "600630.SH": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "688818.SH": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000425.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000856.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "688613.SH": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "000030.SZ": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "600916.SH": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        },
+        "688002.SH": {
+          "recheck": "mt1.v2.13.0",
+          "observation": "mt1.v2.13.0"
+        }
+      },
+      "path": "/home/emox/work/data/market-tools/value-9101/replay-old"
+    },
+    {
+      "outlook_at": "2026-12-28T00:47:20.101520+08:00",
+      "frozen_at": "2026-12-25T08:47:57.313329+00:00",
+      "recheck_version": "mt1.v2.14.0",
+      "not_published": true,
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "companies": [
+        "000025.SZ",
+        "000680.SZ",
+        "002415.SZ",
+        "000729.SZ",
+        "300017.SZ",
+        "001216.SZ",
+        "001339.SZ",
+        "001359.SZ",
+        "600309.SH",
+        "603611.SH",
+        "000411.SZ",
+        "000419.SZ",
+        "688041.SH",
+        "600143.SH",
+        "000529.SZ",
+        "600699.SH",
+        "601579.SH",
+        "000677.SZ",
+        "000715.SZ",
+        "000788.SZ",
+        "000810.SZ",
+        "002139.SZ",
+        "002304.SZ",
+        "002531.SZ",
+        "002562.SZ",
+        "002999.SZ",
+        "300740.SZ",
+        "300832.SZ",
+        "300851.SZ",
+        "301181.SZ",
+        "301563.SZ",
+        "600210.SH",
+        "601798.SH",
+        "601999.SH",
+        "603015.SH",
+        "605060.SH",
+        "688029.SH",
+        "688183.SH",
+        "688580.SH",
+        "688612.SH",
+        "000028.SZ",
+        "002241.SZ",
+        "600276.SH",
+        "000568.SZ",
+        "000737.SZ",
+        "000852.SZ",
+        "600132.SH",
+        "600630.SH",
+        "688818.SH",
+        "000425.SZ",
+        "000856.SZ",
+        "688613.SH",
+        "000030.SZ",
+        "600916.SH",
+        "688002.SH"
+      ],
+      "after": {
+        "000025.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000680.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002415.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000729.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300017.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "001216.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "001339.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "001359.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600309.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "603611.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000411.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000419.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688041.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600143.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000529.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600699.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "601579.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000677.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000715.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000788.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000810.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002139.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002304.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002531.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002562.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002999.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300740.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300832.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300851.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "301181.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "301563.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600210.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "601798.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "601999.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "603015.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "605060.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688029.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688183.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688580.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688612.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000028.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002241.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600276.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000568.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000737.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000852.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600132.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600630.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688818.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000425.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000856.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688613.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000030.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600916.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688002.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        }
+      },
+      "path": "/home/emox/work/data/market-tools/value-9101/replay-first"
+    },
+    {
+      "outlook_at": "2026-12-28T00:47:20.480852+08:00",
+      "frozen_at": "2026-12-25T08:47:57.313329+00:00",
+      "recheck_version": "mt1.v2.14.0",
+      "not_published": true,
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "companies": [
+        "000025.SZ",
+        "000680.SZ",
+        "002415.SZ",
+        "000729.SZ",
+        "300017.SZ",
+        "001216.SZ",
+        "001339.SZ",
+        "001359.SZ",
+        "600309.SH",
+        "603611.SH",
+        "000411.SZ",
+        "000419.SZ",
+        "688041.SH",
+        "600143.SH",
+        "000529.SZ",
+        "600699.SH",
+        "601579.SH",
+        "000677.SZ",
+        "000715.SZ",
+        "000788.SZ",
+        "000810.SZ",
+        "002139.SZ",
+        "002304.SZ",
+        "002531.SZ",
+        "002562.SZ",
+        "002999.SZ",
+        "300740.SZ",
+        "300832.SZ",
+        "300851.SZ",
+        "301181.SZ",
+        "301563.SZ",
+        "600210.SH",
+        "601798.SH",
+        "601999.SH",
+        "603015.SH",
+        "605060.SH",
+        "688029.SH",
+        "688183.SH",
+        "688580.SH",
+        "688612.SH",
+        "000028.SZ",
+        "002241.SZ",
+        "600276.SH",
+        "000568.SZ",
+        "000737.SZ",
+        "000852.SZ",
+        "600132.SH",
+        "600630.SH",
+        "688818.SH",
+        "000425.SZ",
+        "000856.SZ",
+        "688613.SH",
+        "000030.SZ",
+        "600916.SH",
+        "688002.SH"
+      ],
+      "after": {
+        "000025.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000680.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002415.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000729.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300017.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "001216.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "001339.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "001359.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600309.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "603611.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000411.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000419.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688041.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600143.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000529.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600699.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "601579.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000677.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000715.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000788.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000810.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002139.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002304.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002531.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002562.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002999.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300740.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300832.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300851.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "301181.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "301563.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600210.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "601798.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "601999.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "603015.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "605060.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688029.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688183.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688580.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688612.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000028.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002241.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600276.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000568.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000737.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000852.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600132.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600630.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688818.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000425.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000856.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688613.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000030.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600916.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688002.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        }
+      },
+      "path": "/home/emox/work/data/market-tools/value-9101/replay-next"
+    },
+    {
+      "outlook_at": "2026-12-28T00:55:20.621055+08:00",
+      "frozen_at": "2026-12-25T08:47:57.313329+00:00",
+      "recheck_version": "mt1.v2.14.0",
+      "not_published": true,
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "companies": [
+        "000025.SZ",
+        "000680.SZ",
+        "002415.SZ",
+        "000729.SZ",
+        "300017.SZ",
+        "001216.SZ",
+        "001339.SZ",
+        "001359.SZ",
+        "600309.SH",
+        "603611.SH",
+        "000411.SZ",
+        "000419.SZ",
+        "688041.SH",
+        "600143.SH",
+        "000529.SZ",
+        "600699.SH",
+        "601579.SH",
+        "000677.SZ",
+        "000715.SZ",
+        "000788.SZ",
+        "000810.SZ",
+        "002139.SZ",
+        "002304.SZ",
+        "002531.SZ",
+        "002562.SZ",
+        "002999.SZ",
+        "300740.SZ",
+        "300832.SZ",
+        "300851.SZ",
+        "301181.SZ",
+        "301563.SZ",
+        "600210.SH",
+        "601798.SH",
+        "601999.SH",
+        "603015.SH",
+        "605060.SH",
+        "688029.SH",
+        "688183.SH",
+        "688580.SH",
+        "688612.SH",
+        "000028.SZ",
+        "002241.SZ",
+        "600276.SH",
+        "000568.SZ",
+        "000737.SZ",
+        "000852.SZ",
+        "600132.SH",
+        "600630.SH",
+        "688818.SH",
+        "000425.SZ",
+        "000856.SZ",
+        "688613.SH",
+        "000030.SZ",
+        "600916.SH",
+        "688002.SH",
+        "000409.SZ",
+        "000501.SZ",
+        "603223.SH",
+        "300298.SZ",
+        "300620.SZ",
+        "300487.SZ",
+        "000547.SZ",
+        "000682.SZ",
+        "688206.SH",
+        "002981.SZ",
+        "603383.SH"
+      ],
+      "after": {
+        "000025.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000680.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002415.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000729.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300017.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "001216.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "001339.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "001359.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600309.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "603611.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000411.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000419.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688041.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600143.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000529.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600699.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "601579.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000677.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000715.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000788.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000810.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002139.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002304.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002531.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002562.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002999.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300740.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300832.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300851.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "301181.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "301563.SZ": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600210.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "601798.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "601999.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "603015.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "605060.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688029.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688183.SH": {
+          "recheck": "mt1.v2.14.0",
+          "condition": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688580.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688612.SH": {
+          "outlook": "mt1.v2.14.0",
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000028.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002241.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600276.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000568.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000737.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000852.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600132.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600630.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688818.SH": {
+          "recheck": "mt1.v2.14.0",
+          "capital": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000425.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000856.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688613.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000030.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "600916.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688002.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000409.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000501.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "603223.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300298.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300620.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "300487.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000547.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "000682.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "688206.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "002981.SZ": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        },
+        "603383.SH": {
+          "recheck": "mt1.v2.14.0",
+          "observation": "mt1.v2.14.0"
+        }
+      },
+      "path": "/home/emox/work/data/market-tools/value-9101/replay-latest"
+    }
+  ],
+  "initial": {
+    "version": "mt1.v2.14.0",
+    "asof": "2026-12-28T00:47:20.061839+08:00",
+    "visible_at": "2026-12-27T16:30:56.983010+08:00",
+    "targets": 1702,
+    "counts": {
+      "未到期": 1702,
+      "期末已过缺披露": 0,
+      "失效": 0,
+      "已兑现": 0
+    },
+    "basis": {
+      "FY": 1426,
+      "Q4": 276
+    },
+    "companies": 450,
+    "issuers": 35,
+    "metrics": [],
+    "events": 0,
+    "anchors": 0,
+    "latest_session": null,
+    "cache_tail": "2026-12-25",
+    "horizons": {
+      "20d": {
+        "not_matured": 450
+      },
+      "40d": {
+        "not_matured": 450
+      },
+      "60d": {
+        "not_matured": 450
+      },
+      "6m": {
+        "not_matured": 450
+      },
+      "12m": {
+        "not_matured": 450
+      }
+    },
+    "metrics_n": 0,
+    "mape_n": 0,
+    "vintage": {},
+    "published_at": "2026-12-28T00:47:20.101520+08:00"
+  },
+  "latest": {
+    "version": "mt1.v2.14.0",
+    "asof": "2026-12-28T00:55:20.578159+08:00",
+    "visible_at": "2026-12-27T16:30:56.983010+08:00",
+    "targets": 1702,
+    "counts": {
+      "未到期": 1702,
+      "期末已过缺披露": 0,
+      "失效": 0,
+      "已兑现": 0
+    },
+    "basis": {
+      "FY": 1426,
+      "Q4": 276
+    },
+    "companies": 450,
+    "issuers": 35,
+    "metrics": [],
+    "events": 0,
+    "anchors": 0,
+    "latest_session": null,
+    "cache_tail": "2026-12-25",
+    "horizons": {
+      "20d": {
+        "not_matured": 450
+      },
+      "40d": {
+        "not_matured": 450
+      },
+      "60d": {
+        "not_matured": 450
+      },
+      "6m": {
+        "not_matured": 450
+      },
+      "12m": {
+        "not_matured": 450
+      }
+    },
+    "metrics_n": 0,
+    "mape_n": 0,
+    "vintage": {},
+    "published_at": "2026-12-28T00:55:20.621055+08:00"
+  }
+}

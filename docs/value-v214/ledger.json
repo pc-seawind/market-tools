@@ -1,0 +1,658 @@
+{
+  "probes": [
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:28:24.767246+08:00",
+      "role": "local",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 56860324,
+      "load": 1.19921875,
+      "cores": 20,
+      "eligible": true,
+      "leases": [
+        "2252101 /home/emox/work/data/market-tools/value-9101/notes/.lock",
+        "2237049 /home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/writer/.lock"
+      ]
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:28:24.767246+08:00",
+      "role": "wsl",
+      "host": "DESKTOP-OAE94K7",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 47981780,
+      "load": 0.05615234375,
+      "cores": 16,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:28:24.767246+08:00",
+      "role": "5090",
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 114977640,
+      "load": 9.39013671875,
+      "cores": 32,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:28:24.767246+08:00",
+      "role": "Dual5090",
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120189116,
+      "load": 2.68603515625,
+      "cores": 24,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:29:03.322677+08:00",
+      "role": "local",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 56554656,
+      "load": 1.33544921875,
+      "cores": 20,
+      "eligible": true,
+      "leases": [
+        "2252101 /home/emox/work/data/market-tools/value-9101/notes/.lock",
+        "2237049 /home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/writer/.lock"
+      ]
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:29:03.322677+08:00",
+      "role": "wsl",
+      "host": "DESKTOP-OAE94K7",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 47994624,
+      "load": 0.02978515625,
+      "cores": 16,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:29:03.322677+08:00",
+      "role": "5090",
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 114965908,
+      "load": 9.85693359375,
+      "cores": 32,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:29:03.322677+08:00",
+      "role": "Dual5090",
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120198428,
+      "load": 2.177734375,
+      "cores": 24,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:30:26.073870+08:00",
+      "role": "local",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 56750992,
+      "load": 0.9990234375,
+      "cores": 20,
+      "eligible": true,
+      "leases": [
+        "2265870 /home/emox/work/data/market-tools/value-9101/notes/.lock",
+        "2237049 /home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/writer/.lock"
+      ]
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:30:26.073870+08:00",
+      "role": "wsl",
+      "host": "DESKTOP-OAE94K7",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 47972980,
+      "load": 0.005859375,
+      "cores": 16,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:30:26.073870+08:00",
+      "role": "5090",
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 114920524,
+      "load": 9.78076171875,
+      "cores": 32,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:30:26.073870+08:00",
+      "role": "Dual5090",
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120205296,
+      "load": 2.23583984375,
+      "cores": 24,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:30:51.132803+08:00",
+      "role": "local",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 56812004,
+      "load": 0.6572265625,
+      "cores": 20,
+      "eligible": true,
+      "leases": [
+        "2265870 /home/emox/work/data/market-tools/value-9101/notes/.lock",
+        "2267236 /home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/writer/.lock"
+      ]
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:30:51.132803+08:00",
+      "role": "wsl",
+      "host": "DESKTOP-OAE94K7",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 47997544,
+      "load": 0.00341796875,
+      "cores": 16,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:30:51.132803+08:00",
+      "role": "5090",
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 115060648,
+      "load": 10.03466796875,
+      "cores": 32,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:30:51.132803+08:00",
+      "role": "Dual5090",
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120187484,
+      "load": 2.24560546875,
+      "cores": 24,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:31:14.648602+08:00",
+      "role": "local",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 56818028,
+      "load": 0.55224609375,
+      "cores": 20,
+      "eligible": true,
+      "leases": [
+        "2265870 /home/emox/work/data/market-tools/value-9101/notes/.lock",
+        "2267236 /home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/writer/.lock"
+      ]
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:31:14.648602+08:00",
+      "role": "wsl",
+      "host": "DESKTOP-OAE94K7",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 47996148,
+      "load": 0.00146484375,
+      "cores": 16,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:31:14.648602+08:00",
+      "role": "5090",
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 114737812,
+      "load": 9.82373046875,
+      "cores": 32,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:31:14.648602+08:00",
+      "role": "Dual5090",
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120204372,
+      "load": 2.787109375,
+      "cores": 24,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:31:36.995546+08:00",
+      "role": "local",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 56662680,
+      "load": 0.54345703125,
+      "cores": 20,
+      "eligible": true,
+      "leases": [
+        "2265870 /home/emox/work/data/market-tools/value-9101/notes/.lock",
+        "2267236 /home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/writer/.lock"
+      ]
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:31:36.995546+08:00",
+      "role": "wsl",
+      "host": "DESKTOP-OAE94K7",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 47981940,
+      "load": 0.0,
+      "cores": 16,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:31:36.995546+08:00",
+      "role": "5090",
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 115100148,
+      "load": 9.6962890625,
+      "cores": 32,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:31:36.995546+08:00",
+      "role": "Dual5090",
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120209336,
+      "load": 3.43310546875,
+      "cores": 24,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:32:01.100156+08:00",
+      "role": "local",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 56440408,
+      "load": 1.23388671875,
+      "cores": 20,
+      "eligible": true,
+      "leases": [
+        "2265870 /home/emox/work/data/market-tools/value-9101/notes/.lock",
+        "2267236 /home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/writer/.lock"
+      ]
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:32:01.100156+08:00",
+      "role": "wsl",
+      "host": "DESKTOP-OAE94K7",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 47989540,
+      "load": 0.0,
+      "cores": 16,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:32:01.100156+08:00",
+      "role": "5090",
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 115026668,
+      "load": 9.92529296875,
+      "cores": 32,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-28T00:32:01.100156+08:00",
+      "role": "Dual5090",
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120213504,
+      "load": 3.38720703125,
+      "cores": 24,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "cache",
+      "at": "2026-12-28T00:29:43.055479+08:00",
+      "role": "local",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 56376280,
+      "load": 1.43115234375,
+      "cores": 20,
+      "eligible": true,
+      "leases": [
+        "2260422 /home/emox/work/data/market-tools/value-9101/cache/.lock",
+        "2252101 /home/emox/work/data/market-tools/value-9101/notes/.lock",
+        "2237049 /home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/writer/.lock"
+      ]
+    },
+    {
+      "stage": "cache",
+      "at": "2026-12-28T00:29:43.055479+08:00",
+      "role": "wsl",
+      "eligible": false,
+      "error": "' returned non-zero exit status 255.",
+      "stderr": "Connection timed out during banner exchange\r\nConnection to UNKNOWN port 65535 timed out\r\n"
+    },
+    {
+      "stage": "cache",
+      "at": "2026-12-28T00:29:43.055479+08:00",
+      "role": "5090",
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 114788104,
+      "load": 9.8837890625,
+      "cores": 32,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "cache",
+      "at": "2026-12-28T00:29:43.055479+08:00",
+      "role": "Dual5090",
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120194720,
+      "load": 2.0556640625,
+      "cores": 24,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "model",
+      "at": "2026-12-28T00:36:07.400196+08:00",
+      "role": "local",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 56497768,
+      "load": 0.7412109375,
+      "cores": 20,
+      "eligible": true,
+      "leases": [
+        "2294827 /home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/writer/.lock",
+        "2301751 /home/emox/work/data/market-tools/value-9101/model/.lock"
+      ]
+    },
+    {
+      "stage": "model",
+      "at": "2026-12-28T00:36:07.400196+08:00",
+      "role": "wsl",
+      "host": "DESKTOP-OAE94K7",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 47963900,
+      "load": 0.0,
+      "cores": 16,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "model",
+      "at": "2026-12-28T00:36:07.400196+08:00",
+      "role": "5090",
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 115204804,
+      "load": 9.73681640625,
+      "cores": 32,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "model",
+      "at": "2026-12-28T00:36:07.400196+08:00",
+      "role": "Dual5090",
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120192516,
+      "load": 2.5986328125,
+      "cores": 24,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "model",
+      "at": "2026-12-28T00:43:48.248484+08:00",
+      "role": "local",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 56650180,
+      "load": 2.08935546875,
+      "cores": 20,
+      "eligible": true,
+      "leases": [
+        "2517175 /home/emox/work/data/market-tools/value-9101/model/.lock"
+      ]
+    },
+    {
+      "stage": "model",
+      "at": "2026-12-28T00:43:48.248484+08:00",
+      "role": "wsl",
+      "host": "DESKTOP-OAE94K7",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 47975316,
+      "load": 0.0,
+      "cores": 16,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "model",
+      "at": "2026-12-28T00:43:48.248484+08:00",
+      "role": "5090",
+      "host": "aaa-System-Product-Name",
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+      "available_kib": 114884600,
+      "load": 9.71142578125,
+      "cores": 32,
+      "eligible": true,
+      "leases": []
+    },
+    {
+      "stage": "model",
+      "at": "2026-12-28T00:43:48.248484+08:00",
+      "role": "Dual5090",
+      "host": "s-Z890-AERO-G",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "available_kib": 120210760,
+      "load": 2.5517578125,
+      "cores": 24,
+      "eligible": true,
+      "leases": []
+    }
+  ],
+  "runs": [
+    {
+      "start": "2026-12-28T00:25:45.426297+08:00",
+      "end": "2026-12-28T00:30:15.649129+08:00",
+      "before": {
+        "day": "2026-12-27",
+        "count": 499,
+        "next": 1798322379.5764644
+      },
+      "after": {
+        "day": "2026-12-28",
+        "count": 55,
+        "next": 1798389020.4377747
+      },
+      "status": "完成",
+      "requests": 55
+    },
+    {
+      "start": "2026-12-28T00:30:22.402307+08:00",
+      "end": "2026-12-28T00:32:12.697892+08:00",
+      "before": {
+        "day": "2026-12-28",
+        "count": 55,
+        "next": 1798389020.4377747
+      },
+      "after": {
+        "day": "2026-12-28",
+        "count": 78,
+        "next": 1798389137.4068894
+      },
+      "status": "000856.SZ-2026-10-01~2026-12-25 无文本层: /home/emox/work/data/market-tools/value-9101/raw/pdf/1225600762.pdf",
+      "requests": 23
+    },
+    {
+      "start": "2026-12-28T00:32:43.568382+08:00",
+      "end": "2026-12-28T00:34:14.213154+08:00",
+      "before": {
+        "day": "2026-12-28",
+        "count": 78,
+        "next": 1798389137.4068894
+      },
+      "after": {
+        "day": "2026-12-28",
+        "count": 97,
+        "next": 1798389258.574424
+      },
+      "status": "完成",
+      "requests": 19
+    },
+    {
+      "start": "2026-12-28T00:34:39.253907+08:00",
+      "end": "2026-12-28T00:37:09.479799+08:00",
+      "before": {
+        "day": "2026-12-28",
+        "count": 97,
+        "next": 1798389258.574424
+      },
+      "after": {
+        "day": "2026-12-28",
+        "count": 128,
+        "next": 1798389434.2619262
+      },
+      "status": "完成",
+      "requests": 31
+    },
+    {
+      "start": "2026-12-28T00:52:55.820733+08:00",
+      "end": "2026-12-28T00:53:21.091281+08:00",
+      "before": {
+        "day": "2026-12-28",
+        "count": 128,
+        "next": 1798389434.2619262
+      },
+      "after": {
+        "day": "2026-12-28",
+        "count": 134,
+        "next": 1798390405.937122
+      },
+      "status": "完成",
+      "requests": 6
+    },
+    {
+      "start": "2026-12-28T00:53:47.314953+08:00",
+      "end": "2026-12-28T00:53:53.527959+08:00",
+      "before": {
+        "day": "2026-12-28",
+        "count": 134,
+        "next": 1798390405.937122
+      },
+      "after": {
+        "day": "2026-12-28",
+        "count": 136,
+        "next": 1798390437.3155196
+      },
+      "status": "完成",
+      "requests": 2
+    }
+  ],
+  "errors": [
+    {
+      "file": "/home/emox/work/data/market-tools/value-9101/notes/errors/2026-12-28T00:29:34.519566+08:00-wsl.json",
+      "codes": [
+        "688002.SH",
+        "000623.SZ",
+        "000661.SZ",
+        "000733.SZ",
+        "000829.SZ",
+        "002004.SZ",
+        "300009.SZ",
+        "300514.SZ",
+        "300851.SZ",
+        "301563.SZ"
+      ]
+    }
+  ],
+  "hosts": {
+    "notes": {
+      "DESKTOP-OAE94K7": 21,
+      "emox-OMEN-30L-Desktop-GT13-0xxx": 31,
+      "s-Z890-AERO-G": 30,
+      "aaa-System-Product-Name": 30
+    },
+    "cache": {
+      "aaa-System-Product-Name": 3,
+      "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+      "s-Z890-AERO-G": 2
+    },
+    "model": {
+      "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+      "DESKTOP-OAE94K7": 3,
+      "s-Z890-AERO-G": 2,
+      "aaa-System-Product-Name": 2
+    }
+  },
+  "requests": 136,
+  "http": {
+    "200": 136
+  },
+  "bytes": 23525649,
+  "seconds": 33.07174786971882,
+  "filter": "仅展示本项目锁；完整现场见原目录。",
+  "failure": "首批附注 WSL 子进程退出124，10个未交回项按缺口续算。缓存 WSL 探测超时未派。",
+  "quota": {
+    "day": "2026-12-28",
+    "count": 136,
+    "next": 1798390437.3155196
+  },
+  "checked_at": "2026-12-28T00:57:27.040018+08:00"
+}

@@ -1,0 +1,525 @@
+{
+  "steps": {
+    "plan.json": {
+      "archives": [
+        "/home/emox/work/data/market-tools/value-433e/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/after/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/q3/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/peers/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/extra/peers/pdf",
+        "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/pdf",
+        "/home/emox/work/data/market-tools/value-0541/q3/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/r2/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/q3/pdf"
+      ],
+      "jobs": [
+        {
+          "code": "000419.SZ",
+          "range": "2026-01-01~2026-09-30",
+          "select": "长银|长沙银行|出售|转让|新材.*(出表|上市|股权)|资助.*进展|收到.*分红|资产处置"
+        },
+        {
+          "code": "600210.SH",
+          "range": "2026-01-01~2026-09-30",
+          "select": "长银|长沙银行|出售|转让|新材.*(出表|上市|股权)|资助.*进展|收到.*分红|资产处置"
+        },
+        {
+          "code": "000030.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "000028.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "000034.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "002241.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "000823.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "000887.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "600519.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "002468.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "600276.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "000568.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "000688.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "000737.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "000852.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "300660.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "600132.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "600630.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "688472.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        },
+        {
+          "code": "688818.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告|三季报|权益分派实施|注销完成|回购.*结果|上市流通.*激励|实际支付|完成.*登记"
+        }
+      ]
+    },
+    "plan2.json": {
+      "archives": [
+        "/home/emox/work/data/market-tools/value-433e/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/after/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/q3/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/peers/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/extra/peers/pdf",
+        "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/pdf",
+        "/home/emox/work/data/market-tools/value-0541/q3/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/r2/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/q3/pdf"
+      ],
+      "jobs": [
+        {
+          "code": "000419.SZ",
+          "range": "2026-01-01~2026-09-30",
+          "select": "2025年年度报告$|调整股权结构获得批复"
+        },
+        {
+          "code": "600210.SH",
+          "range": "2026-01-01~2026-09-30",
+          "select": "2025年年度报告$"
+        },
+        {
+          "code": "600210.SH",
+          "range": "2026-10-01~2026-12-25",
+          "archive": "/home/emox/work/data/market-tools/value-6578/v27/q3/600210.SH-actions.json",
+          "select": "担保的进展|终止挂牌的提示"
+        },
+        {
+          "code": "000034.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购公司.*进展|回购注销部分限制性股票完成|采用自主行权|变更注册资本|持股计划非交易过户完成|回购股份事项的进展"
+        },
+        {
+          "code": "002241.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购公司.*进展|回购注销部分限制性股票完成|采用自主行权|变更注册资本|持股计划非交易过户完成|回购股份事项的进展"
+        },
+        {
+          "code": "002468.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购公司.*进展|回购注销部分限制性股票完成|采用自主行权|变更注册资本|持股计划非交易过户完成|回购股份事项的进展"
+        },
+        {
+          "code": "600276.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购公司.*进展|回购注销部分限制性股票完成|采用自主行权|变更注册资本|持股计划非交易过户完成|回购股份事项的进展"
+        },
+        {
+          "code": "000852.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购公司.*进展|回购注销部分限制性股票完成|采用自主行权|变更注册资本|持股计划非交易过户完成|回购股份事项的进展"
+        },
+        {
+          "code": "000856.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|注销完成"
+        },
+        {
+          "code": "000682.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|注销完成"
+        },
+        {
+          "code": "002949.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|注销完成"
+        },
+        {
+          "code": "000713.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|注销完成"
+        },
+        {
+          "code": "603383.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|注销完成"
+        }
+      ]
+    },
+    "plan3.json": {
+      "archives": [
+        "/home/emox/work/data/market-tools/value-433e/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/after/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/q3/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/peers/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/extra/peers/pdf",
+        "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/pdf",
+        "/home/emox/work/data/market-tools/value-0541/q3/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/r2/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/q3/pdf"
+      ],
+      "jobs": [
+        {
+          "code": "000419.SZ",
+          "range": "2026-01-01~2026-09-30",
+          "select": "2025年年度报告$|调整股权结构获得批复"
+        },
+        {
+          "code": "600210.SH",
+          "range": "2026-01-01~2026-09-30",
+          "select": "2025年年度报告$"
+        },
+        {
+          "code": "600210.SH",
+          "range": "2026-10-01~2026-12-25",
+          "archive": "/home/emox/work/data/market-tools/value-6578/v27/q3/600210.SH-actions.json",
+          "select": "担保的进展|终止挂牌的提示"
+        },
+        {
+          "code": "000034.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购公司.*进展|回购注销部分限制性股票完成|采用自主行权|变更注册资本|持股计划非交易过户完成|回购股份事项的进展"
+        },
+        {
+          "code": "002241.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购公司.*进展|回购注销部分限制性股票完成|采用自主行权|变更注册资本|持股计划非交易过户完成|回购股份事项的进展"
+        },
+        {
+          "code": "002468.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购公司.*进展|回购注销部分限制性股票完成|采用自主行权|变更注册资本|持股计划非交易过户完成|回购股份事项的进展"
+        },
+        {
+          "code": "600276.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购公司.*进展|回购注销部分限制性股票完成|采用自主行权|变更注册资本|持股计划非交易过户完成|回购股份事项的进展"
+        },
+        {
+          "code": "000852.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购公司.*进展|回购注销部分限制性股票完成|采用自主行权|变更注册资本|持股计划非交易过户完成|回购股份事项的进展"
+        },
+        {
+          "code": "000682.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|注销完成"
+        },
+        {
+          "code": "002949.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|注销完成"
+        },
+        {
+          "code": "000713.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|注销完成"
+        },
+        {
+          "code": "603383.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|注销完成"
+        },
+        {
+          "code": "000737.SZ",
+          "range": "2026-03-01~2026-05-05",
+          "select": "2025年年度报告$"
+        },
+        {
+          "code": "000852.SZ",
+          "range": "2026-03-01~2026-05-05",
+          "select": "2025年年度报告$"
+        },
+        {
+          "code": "600630.SH",
+          "range": "2026-03-01~2026-05-05",
+          "select": "2025年年度报告$"
+        },
+        {
+          "code": "688818.SH",
+          "range": "2026-03-01~2026-05-05",
+          "select": "2025年年度报告$"
+        }
+      ]
+    },
+    "plan4.json": {
+      "archives": [
+        "/home/emox/work/data/market-tools/value-433e/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/after/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/q3/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/peers/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/extra/peers/pdf",
+        "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/pdf",
+        "/home/emox/work/data/market-tools/value-0541/q3/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/r2/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/q3/pdf"
+      ],
+      "jobs": [
+        {
+          "code": "600630.SH",
+          "range": "2026-03-01~2026-05-05",
+          "select": "2025年年度报告全文$"
+        },
+        {
+          "code": "000737.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "关于归还临时|关于使用部分闲置募集资金临时"
+        },
+        {
+          "code": "000722.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "300620.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "300487.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "000409.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "000501.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "000719.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "000858.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "000705.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "000547.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "000733.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "300298.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "603210.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "603223.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        },
+        {
+          "code": "000655.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "三季度报告$|权益分派实施|回购注销完成"
+        }
+      ]
+    },
+    "plan5.json": {
+      "archives": [
+        "/home/emox/work/data/market-tools/value-433e/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/after/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/q3/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/peers/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/extra/peers/pdf",
+        "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/pdf",
+        "/home/emox/work/data/market-tools/value-0541/q3/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/r2/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/q3/pdf"
+      ],
+      "jobs": [
+        {
+          "code": "000501.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购股份注销完成暨|完成回购股份注销暨|关于股份回购实施结果暨|转债到期兑付结果暨|新增股份上市公告书$|变更回购股份用途并注销"
+        },
+        {
+          "code": "603223.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购股份注销完成暨|完成回购股份注销暨|关于股份回购实施结果暨|转债到期兑付结果暨|新增股份上市公告书$|变更回购股份用途并注销"
+        },
+        {
+          "code": "300298.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购股份注销完成暨|完成回购股份注销暨|关于股份回购实施结果暨|转债到期兑付结果暨|新增股份上市公告书$|变更回购股份用途并注销"
+        },
+        {
+          "code": "300620.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购股份注销完成暨|完成回购股份注销暨|关于股份回购实施结果暨|转债到期兑付结果暨|新增股份上市公告书$|变更回购股份用途并注销"
+        },
+        {
+          "code": "300487.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "回购股份注销完成暨|完成回购股份注销暨|关于股份回购实施结果暨|转债到期兑付结果暨|新增股份上市公告书$|变更回购股份用途并注销"
+        }
+      ]
+    },
+    "plan6.json": {
+      "archives": [
+        "/home/emox/work/data/market-tools/value-433e/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/q3/pdf",
+        "/home/emox/work/data/market-tools/value-6578/v27/after/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/q3/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/peers/pdf",
+        "/home/emox/work/data/market-tools/value-a56f/v28/extra/peers/pdf",
+        "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/v25/pdf",
+        "/home/emox/work/data/market-tools/value-0541/q3/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/r2/pdf",
+        "/home/emox/work/data/market-tools/value-9b86/q3/pdf"
+      ],
+      "jobs": [
+        {
+          "code": "603223.SH",
+          "range": "2026-10-01~2026-12-25",
+          "select": "归属结果暨股份上市|关于股份回购进展公告$",
+          "documents": [
+            "1225730054",
+            "1225596157"
+          ]
+        },
+        {
+          "code": "300620.SZ",
+          "range": "2026-10-01~2026-12-25",
+          "select": "归属结果暨股份上市|关于股份回购进展公告$",
+          "documents": [
+            "1225730054",
+            "1225596157"
+          ]
+        }
+      ]
+    }
+  },
+  "bank": [
+    {
+      "path": "/home/emox/work/projects/market-tools/.cron_state/mt1/parallel-panels/2026-09-11/daily-20260630.json",
+      "fetched_at": "2026-09-10T23:15:52.276845+00:00",
+      "row": {
+        "ts_code": "601577.SH",
+        "trade_date": "20260630",
+        "open": "8.84",
+        "high": "8.85",
+        "low": "8.62",
+        "close": "8.71",
+        "pre_close": "8.9",
+        "change": "-0.19",
+        "pct_chg": "-2.1348",
+        "vol": "187639.11",
+        "amount": "163212.153"
+      },
+      "held_shares_reference": "1225590074",
+      "bank_market_value_if_shares_unchanged": "1074128514.29",
+      "plus_unlisted_H1_carry_scenario": "1217593714.29"
+    },
+    {
+      "path": "/home/emox/work/projects/market-tools/.cron_state/mt1/parallel-panels/2026-12-25/daily-20260930.json",
+      "fetched_at": "2026-12-24T23:19:14.465365+00:00",
+      "row": {
+        "ts_code": "601577.SH",
+        "trade_date": "20260930",
+        "open": "9.51",
+        "high": "9.73",
+        "low": "9.48",
+        "close": "9.71",
+        "pre_close": "9.48",
+        "change": "0.23",
+        "pct_chg": "2.4262",
+        "vol": "218685.63",
+        "amount": "210683.227"
+      },
+      "held_shares_reference": "1225590074",
+      "bank_market_value_if_shares_unchanged": "1197449813.29",
+      "plus_unlisted_H1_carry_scenario": "1340915013.29"
+    },
+    {
+      "path": "/home/emox/work/data/market-tools/value-v2/market/2026-12-25/daily-20261225.json",
+      "fetched_at": "2026-12-25T08:45:19.503887+00:00",
+      "row": {
+        "ts_code": "601577.SH",
+        "trade_date": "20261225",
+        "close": "10.24",
+        "vol": "173131.0"
+      },
+      "held_shares_reference": "1225590074",
+      "bank_market_value_if_shares_unchanged": "1262810101.76",
+      "plus_unlisted_H1_carry_scenario": "1406275301.76"
+    }
+  ]
+}
