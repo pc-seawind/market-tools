@@ -1,0 +1,141 @@
+{
+  "version": "mt1.v2.14.1",
+  "reviewed_at": "2026-12-28T01:15:11.631389+08:00",
+  "parent": "/home/emox/work/data/market-tools/value-eb76/v213/forward/reader/published.json",
+  "prior_at": "2026-12-27T21:21:39.790186+08:00",
+  "before": {
+    "450": {
+      "n": 450,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 112,
+        "不可估": 302,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 43,
+      "protected": 16
+    },
+    "431": {
+      "n": 431,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 108,
+        "不可估": 287,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 39,
+      "protected": 16
+    }
+  },
+  "after": {
+    "450": {
+      "n": 450,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 112,
+        "不可估": 302,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 43,
+      "protected": 16
+    },
+    "431": {
+      "n": 431,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 108,
+        "不可估": 287,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 39,
+      "protected": 16
+    }
+  },
+  "new_comparable": [],
+  "recovered": [],
+  "protected": [
+    "301061.SZ",
+    "301175.SZ",
+    "002130.SZ",
+    "601225.SH",
+    "002768.SZ",
+    "002947.SZ",
+    "601808.SH",
+    "605056.SH",
+    "688002.SH",
+    "688102.SH",
+    "000672.SZ",
+    "000701.SZ",
+    "000833.SZ",
+    "001323.SZ",
+    "603726.SH",
+    "605196.SH"
+  ],
+  "current": {
+    "缺桥": 10,
+    "仅桥条件历史": 46,
+    "仅桥待解": 40,
+    "双齐": 11,
+    "仅桥保护": 5
+  },
+  "status": {
+    "仅补证": 95,
+    "新增条件试算": 5,
+    "独立迁移": 4,
+    "保护": 5,
+    "旧试算只读": 3
+  },
+  "ap": 15,
+  "quarter": {
+    "合并表": 37,
+    "本轮未增季报": 75
+  },
+  "prior_grid": {
+    "planned": 15264,
+    "computed": 14236,
+    "valid": 10681,
+    "uncomputed": 1028,
+    "invalid": {
+      "增量回报≤g，再投资不可持续": 618,
+      "缺增量回报": 2295,
+      "过渡期再投资不可按正购建分摊": 118,
+      "稳态利润非正": 524
+    },
+    "nonpositive": 1003,
+    "covers": 4020
+  },
+  "new_grid": {
+    "n": 864,
+    "revised": 756,
+    "valid": 668,
+    "nonpositive": 84,
+    "covers": 317
+  },
+  "lot_rows": {
+    "原格": 2470,
+    "新条件": 296,
+    "资助另付条件": 400
+  },
+  "external_delivery": false,
+  "prior": "/home/emox/work/data/market-tools/value-9101/final-continuation/published.json",
+  "supplement": "/home/emox/work/data/market-tools/value-9101/supplement/review.json",
+  "requests": 0,
+  "changed": [
+    "000028.SZ-0",
+    "000028.SZ-1",
+    "000568.SZ",
+    "000737.SZ",
+    "000852.SZ",
+    "002241.SZ",
+    "600132.SH",
+    "600630.SH"
+  ],
+  "reused": [
+    "600276.SH",
+    "688818.SH"
+  ]
+}
