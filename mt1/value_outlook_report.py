@@ -51,6 +51,10 @@ def visible_layers(projection, epoch, day, code, at):
     for section in ("condition", "capital"):
         if view is not None and section in view and code in view[section]["items"]:
             layers[section + "_research"] = view[section]["items"][code]
+    # V2.9 的 observation 是存档路径，不是逐股发布层。
+    if view is not None and isinstance(view.get("observation"), dict):
+        if code in view["observation"]["items"]:
+            layers["observation_research"] = view["observation"]["items"][code]
     return layers
 
 

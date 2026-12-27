@@ -33,6 +33,8 @@ def value_material(out, *, note_at=None, outlook=None, research_at=None):
         # 独立材料也要有逐股补证；原报告的逐股部分由 company_line 输出，避免重复。
         if 'condition' in audit:
             sections = [audit[k]['items'] for k in ('recheck', 'condition', 'capital', 'outlook')]
+            if 'observation' in audit:
+                sections.append(audit['observation']['items'])
             for code in dict.fromkeys(c for section in sections for c in section):
                 text += '\n\n' + '；'.join(s[code]['text'] for s in sections if code in s)
         elif 'recheck' in audit:

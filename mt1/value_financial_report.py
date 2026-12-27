@@ -125,7 +125,7 @@ def company_line(pack):
         lines.append(_note_line(pack['note_research']))
     if 'recheck_research' in pack:
         lines.append(pack['recheck_research']['text'])
-    for key in ('condition_research', 'capital_research'):
+    for key in ('condition_research', 'capital_research', 'observation_research'):
         if key in pack:
             lines.append(pack[key]['text'])
     if 'outlook_research' in pack:
@@ -305,6 +305,8 @@ def material(root, epoch, *, note_at=None, outlook=None, research_at=None):
         view = visible_view(outlook, epoch, result['note_audit']['asof'], research_at)
         if view is not None:
             result['recheck'] = view['recheck']
+            if isinstance(view.get('observation'), dict):
+                result['observation'] = view['observation']
             if 'condition' in view:
                 result.update(condition=view['condition'], capital=view['capital'],
                               outlook=dict(codes=view['codes'], items=view['items']))
@@ -369,7 +371,7 @@ def replay(dest, codes, note_at=None, outlook=None):
                 observed[cut][code]['outlook'] = pack['outlook_research']['version']
             if 'recheck_research' in pack:
                 observed[cut][code]['recheck'] = pack['recheck_research']['version']
-            for key in ('condition', 'capital'):
+            for key in ('condition', 'capital', 'observation'):
                 if key + '_research' in pack:
                     observed[cut][code][key] = pack[key + '_research']['version']
             if cut == 'after':

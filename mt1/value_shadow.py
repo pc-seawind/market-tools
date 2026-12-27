@@ -412,7 +412,7 @@ def company_pack(root, ready, item, *, research_at=None, intrinsic=None, outlook
         layers = visible_layers(outlook, ready['scope_epoch'], pack['asof'], code, research_at)
         if layers:
             pack.update(layers)
-            study = layers['outlook_research'] if 'outlook_research' in layers else layers['recheck_research']
+            study = layers.get('outlook_research') or layers.get('recheck_research') or outlook
             note_at = datetime.fromisoformat(study['note_at'])
     from .value_financial_report import published_note
     try:
