@@ -1,0 +1,336 @@
+{
+  "work_id": "work_ca71282408311bf849fe",
+  "base": "cab9a340c362b72c171a2edc9bdd2f338ad734a8",
+  "code": "cab758f80bd3a69efcb1b3f7ab2e9f89412fa326",
+  "study": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study",
+  "receipt": {
+    "before": {
+      "450": {
+        "n": 450,
+        "layers": {
+          "完整基档": 22,
+          "仅财务": 118,
+          "不可估": 302,
+          "每股条件": 8
+        },
+        "protected": 16,
+        "study": 26,
+        "base": 22,
+        "rankable": 21,
+        "historical": 53,
+        "bridge": 131,
+        "both": 36,
+        "new_bridge": 7,
+        "after_bridge": 138,
+        "after_both": 43
+      },
+      "431": {
+        "n": 431,
+        "layers": {
+          "完整基档": 22,
+          "仅财务": 114,
+          "不可估": 287,
+          "每股条件": 8
+        },
+        "protected": 16,
+        "study": 26,
+        "base": 22,
+        "rankable": 21,
+        "historical": 49,
+        "bridge": 127,
+        "both": 32,
+        "new_bridge": 7,
+        "after_bridge": 134,
+        "after_both": 39
+      }
+    },
+    "after": {
+      "450": {
+        "layers": {
+          "完整基档": 22,
+          "仅财务": 112,
+          "不可估": 302,
+          "每股条件": 13,
+          "资本缺格": 1
+        },
+        "rankable": 21,
+        "protected": 16,
+        "both": 43
+      },
+      "431": {
+        "layers": {
+          "完整基档": 22,
+          "仅财务": 108,
+          "不可估": 287,
+          "每股条件": 13,
+          "资本缺格": 1
+        },
+        "rankable": 21,
+        "protected": 16,
+        "both": 39
+      }
+    },
+    "profiles": 47,
+    "issuers": 36,
+    "newly_comparable": [
+      "688580.SH"
+    ],
+    "observation": {
+      "有估值": 22,
+      "缺估值": 415,
+      "条件": 13
+    },
+    "comparison": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/comparison.json",
+    "driver_receipt": "/home/emox/work/data/market-tools/value-ca71/study/drivers/receipt.json",
+    "observation_start": "2026-12-27T16:30:56.983010+08:00",
+    "sensitivity": {
+      "planned": 7415,
+      "computed": 7226,
+      "valid": 5283,
+      "computed_missing": 1943,
+      "uncomputed": 189,
+      "missing": 2132,
+      "covers": 2500
+    },
+    "missing_reasons": {
+      "增量回报≤g，再投资不可持续": 273,
+      "WACC≤g": 489,
+      "缺增量回报": 966,
+      "无WACC未能计算": 189,
+      "过渡期再投资不可按正购建分摊": 25,
+      "稳态利润非正": 190
+    },
+    "planned_source": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/sensitivity.csv",
+    "computed_source": "/home/emox/work/data/market-tools/value-ca71/study/sensitivity.csv",
+    "uncomputed_source": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/uncomputed.csv",
+    "admissions": {
+      "001339.SZ": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/001339.SZ.json",
+      "000810.SZ": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/000810.SZ.json",
+      "002531.SZ": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/002531.SZ.json",
+      "002999.SZ": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/002999.SZ.json",
+      "601798.SH": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/601798.SH.json",
+      "688183.SH": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/688183.SH.json",
+      "688580.SH": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/688580.SH.json"
+    },
+    "version": "mt1.v2.12.1",
+    "model_version": "mt1.v2.12.0",
+    "parent": "/home/emox/work/data/market-tools/value-ca71/study/published.json",
+    "projection": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/published.json",
+    "published_at": "2026-12-27T17:01:42.056861+08:00",
+    "external_delivery": false,
+    "model_runs": 0,
+    "requests": 0
+  },
+  "revision_registered_at": "2026-12-27T17:01:41.465059+08:00",
+  "verification": {
+    "at": "2026-12-27T17:04:23.716653+08:00",
+    "coordinates": {
+      "counts": {
+        "planned": 7415,
+        "computed": 7226,
+        "computed_missing": 1943,
+        "valid": 5283,
+        "covers": 2500,
+        "uncomputed": 189,
+        "missing": 2132
+      },
+      "hosts": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 24,
+        "DESKTOP-OAE94K7": 23
+      },
+      "seconds": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 0.002901722677052021,
+        "DESKTOP-OAE94K7": 0.002030541989370249
+      },
+      "nonpositive": 475,
+      "payment_branches": 8
+    },
+    "admissions": {
+      "layers": {
+        "每股条件": 5,
+        "仅财务": 1,
+        "完整基档": 1
+      },
+      "sellers": {
+        "raw": 9,
+        "distinct": 9,
+        "complete": 6
+      }
+    },
+    "inversions": {
+      "全可比": {
+        "formal": [
+          117,
+          210
+        ],
+        "r2": [
+          17,
+          210
+        ]
+      },
+      "交集": {
+        "formal": [
+          106,
+          190
+        ],
+        "r2": [
+          7,
+          190
+        ]
+      }
+    },
+    "archived_independent": {
+      "600309.SH-mix-0": {
+        "value": 257.8792846266172,
+        "reference": 257.8792846266173,
+        "at": "2026-12-27T08:33:17.621180+00:00"
+      },
+      "000729.SZ-0-0": {
+        "value": 27.42725424116548,
+        "reference": 27.42725424116548,
+        "at": "2026-12-27T08:33:17.620723+00:00"
+      },
+      "688580.SH": {
+        "value": 27.181884530375942,
+        "reference": 27.181884530375942,
+        "at": "2026-12-27T08:33:17.621398+00:00"
+      }
+    },
+    "readers": {
+      "replay@mt1.v2.12.0": {
+        "n": 40,
+        "at": "2026-12-27T16:41:01.448290+08:00",
+        "not_published": true
+      },
+      "replay-latest@mt1.v2.12.0": {
+        "n": 40,
+        "at": "2026-12-27T16:41:02.894625+08:00",
+        "not_published": true
+      },
+      "replay@mt1.v2.12.1": {
+        "n": 40,
+        "at": "2026-12-27T17:01:42.056861+08:00",
+        "not_published": true
+      },
+      "replay-latest@mt1.v2.12.1": {
+        "n": 40,
+        "at": "2026-12-27T17:01:49.309484+08:00",
+        "not_published": true
+      }
+    },
+    "first": "2026-12-27T17:01:48.624104+08:00",
+    "targets": 1702,
+    "anchors": 0,
+    "horizons": {
+      "20d": {
+        "not_matured": 450
+      },
+      "40d": {
+        "not_matured": 450
+      },
+      "60d": {
+        "not_matured": 450
+      },
+      "6m": {
+        "not_matured": 450
+      },
+      "12m": {
+        "not_matured": 450
+      }
+    }
+  },
+  "previous_receipt": "receipt.json",
+  "protections": {
+    "total": 4588,
+    "changed": []
+  },
+  "original_consumers": [
+    "value_shadow.company_pack",
+    "action_integration.value_material",
+    "action_report.report_sections"
+  ],
+  "worker_receipts": {
+    "/home/emox/work/data/market-tools/value-ca71/v212-r2/check/hosts/2026-12-27T17:03:00.340292+08:00.json": {
+      "local": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 58034956,
+        "load": 1.38134765625,
+        "cores": 20,
+        "eligible": true,
+        "leases": "3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n"
+      },
+      "wsl": {
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 47997312,
+        "load": 0.046875,
+        "cores": 16,
+        "eligible": true,
+        "leases": ""
+      },
+      "5090": {
+        "eligible": false,
+        "via": "office",
+        "failure": "non-zero exit status 255.",
+        "dispatched": 0
+      },
+      "Dual5090": {
+        "eligible": false,
+        "via": "office",
+        "failure": "non-zero exit status 255.",
+        "dispatched": 0
+      }
+    }
+  },
+  "worker_checkpoints": "/home/emox/work/data/market-tools/value-ca71/v212-r2/check/results",
+  "tests": {
+    "targeted": 20,
+    "suite": "393 passed in 5.19s",
+    "unit": "mt-v212-r2-tests-1798362314",
+    "exit": 0,
+    "cpu_seconds": 3.086
+  },
+  "local_replay": {
+    "unit": "mt-v212-r2-replay-1798362108",
+    "exit": 0,
+    "cpu_seconds": 45.761
+  },
+  "consumption": {
+    "external_requests": 0,
+    "vendor_quota_used": 0,
+    "valuation_runs": 0,
+    "local_models": 0,
+    "paid": 0,
+    "deliveries": 0
+  },
+  "development_remaining": [],
+  "dispatched_unrecovered": [],
+  "not_dispatched": [
+    "5090",
+    "Dual5090"
+  ],
+  "objective_limits": [
+    "无多年同口径β；部分近业样本不足；融资代理不是新增报价。",
+    "季报工程应付、受限、折摊租赁、部分实付及十二月行动细项有限；五家仅条件。",
+    "蓝科同控缺同范围H1、FY25，不拼期。伟思为非个股收入锚，缺EPS。"
+  ],
+  "unmatured_observations": {
+    "20d": {
+      "not_matured": 450
+    },
+    "40d": {
+      "not_matured": 450
+    },
+    "60d": {
+      "not_matured": 450
+    },
+    "6m": {
+      "not_matured": 450
+    },
+    "12m": {
+      "not_matured": 450
+    }
+  },
+  "incomplete": []
+}

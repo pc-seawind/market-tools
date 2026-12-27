@@ -1,0 +1,1513 @@
+{
+  "全可比": {
+    "size": 21,
+    "valid": 21,
+    "budget": 10,
+    "floor": 0,
+    "actual_new": [],
+    "order": [
+      "600210.SH",
+      "688029.SH",
+      "000411.SZ",
+      "603611.SH",
+      "000419.SZ",
+      "688612.SH",
+      "002304.SZ",
+      "601579.SH",
+      "001359.SZ",
+      "600143.SH",
+      "688580.SH",
+      "001216.SZ",
+      "000715.SZ",
+      "000788.SZ",
+      "605060.SH",
+      "301181.SZ",
+      "300017.SZ",
+      "300740.SZ",
+      "600699.SH",
+      "002562.SZ",
+      "000025.SZ"
+    ],
+    "top": [
+      "600210.SH",
+      "688029.SH",
+      "000411.SZ",
+      "603611.SH",
+      "000419.SZ",
+      "688612.SH",
+      "002304.SZ",
+      "601579.SH",
+      "001359.SZ",
+      "600143.SH"
+    ],
+    "control": {
+      "formal": {
+        "top": [
+          "000025.SZ",
+          "300017.SZ",
+          "001216.SZ",
+          "001359.SZ",
+          "603611.SH",
+          "000411.SZ",
+          "000419.SZ",
+          "600143.SH",
+          "600699.SH",
+          "601579.SH"
+        ],
+        "overlap": [
+          "001359.SZ",
+          "603611.SH",
+          "000411.SZ",
+          "000419.SZ",
+          "600143.SH",
+          "601579.SH"
+        ],
+        "entered": [
+          "600210.SH",
+          "688029.SH",
+          "688612.SH",
+          "002304.SZ"
+        ],
+        "exited": [
+          "000025.SZ",
+          "300017.SZ",
+          "001216.SZ",
+          "600699.SH"
+        ],
+        "rows": [
+          {
+            "code": "600210.SH",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 370,
+            "prior_queue_position": 17,
+            "queue_position": 1,
+            "prior_valuation_rank": 5,
+            "valuation_rank": 1,
+            "valuation_delta": null,
+            "queue_delta": 16
+          },
+          {
+            "code": "688029.SH",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 427,
+            "prior_queue_position": 19,
+            "queue_position": 2,
+            "prior_valuation_rank": 2,
+            "valuation_rank": 2,
+            "valuation_delta": null,
+            "queue_delta": 17
+          },
+          {
+            "code": "000411.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 108,
+            "prior_queue_position": 6,
+            "queue_position": 3,
+            "prior_valuation_rank": 3,
+            "valuation_rank": 3,
+            "valuation_delta": null,
+            "queue_delta": 3
+          },
+          {
+            "code": "603611.SH",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 95,
+            "prior_queue_position": 5,
+            "queue_position": 4,
+            "prior_valuation_rank": 4,
+            "valuation_rank": 4,
+            "valuation_delta": null,
+            "queue_delta": 1
+          },
+          {
+            "code": "000419.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 112,
+            "prior_queue_position": 7,
+            "queue_position": 5,
+            "prior_valuation_rank": 7,
+            "valuation_rank": 5,
+            "valuation_delta": null,
+            "queue_delta": 2
+          },
+          {
+            "code": "688612.SH",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 439,
+            "prior_queue_position": 21,
+            "queue_position": 6,
+            "prior_valuation_rank": 6,
+            "valuation_rank": 6,
+            "valuation_delta": null,
+            "queue_delta": 15
+          },
+          {
+            "code": "002304.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 295,
+            "prior_queue_position": 13,
+            "queue_position": 7,
+            "prior_valuation_rank": 8,
+            "valuation_rank": 7,
+            "valuation_delta": null,
+            "queue_delta": 6
+          },
+          {
+            "code": "601579.SH",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 168,
+            "prior_queue_position": 10,
+            "queue_position": 8,
+            "prior_valuation_rank": 9,
+            "valuation_rank": 8,
+            "valuation_delta": null,
+            "queue_delta": 2
+          },
+          {
+            "code": "001359.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 75,
+            "prior_queue_position": 4,
+            "queue_position": 9,
+            "prior_valuation_rank": 10,
+            "valuation_rank": 9,
+            "valuation_delta": null,
+            "queue_delta": -5
+          },
+          {
+            "code": "600143.SH",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 152,
+            "prior_queue_position": 8,
+            "queue_position": 10,
+            "prior_valuation_rank": 11,
+            "valuation_rank": 10,
+            "valuation_delta": null,
+            "queue_delta": -2
+          },
+          {
+            "code": "688580.SH",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 437,
+            "prior_queue_position": 20,
+            "queue_position": 11,
+            "prior_valuation_rank": null,
+            "valuation_rank": 11,
+            "valuation_delta": null,
+            "queue_delta": 9
+          },
+          {
+            "code": "001216.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 64,
+            "prior_queue_position": 3,
+            "queue_position": 12,
+            "prior_valuation_rank": 12,
+            "valuation_rank": 12,
+            "valuation_delta": null,
+            "queue_delta": -9
+          },
+          {
+            "code": "000715.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 225,
+            "prior_queue_position": 11,
+            "queue_position": 13,
+            "prior_valuation_rank": 13,
+            "valuation_rank": 13,
+            "valuation_delta": null,
+            "queue_delta": -2
+          },
+          {
+            "code": "000788.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 252,
+            "prior_queue_position": 12,
+            "queue_position": 14,
+            "prior_valuation_rank": 16,
+            "valuation_rank": 14,
+            "valuation_delta": null,
+            "queue_delta": -2
+          },
+          {
+            "code": "605060.SH",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 422,
+            "prior_queue_position": 18,
+            "queue_position": 15,
+            "prior_valuation_rank": 14,
+            "valuation_rank": 15,
+            "valuation_delta": null,
+            "queue_delta": 3
+          },
+          {
+            "code": "301181.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 346,
+            "prior_queue_position": 16,
+            "queue_position": 16,
+            "prior_valuation_rank": 17,
+            "valuation_rank": 16,
+            "valuation_delta": null,
+            "queue_delta": 0
+          },
+          {
+            "code": "300017.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 46,
+            "prior_queue_position": 2,
+            "queue_position": 17,
+            "prior_valuation_rank": 15,
+            "valuation_rank": 17,
+            "valuation_delta": null,
+            "queue_delta": -15
+          },
+          {
+            "code": "300740.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 333,
+            "prior_queue_position": 15,
+            "queue_position": 18,
+            "prior_valuation_rank": 18,
+            "valuation_rank": 18,
+            "valuation_delta": null,
+            "queue_delta": -3
+          },
+          {
+            "code": "600699.SH",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 158,
+            "prior_queue_position": 9,
+            "queue_position": 19,
+            "prior_valuation_rank": 19,
+            "valuation_rank": 19,
+            "valuation_delta": null,
+            "queue_delta": -10
+          },
+          {
+            "code": "002562.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 304,
+            "prior_queue_position": 14,
+            "queue_position": 20,
+            "prior_valuation_rank": 20,
+            "valuation_rank": 20,
+            "valuation_delta": null,
+            "queue_delta": -6
+          },
+          {
+            "code": "000025.SZ",
+            "scope": "全可比",
+            "control": "formal",
+            "original_queue_position": 1,
+            "prior_queue_position": 1,
+            "queue_position": 21,
+            "prior_valuation_rank": 21,
+            "valuation_rank": 21,
+            "valuation_delta": null,
+            "queue_delta": -20
+          }
+        ],
+        "distinct_pairs": 210,
+        "inversions": 117,
+        "basis": "限集队列→本版研究序"
+      },
+      "r2": {
+        "top": [
+          "688029.SH",
+          "000411.SZ",
+          "603611.SH",
+          "600210.SH",
+          "688612.SH",
+          "000419.SZ",
+          "002304.SZ",
+          "601579.SH",
+          "001359.SZ",
+          "600143.SH"
+        ],
+        "overlap": [
+          "688029.SH",
+          "000411.SZ",
+          "603611.SH",
+          "600210.SH",
+          "688612.SH",
+          "000419.SZ",
+          "002304.SZ",
+          "601579.SH",
+          "001359.SZ",
+          "600143.SH"
+        ],
+        "entered": [],
+        "exited": [],
+        "rows": [
+          {
+            "code": "600210.SH",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 5,
+            "prior_queue_position": 4,
+            "queue_position": 1,
+            "prior_valuation_rank": 5,
+            "valuation_rank": 1,
+            "valuation_delta": null,
+            "queue_delta": 3
+          },
+          {
+            "code": "688029.SH",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 2,
+            "prior_queue_position": 1,
+            "queue_position": 2,
+            "prior_valuation_rank": 2,
+            "valuation_rank": 2,
+            "valuation_delta": null,
+            "queue_delta": -1
+          },
+          {
+            "code": "000411.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 3,
+            "prior_queue_position": 2,
+            "queue_position": 3,
+            "prior_valuation_rank": 3,
+            "valuation_rank": 3,
+            "valuation_delta": null,
+            "queue_delta": -1
+          },
+          {
+            "code": "603611.SH",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 4,
+            "prior_queue_position": 3,
+            "queue_position": 4,
+            "prior_valuation_rank": 4,
+            "valuation_rank": 4,
+            "valuation_delta": null,
+            "queue_delta": -1
+          },
+          {
+            "code": "000419.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 7,
+            "prior_queue_position": 6,
+            "queue_position": 5,
+            "prior_valuation_rank": 7,
+            "valuation_rank": 5,
+            "valuation_delta": null,
+            "queue_delta": 1
+          },
+          {
+            "code": "688612.SH",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 6,
+            "prior_queue_position": 5,
+            "queue_position": 6,
+            "prior_valuation_rank": 6,
+            "valuation_rank": 6,
+            "valuation_delta": null,
+            "queue_delta": -1
+          },
+          {
+            "code": "002304.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 8,
+            "prior_queue_position": 7,
+            "queue_position": 7,
+            "prior_valuation_rank": 8,
+            "valuation_rank": 7,
+            "valuation_delta": null,
+            "queue_delta": 0
+          },
+          {
+            "code": "601579.SH",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 9,
+            "prior_queue_position": 8,
+            "queue_position": 8,
+            "prior_valuation_rank": 9,
+            "valuation_rank": 8,
+            "valuation_delta": null,
+            "queue_delta": 0
+          },
+          {
+            "code": "001359.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 10,
+            "prior_queue_position": 9,
+            "queue_position": 9,
+            "prior_valuation_rank": 10,
+            "valuation_rank": 9,
+            "valuation_delta": null,
+            "queue_delta": 0
+          },
+          {
+            "code": "600143.SH",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 11,
+            "prior_queue_position": 10,
+            "queue_position": 10,
+            "prior_valuation_rank": 11,
+            "valuation_rank": 10,
+            "valuation_delta": null,
+            "queue_delta": 0
+          },
+          {
+            "code": "688580.SH",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 438,
+            "prior_queue_position": 21,
+            "queue_position": 11,
+            "prior_valuation_rank": null,
+            "valuation_rank": 11,
+            "valuation_delta": null,
+            "queue_delta": 10
+          },
+          {
+            "code": "001216.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 12,
+            "prior_queue_position": 11,
+            "queue_position": 12,
+            "prior_valuation_rank": 12,
+            "valuation_rank": 12,
+            "valuation_delta": null,
+            "queue_delta": -1
+          },
+          {
+            "code": "000715.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 13,
+            "prior_queue_position": 12,
+            "queue_position": 13,
+            "prior_valuation_rank": 13,
+            "valuation_rank": 13,
+            "valuation_delta": null,
+            "queue_delta": -1
+          },
+          {
+            "code": "000788.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 16,
+            "prior_queue_position": 15,
+            "queue_position": 14,
+            "prior_valuation_rank": 16,
+            "valuation_rank": 14,
+            "valuation_delta": null,
+            "queue_delta": 1
+          },
+          {
+            "code": "605060.SH",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 14,
+            "prior_queue_position": 13,
+            "queue_position": 15,
+            "prior_valuation_rank": 14,
+            "valuation_rank": 15,
+            "valuation_delta": null,
+            "queue_delta": -2
+          },
+          {
+            "code": "301181.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 17,
+            "prior_queue_position": 16,
+            "queue_position": 16,
+            "prior_valuation_rank": 17,
+            "valuation_rank": 16,
+            "valuation_delta": null,
+            "queue_delta": 0
+          },
+          {
+            "code": "300017.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 15,
+            "prior_queue_position": 14,
+            "queue_position": 17,
+            "prior_valuation_rank": 15,
+            "valuation_rank": 17,
+            "valuation_delta": null,
+            "queue_delta": -3
+          },
+          {
+            "code": "300740.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 18,
+            "prior_queue_position": 17,
+            "queue_position": 18,
+            "prior_valuation_rank": 18,
+            "valuation_rank": 18,
+            "valuation_delta": null,
+            "queue_delta": -1
+          },
+          {
+            "code": "600699.SH",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 19,
+            "prior_queue_position": 18,
+            "queue_position": 19,
+            "prior_valuation_rank": 19,
+            "valuation_rank": 19,
+            "valuation_delta": null,
+            "queue_delta": -1
+          },
+          {
+            "code": "002562.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 20,
+            "prior_queue_position": 19,
+            "queue_position": 20,
+            "prior_valuation_rank": 20,
+            "valuation_rank": 20,
+            "valuation_delta": null,
+            "queue_delta": -1
+          },
+          {
+            "code": "000025.SZ",
+            "scope": "全可比",
+            "control": "r2",
+            "original_queue_position": 21,
+            "prior_queue_position": 20,
+            "queue_position": 21,
+            "prior_valuation_rank": 21,
+            "valuation_rank": 21,
+            "valuation_delta": null,
+            "queue_delta": -1
+          }
+        ],
+        "distinct_pairs": 210,
+        "inversions": 17,
+        "basis": "限集队列→本版研究序"
+      }
+    }
+  },
+  "交集": {
+    "size": 20,
+    "valid": 20,
+    "budget": 10,
+    "floor": 0,
+    "actual_new": [],
+    "order": [
+      "600210.SH",
+      "688029.SH",
+      "000411.SZ",
+      "603611.SH",
+      "000419.SZ",
+      "688612.SH",
+      "002304.SZ",
+      "601579.SH",
+      "001359.SZ",
+      "600143.SH",
+      "001216.SZ",
+      "000715.SZ",
+      "000788.SZ",
+      "605060.SH",
+      "301181.SZ",
+      "300017.SZ",
+      "300740.SZ",
+      "600699.SH",
+      "002562.SZ",
+      "000025.SZ"
+    ],
+    "top": [
+      "600210.SH",
+      "688029.SH",
+      "000411.SZ",
+      "603611.SH",
+      "000419.SZ",
+      "688612.SH",
+      "002304.SZ",
+      "601579.SH",
+      "001359.SZ",
+      "600143.SH"
+    ],
+    "control": {
+      "formal": {
+        "top": [
+          "000025.SZ",
+          "300017.SZ",
+          "001216.SZ",
+          "001359.SZ",
+          "603611.SH",
+          "000411.SZ",
+          "000419.SZ",
+          "600143.SH",
+          "600699.SH",
+          "601579.SH"
+        ],
+        "overlap": [
+          "001359.SZ",
+          "603611.SH",
+          "000411.SZ",
+          "000419.SZ",
+          "600143.SH",
+          "601579.SH"
+        ],
+        "entered": [
+          "600210.SH",
+          "688029.SH",
+          "688612.SH",
+          "002304.SZ"
+        ],
+        "exited": [
+          "000025.SZ",
+          "300017.SZ",
+          "001216.SZ",
+          "600699.SH"
+        ],
+        "rows": [
+          {
+            "code": "600210.SH",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 370,
+            "prior_queue_position": 17,
+            "queue_position": 1,
+            "prior_valuation_rank": 4,
+            "valuation_rank": 1,
+            "valuation_delta": 3,
+            "queue_delta": 16
+          },
+          {
+            "code": "688029.SH",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 427,
+            "prior_queue_position": 19,
+            "queue_position": 2,
+            "prior_valuation_rank": 1,
+            "valuation_rank": 2,
+            "valuation_delta": -1,
+            "queue_delta": 17
+          },
+          {
+            "code": "000411.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 108,
+            "prior_queue_position": 6,
+            "queue_position": 3,
+            "prior_valuation_rank": 2,
+            "valuation_rank": 3,
+            "valuation_delta": -1,
+            "queue_delta": 3
+          },
+          {
+            "code": "603611.SH",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 95,
+            "prior_queue_position": 5,
+            "queue_position": 4,
+            "prior_valuation_rank": 3,
+            "valuation_rank": 4,
+            "valuation_delta": -1,
+            "queue_delta": 1
+          },
+          {
+            "code": "000419.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 112,
+            "prior_queue_position": 7,
+            "queue_position": 5,
+            "prior_valuation_rank": 6,
+            "valuation_rank": 5,
+            "valuation_delta": 1,
+            "queue_delta": 2
+          },
+          {
+            "code": "688612.SH",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 439,
+            "prior_queue_position": 20,
+            "queue_position": 6,
+            "prior_valuation_rank": 5,
+            "valuation_rank": 6,
+            "valuation_delta": -1,
+            "queue_delta": 14
+          },
+          {
+            "code": "002304.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 295,
+            "prior_queue_position": 13,
+            "queue_position": 7,
+            "prior_valuation_rank": 7,
+            "valuation_rank": 7,
+            "valuation_delta": 0,
+            "queue_delta": 6
+          },
+          {
+            "code": "601579.SH",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 168,
+            "prior_queue_position": 10,
+            "queue_position": 8,
+            "prior_valuation_rank": 8,
+            "valuation_rank": 8,
+            "valuation_delta": 0,
+            "queue_delta": 2
+          },
+          {
+            "code": "001359.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 75,
+            "prior_queue_position": 4,
+            "queue_position": 9,
+            "prior_valuation_rank": 9,
+            "valuation_rank": 9,
+            "valuation_delta": 0,
+            "queue_delta": -5
+          },
+          {
+            "code": "600143.SH",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 152,
+            "prior_queue_position": 8,
+            "queue_position": 10,
+            "prior_valuation_rank": 10,
+            "valuation_rank": 10,
+            "valuation_delta": 0,
+            "queue_delta": -2
+          },
+          {
+            "code": "001216.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 64,
+            "prior_queue_position": 3,
+            "queue_position": 11,
+            "prior_valuation_rank": 11,
+            "valuation_rank": 11,
+            "valuation_delta": 0,
+            "queue_delta": -8
+          },
+          {
+            "code": "000715.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 225,
+            "prior_queue_position": 11,
+            "queue_position": 12,
+            "prior_valuation_rank": 12,
+            "valuation_rank": 12,
+            "valuation_delta": 0,
+            "queue_delta": -1
+          },
+          {
+            "code": "000788.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 252,
+            "prior_queue_position": 12,
+            "queue_position": 13,
+            "prior_valuation_rank": 15,
+            "valuation_rank": 13,
+            "valuation_delta": 2,
+            "queue_delta": -1
+          },
+          {
+            "code": "605060.SH",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 422,
+            "prior_queue_position": 18,
+            "queue_position": 14,
+            "prior_valuation_rank": 13,
+            "valuation_rank": 14,
+            "valuation_delta": -1,
+            "queue_delta": 4
+          },
+          {
+            "code": "301181.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 346,
+            "prior_queue_position": 16,
+            "queue_position": 15,
+            "prior_valuation_rank": 16,
+            "valuation_rank": 15,
+            "valuation_delta": 1,
+            "queue_delta": 1
+          },
+          {
+            "code": "300017.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 46,
+            "prior_queue_position": 2,
+            "queue_position": 16,
+            "prior_valuation_rank": 14,
+            "valuation_rank": 16,
+            "valuation_delta": -2,
+            "queue_delta": -14
+          },
+          {
+            "code": "300740.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 333,
+            "prior_queue_position": 15,
+            "queue_position": 17,
+            "prior_valuation_rank": 17,
+            "valuation_rank": 17,
+            "valuation_delta": 0,
+            "queue_delta": -2
+          },
+          {
+            "code": "600699.SH",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 158,
+            "prior_queue_position": 9,
+            "queue_position": 18,
+            "prior_valuation_rank": 18,
+            "valuation_rank": 18,
+            "valuation_delta": 0,
+            "queue_delta": -9
+          },
+          {
+            "code": "002562.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 304,
+            "prior_queue_position": 14,
+            "queue_position": 19,
+            "prior_valuation_rank": 19,
+            "valuation_rank": 19,
+            "valuation_delta": 0,
+            "queue_delta": -5
+          },
+          {
+            "code": "000025.SZ",
+            "scope": "交集",
+            "control": "formal",
+            "original_queue_position": 1,
+            "prior_queue_position": 1,
+            "queue_position": 20,
+            "prior_valuation_rank": 20,
+            "valuation_rank": 20,
+            "valuation_delta": 0,
+            "queue_delta": -19
+          }
+        ],
+        "distinct_pairs": 190,
+        "inversions": 106,
+        "basis": "限集队列→本版研究序"
+      },
+      "r2": {
+        "top": [
+          "688029.SH",
+          "000411.SZ",
+          "603611.SH",
+          "600210.SH",
+          "688612.SH",
+          "000419.SZ",
+          "002304.SZ",
+          "601579.SH",
+          "001359.SZ",
+          "600143.SH"
+        ],
+        "overlap": [
+          "688029.SH",
+          "000411.SZ",
+          "603611.SH",
+          "600210.SH",
+          "688612.SH",
+          "000419.SZ",
+          "002304.SZ",
+          "601579.SH",
+          "001359.SZ",
+          "600143.SH"
+        ],
+        "entered": [],
+        "exited": [],
+        "rows": [
+          {
+            "code": "600210.SH",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 5,
+            "prior_queue_position": 4,
+            "queue_position": 1,
+            "prior_valuation_rank": 4,
+            "valuation_rank": 1,
+            "valuation_delta": 3,
+            "queue_delta": 3
+          },
+          {
+            "code": "688029.SH",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 2,
+            "prior_queue_position": 1,
+            "queue_position": 2,
+            "prior_valuation_rank": 1,
+            "valuation_rank": 2,
+            "valuation_delta": -1,
+            "queue_delta": -1
+          },
+          {
+            "code": "000411.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 3,
+            "prior_queue_position": 2,
+            "queue_position": 3,
+            "prior_valuation_rank": 2,
+            "valuation_rank": 3,
+            "valuation_delta": -1,
+            "queue_delta": -1
+          },
+          {
+            "code": "603611.SH",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 4,
+            "prior_queue_position": 3,
+            "queue_position": 4,
+            "prior_valuation_rank": 3,
+            "valuation_rank": 4,
+            "valuation_delta": -1,
+            "queue_delta": -1
+          },
+          {
+            "code": "000419.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 7,
+            "prior_queue_position": 6,
+            "queue_position": 5,
+            "prior_valuation_rank": 6,
+            "valuation_rank": 5,
+            "valuation_delta": 1,
+            "queue_delta": 1
+          },
+          {
+            "code": "688612.SH",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 6,
+            "prior_queue_position": 5,
+            "queue_position": 6,
+            "prior_valuation_rank": 5,
+            "valuation_rank": 6,
+            "valuation_delta": -1,
+            "queue_delta": -1
+          },
+          {
+            "code": "002304.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 8,
+            "prior_queue_position": 7,
+            "queue_position": 7,
+            "prior_valuation_rank": 7,
+            "valuation_rank": 7,
+            "valuation_delta": 0,
+            "queue_delta": 0
+          },
+          {
+            "code": "601579.SH",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 9,
+            "prior_queue_position": 8,
+            "queue_position": 8,
+            "prior_valuation_rank": 8,
+            "valuation_rank": 8,
+            "valuation_delta": 0,
+            "queue_delta": 0
+          },
+          {
+            "code": "001359.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 10,
+            "prior_queue_position": 9,
+            "queue_position": 9,
+            "prior_valuation_rank": 9,
+            "valuation_rank": 9,
+            "valuation_delta": 0,
+            "queue_delta": 0
+          },
+          {
+            "code": "600143.SH",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 11,
+            "prior_queue_position": 10,
+            "queue_position": 10,
+            "prior_valuation_rank": 10,
+            "valuation_rank": 10,
+            "valuation_delta": 0,
+            "queue_delta": 0
+          },
+          {
+            "code": "001216.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 12,
+            "prior_queue_position": 11,
+            "queue_position": 11,
+            "prior_valuation_rank": 11,
+            "valuation_rank": 11,
+            "valuation_delta": 0,
+            "queue_delta": 0
+          },
+          {
+            "code": "000715.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 13,
+            "prior_queue_position": 12,
+            "queue_position": 12,
+            "prior_valuation_rank": 12,
+            "valuation_rank": 12,
+            "valuation_delta": 0,
+            "queue_delta": 0
+          },
+          {
+            "code": "000788.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 16,
+            "prior_queue_position": 15,
+            "queue_position": 13,
+            "prior_valuation_rank": 15,
+            "valuation_rank": 13,
+            "valuation_delta": 2,
+            "queue_delta": 2
+          },
+          {
+            "code": "605060.SH",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 14,
+            "prior_queue_position": 13,
+            "queue_position": 14,
+            "prior_valuation_rank": 13,
+            "valuation_rank": 14,
+            "valuation_delta": -1,
+            "queue_delta": -1
+          },
+          {
+            "code": "301181.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 17,
+            "prior_queue_position": 16,
+            "queue_position": 15,
+            "prior_valuation_rank": 16,
+            "valuation_rank": 15,
+            "valuation_delta": 1,
+            "queue_delta": 1
+          },
+          {
+            "code": "300017.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 15,
+            "prior_queue_position": 14,
+            "queue_position": 16,
+            "prior_valuation_rank": 14,
+            "valuation_rank": 16,
+            "valuation_delta": -2,
+            "queue_delta": -2
+          },
+          {
+            "code": "300740.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 18,
+            "prior_queue_position": 17,
+            "queue_position": 17,
+            "prior_valuation_rank": 17,
+            "valuation_rank": 17,
+            "valuation_delta": 0,
+            "queue_delta": 0
+          },
+          {
+            "code": "600699.SH",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 19,
+            "prior_queue_position": 18,
+            "queue_position": 18,
+            "prior_valuation_rank": 18,
+            "valuation_rank": 18,
+            "valuation_delta": 0,
+            "queue_delta": 0
+          },
+          {
+            "code": "002562.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 20,
+            "prior_queue_position": 19,
+            "queue_position": 19,
+            "prior_valuation_rank": 19,
+            "valuation_rank": 19,
+            "valuation_delta": 0,
+            "queue_delta": 0
+          },
+          {
+            "code": "000025.SZ",
+            "scope": "交集",
+            "control": "r2",
+            "original_queue_position": 21,
+            "prior_queue_position": 20,
+            "queue_position": 20,
+            "prior_valuation_rank": 20,
+            "valuation_rank": 20,
+            "valuation_delta": 0,
+            "queue_delta": 0
+          }
+        ],
+        "distinct_pairs": 190,
+        "inversions": 7,
+        "basis": "限集队列→本版研究序"
+      }
+    }
+  },
+  "score_inputs": [
+    {
+      "code": "000025.SZ",
+      "score": [
+        false,
+        false,
+        false,
+        false,
+        -0.9012314151913218,
+        -0.6653586095848179
+      ],
+      "rank": 1,
+      "rankable": true
+    },
+    {
+      "code": "300017.SZ",
+      "score": [
+        false,
+        false,
+        true,
+        false,
+        -0.720402109892301,
+        -0.6657222081212981
+      ],
+      "rank": 46,
+      "rankable": true
+    },
+    {
+      "code": "001216.SZ",
+      "score": [
+        false,
+        false,
+        true,
+        false,
+        -0.40182919302570086,
+        -0.21357431241195424
+      ],
+      "rank": 64,
+      "rankable": true
+    },
+    {
+      "code": "001359.SZ",
+      "score": [
+        false,
+        false,
+        true,
+        true,
+        -0.8239283567795297,
+        -0.6966865372417829
+      ],
+      "rank": 75,
+      "rankable": true
+    },
+    {
+      "code": "603611.SH",
+      "score": [
+        false,
+        true,
+        true,
+        false,
+        -0.07240683264950021,
+        1.0206076406237745
+      ],
+      "rank": 95,
+      "rankable": true
+    },
+    {
+      "code": "000411.SZ",
+      "score": [
+        false,
+        true,
+        true,
+        true,
+        -1.7574135031013327,
+        2.409314638501225
+      ],
+      "rank": 108,
+      "rankable": true
+    },
+    {
+      "code": "000419.SZ",
+      "score": [
+        false,
+        true,
+        true,
+        false,
+        -0.3546691495003994,
+        0.6616621022040401
+      ],
+      "rank": 112,
+      "rankable": true
+    },
+    {
+      "code": "600143.SH",
+      "score": [
+        false,
+        false,
+        true,
+        true,
+        -1.728982084022768,
+        -0.9341215756662552
+      ],
+      "rank": 152,
+      "rankable": true
+    },
+    {
+      "code": "600699.SH",
+      "score": [
+        false,
+        false,
+        true,
+        false,
+        -1.443239262570465,
+        -0.8121737742252072
+      ],
+      "rank": 158,
+      "rankable": true
+    },
+    {
+      "code": "601579.SH",
+      "score": [
+        false,
+        false,
+        true,
+        true,
+        -0.5959610768307202,
+        -0.38137892992818134
+      ],
+      "rank": 168,
+      "rankable": true
+    },
+    {
+      "code": "000715.SZ",
+      "score": [
+        false,
+        false,
+        true,
+        false,
+        -0.4128550498482404,
+        -0.23200787756268781
+      ],
+      "rank": 225,
+      "rankable": true
+    },
+    {
+      "code": "000788.SZ",
+      "score": [
+        false,
+        false,
+        true,
+        false,
+        -0.5953384425558681,
+        -0.23268087505545443
+      ],
+      "rank": 252,
+      "rankable": true
+    },
+    {
+      "code": "002304.SZ",
+      "score": [
+        false,
+        true,
+        false,
+        false,
+        -0.39467526323245716,
+        0.745639758955867
+      ],
+      "rank": 295,
+      "rankable": true
+    },
+    {
+      "code": "002562.SZ",
+      "score": [
+        false,
+        false,
+        false,
+        true,
+        -1.0173905442665294,
+        -0.4554993779403158
+      ],
+      "rank": 304,
+      "rankable": true
+    },
+    {
+      "code": "300740.SZ",
+      "score": [
+        false,
+        false,
+        true,
+        false,
+        -1.0631503245054783,
+        -0.5767319322617848
+      ],
+      "rank": 333,
+      "rankable": true
+    },
+    {
+      "code": "301181.SZ",
+      "score": [
+        false,
+        false,
+        true,
+        false,
+        -0.6970410746746707,
+        -0.5872097598780014
+      ],
+      "rank": 346,
+      "rankable": true
+    },
+    {
+      "code": "600210.SH",
+      "score": [
+        true,
+        true,
+        true,
+        false,
+        0.4540528523946019,
+        1.9534805169465814
+      ],
+      "rank": 370,
+      "rankable": true
+    },
+    {
+      "code": "605060.SH",
+      "score": [
+        false,
+        false,
+        true,
+        false,
+        -0.6187907586037734,
+        -0.5425114019539388
+      ],
+      "rank": 422,
+      "rankable": true
+    },
+    {
+      "code": "688029.SH",
+      "score": [
+        false,
+        true,
+        true,
+        true,
+        -0.24475502788307335,
+        0.04302681846522649
+      ],
+      "rank": 427,
+      "rankable": true
+    },
+    {
+      "code": "688580.SH",
+      "score": [
+        false,
+        false,
+        true,
+        false,
+        -0.3689017137572088,
+        -0.22270847782739656
+      ],
+      "rank": 437,
+      "rankable": true
+    },
+    {
+      "code": "688612.SH",
+      "score": [
+        false,
+        true,
+        true,
+        false,
+        -0.42819829328168935,
+        0.08873718707500777
+      ],
+      "rank": 439,
+      "rankable": true
+    }
+  ],
+  "added": [
+    "688580.SH"
+  ],
+  "budget": 10,
+  "actual": [
+    {
+      "code": "002942.SZ",
+      "kind": "review"
+    },
+    {
+      "code": "300750.SZ",
+      "kind": "review"
+    }
+  ],
+  "basis": "original_queue_position为原队列；prior_queue_position为限集位置，queue_delta为限集位置减当前队位。全可比两期成分不同，估值名次只列两版原数；valuation_delta仅比较交集内同批名次。正数表示前移。inversions按各自对照队列计。",
+  "sources": {
+    "r2": "/home/emox/work/data/market-tools/value-433e/study/ranked.json",
+    "formal": "/home/emox/work/data/market-tools/value-a56f/v28-r2/study/formal.json",
+    "comparison": "/home/emox/work/data/market-tools/value-ca71/study/comparison.json"
+  },
+  "version": "mt1.v2.12.1"
+}

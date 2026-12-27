@@ -1,0 +1,2094 @@
+{
+  "001339.SZ": {
+    "layer": "每股条件",
+    "support": "七月注销款已入九月，按智算分部拆量；备货和购建不能当稳定周转。",
+    "blocker": "Q3经营净流出约18亿，交付/出租率、投产折旧与少数权益归属不足以确定正常现金流。",
+    "falsifier": "智算H1同比245.51%，不把83.72%毛利的产品权重连乘。Q3 p3:14备货；购建跨级、少数损益大，须核服务器交付、出租率、折旧起算及借款资本化。",
+    "reviewed_at": "2026-12-27T16:23:38.400087+08:00",
+    "cash_reviewed_at": "2026-12-27T16:25:28.476682+08:00",
+    "prior_gate": "/home/emox/work/data/market-tools/value-a0a5/study/gates/001339.SZ.json",
+    "code": "001339.SZ",
+    "name": "智微智能",
+    "version": "mt1.v2.12.1",
+    "registered_at": "2026-12-27T17:01:41.465059+08:00",
+    "source": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/001339.SZ.json",
+    "workpaper": "/home/emox/work/data/market-tools/value-ca71/study/papers/001339.SZ.json",
+    "evidence_version": "mt1.v2.12.0",
+    "scope": "合并，人民币元/股/元每股",
+    "h1": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-07-18/1225430474.PDF",
+      "announcement": "20260718",
+      "first_seen_at": "2026-12-27T02:43:20.864938+08:00"
+    },
+    "filings": {
+      "001339": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12669620&stockid=001339",
+        "announcement": "2026-10-29",
+        "saved_at": "2026-12-27T16:07:39.101918+08:00"
+      },
+      "001339-cancel": {
+        "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-01/5824d2b5-b3e5-48e3-a036-649a3010dae4.PDF",
+        "announcement": "2026-08-01",
+        "saved_at": "2026-12-27T16:08:22.484579+08:00"
+      },
+      "001339-Q3": {
+        "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2026/2026-10/2026-10-29/12669620.PDF",
+        "announcement": "2026-10-29",
+        "saved_at": "2026-12-27T16:09:09.511755+08:00"
+      },
+      "001339-12652014": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12652014&stockid=001339",
+        "announcement": "2026-10-22",
+        "saved_at": "2026-12-27T16:16:33.580060+08:00"
+      },
+      "001339-12777615": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12777615&stockid=001339",
+        "announcement": "2026-12-24",
+        "saved_at": "2026-12-27T16:16:27.962290+08:00"
+      },
+      "001339-index": {
+        "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/001339.phtml",
+        "announcement": null,
+        "saved_at": "2026-12-27T16:15:06.089832+08:00"
+      },
+      "001339-index2": {
+        "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletin.php?stockid=001339&Page=2",
+        "announcement": null,
+        "saved_at": "2026-12-27T16:15:51.036537+08:00"
+      }
+    },
+    "segment": {
+      "segment": "智算业务",
+      "page": 25,
+      "line": 18,
+      "sales": 1029628160.4,
+      "cost": 167579575.05,
+      "fail": "智算H1同比245.51%，不把83.72%毛利的产品权重连乘。Q3 p3:14备货；购建跨级、少数损益大，须核服务器交付、出租率、折旧起算及借款资本化。",
+      "evidence": [
+        "智算业务           1,029,628,160.40        167,579,575.05    83.72%          245.51%       267.78%        -0.99%",
+        "工业物联网            166,014,857.04        121,060,064.45    27.08%           14.33%        12.12%         1.44%",
+        "分产品"
+      ]
+    },
+    "action": {
+      "delta": -951730,
+      "in9": -7643124,
+      "options": 10623600,
+      "strike": 42.16,
+      "note": "7月注销；8/1 cancel p7:24-28实付非约价相乘。H1 p39:56-59首次调整933.40万份；12652014 L218-219,231-232预留128.96万份，42.16元，附条件非已行权。12777615 L215-216过审待注册，不加钱股。"
+    },
+    "bridge": {
+      "capital_h1": 327984482.0,
+      "capital_9m": 327032752.0,
+      "market": {
+        "raw": {
+          "ts_code": "001339.SZ",
+          "trade_date": "20261225",
+          "total_share": 32703.2752
+        },
+        "unit": "万股",
+        "shares": 327032752,
+        "source": "/home/emox/work/data/market-tools/value-v2/forward/user-reset-20260911T120928Z/supplement/2026-12-25/financial/raw/daily_basic-2026-12-25-0.json",
+        "first_seen_at": "2026-12-26T21:01:15.629845+08:00"
+      },
+      "basic": 2.07,
+      "diluted": 2.05,
+      "h1_basic": 1.19,
+      "h1_diluted": 1.17,
+      "delta": -951730.0,
+      "after": 0.0,
+      "cash": 2897222845.11,
+      "excluded": 0.0,
+      "post_9m_paid": 0,
+      "cash_before_operations": 2897222845.11,
+      "debt": 6877684073.91,
+      "debt_items": {
+        "st_borr": 4051977416.05,
+        "lt_borr": 2473895729.17,
+        "bond_payable": 0,
+        "non_cur_liab_due_1y": 298430776.79,
+        "lease_liab": 53380151.9
+      },
+      "extra_long": 0,
+      "net": 3980461228.7999997,
+      "nonop": 274431934.03,
+      "nci": 566369835.63,
+      "ebit": 1204860455.76,
+      "wc_gross": 3253955835.7199993,
+      "project_proxy": 6652028.4,
+      "wc": 3260607864.1199994,
+      "wc_h1": 653565507.1500001,
+      "ap_ratio": 0.005265846163555389,
+      "project_scaled": 4803147.02781816,
+      "classification": "到期总行一次，含可能质保及应计；天顺/天禾另加非流动长期应付，六月明细不当九月实数；现等外差额不推为全受限。口径外非流动金融资产不认。",
+      "q3": {
+        "revenue": 1803883890.2999997,
+        "n_income_attr_p": 288862751.96,
+        "c_pay_acq_const_fiolta": 3514680942.24,
+        "n_cashflow_act": -1801132376.31
+      },
+      "q4_25": 1113798265.04,
+      "prior9": 2972959655.39,
+      "wc_change": 2607042356.9699993
+    },
+    "cells": {
+      "capital": {
+        "page": 7,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "股本",
+        "raw": "327,032,752.00",
+        "value": 327032752.0,
+        "evidence": " 股本                              327,032,752.00                     252,246,840.00",
+        "lines": [
+          7
+        ]
+      },
+      "basic_eps": {
+        "page": 8,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "基本每股收益",
+        "raw": "2.07",
+        "value": 2.07,
+        "evidence": " （一）基本每股收益                                          2.07                  0.40",
+        "lines": [
+          43
+        ]
+      },
+      "diluted_eps": {
+        "page": 8,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "稀释每股收益",
+        "raw": "2.05",
+        "value": 2.05,
+        "evidence": " （二）稀释每股收益                                          2.05                  0.40",
+        "lines": [
+          44
+        ]
+      },
+      "revenue": {
+        "page": 7,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "营业收入",
+        "raw": "4,853,477,069.94",
+        "value": 4853477069.94,
+        "evidence": " 其中：营业收入                                4,853,477,069.94          2,972,959,655.39",
+        "lines": [
+          30
+        ]
+      },
+      "asset_disp_income": {
+        "page": 8,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "资产处置收益",
+        "raw": "1,276,053.19",
+        "value": 1276053.19,
+        "evidence": "    资产处置收益（损失以“-”号填列）                    1,276,053.19               638,844.83",
+        "lines": [
+          9
+        ]
+      },
+      "n_cashflow_act": {
+        "page": 9,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "经营活动产生的现金流量净额",
+        "raw": "-833,437,832.39",
+        "value": -833437832.39,
+        "evidence": "经营活动产生的现金流量净额             -833,437,832.39      57,677,919.37",
+        "lines": [
+          25
+        ]
+      },
+      "c_cash_equ_end_period": {
+        "page": 10,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "期末现金及现金等价物余额",
+        "raw": "2,897,222,845.11",
+        "value": 2897222845.11,
+        "evidence": "六、期末现金及现金等价物余额         2,897,222,845.11      770,666,148.88",
+        "lines": [
+          5
+        ]
+      },
+      "inventories": {
+        "page": 5,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "存货",
+        "raw": "3,314,600,065.03",
+        "value": 3314600065.03,
+        "evidence": " 存货                                       3,314,600,065.03      1,778,756,460.96",
+        "lines": [
+          47
+        ]
+      },
+      "accounts_receiv": {
+        "page": 5,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "应收账款",
+        "raw": "598,714,462.85",
+        "value": 598714462.85,
+        "evidence": " 应收账款                                       598,714,462.85          907,559,734.47",
+        "lines": [
+          37
+        ]
+      }
+    },
+    "seller_counts": {
+      "2026": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2027": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2028": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2029": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      }
+    },
+    "seller_source": "/home/emox/work/data/market-tools/value-a0a5/study/coverage/001339.SZ.json",
+    "result": "/home/emox/work/data/market-tools/value-ca71/study/results/001339.SZ.json",
+    "computed_at": "2026-12-27T08:23:55.369928+00:00",
+    "driver_source": "/home/emox/work/data/market-tools/value-ca71/study/drivers/results/001339.SZ.json",
+    "driver_received_at": "2026-12-27T16:35:17.269871+08:00",
+    "base": 29.954456775059857,
+    "price": 61.75,
+    "controls": {
+      "替换分部结构": {
+        "value": 62.16429963926136,
+        "delta": 32.209842864201505,
+        "covers": true
+      }
+    },
+    "text": "七月注销款已入九月，按智算分部拆量；备货和购建不能当稳定周转。Q3经营净流出约18亿，交付/出租率、投产折旧与少数权益归属不足以确定正常现金流。"
+  },
+  "000810.SZ": {
+    "layer": "每股条件",
+    "support": "十二月注销股数与实付款可桥接，终端增长有分部依据。",
+    "blocker": "9M存货约61亿，去化、备货融资与到期质保拆分未明，牛档购建分摊无解。",
+    "falsifier": "终端H1同比52.45%，Q3存货与备货融资不能随销售自动释放。核终端交货、存货跌价和一年内质保实际拆分。",
+    "reviewed_at": "2026-12-27T16:23:38.417116+08:00",
+    "cash_reviewed_at": "2026-12-27T16:25:28.481709+08:00",
+    "prior_gate": "/home/emox/work/data/market-tools/value-a0a5/study/gates/000810.SZ.json",
+    "code": "000810.SZ",
+    "name": "创维数字",
+    "version": "mt1.v2.12.1",
+    "registered_at": "2026-12-27T17:01:41.465059+08:00",
+    "source": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/000810.SZ.json",
+    "workpaper": "/home/emox/work/data/market-tools/value-ca71/study/papers/000810.SZ.json",
+    "evidence_version": "mt1.v2.12.0",
+    "scope": "合并，人民币元/股/元每股",
+    "h1": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225521083.PDF",
+      "announcement": "20260828",
+      "first_seen_at": "2026-12-27T03:45:53.659621+08:00"
+    },
+    "filings": {
+      "000810": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12657952&stockid=000810",
+        "announcement": "2026-10-24",
+        "saved_at": "2026-12-27T16:07:46.072352+08:00"
+      },
+      "000810-cancel": {
+        "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2026/2026-12/2026-12-16/9178ACBFF9-F4DD706B8570C5F919E80407C86E3BFE.PDF",
+        "announcement": "2026-12-16",
+        "saved_at": "2026-12-27T16:08:31.025692+08:00"
+      },
+      "000810-Q3": {
+        "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2026/2026-10/2026-10-24/12657952.PDF",
+        "announcement": "2026-10-24",
+        "saved_at": "2026-12-27T16:09:17.172329+08:00"
+      },
+      "000810-index": {
+        "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/000810.phtml",
+        "announcement": null,
+        "saved_at": "2026-12-27T16:15:11.709059+08:00"
+      }
+    },
+    "segment": {
+      "segment": "智能终端",
+      "page": 15,
+      "line": 53,
+      "sales": 4400479711.05,
+      "cost": 3680023769.74,
+      "fail": "终端H1同比52.45%，Q3存货与备货融资不能随销售自动释放。核终端交货、存货跌价和一年内质保实际拆分。",
+      "evidence": [
+        "智能终端       4,400,479,711.05   3,680,023,769.74             16.37%            52.45%         47.31%        2.92%",
+        "专业显示         892,731,265.28     842,653,062.98              5.61%           -13.31%        -10.84%       -2.62%",
+        "运营服务          48,618,064.71      13,529,750.65             72.17%           -71.84%        -88.51%       40.34%"
+      ]
+    },
+    "action": {
+      "delta": -90000,
+      "paid": 622800,
+      "note": "12/16 cancel p3:21-27，90,000股已注销，622,800元已付，H1授予在内；负少数权益照列。"
+    },
+    "bridge": {
+      "capital_h1": 1150195579.0,
+      "capital_9m": 1150195579.0,
+      "market": {
+        "raw": {
+          "ts_code": "000810.SZ",
+          "trade_date": "20261225",
+          "total_share": 115010.5579
+        },
+        "unit": "万股",
+        "shares": 1150105579,
+        "source": "/home/emox/work/data/market-tools/value-v2/forward/user-reset-20260911T120928Z/supplement/2026-12-25/financial/raw/daily_basic-2026-12-25-0.json",
+        "first_seen_at": "2026-12-26T21:01:15.629845+08:00"
+      },
+      "basic": 0.2139,
+      "diluted": 0.2133,
+      "h1_basic": 0.142,
+      "h1_diluted": 0.1415,
+      "delta": 0.0,
+      "after": -90000.0,
+      "cash": 1523968428.54,
+      "excluded": 203353516.49,
+      "post_9m_paid": 622800,
+      "cash_before_operations": 1523345628.54,
+      "debt": 3619917144.77,
+      "debt_items": {
+        "st_borr": 3535996069.72,
+        "lt_borr": 9930000.0,
+        "bond_payable": 0.0,
+        "non_cur_liab_due_1y": 52635407.27,
+        "lease_liab": 21355667.78
+      },
+      "extra_long": 0,
+      "net": 2095948716.23,
+      "nonop": 433408788.11,
+      "nci": -41707342.8,
+      "ebit": 192622006.70999998,
+      "wc_gross": 5750313644.969999,
+      "project_proxy": 0,
+      "wc": 5750313644.969999,
+      "wc_h1": 4897832973.520001,
+      "ap_ratio": 0.0,
+      "project_scaled": 0.0,
+      "classification": "到期总行一次，含可能质保及应计；天顺/天禾另加非流动长期应付，六月明细不当九月实数；现等外差额不推为全受限。口径外非流动金融资产不认。",
+      "q3": {
+        "revenue": 3225703724.37,
+        "n_income_attr_p": 82114197.75999999,
+        "c_pay_acq_const_fiolta": 82938474.72,
+        "n_cashflow_act": -939641045.8000002
+      },
+      "q4_25": 2352507441.8499994,
+      "prior9": 6456362934.12,
+      "wc_change": 852480671.4499979
+    },
+    "cells": {
+      "capital": {
+        "page": 6,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "股本",
+        "raw": "1,150,195,579.00",
+        "value": 1150195579.0,
+        "evidence": " 股本             1,150,195,579.00            1,150,195,579.00",
+        "lines": [
+          57
+        ]
+      },
+      "basic_eps": {
+        "page": 8,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "基本每股收益",
+        "raw": "0.2139",
+        "value": 0.2139,
+        "evidence": "  （一）基本每股收益                     0.2139                    0.0752",
+        "lines": [
+          79
+        ]
+      },
+      "diluted_eps": {
+        "page": 9,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "稀释每股收益",
+        "raw": "0.2133",
+        "value": 0.2133,
+        "evidence": " （二）稀释每股收益                        0.2133               0.0752",
+        "lines": [
+          4
+        ]
+      },
+      "revenue": {
+        "page": 7,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "营业收入",
+        "raw": "8,596,887,137.26",
+        "value": 8596887137.26,
+        "evidence": " 其中：营业收入                         8,596,887,137.26             6,456,362,934.12",
+        "lines": [
+          24
+        ]
+      },
+      "asset_disp_income": {
+        "page": 8,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "资产处置收益",
+        "raw": "9,448,042.41",
+        "value": 9448042.41,
+        "evidence": "     资产处置收益（损失以“-”号填\n                           9,448,042.41             -6,017,278.81",
+        "lines": [
+          11,
+          12
+        ]
+      },
+      "n_cashflow_act": {
+        "page": 9,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "经营活动产生的现金流量净额",
+        "raw": "-3,178,413,020.21",
+        "value": -3178413020.21,
+        "evidence": "经营活动产生的现金流量净额                  -3,178,413,020.21             -83,628,442.57",
+        "lines": [
+          39
+        ]
+      },
+      "c_cash_equ_end_period": {
+        "page": 10,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "期末现金及现金等价物余额",
+        "raw": "1,523,968,428.54",
+        "value": 1523968428.54,
+        "evidence": "六、期末现金及现金等价物余额         1,523,968,428.54             2,793,244,048.74",
+        "lines": [
+          29
+        ]
+      },
+      "inventories": {
+        "page": 5,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "存货",
+        "raw": "6,136,958,398.26",
+        "value": 6136958398.26,
+        "evidence": " 存货                             6,136,958,398.26           2,671,983,582.43",
+        "lines": [
+          41
+        ]
+      },
+      "accounts_receiv": {
+        "page": 5,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "应收账款",
+        "raw": "3,323,894,365.63",
+        "value": 3323894365.63,
+        "evidence": " 应收账款                           3,323,894,365.63           2,594,094,276.71",
+        "lines": [
+          31
+        ]
+      }
+    },
+    "seller_counts": {
+      "2026": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2027": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2028": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2029": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      }
+    },
+    "seller_source": "/home/emox/work/data/market-tools/value-a0a5/study/coverage/000810.SZ.json",
+    "result": "/home/emox/work/data/market-tools/value-ca71/study/results/000810.SZ.json",
+    "computed_at": "2026-12-27T08:23:48.959720+00:00",
+    "driver_source": "/home/emox/work/data/market-tools/value-ca71/study/drivers/results/000810.SZ.json",
+    "driver_received_at": "2026-12-27T16:35:12.339299+08:00",
+    "base": 0.4314910784534372,
+    "price": 9.1,
+    "controls": {
+      "替换分部结构": {
+        "value": 0.6470694890542678,
+        "delta": 0.21557841060083055,
+        "covers": false
+      }
+    },
+    "text": "十二月注销股数与实付款可桥接，终端增长有分部依据。9M存货约61亿，去化、备货融资与到期质保拆分未明，牛档购建分摊无解。"
+  },
+  "002531.SZ": {
+    "layer": "每股条件",
+    "support": "仅注册未交割；两机构三字段齐备，可列隐含Q4和交付情景。",
+    "blocker": "海工验收和回租付款未定，信用减值转回不宜持续，剔除后与发电变化联合可转负。",
+    "falsifier": "H1 p11:41-42在运2251.4MW，发电收入同比-11.57%；12/8 IR L230海工随业主进度交付。Q3 p3:52减值转回不宜持续，复核并网利用率、回租与工程清偿。",
+    "reviewed_at": "2026-12-27T16:23:38.431840+08:00",
+    "cash_reviewed_at": "2026-12-27T16:25:28.486831+08:00",
+    "prior_gate": "/home/emox/work/data/market-tools/value-a0a5/study/gates/002531.SZ.json",
+    "code": "002531.SZ",
+    "name": "天顺风能",
+    "version": "mt1.v2.12.1",
+    "registered_at": "2026-12-27T17:01:41.465059+08:00",
+    "source": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/002531.SZ.json",
+    "workpaper": "/home/emox/work/data/market-tools/value-ca71/study/papers/002531.SZ.json",
+    "evidence_version": "mt1.v2.12.0",
+    "scope": "合并，人民币元/股/元每股",
+    "h1": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-09-15/1225562889.PDF",
+      "announcement": "20260915",
+      "first_seen_at": "2026-12-27T02:33:49.257428+08:00"
+    },
+    "filings": {
+      "002531": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12670449&stockid=002531",
+        "announcement": "2026-10-29",
+        "saved_at": "2026-12-27T16:07:25.172297+08:00"
+      },
+      "002531-IR": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12747006&stockid=002531",
+        "announcement": "2026-12-08",
+        "saved_at": "2026-12-27T16:08:38.211386+08:00"
+      },
+      "002531-Q3": {
+        "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2026/2026-10/2026-10-29/12670449.PDF",
+        "announcement": "2026-10-29",
+        "saved_at": "2026-12-27T16:08:54.850919+08:00"
+      },
+      "002531-12660252": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12660252&stockid=002531",
+        "announcement": "2026-10-27",
+        "saved_at": "2026-12-27T16:16:38.631715+08:00"
+      },
+      "002531-index": {
+        "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002531.phtml",
+        "announcement": null,
+        "saved_at": "2026-12-27T16:15:17.152619+08:00"
+      },
+      "002531-index2": {
+        "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletin.php?stockid=002531&Page=2",
+        "announcement": null,
+        "saved_at": "2026-12-27T16:15:56.071413+08:00"
+      }
+    },
+    "segment": {
+      "segment": "风力发电",
+      "page": 14,
+      "line": 39,
+      "sales": 613073517.79,
+      "cost": 248798291.86,
+      "fail": "H1 p11:41-42在运2251.4MW，发电收入同比-11.57%；12/8 IR L230海工随业主进度交付。Q3 p3:52减值转回不宜持续，复核并网利用率、回租与工程清偿。",
+      "evidence": [
+        "风力发电         613,073,517.79     248,798,291.86        59.42%        -11.57%              4.11%      -6.11%",
+        "其他           125,490,100.52      81,801,562.41        34.81%          8.92%             -3.68%       8.52%",
+        "分产品"
+      ]
+    },
+    "action": {
+      "note": "12660252 L215-219 同意注册12个月，不等于发行交割。未将授权上限计入资本或现金。"
+    },
+    "bridge": {
+      "capital_h1": 1796878658.0,
+      "capital_9m": 1796878658.0,
+      "market": {
+        "raw": {
+          "ts_code": "002531.SZ",
+          "trade_date": "20261225",
+          "total_share": 179687.8658
+        },
+        "unit": "万股",
+        "shares": 1796878658,
+        "source": "/home/emox/work/data/market-tools/value-v2/forward/user-reset-20260911T120928Z/supplement/2026-12-25/financial/raw/daily_basic-2026-12-25-0.json",
+        "first_seen_at": "2026-12-26T21:01:15.629845+08:00"
+      },
+      "basic": 0.1137,
+      "diluted": 0.1137,
+      "h1_basic": 0.0646,
+      "h1_diluted": 0.0646,
+      "delta": 0.0,
+      "after": 0.0,
+      "cash": 761685715.55,
+      "excluded": 52730303.06000006,
+      "post_9m_paid": 0,
+      "cash_before_operations": 761685715.55,
+      "debt": 15255749849.599998,
+      "debt_items": {
+        "st_borr": 3238137826.64,
+        "lt_borr": 9350964581.71,
+        "bond_payable": 0,
+        "non_cur_liab_due_1y": 1945701608.02,
+        "lease_liab": 80569700.27
+      },
+      "extra_long": 640376132.96,
+      "net": 14494064134.05,
+      "nonop": 235211541.06,
+      "nci": 1126377557.86,
+      "ebit": 497011017.36,
+      "wc_gross": 4339048106.99,
+      "project_proxy": 1287119430.18,
+      "wc": 5626167537.17,
+      "wc_h1": 5713465055.379999,
+      "ap_ratio": 0.5279062573585254,
+      "project_scaled": 1253864861.6147482,
+      "classification": "到期总行一次，含可能质保及应计；天顺/天禾另加非流动长期应付，六月明细不当九月实数；现等外差额不推为全受限。口径外非流动金融资产不认。",
+      "q3": {
+        "revenue": 1280278568.41,
+        "n_income_attr_p": 88231519.50000001,
+        "c_pay_acq_const_fiolta": 563229669.5999999,
+        "n_cashflow_act": 638929184.63
+      },
+      "q4_25": 1665133690.0199995,
+      "prior9": 3722586352.01,
+      "wc_change": -87297518.20999908
+    },
+    "cells": {
+      "capital": {
+        "page": 8,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "股本",
+        "raw": "1,796,878,658.00",
+        "value": 1796878658.0,
+        "evidence": " 股本                             1,796,878,658.00          1,796,878,658.00",
+        "lines": [
+          7
+        ]
+      },
+      "basic_eps": {
+        "page": 10,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "基本每股收益",
+        "raw": "0.1137",
+        "value": 0.1137,
+        "evidence": " （一）基本每股收益                     0.1137                  0.0388",
+        "lines": [
+          14
+        ]
+      },
+      "diluted_eps": {
+        "page": 10,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "稀释每股收益",
+        "raw": "0.1137",
+        "value": 0.1137,
+        "evidence": " （二）稀释每股收益                     0.1137                  0.0388",
+        "lines": [
+          15
+        ]
+      },
+      "revenue": {
+        "page": 8,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "营业收入",
+        "raw": "3,299,834,309.57",
+        "value": 3299834309.57,
+        "evidence": " 其中：营业收入                       3,299,834,309.57         3,722,586,352.01",
+        "lines": [
+          30
+        ]
+      },
+      "asset_disp_income": {
+        "page": 9,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "资产处置收益",
+        "raw": "-1,261,999.82",
+        "value": -1261999.82,
+        "evidence": "    资产处置收益（损失以“-”号\n                        -1,261,999.82       404,121.77",
+        "lines": [
+          18,
+          19
+        ]
+      },
+      "n_cashflow_act": {
+        "page": 10,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "经营活动产生的现金流量净额",
+        "raw": "289,529,579.60",
+        "value": 289529579.6,
+        "evidence": "经营活动产生的现金流量净额                289,529,579.60         290,354,597.62",
+        "lines": [
+          49
+        ]
+      },
+      "c_cash_equ_end_period": {
+        "page": 11,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "期末现金及现金等价物余额",
+        "raw": "761,685,715.55",
+        "value": 761685715.55,
+        "evidence": "六、期末现金及现金等价物余额         761,685,715.55       446,441,861.26",
+        "lines": [
+          37
+        ]
+      },
+      "inventories": {
+        "page": 6,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "存货",
+        "raw": "3,136,641,479.57",
+        "value": 3136641479.57,
+        "evidence": " 存货                                 3,136,641,479.57       1,997,965,662.55",
+        "lines": [
+          43
+        ]
+      },
+      "accounts_receiv": {
+        "page": 6,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "应收账款",
+        "raw": "4,223,723,834.19",
+        "value": 4223723834.19,
+        "evidence": " 应收账款                               4,223,723,834.19       4,759,037,950.75",
+        "lines": [
+          33
+        ]
+      }
+    },
+    "seller_counts": {
+      "2026": {
+        "raw": 2,
+        "orgs": 2,
+        "full": [
+          "国信证券",
+          "长江证券"
+        ],
+        "comparisons": [
+          {
+            "org": "国信证券",
+            "sales": 4915000000.0,
+            "np": 269000000.0,
+            "eps": 0.15,
+            "conflict": false,
+            "q4_sales": 1615165690.4299998,
+            "q4_np_if_parent": 64741302.00999999
+          },
+          {
+            "org": "长江证券",
+            "sales": 4946000000.0,
+            "np": 360000000.0,
+            "eps": 0.2,
+            "conflict": false,
+            "q4_sales": 1646165690.4299998,
+            "q4_np_if_parent": 155741302.01
+          }
+        ]
+      },
+      "2027": {
+        "raw": 2,
+        "orgs": 2,
+        "full": [
+          "国信证券",
+          "长江证券"
+        ],
+        "comparisons": [
+          {
+            "org": "国信证券",
+            "sales": 7662000000.0,
+            "np": 610000000.0,
+            "eps": 0.34,
+            "conflict": false,
+            "q4_sales": null,
+            "q4_np_if_parent": null
+          },
+          {
+            "org": "长江证券",
+            "sales": 7180000000.0,
+            "np": 707000000.0,
+            "eps": 0.39,
+            "conflict": false,
+            "q4_sales": null,
+            "q4_np_if_parent": null
+          }
+        ]
+      },
+      "2028": {
+        "raw": 2,
+        "orgs": 2,
+        "full": [
+          "国信证券",
+          "长江证券"
+        ],
+        "comparisons": [
+          {
+            "org": "国信证券",
+            "sales": 12081000000.0,
+            "np": 1187000000.0,
+            "eps": 0.66,
+            "conflict": false,
+            "q4_sales": null,
+            "q4_np_if_parent": null
+          },
+          {
+            "org": "长江证券",
+            "sales": 11303000000.0,
+            "np": 1598000000.0,
+            "eps": 0.89,
+            "conflict": false,
+            "q4_sales": null,
+            "q4_np_if_parent": null
+          }
+        ]
+      },
+      "2029": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      }
+    },
+    "seller_source": "/home/emox/work/data/market-tools/value-a0a5/study/coverage/002531.SZ.json",
+    "result": "/home/emox/work/data/market-tools/value-ca71/study/results/002531.SZ.json",
+    "computed_at": "2026-12-27T08:23:55.408749+00:00",
+    "driver_source": "/home/emox/work/data/market-tools/value-ca71/study/drivers/results/002531.SZ.json",
+    "driver_received_at": "2026-12-27T16:35:12.340931+08:00",
+    "base": 13.775368027994146,
+    "price": 5.3,
+    "controls": {
+      "替换分部结构": {
+        "value": 12.239367397384253,
+        "delta": -1.5360006306098928,
+        "covers": true
+      },
+      "替换结构且不延续信用减值转回": {
+        "value": -1.1785758565957491,
+        "delta": -14.953943884589895,
+        "covers": false
+      }
+    },
+    "text": "仅注册未交割；两机构三字段齐备，可列隐含Q4和交付情景。海工验收和回租付款未定，信用减值转回不宜持续，剔除后与发电变化联合可转负。"
+  },
+  "002999.SZ": {
+    "layer": "每股条件",
+    "support": "直股与两期相符，能从化肥分部和应付重建旺季占款。",
+    "blocker": "价差、回款周期及新增长期应付性质未定，现有留存缺口不能按常态外推。",
+    "falsifier": "H1化肥毛利4.99%，同比收入+14.99%但毛利率降0.39pp。Q3 p3:38-39旺季授信；核应收回款、化肥价差与新增长期应付款性质。",
+    "reviewed_at": "2026-12-27T16:23:38.447063+08:00",
+    "cash_reviewed_at": "2026-12-27T16:25:28.491976+08:00",
+    "prior_gate": "/home/emox/work/data/market-tools/value-a0a5/study/gates/002999.SZ.json",
+    "code": "002999.SZ",
+    "name": "天禾股份",
+    "version": "mt1.v2.12.1",
+    "registered_at": "2026-12-27T17:01:41.465059+08:00",
+    "source": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/002999.SZ.json",
+    "workpaper": "/home/emox/work/data/market-tools/value-ca71/study/papers/002999.SZ.json",
+    "evidence_version": "mt1.v2.12.0",
+    "scope": "合并，人民币元/股/元每股",
+    "h1": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495753.PDF",
+      "announcement": "20260825",
+      "first_seen_at": "2026-12-27T02:33:09.255341+08:00"
+    },
+    "filings": {
+      "002999": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12672699&stockid=002999",
+        "announcement": "2026-10-29",
+        "saved_at": "2026-12-27T16:07:52.893181+08:00"
+      },
+      "002999-Q3": {
+        "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2026/2026-10/2026-10-29/12672699.PDF",
+        "announcement": "2026-10-29",
+        "saved_at": "2026-12-27T16:09:25.765415+08:00"
+      },
+      "002999-index": {
+        "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002999.phtml",
+        "announcement": null,
+        "saved_at": "2026-12-27T16:15:22.557053+08:00"
+      }
+    },
+    "segment": {
+      "segment": "化肥",
+      "page": 14,
+      "line": 51,
+      "sales": 6446572345.12,
+      "cost": 6125205080.75,
+      "fail": "H1化肥毛利4.99%，同比收入+14.99%但毛利率降0.39pp。Q3 p3:38-39旺季授信；核应收回款、化肥价差与新增长期应付款性质。",
+      "evidence": [
+        "           6,446,572,345.     6,125,205,080.",
+        "化肥                                                      4.99%           14.99%           15.47%         -0.39%",
+        "                      12                  75"
+      ]
+    },
+    "action": {
+      "note": "锁定变化非发行；H1及9月与直接股数一致，无已核Q4送配现金。"
+    },
+    "bridge": {
+      "capital_h1": 347592000.0,
+      "capital_9m": 347592000.0,
+      "market": {
+        "raw": {
+          "ts_code": "002999.SZ",
+          "trade_date": "20261225",
+          "total_share": 34759.2
+        },
+        "unit": "万股",
+        "shares": 347592000,
+        "source": "/home/emox/work/data/market-tools/value-v2/forward/user-reset-20260911T120928Z/supplement/2026-12-25/financial/raw/daily_basic-2026-12-25-0.json",
+        "first_seen_at": "2026-12-26T21:01:15.629845+08:00"
+      },
+      "basic": 0.1,
+      "diluted": 0.1,
+      "h1_basic": 0.09,
+      "h1_diluted": 0.09,
+      "delta": 0.0,
+      "after": 0.0,
+      "cash": 1066583621.77,
+      "excluded": 171859900.8900001,
+      "post_9m_paid": 0,
+      "cash_before_operations": 1066583621.77,
+      "debt": 4176392940.09,
+      "debt_items": {
+        "st_borr": 3130022180.6,
+        "lt_borr": 0,
+        "bond_payable": 0,
+        "non_cur_liab_due_1y": 21784339.63,
+        "lease_liab": 148044400.06
+      },
+      "extra_long": 876542019.8,
+      "net": 3109809318.32,
+      "nonop": 61025046.47,
+      "nci": 573073116.5,
+      "ebit": 79749999.17,
+      "wc_gross": 2890582724.7499995,
+      "project_proxy": 43772236.39,
+      "wc": 2934354961.1399994,
+      "wc_h1": 2183297739.5000005,
+      "ap_ratio": 0.09559641117332365,
+      "project_scaled": 41235590.56854207,
+      "classification": "到期总行一次，含可能质保及应计；天顺/天禾另加非流动长期应付，六月明细不当九月实数；现等外差额不推为全受限。口径外非流动金融资产不认。",
+      "q3": {
+        "revenue": 2755607090.4699993,
+        "n_income_attr_p": 5505211.339999996,
+        "c_pay_acq_const_fiolta": 88086839.02,
+        "n_cashflow_act": -505729905.18000007
+      },
+      "q4_25": 3173425154.1000004,
+      "prior9": 10416716473.59,
+      "wc_change": 751057221.6399989
+    },
+    "cells": {
+      "capital": {
+        "page": 8,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "股本",
+        "raw": "347,592,000.00",
+        "value": 347592000.0,
+        "evidence": " 股本                              347,592,000.00              347,592,000.00",
+        "lines": [
+          27
+        ]
+      },
+      "basic_eps": {
+        "page": 10,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "基本每股收益",
+        "raw": "0.1",
+        "value": 0.1,
+        "evidence": " （一）基本每股收益                         0.1                               0.1",
+        "lines": [
+          35
+        ]
+      },
+      "diluted_eps": {
+        "page": 10,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "稀释每股收益",
+        "raw": "0.1",
+        "value": 0.1,
+        "evidence": " （二）稀释每股收益                         0.1                               0.1",
+        "lines": [
+          36
+        ]
+      },
+      "revenue": {
+        "page": 8,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "营业收入",
+        "raw": "11,342,408,689.80",
+        "value": 11342408689.8,
+        "evidence": " 其中：营业收入                    11,342,408,689.80           10,416,716,473.59",
+        "lines": [
+          50
+        ]
+      },
+      "asset_disp_income": {
+        "page": 9,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "资产处置收益",
+        "raw": "150,960.59",
+        "value": 150960.59,
+        "evidence": "     资产处置收益（损失以“-”号填\n                          150,960.59                12,094.02",
+        "lines": [
+          36,
+          37
+        ]
+      },
+      "n_cashflow_act": {
+        "page": 11,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "经营活动产生的现金流量净额",
+        "raw": "-1,281,779,400.20",
+        "value": -1281779400.2,
+        "evidence": "经营活动产生的现金流量净额        -1,281,779,400.20          -877,354,756.28",
+        "lines": [
+          13
+        ]
+      },
+      "c_cash_equ_end_period": {
+        "page": 11,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "期末现金及现金等价物余额",
+        "raw": "1,066,583,621.77",
+        "value": 1066583621.77,
+        "evidence": "六、期末现金及现金等价物余额        1,066,583,621.77           519,651,452.78",
+        "lines": [
+          57
+        ]
+      },
+      "inventories": {
+        "page": 7,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "存货",
+        "raw": "3,197,201,019.97",
+        "value": 3197201019.97,
+        "evidence": " 存货            3,197,201,019.97         2,518,772,816.50",
+        "lines": [
+          10
+        ]
+      },
+      "accounts_receiv": {
+        "page": 6,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "应收账款",
+        "raw": "1,031,294,435.29",
+        "value": 1031294435.29,
+        "evidence": " 应收账款                                     1,031,294,435.29                      454,247,627.11",
+        "lines": [
+          55
+        ]
+      }
+    },
+    "seller_counts": {
+      "2026": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2027": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2028": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2029": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      }
+    },
+    "seller_source": "/home/emox/work/data/market-tools/value-a0a5/study/coverage/002999.SZ.json",
+    "result": "/home/emox/work/data/market-tools/value-ca71/study/results/002999.SZ.json",
+    "computed_at": "2026-12-27T08:23:48.968018+00:00",
+    "driver_source": "/home/emox/work/data/market-tools/value-ca71/study/drivers/results/002999.SZ.json",
+    "driver_received_at": "2026-12-27T16:35:17.274290+08:00",
+    "base": -3.057577773697504,
+    "price": 4.94,
+    "controls": {
+      "替换分部结构": {
+        "value": -3.472523085223078,
+        "delta": -0.4149453115255741,
+        "covers": false
+      }
+    },
+    "text": "直股与两期相符，能从化肥分部和应付重建旺季占款。价差、回款周期及新增长期应付性质未定，现有留存缺口不能按常态外推。"
+  },
+  "601798.SH": {
+    "layer": "仅财务",
+    "support": "仅采同控重述比较列，保留九月净债。",
+    "blocker": "缺中国空分同范围的H1、FY25及折摊和验收桥，不能拼接旧期。",
+    "falsifier": "原H1存货7.707亿；Q3 p2:30、p5:49-50、p11:17中国空分51%同控。重述9M与原H1、原FY25范围不同，须取同范围H1、FY25、并入折摊和工程验收。",
+    "reviewed_at": "2026-12-27T16:23:38.461470+08:00",
+    "cash_reviewed_at": "2026-12-27T16:25:28.496593+08:00",
+    "prior_gate": "/home/emox/work/data/market-tools/value-a0a5/study/gates/601798.SH.json",
+    "code": "601798.SH",
+    "name": "蓝科高新",
+    "version": "mt1.v2.12.1",
+    "registered_at": "2026-12-27T17:01:41.465059+08:00",
+    "source": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/601798.SH.json",
+    "workpaper": "/home/emox/work/data/market-tools/value-ca71/study/papers/601798.SH.json",
+    "evidence_version": "mt1.v2.12.0",
+    "scope": "合并，人民币元/股/元每股",
+    "h1": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225516888.PDF",
+      "announcement": "20260828",
+      "first_seen_at": "2026-12-26T22:04:03.705632+08:00"
+    },
+    "filings": {
+      "601798": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12670471&stockid=601798",
+        "announcement": "2026-10-29",
+        "saved_at": "2026-12-27T16:08:00.418838+08:00"
+      },
+      "601798-Q3": {
+        "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2026/2026-10/2026-10-29/12670471.PDF",
+        "announcement": "2026-10-29",
+        "saved_at": "2026-12-27T16:09:33.994036+08:00"
+      },
+      "601798-index": {
+        "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/601798.phtml",
+        "announcement": null,
+        "saved_at": "2026-12-27T16:15:27.744569+08:00"
+      }
+    },
+    "segment": {
+      "segment": "原范围在执行订单",
+      "page": 14,
+      "line": 32,
+      "sales": null,
+      "cost": null,
+      "fail": "原H1存货7.707亿；Q3 p2:30、p5:49-50、p11:17中国空分51%同控。重述9M与原H1、原FY25范围不同，须取同范围H1、FY25、并入折摊和工程验收。",
+      "evidence": [
+        "存货         770,725,952.98    29.20   628,263,616.71    24.13    22.68 在执行订单增加导致",
+        "                                                                      存货增加",
+        "合同资产                                                                  项目未到结算期质保"
+      ]
+    },
+    "action": {
+      "note": "中国空分交割入表非发股，Q3 p1:48及合并利润表取重述比较列。"
+    },
+    "bridge": {
+      "capital_h1": 354528198.0,
+      "capital_9m": 354528198.0,
+      "market": {
+        "raw": {
+          "ts_code": "601798.SH",
+          "trade_date": "20261225",
+          "total_share": 35452.8198
+        },
+        "unit": "万股",
+        "shares": 354528198,
+        "source": "/home/emox/work/data/market-tools/value-v2/forward/user-reset-20260911T120928Z/supplement/2026-12-25/financial/raw/daily_basic-2026-12-25-0.json",
+        "first_seen_at": "2026-12-26T21:01:15.629845+08:00"
+      },
+      "basic": 0.2,
+      "diluted": 0.2,
+      "h1_basic": 0.1496,
+      "h1_diluted": 0.1496,
+      "delta": 0.0,
+      "after": 0.0,
+      "cash": 225703147.23,
+      "excluded": 57837074.09,
+      "post_9m_paid": 0,
+      "cash_before_operations": 225703147.23,
+      "debt": 269709167.22,
+      "debt_items": {
+        "st_borr": 122312855.5,
+        "lt_borr": 96369170.58,
+        "bond_payable": 0,
+        "non_cur_liab_due_1y": 51027141.14,
+        "lease_liab": 0
+      },
+      "extra_long": 0,
+      "net": 44006019.99000004,
+      "nonop": 7379579.0,
+      "nci": 91402988.1,
+      "ebit": 36904765.089999996,
+      "wc_gross": 660714887.6300004,
+      "classification": "到期总行一次，含可能质保及应计；天顺/天禾另加非流动长期应付，六月明细不当九月实数；现等外差额不推为全受限。口径外非流动金融资产不认。",
+      "restated": true,
+      "restated_9m25": 985513827.88,
+      "old_9m25": 588910054.71
+    },
+    "cells": {
+      "capital": {
+        "page": 8,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "实收资本",
+        "raw": "354,528,198.00",
+        "value": 354528198.0,
+        "evidence": "  实收资本（或股本）                            354,528,198.00        354,528,198.00",
+        "lines": [
+          21
+        ]
+      },
+      "basic_eps": {
+        "page": 11,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "基本每股收益",
+        "raw": "0.200",
+        "value": 0.2,
+        "evidence": "  （一）基本每股收益（元/股）                               0.200                     0.118",
+        "lines": [
+          15
+        ]
+      },
+      "diluted_eps": {
+        "page": 11,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "稀释每股收益",
+        "raw": "0.200",
+        "value": 0.2,
+        "evidence": "  （二）稀释每股收益（元/股）                               0.200                     0.118",
+        "lines": [
+          16
+        ]
+      },
+      "revenue": {
+        "page": 8,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "营业收入",
+        "raw": "1,103,057,079.46",
+        "value": 1103057079.46,
+        "evidence": " 其中：营业收入                         1,103,057,079.46             985,513,827.88",
+        "lines": [
+          48
+        ]
+      },
+      "asset_disp_income": {
+        "page": 9,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "资产处置收益",
+        "raw": "2,489.06",
+        "value": 2489.06,
+        "evidence": "     资产处置收益（损失以                                           344,706.82\n                                            2,489.06",
+        "lines": [
+          46,
+          47
+        ]
+      },
+      "n_cashflow_act": {
+        "page": 12,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "经营活动产生的现金流量净额",
+        "raw": "-211,108,660.24",
+        "value": -211108660.24,
+        "evidence": " 经营活动产生的现金流量净额                       -211,108,660.24      -19,901,629.33",
+        "lines": [
+          8
+        ]
+      },
+      "c_cash_equ_end_period": {
+        "page": 12,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "期末现金及现金等价物余额",
+        "raw": "225,703,147.23",
+        "value": 225703147.23,
+        "evidence": " 六、期末现金及现金等价物余额           225,703,147.23   334,066,262.76",
+        "lines": [
+          49
+        ]
+      },
+      "inventories": {
+        "page": 6,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "存货",
+        "raw": "838,281,403.39",
+        "value": 838281403.39,
+        "evidence": "  存货                                    838,281,403.39          656,833,611.44",
+        "lines": [
+          34
+        ]
+      },
+      "accounts_receiv": {
+        "page": 6,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "应收账款",
+        "raw": "925,884,957.44",
+        "value": 925884957.44,
+        "evidence": "  应收账款                                  925,884,957.44          974,952,347.94",
+        "lines": [
+          24
+        ]
+      }
+    },
+    "seller_counts": {
+      "2026": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2027": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2028": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2029": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      }
+    },
+    "seller_source": "/home/emox/work/data/market-tools/value-a0a5/study/coverage/601798.SH.json",
+    "text": "仅采同控重述比较列，保留九月净债。缺中国空分同范围的H1、FY25及折摊和验收桥，不能拼接旧期。"
+  },
+  "688183.SH": {
+    "layer": "每股条件",
+    "support": "九月登记与扣费后募资已入表，另列十一月末累计回购实付。",
+    "blocker": "HDI投产良率、设备应付与专户可动用额及十二月回购未闭合，集团毛利不代表PCB。",
+    "falsifier": "H1主业与其他业务毛利不可互套。Q3 p6:18-21计划新增21.58亿元，设计44.59万㎡/年，不当已投或满产；须核良率、设备账期、项目置换与12月回购。",
+    "reviewed_at": "2026-12-27T16:23:38.474049+08:00",
+    "cash_reviewed_at": "2026-12-27T16:25:28.501281+08:00",
+    "prior_gate": "/home/emox/work/data/market-tools/value-a0a5/study/gates/688183.SH.json",
+    "code": "688183.SH",
+    "name": "生益电子",
+    "version": "mt1.v2.12.1",
+    "registered_at": "2026-12-27T17:01:41.465059+08:00",
+    "source": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/688183.SH.json",
+    "workpaper": "/home/emox/work/data/market-tools/value-ca71/study/papers/688183.SH.json",
+    "evidence_version": "mt1.v2.12.0",
+    "scope": "合并，人民币元/股/元每股",
+    "h1": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-15/1225474834.PDF",
+      "announcement": "20260815",
+      "first_seen_at": "2026-12-27T03:41:58.997091+08:00"
+    },
+    "filings": {
+      "688183-issue": {
+        "url": "https://notice.10jqka.com.cn/api/pdf/d6956e35eca07014.pdf",
+        "announcement": "2026-09-19",
+        "saved_at": "2026-12-27T16:07:16.524333+08:00"
+      },
+      "688183": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12680832&stockid=688183",
+        "announcement": "2026-10-30",
+        "saved_at": "2026-12-27T16:07:18.350823+08:00"
+      },
+      "688183-Q3": {
+        "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2026/2026-10/2026-10-30/12680832.PDF",
+        "announcement": "2026-10-30",
+        "saved_at": "2026-12-27T16:08:46.352318+08:00"
+      },
+      "688183-12680823": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12680823&stockid=688183",
+        "announcement": "2026-10-30",
+        "saved_at": "2026-12-27T16:16:12.013637+08:00"
+      },
+      "688183-12733921": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12733921&stockid=688183",
+        "announcement": "2026-12-02",
+        "saved_at": "2026-12-27T16:16:06.989378+08:00"
+      },
+      "688183-index": {
+        "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/688183.phtml",
+        "announcement": null,
+        "saved_at": "2026-12-27T16:15:32.999785+08:00"
+      },
+      "688183-index2": {
+        "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletin.php?stockid=688183&Page=2",
+        "announcement": null,
+        "saved_at": "2026-12-27T16:16:01.265748+08:00"
+      }
+    },
+    "segment": {
+      "segment": "印制电路板",
+      "page": 156,
+      "line": 16,
+      "sales": 5520142280.21,
+      "cost": 3797264984.28,
+      "fail": "H1主业与其他业务毛利不可互套。Q3 p6:18-21计划新增21.58亿元，设计44.59万㎡/年，不当已投或满产；须核良率、设备账期、项目置换与12月回购。",
+      "evidence": [
+        "—在某一时点确认收入         5,520,142,280.21   3,797,264,984.28     263,396,827.78   2,009,168.92   5,783,539,107.99   3,799,274,153.20",
+        "        合计",
+        ""
+      ]
+    },
+    "action": {
+      "delta": 22669833,
+      "in9": 2519680466.29,
+      "gross": 2529499966.14,
+      "fee": 9819499.85,
+      "paid": 129999518.49,
+      "treasury": 1803545,
+      "note": "H1 p33:7-14、99:35-36归属已含；issue p5:3-14及Q3 p6:40-42，9/7划款、9/17登记，费用不重扣。issue p13:30-33、12680823 L247-258：10/29 HDI/高多层/补流还贷进度4.68%/52.01%/100%含置换，管理额度非余额。12733921 L232仅扣截至11/30累计回购付款（不含佣金），不减总股本。"
+    },
+    "bridge": {
+      "capital_h1": 837591234.0,
+      "capital_9m": 860261067.0,
+      "market": {
+        "raw": {
+          "ts_code": "688183.SH",
+          "trade_date": "20261225",
+          "total_share": 86026.1067
+        },
+        "unit": "万股",
+        "shares": 860261067,
+        "source": "/home/emox/work/data/market-tools/value-v2/forward/user-reset-20260911T120928Z/supplement/2026-12-25/financial/raw/daily_basic-2026-12-25-0.json",
+        "first_seen_at": "2026-12-26T21:01:15.629845+08:00"
+      },
+      "basic": 2.31,
+      "diluted": 2.23,
+      "h1_basic": 1.35,
+      "h1_diluted": 1.3,
+      "delta": 22669833.0,
+      "after": 0.0,
+      "cash": 2478391402.65,
+      "excluded": 1888230.8299999237,
+      "post_9m_paid": 129999518.49,
+      "cash_before_operations": 2348391884.1600003,
+      "debt": 2881065483.09,
+      "debt_items": {
+        "st_borr": 2084795234.05,
+        "lt_borr": 719040051.19,
+        "bond_payable": 0,
+        "non_cur_liab_due_1y": 36302709.81,
+        "lease_liab": 40927488.04
+      },
+      "extra_long": 0,
+      "net": 402674080.44000006,
+      "nonop": 285660928.81,
+      "nci": 0,
+      "ebit": 2168088514.02,
+      "wc_gross": 2362164705.42,
+      "project_proxy": 1340198158.54,
+      "wc": 3702362863.96,
+      "wc_h1": 3005870206.9299994,
+      "ap_ratio": 0.35267438627854886,
+      "project_scaled": 1560659195.0644138,
+      "classification": "到期总行一次，含可能质保及应计；天顺/天禾另加非流动长期应付，六月明细不当九月实数；现等外差额不推为全受限。口径外非流动金融资产不认。",
+      "q3": {
+        "revenue": 3764046963.51,
+        "n_income_attr_p": 800889906.6200001,
+        "c_pay_acq_const_fiolta": 783457484.04,
+        "n_cashflow_act": 444469775.04999995
+      },
+      "q4_25": 2664821075.59,
+      "prior9": 6828942763.59,
+      "wc_change": 696492657.0300007
+    },
+    "cells": {
+      "capital": {
+        "page": 9,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "实收资本",
+        "raw": "860,261,067.00",
+        "value": 860261067.0,
+        "evidence": " 实收资本（或股本）                                860,261,067.00       831,821,175.00",
+        "lines": [
+          26
+        ]
+      },
+      "basic_eps": {
+        "page": 11,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "基本每股收益",
+        "raw": "2.31",
+        "value": 2.31,
+        "evidence": " （一）基本每股收益（元/股）                                 2.31               1.36",
+        "lines": [
+          38
+        ]
+      },
+      "diluted_eps": {
+        "page": 11,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "稀释每股收益",
+        "raw": "2.23",
+        "value": 2.23,
+        "evidence": " （二）稀释每股收益（元/股）                                 2.23               1.31",
+        "lines": [
+          39
+        ]
+      },
+      "revenue": {
+        "page": 10,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "营业收入",
+        "raw": "9,547,586,071.50",
+        "value": 9547586071.5,
+        "evidence": " 其中：营业收入                               9,547,586,071.50   6,828,942,763.59",
+        "lines": [
+          14
+        ]
+      },
+      "asset_disp_income": {
+        "page": 10,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "资产处置收益",
+        "raw": "-12,973,156.66",
+        "value": -12973156.66,
+        "evidence": "    资产处置收益（损失以“-”号填列）                    -12,973,156.66      -8,236,862.10",
+        "lines": [
+          43
+        ]
+      },
+      "n_cashflow_act": {
+        "page": 12,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "经营活动产生的现金流量净额",
+        "raw": "1,361,913,886.09",
+        "value": 1361913886.09,
+        "evidence": "经营活动产生的现金流量净额                         1,361,913,886.09     807,562,731.60",
+        "lines": [
+          39
+        ]
+      },
+      "c_cash_equ_end_period": {
+        "page": 13,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "期末现金及现金等价物余额",
+        "raw": "2,478,391,402.65",
+        "value": 2478391402.65,
+        "evidence": " 六、期末现金及现金等价物余额                           2,478,391,402.65       680,311,999.86",
+        "lines": [
+          29
+        ]
+      },
+      "inventories": {
+        "page": 7,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "存货",
+        "raw": "3,076,072,957.15",
+        "value": 3076072957.15,
+        "evidence": " 存货                                       3,076,072,957.15      1,525,925,882.97",
+        "lines": [
+          36
+        ]
+      },
+      "accounts_receiv": {
+        "page": 7,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "应收账款",
+        "raw": "4,246,481,804.66",
+        "value": 4246481804.66,
+        "evidence": " 应收账款                                     4,246,481,804.66      2,831,030,384.97",
+        "lines": [
+          26
+        ]
+      }
+    },
+    "seller_counts": {
+      "2026": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2027": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2028": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      },
+      "2029": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      }
+    },
+    "seller_source": "/home/emox/work/data/market-tools/value-a0a5/study/coverage/688183.SH.json",
+    "result": "/home/emox/work/data/market-tools/value-ca71/study/results/688183.SH.json",
+    "computed_at": "2026-12-27T08:23:55.417245+00:00",
+    "driver_source": "/home/emox/work/data/market-tools/value-ca71/study/drivers/results/688183.SH.json",
+    "driver_received_at": "2026-12-27T16:35:12.343351+08:00",
+    "base": 33.488129471234096,
+    "price": 67.03,
+    "controls": {
+      "替换分部结构": {
+        "value": 26.383138927045593,
+        "delta": -7.104990544188503,
+        "covers": false
+      }
+    },
+    "text": "九月登记与扣费后募资已入表，另列十一月末累计回购实付。HDI投产良率、设备应付与专户可动用额及十二月回购未闭合，集团毛利不代表PCB。"
+  },
+  "688580.SH": {
+    "layer": "完整基档",
+    "support": "H1分部、9M合并经营现金流与上年Q4可接；剔除处置收益后仍有经营利润。两期与12/25直接股数相符，已付分红不重扣，剩余激励可测稀释；无少数权益，租赁及到期债已列，六月工程应付代理为零，余现不认另测。收入可用独立季节桥交叉验证，非个股策略并非准入依据。",
+    "blocker": null,
+    "falsifier": "10/28 IR L224-230：Q3营收同比-14.41%，康复单品扰动，激光射频H1约13%；不把大楼处置收益计入EBIT。若订单降速持续、毛利或设备回款恶化，单机构收入锚失效。",
+    "reviewed_at": "2026-12-27T16:23:38.487266+08:00",
+    "cash_reviewed_at": "2026-12-27T16:25:28.506686+08:00",
+    "prior_gate": "/home/emox/work/data/market-tools/value-a0a5/study/gates/688580.SH.json",
+    "code": "688580.SH",
+    "name": "伟思医疗",
+    "version": "mt1.v2.12.1",
+    "registered_at": "2026-12-27T17:01:41.465059+08:00",
+    "source": "/home/emox/work/data/market-tools/value-ca71/v212-r2/study/admissions/688580.SH.json",
+    "workpaper": "/home/emox/work/data/market-tools/value-ca71/study/papers/688580.SH.json",
+    "evidence_version": "mt1.v2.12.0",
+    "scope": "合并，人民币元/股/元每股",
+    "h1": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225506619.PDF",
+      "announcement": "20260826",
+      "first_seen_at": "2026-12-27T03:42:14.011189+08:00"
+    },
+    "filings": {
+      "688580": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12660607&stockid=688580",
+        "announcement": "2026-10-27",
+        "saved_at": "2026-12-27T16:07:32.204833+08:00"
+      },
+      "688580-Q3": {
+        "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2026/2026-10/2026-10-27/12660607.PDF",
+        "announcement": "2026-10-27",
+        "saved_at": "2026-12-27T16:09:02.096434+08:00"
+      },
+      "688580-12388624": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12388624&stockid=688580",
+        "announcement": "2026-06-12",
+        "saved_at": "2026-12-27T16:16:22.666614+08:00"
+      },
+      "688580-12671106": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12671106&stockid=688580",
+        "announcement": "2026-10-28",
+        "saved_at": "2026-12-27T16:16:43.703377+08:00"
+      },
+      "688580-12681715": {
+        "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12681715&stockid=688580",
+        "announcement": "2026-10-31",
+        "saved_at": "2026-12-27T16:16:17.598902+08:00"
+      },
+      "688580-index": {
+        "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/688580.phtml",
+        "announcement": null,
+        "saved_at": "2026-12-27T16:14:49.437646+08:00"
+      }
+    },
+    "segment": {
+      "segment": "磁刺激类",
+      "page": 186,
+      "line": 38,
+      "sales": 98735991.93,
+      "cost": 28558246.4,
+      "fail": "10/28 IR L224-230：Q3营收同比-14.41%，康复单品扰动，激光射频H1约13%；不把大楼处置收益计入EBIT。若订单降速持续、毛利或设备回款恶化，单机构收入锚失效。",
+      "evidence": [
+        "      磁刺激类       98,735,991.93   28,558,246.40         98,735,991.93   28,558,246.40",
+        "      电生理类       30,354,682.34    8,846,590.13         30,354,682.34    8,846,590.13",
+        "     耗材及配件       42,890,526.97   14,153,390.61         42,890,526.97   14,153,390.61"
+      ]
+    },
+    "action": {
+      "treasury": 59605,
+      "options": 434000,
+      "strike": 22,
+      "note": "12388624 L223-225,238：6/18差异分红1.082元×95,711,683，与Q3 p12:13现金103,560,041.01相符，不再扣。H1 p206:44-48、207:6-9按授予扣已失效测稀释上界，不把预计失效当注销。12681715 L278-288已销全部募集专户，非新增现金。"
+    },
+    "bridge": {
+      "capital_h1": 95771288.0,
+      "capital_9m": 95771288.0,
+      "market": {
+        "raw": {
+          "ts_code": "688580.SH",
+          "trade_date": "20261225",
+          "total_share": 9577.1288
+        },
+        "unit": "万股",
+        "shares": 95771288,
+        "source": "/home/emox/work/data/market-tools/value-v2/forward/user-reset-20260911T120928Z/supplement/2026-12-25/financial/raw/daily_basic-2026-12-25-0.json",
+        "first_seen_at": "2026-12-26T21:01:15.629845+08:00"
+      },
+      "basic": 1.3,
+      "diluted": 1.3,
+      "h1_basic": 1.05,
+      "h1_diluted": 1.05,
+      "delta": 0.0,
+      "after": 0.0,
+      "cash": 872550869.81,
+      "excluded": 135460.27000010014,
+      "post_9m_paid": 0,
+      "cash_before_operations": 872550869.81,
+      "debt": 271320.63,
+      "debt_items": {
+        "st_borr": 0,
+        "lt_borr": 0,
+        "bond_payable": 0,
+        "non_cur_liab_due_1y": 160640.22,
+        "lease_liab": 110680.41
+      },
+      "extra_long": 0,
+      "net": -872279549.18,
+      "nonop": 0,
+      "nci": 0,
+      "ebit": 84452492.85,
+      "wc_gross": 41210776.550000004,
+      "project_proxy": 0,
+      "wc": 41210776.550000004,
+      "wc_h1": 34370132.2,
+      "ap_ratio": 0.0,
+      "project_scaled": 0.0,
+      "classification": "到期总行一次，含可能质保及应计；天顺/天禾另加非流动长期应付，六月明细不当九月实数；现等外差额不推为全受限。口径外非流动金融资产不认。",
+      "q3": {
+        "revenue": 98494892.69,
+        "n_income_attr_p": 23845227.389999986,
+        "c_pay_acq_const_fiolta": 10676290.349999994,
+        "n_cashflow_act": 21097996.739999995
+      },
+      "q4_25": 137195352.76,
+      "prior9": 325530311.85,
+      "wc_change": 6840644.3500000015
+    },
+    "cells": {
+      "capital": {
+        "page": 7,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "实收资本",
+        "raw": "95,771,288.00",
+        "value": 95771288.0,
+        "evidence": " 实收资本（或股本）                          95,771,288.00    95,771,288.00",
+        "lines": [
+          44
+        ]
+      },
+      "basic_eps": {
+        "page": 10,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "基本每股收益",
+        "raw": "1.30",
+        "value": 1.3,
+        "evidence": "  （一）基本每股收益（元/股）                                  1.30                  1.07",
+        "lines": [
+          33
+        ]
+      },
+      "diluted_eps": {
+        "page": 10,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元/股",
+        "row": "稀释每股收益",
+        "raw": "1.30",
+        "value": 1.3,
+        "evidence": "  （二）稀释每股收益（元/股）                                  1.30                  1.07",
+        "lines": [
+          34
+        ]
+      },
+      "revenue": {
+        "page": 8,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "营业收入",
+        "raw": "324,932,138.88",
+        "value": 324932138.88,
+        "evidence": "  其中：营业收入                             324,932,138.88          325,530,311.85",
+        "lines": [
+          31
+        ]
+      },
+      "asset_disp_income": {
+        "page": 9,
+        "table": "合并利润表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "资产处置收益",
+        "raw": "33,172,398.75",
+        "value": 33172398.75,
+        "evidence": "       资产处置收益（损失以“-”                  33,172,398.75          -864.63",
+        "lines": [
+          24
+        ]
+      },
+      "n_cashflow_act": {
+        "page": 11,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "经营活动产生的现金流量净额",
+        "raw": "80,357,572.21",
+        "value": 80357572.21,
+        "evidence": "经营活动产生的现金流量净额                        80,357,572.21     104,406,251.44",
+        "lines": [
+          28
+        ]
+      },
+      "c_cash_equ_end_period": {
+        "page": 12,
+        "table": "合并现金流量表",
+        "column": "20260101-20260930",
+        "unit": "元",
+        "row": "期末现金及现金等价物余额",
+        "raw": "872,550,869.81",
+        "value": 872550869.81,
+        "evidence": "六、期末现金及现金等价物余额              872,550,869.81                 1,017,403,960.35",
+        "lines": [
+          22
+        ]
+      },
+      "inventories": {
+        "page": 6,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "存货",
+        "raw": "46,777,297.36",
+        "value": 46777297.36,
+        "evidence": " 存货                                   46,777,297.36      42,207,476.87",
+        "lines": [
+          14
+        ]
+      },
+      "accounts_receiv": {
+        "page": 5,
+        "table": "合并资产负债表",
+        "column": "20260930",
+        "unit": "元",
+        "row": "应收账款",
+        "raw": "14,950,777.33",
+        "value": 14950777.33,
+        "evidence": " 应收账款                                        14,950,777.33          17,102,824.04",
+        "lines": [
+          50
+        ]
+      }
+    },
+    "seller_counts": {
+      "2026": {
+        "raw": 1,
+        "orgs": 1,
+        "full": [],
+        "comparisons": [
+          {
+            "org": "国投证券",
+            "sales": 490000000.0,
+            "np": 164000000.0,
+            "eps": null,
+            "conflict": false,
+            "q4_sales": 165067861.12,
+            "q4_np_if_parent": 40032052.68000001
+          }
+        ]
+      },
+      "2027": {
+        "raw": 1,
+        "orgs": 1,
+        "full": [],
+        "comparisons": [
+          {
+            "org": "国投证券",
+            "sales": 546000000.0,
+            "np": 174000000.0,
+            "eps": null,
+            "conflict": false,
+            "q4_sales": null,
+            "q4_np_if_parent": null
+          }
+        ]
+      },
+      "2028": {
+        "raw": 1,
+        "orgs": 1,
+        "full": [],
+        "comparisons": [
+          {
+            "org": "国投证券",
+            "sales": 614000000.0,
+            "np": 205000000.0,
+            "eps": null,
+            "conflict": false,
+            "q4_sales": null,
+            "q4_np_if_parent": null
+          }
+        ]
+      },
+      "2029": {
+        "raw": 0,
+        "orgs": 0,
+        "full": [],
+        "comparisons": []
+      }
+    },
+    "seller_source": "/home/emox/work/data/market-tools/value-a0a5/study/coverage/688580.SH.json",
+    "result": "/home/emox/work/data/market-tools/value-ca71/study/results/688580.SH.json",
+    "computed_at": "2026-12-27T08:23:48.977831+00:00",
+    "driver_source": "/home/emox/work/data/market-tools/value-ca71/study/drivers/results/688580.SH.json",
+    "driver_received_at": "2026-12-27T16:35:17.278423+08:00",
+    "base": 27.181884530375942,
+    "price": 34.97,
+    "controls": {
+      "去单机构，回到季节桥": {
+        "value": 22.848956932891586,
+        "delta": -4.332927597484357,
+        "covers": false
+      },
+      "无卖方，Q3同比延续至Q4": {
+        "value": 22.248889718941502,
+        "delta": -4.93299481143444,
+        "covers": false
+      }
+    },
+    "anchor": {
+      "org": "国投证券",
+      "versions": [
+        {
+          "raw": {
+            "ts_code": "688580.SH",
+            "report_date": "20261208",
+            "report_title": "2027年医药年度策略：均衡配置高景气与低位改善，尽享医药新周期红利",
+            "report_type": "非个股",
+            "org_name": "国投证券",
+            "author_name": "冯俊曦,连国强,朱凤萍,胡雨晴",
+            "quarter": "2026Q4",
+            "op_rt": 49000.0,
+            "np": 16400.0,
+            "eps": null,
+            "create_time": "2026-12-08 21:11:07"
+          },
+          "source": "/home/emox/work/data/market-tools/value-6578/v27/seller/20261130-20261209-0.json",
+          "first_seen_at": "2026-12-27T02:34:56.720726+08:00",
+          "origin": "历史补录",
+          "currency": "CNY",
+          "unit": "万元/万元/元每股"
+        }
+      ],
+      "conflict": false,
+      "op_rt": 490000000.0,
+      "np": 164000000.0,
+      "eps": null,
+      "pair_30d": null,
+      "pair_90d": null
+    },
+    "implied_q4": 165067861.12,
+    "anchor_flips": false,
+    "text": "H1分部、9M合并经营现金流与上年Q4可接；剔除处置收益后仍有经营利润。两期与12/25直接股数相符，已付分红不重扣，剩余激励可测稀释；无少数权益，租赁及到期债已列，六月工程应付代理为零，余现不认另测。收入可用独立季节桥交叉验证，非个股策略并非准入依据。9M经营净现金80.36百万元；剔除处置等后EBIT 84.45百万元。国投非个股策略无EPS，FY26收入490.00百万元，隐含Q4 165.07，上年137.20。基档27.181885，撤去单机构回季节桥22.848957（-4.332928），Q3同比延续至Q4为22.248890；三者均不覆盖原价34.97，不据此改序。"
+  }
+}
