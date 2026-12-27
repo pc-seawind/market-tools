@@ -1,0 +1,2513 @@
+{
+  "finance": {
+    "hosts": [
+      {
+        "local": {
+          "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 52083528,
+          "load": 8.44482421875,
+          "cores": 20,
+          "eligible": true,
+          "leases": "  94901 /home/emox/work/data/market-tools/value-82e7/.lock\n  94901 /home/emox/work/data/market-tools/value-82e7/finance/.lock\n2482063 /home/emox/work/data/resource-manager/leases/scene-indoor-cpu.lock\n  51949 /home/emox/work/data/resource-manager/leases/model-provision.lock\n3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n2476551 /home/emox/work/data/resource-manager/leases/asr-gpu0.lock\n2476551 /home/emox/work/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "wsl": {
+          "host": "DESKTOP-OAE94K7",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 47820544,
+          "load": 0.0615234375,
+          "cores": 16,
+          "eligible": true,
+          "leases": ""
+        },
+        "5090": {
+          "host": "aaa-System-Product-Name",
+          "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+          "available_kib": 114533888,
+          "load": 9.86865234375,
+          "cores": 32,
+          "eligible": true,
+          "leases": "3688365 /home/aaa/sry/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "Dual5090": {
+          "host": "s-Z890-AERO-G",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 118399320,
+          "load": 2.54736328125,
+          "cores": 24,
+          "eligible": true,
+          "leases": "2469870 /home/s/sry/data/resource-manager/leases/gpu1.lock\n"
+        }
+      }
+    ],
+    "runs": [
+      {
+        "started": "2026-12-28T04:56:40.935977+08:00",
+        "finished": "2026-12-28T04:57:11.422186+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 28,
+          "DESKTOP-OAE94K7": 28,
+          "aaa-System-Product-Name": 28,
+          "s-Z890-AERO-G": 28
+        },
+        "new": 112
+      }
+    ],
+    "errors": [],
+    "items": [
+      {
+        "code": "000028.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.562179+00:00",
+        "seconds": 0.006329638999886811,
+        "received_at": "2026-12-28T04:57:11.200430+08:00"
+      },
+      {
+        "code": "000030.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.339262+00:00",
+        "seconds": 0.009511716198176146,
+        "received_at": "2026-12-28T04:56:56.586671+08:00"
+      },
+      {
+        "code": "000034.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.735572+00:00",
+        "seconds": 0.005906275007873774,
+        "received_at": "2026-12-28T04:57:11.356254+08:00"
+      },
+      {
+        "code": "000069.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.869218+00:00",
+        "seconds": 0.00467310007661581,
+        "received_at": "2026-12-28T04:57:06.685235+08:00"
+      },
+      {
+        "code": "000099.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.747252+00:00",
+        "seconds": 0.0034567149123176932,
+        "received_at": "2026-12-28T04:57:11.360650+08:00"
+      },
+      {
+        "code": "000409.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.392794+00:00",
+        "seconds": 0.010028582997620106,
+        "received_at": "2026-12-28T04:56:56.592996+08:00"
+      },
+      {
+        "code": "000501.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.590926+00:00",
+        "seconds": 0.004759479998028837,
+        "received_at": "2026-12-28T04:57:11.207833+08:00"
+      },
+      {
+        "code": "000529.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.764070+00:00",
+        "seconds": 0.004764268989674747,
+        "received_at": "2026-12-28T04:57:11.366202+08:00"
+      },
+      {
+        "code": "000547.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.895286+00:00",
+        "seconds": 0.004059906117618084,
+        "received_at": "2026-12-28T04:57:06.695663+08:00"
+      },
+      {
+        "code": "000548.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.766802+00:00",
+        "seconds": 0.002666926011443138,
+        "received_at": "2026-12-28T04:57:11.367784+08:00"
+      },
+      {
+        "code": "000557.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.605821+00:00",
+        "seconds": 0.0036661569902207702,
+        "received_at": "2026-12-28T04:57:11.211353+08:00"
+      },
+      {
+        "code": "000568.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.435792+00:00",
+        "seconds": 0.0079133789986372,
+        "received_at": "2026-12-28T04:56:56.598555+08:00"
+      },
+      {
+        "code": "000607.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.775085+00:00",
+        "seconds": 0.003922380041331053,
+        "received_at": "2026-12-28T04:57:11.370280+08:00"
+      },
+      {
+        "code": "000612.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.566176+00:00",
+        "seconds": 0.003852085006656125,
+        "received_at": "2026-12-28T04:57:11.202067+08:00"
+      },
+      {
+        "code": "000619.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.445061+00:00",
+        "seconds": 0.009134266059845686,
+        "received_at": "2026-12-28T04:56:56.599742+08:00"
+      },
+      {
+        "code": "000623.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.617046+00:00",
+        "seconds": 0.005649611004628241,
+        "received_at": "2026-12-28T04:57:11.213762+08:00"
+      },
+      {
+        "code": "000631.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.909571+00:00",
+        "seconds": 0.004855880979448557,
+        "received_at": "2026-12-28T04:57:06.700246+08:00"
+      },
+      {
+        "code": "000650.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.779518+00:00",
+        "seconds": 0.004369118018075824,
+        "received_at": "2026-12-28T04:57:11.371492+08:00"
+      },
+      {
+        "code": "000655.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.451575+00:00",
+        "seconds": 0.0063202776946127415,
+        "received_at": "2026-12-28T04:56:56.600950+08:00"
+      },
+      {
+        "code": "000661.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.622042+00:00",
+        "seconds": 0.00489285500952974,
+        "received_at": "2026-12-28T04:57:11.214961+08:00"
+      },
+      {
+        "code": "000682.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.739153+00:00",
+        "seconds": 0.0034868079237639904,
+        "received_at": "2026-12-28T04:57:11.357959+08:00"
+      },
+      {
+        "code": "000688.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.915288+00:00",
+        "seconds": 0.00564755592495203,
+        "received_at": "2026-12-28T04:57:06.701906+08:00"
+      },
+      {
+        "code": "000705.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.783329+00:00",
+        "seconds": 0.003752295975573361,
+        "received_at": "2026-12-28T04:57:11.373256+08:00"
+      },
+      {
+        "code": "000713.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.359762+00:00",
+        "seconds": 0.010116795543581247,
+        "received_at": "2026-12-28T04:56:56.589362+08:00"
+      },
+      {
+        "code": "000719.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.458281+00:00",
+        "seconds": 0.006584665272384882,
+        "received_at": "2026-12-28T04:56:56.602096+08:00"
+      },
+      {
+        "code": "000722.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.570889+00:00",
+        "seconds": 0.004617874990799464,
+        "received_at": "2026-12-28T04:57:11.203249+08:00"
+      },
+      {
+        "code": "000733.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.627084+00:00",
+        "seconds": 0.004931093993945979,
+        "received_at": "2026-12-28T04:57:11.216090+08:00"
+      },
+      {
+        "code": "000737.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.921112+00:00",
+        "seconds": 0.005713745951652527,
+        "received_at": "2026-12-28T04:57:06.703210+08:00"
+      },
+      {
+        "code": "000778.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.787244+00:00",
+        "seconds": 0.003854683949612081,
+        "received_at": "2026-12-28T04:57:11.375064+08:00"
+      },
+      {
+        "code": "000779.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.466460+00:00",
+        "seconds": 0.00805226480588317,
+        "received_at": "2026-12-28T04:56:56.603158+08:00"
+      },
+      {
+        "code": "000823.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.575242+00:00",
+        "seconds": 0.004254240004229359,
+        "received_at": "2026-12-28T04:57:11.204401+08:00"
+      },
+      {
+        "code": "000829.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.634694+00:00",
+        "seconds": 0.007505280009354465,
+        "received_at": "2026-12-28T04:57:11.217288+08:00"
+      },
+      {
+        "code": "000830.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.926263+00:00",
+        "seconds": 0.004996331874281168,
+        "received_at": "2026-12-28T04:57:06.704467+08:00"
+      },
+      {
+        "code": "000852.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.791875+00:00",
+        "seconds": 0.004569067037664354,
+        "received_at": "2026-12-28T04:57:11.376595+08:00"
+      },
+      {
+        "code": "000856.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.473630+00:00",
+        "seconds": 0.007052044849842787,
+        "received_at": "2026-12-28T04:56:56.604333+08:00"
+      },
+      {
+        "code": "000858.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.859296+00:00",
+        "seconds": 0.0037676538340747356,
+        "received_at": "2026-12-28T04:57:06.681510+08:00"
+      },
+      {
+        "code": "000887.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.382611+00:00",
+        "seconds": 0.01250914391130209,
+        "received_at": "2026-12-28T04:56:56.591718+08:00"
+      },
+      {
+        "code": "002004.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.639840+00:00",
+        "seconds": 0.00504391199501697,
+        "received_at": "2026-12-28T04:57:11.218471+08:00"
+      },
+      {
+        "code": "002028.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.580664+00:00",
+        "seconds": 0.005341558993677609,
+        "received_at": "2026-12-28T04:57:11.205547+08:00"
+      },
+      {
+        "code": "002241.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.349451+00:00",
+        "seconds": 0.01004398288205266,
+        "received_at": "2026-12-28T04:56:56.588137+08:00"
+      },
+      {
+        "code": "002337.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.931060+00:00",
+        "seconds": 0.00470707006752491,
+        "received_at": "2026-12-28T04:57:06.705694+08:00"
+      },
+      {
+        "code": "002379.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.864448+00:00",
+        "seconds": 0.005049622152000666,
+        "received_at": "2026-12-28T04:57:06.683276+08:00"
+      },
+      {
+        "code": "002404.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.743731+00:00",
+        "seconds": 0.004520305898040533,
+        "received_at": "2026-12-28T04:57:11.359364+08:00"
+      },
+      {
+        "code": "002468.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.751218+00:00",
+        "seconds": 0.003912491956725717,
+        "received_at": "2026-12-28T04:57:11.361918+08:00"
+      },
+      {
+        "code": "002947.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.882550+00:00",
+        "seconds": 0.004494559019804001,
+        "received_at": "2026-12-28T04:57:06.690916+08:00"
+      },
+      {
+        "code": "002949.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.795315+00:00",
+        "seconds": 0.003373299026861787,
+        "received_at": "2026-12-28T04:57:11.378185+08:00"
+      },
+      {
+        "code": "002981.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.480892+00:00",
+        "seconds": 0.0071393162943422794,
+        "received_at": "2026-12-28T04:56:56.605490+08:00"
+      },
+      {
+        "code": "300009.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.645413+00:00",
+        "seconds": 0.005452181998407468,
+        "received_at": "2026-12-28T04:57:11.219690+08:00"
+      },
+      {
+        "code": "300030.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.935482+00:00",
+        "seconds": 0.004342958331108093,
+        "received_at": "2026-12-28T04:57:06.706932+08:00"
+      },
+      {
+        "code": "300083.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.799909+00:00",
+        "seconds": 0.004531682003289461,
+        "received_at": "2026-12-28T04:57:11.379511+08:00"
+      },
+      {
+        "code": "300136.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.755635+00:00",
+        "seconds": 0.004354856908321381,
+        "received_at": "2026-12-28T04:57:11.363250+08:00"
+      },
+      {
+        "code": "300298.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.492508+00:00",
+        "seconds": 0.011469865217804909,
+        "received_at": "2026-12-28T04:56:56.606718+08:00"
+      },
+      {
+        "code": "300487.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.401677+00:00",
+        "seconds": 0.008680876810103655,
+        "received_at": "2026-12-28T04:56:56.594277+08:00"
+      },
+      {
+        "code": "300514.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.649875+00:00",
+        "seconds": 0.004342606000136584,
+        "received_at": "2026-12-28T04:57:11.220894+08:00"
+      },
+      {
+        "code": "300620.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.369938+00:00",
+        "seconds": 0.010049011558294296,
+        "received_at": "2026-12-28T04:56:56.590604+08:00"
+      },
+      {
+        "code": "300660.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.940820+00:00",
+        "seconds": 0.005267373751848936,
+        "received_at": "2026-12-28T04:57:06.708122+08:00"
+      },
+      {
+        "code": "300673.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.804600+00:00",
+        "seconds": 0.004624452092684805,
+        "received_at": "2026-12-28T04:57:11.380779+08:00"
+      },
+      {
+        "code": "300747.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.874418+00:00",
+        "seconds": 0.005087103229016066,
+        "received_at": "2026-12-28T04:57:06.687560+08:00"
+      },
+      {
+        "code": "300795.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.500276+00:00",
+        "seconds": 0.007632764056324959,
+        "received_at": "2026-12-28T04:56:56.607840+08:00"
+      },
+      {
+        "code": "300851.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.654295+00:00",
+        "seconds": 0.004343052001786418,
+        "received_at": "2026-12-28T04:57:11.221981+08:00"
+      },
+      {
+        "code": "300873.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.945828+00:00",
+        "seconds": 0.00493468064814806,
+        "received_at": "2026-12-28T04:57:06.709404+08:00"
+      },
+      {
+        "code": "300905.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.886487+00:00",
+        "seconds": 0.003859704826027155,
+        "received_at": "2026-12-28T04:57:06.692310+08:00"
+      },
+      {
+        "code": "300936.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.807994+00:00",
+        "seconds": 0.0033229909604415298,
+        "received_at": "2026-12-28T04:57:11.382261+08:00"
+      },
+      {
+        "code": "301158.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.410845+00:00",
+        "seconds": 0.009013746865093708,
+        "received_at": "2026-12-28T04:56:56.595362+08:00"
+      },
+      {
+        "code": "301299.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.507502+00:00",
+        "seconds": 0.007013563998043537,
+        "received_at": "2026-12-28T04:56:56.608953+08:00"
+      },
+      {
+        "code": "301563.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.658851+00:00",
+        "seconds": 0.004447510000318289,
+        "received_at": "2026-12-28T04:57:11.223071+08:00"
+      },
+      {
+        "code": "301633.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.950329+00:00",
+        "seconds": 0.004426327999681234,
+        "received_at": "2026-12-28T04:57:06.710665+08:00"
+      },
+      {
+        "code": "301658.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.812043+00:00",
+        "seconds": 0.003991664038039744,
+        "received_at": "2026-12-28T04:57:11.383804+08:00"
+      },
+      {
+        "code": "301667.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.514842+00:00",
+        "seconds": 0.007204974070191383,
+        "received_at": "2026-12-28T04:56:56.610033+08:00"
+      },
+      {
+        "code": "600097.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.662163+00:00",
+        "seconds": 0.0032219249987974763,
+        "received_at": "2026-12-28T04:57:11.224215+08:00"
+      },
+      {
+        "code": "600132.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.954491+00:00",
+        "seconds": 0.004029465839266777,
+        "received_at": "2026-12-28T04:57:06.712332+08:00"
+      },
+      {
+        "code": "600276.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.420312+00:00",
+        "seconds": 0.009334299247711897,
+        "received_at": "2026-12-28T04:56:56.596425+08:00"
+      },
+      {
+        "code": "600305.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.602049+00:00",
+        "seconds": 0.0047440329944947734,
+        "received_at": "2026-12-28T04:57:11.210093+08:00"
+      },
+      {
+        "code": "600420.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.815690+00:00",
+        "seconds": 0.0035879710922017694,
+        "received_at": "2026-12-28T04:57:11.385365+08:00"
+      },
+      {
+        "code": "600519.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.877985+00:00",
+        "seconds": 0.0034816330298781395,
+        "received_at": "2026-12-28T04:57:06.689298+08:00"
+      },
+      {
+        "code": "600630.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.522031+00:00",
+        "seconds": 0.007048961706459522,
+        "received_at": "2026-12-28T04:56:56.611093+08:00"
+      },
+      {
+        "code": "600794.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.665574+00:00",
+        "seconds": 0.003325713987578638,
+        "received_at": "2026-12-28T04:57:11.225395+08:00"
+      },
+      {
+        "code": "600866.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.959209+00:00",
+        "seconds": 0.004655789118260145,
+        "received_at": "2026-12-28T04:57:06.713772+08:00"
+      },
+      {
+        "code": "600916.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.819438+00:00",
+        "seconds": 0.003690561978146434,
+        "received_at": "2026-12-28T04:57:11.386820+08:00"
+      },
+      {
+        "code": "600967.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.528772+00:00",
+        "seconds": 0.006604974158108234,
+        "received_at": "2026-12-28T04:56:56.612161+08:00"
+      },
+      {
+        "code": "601798.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.670699+00:00",
+        "seconds": 0.005048403996624984,
+        "received_at": "2026-12-28T04:57:11.226850+08:00"
+      },
+      {
+        "code": "601808.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.427774+00:00",
+        "seconds": 0.00732774892821908,
+        "received_at": "2026-12-28T04:56:56.597492+08:00"
+      },
+      {
+        "code": "601928.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.963327+00:00",
+        "seconds": 0.00402430584654212,
+        "received_at": "2026-12-28T04:57:06.715428+08:00"
+      },
+      {
+        "code": "603000.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.823226+00:00",
+        "seconds": 0.003731117001734674,
+        "received_at": "2026-12-28T04:57:11.388587+08:00"
+      },
+      {
+        "code": "603097.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.538284+00:00",
+        "seconds": 0.009379822760820389,
+        "received_at": "2026-12-28T04:56:56.613267+08:00"
+      },
+      {
+        "code": "603116.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.674800+00:00",
+        "seconds": 0.003957275010179728,
+        "received_at": "2026-12-28T04:57:11.228196+08:00"
+      },
+      {
+        "code": "603127.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.967736+00:00",
+        "seconds": 0.004327197093516588,
+        "received_at": "2026-12-28T04:57:06.716885+08:00"
+      },
+      {
+        "code": "603167.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.826743+00:00",
+        "seconds": 0.0034521250054240227,
+        "received_at": "2026-12-28T04:57:11.389910+08:00"
+      },
+      {
+        "code": "603210.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.546229+00:00",
+        "seconds": 0.007810387294739485,
+        "received_at": "2026-12-28T04:56:56.614458+08:00"
+      },
+      {
+        "code": "603223.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.680204+00:00",
+        "seconds": 0.005317019997164607,
+        "received_at": "2026-12-28T04:57:11.229357+08:00"
+      },
+      {
+        "code": "603228.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.972669+00:00",
+        "seconds": 0.004858020693063736,
+        "received_at": "2026-12-28T04:57:06.718362+08:00"
+      },
+      {
+        "code": "603383.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.829821+00:00",
+        "seconds": 0.003016308997757733,
+        "received_at": "2026-12-28T04:57:11.391347+08:00"
+      },
+      {
+        "code": "603607.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.553336+00:00",
+        "seconds": 0.006975966971367598,
+        "received_at": "2026-12-28T04:56:56.615615+08:00"
+      },
+      {
+        "code": "603678.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.685124+00:00",
+        "seconds": 0.0048213859990937635,
+        "received_at": "2026-12-28T04:57:11.230602+08:00"
+      },
+      {
+        "code": "603726.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.976494+00:00",
+        "seconds": 0.003731164149940014,
+        "received_at": "2026-12-28T04:57:06.719650+08:00"
+      },
+      {
+        "code": "603861.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.834124+00:00",
+        "seconds": 0.004255361971445382,
+        "received_at": "2026-12-28T04:57:11.392572+08:00"
+      },
+      {
+        "code": "603966.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.899466+00:00",
+        "seconds": 0.004114546813070774,
+        "received_at": "2026-12-28T04:57:06.697215+08:00"
+      },
+      {
+        "code": "605056.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.771101+00:00",
+        "seconds": 0.004241658956743777,
+        "received_at": "2026-12-28T04:57:11.369096+08:00"
+      },
+      {
+        "code": "605169.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.560712+00:00",
+        "seconds": 0.007251419126987457,
+        "received_at": "2026-12-28T04:56:56.616735+08:00"
+      },
+      {
+        "code": "605337.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.690113+00:00",
+        "seconds": 0.004857826002989896,
+        "received_at": "2026-12-28T04:57:11.232063+08:00"
+      },
+      {
+        "code": "688002.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.611289+00:00",
+        "seconds": 0.005395522006438114,
+        "received_at": "2026-12-28T04:57:11.212583+08:00"
+      },
+      {
+        "code": "688101.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.981907+00:00",
+        "seconds": 0.005327034741640091,
+        "received_at": "2026-12-28T04:57:06.721133+08:00"
+      },
+      {
+        "code": "688192.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.759234+00:00",
+        "seconds": 0.0035347730154171586,
+        "received_at": "2026-12-28T04:57:11.364586+08:00"
+      },
+      {
+        "code": "688206.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.597182+00:00",
+        "seconds": 0.006173923000460491,
+        "received_at": "2026-12-28T04:57:11.208923+08:00"
+      },
+      {
+        "code": "688330.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.838595+00:00",
+        "seconds": 0.004408570006489754,
+        "received_at": "2026-12-28T04:57:11.393889+08:00"
+      },
+      {
+        "code": "688386.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.891152+00:00",
+        "seconds": 0.00458530941978097,
+        "received_at": "2026-12-28T04:57:06.694010+08:00"
+      },
+      {
+        "code": "688472.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:56:56.571027+00:00",
+        "seconds": 0.010193513240665197,
+        "received_at": "2026-12-28T04:56:56.617807+08:00"
+      },
+      {
+        "code": "688525.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.696730+00:00",
+        "seconds": 0.006497134992969222,
+        "received_at": "2026-12-28T04:57:11.233358+08:00"
+      },
+      {
+        "code": "688613.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.985958+00:00",
+        "seconds": 0.003966155927628279,
+        "received_at": "2026-12-28T04:57:06.723072+08:00"
+      },
+      {
+        "code": "688692.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:57:05.904450+00:00",
+        "seconds": 0.004921782296150923,
+        "received_at": "2026-12-28T04:57:06.698795+08:00"
+      },
+      {
+        "code": "688766.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:57:08.586055+00:00",
+        "seconds": 0.005256163000012748,
+        "received_at": "2026-12-28T04:57:11.206713+08:00"
+      },
+      {
+        "code": "688818.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:57:10.842887+00:00",
+        "seconds": 0.004231213009916246,
+        "received_at": "2026-12-28T04:57:11.395339+08:00"
+      }
+    ]
+  },
+  "leases": {
+    "hosts": [
+      {
+        "local": {
+          "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 51627552,
+          "load": 10.39453125,
+          "cores": 20,
+          "eligible": true,
+          "leases": "2482063 /home/emox/work/data/resource-manager/leases/scene-indoor-cpu.lock\n1156608 /home/emox/work/data/market-tools/value-82e7/.lock\n1156608 /home/emox/work/data/market-tools/value-82e7/leases/.lock\n3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n2476551 /home/emox/work/data/resource-manager/leases/asr-gpu0.lock\n2476551 /home/emox/work/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "wsl": {
+          "host": "DESKTOP-OAE94K7",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 45838304,
+          "load": 0.869140625,
+          "cores": 16,
+          "eligible": true,
+          "leases": "120413 /home/emox/work/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "5090": {
+          "host": "aaa-System-Product-Name",
+          "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+          "available_kib": 117177724,
+          "load": 5.03369140625,
+          "cores": 32,
+          "eligible": true,
+          "leases": "3688365 /home/aaa/sry/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "Dual5090": {
+          "host": "s-Z890-AERO-G",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 118379544,
+          "load": 2.44189453125,
+          "cores": 24,
+          "eligible": true,
+          "leases": "2469870 /home/s/sry/data/resource-manager/leases/gpu1.lock\n"
+        }
+      }
+    ],
+    "runs": [
+      {
+        "started": "2026-12-28T05:12:27.927560+08:00",
+        "finished": "2026-12-28T05:12:53.007577+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 28,
+          "DESKTOP-OAE94K7": 28,
+          "aaa-System-Product-Name": 28,
+          "s-Z890-AERO-G": 28
+        },
+        "new": 112
+      }
+    ],
+    "errors": [],
+    "items": [
+      {
+        "code": "000028.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.091819+00:00",
+        "seconds": 0.005355153989512473,
+        "received_at": "2026-12-28T05:12:46.948134+08:00"
+      },
+      {
+        "code": "000030.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.365254+00:00",
+        "seconds": 0.009220066014677286,
+        "received_at": "2026-12-28T05:12:41.584715+08:00"
+      },
+      {
+        "code": "000034.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.352723+00:00",
+        "seconds": 0.0053123789839446545,
+        "received_at": "2026-12-28T05:12:52.961131+08:00"
+      },
+      {
+        "code": "000069.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.366417+00:00",
+        "seconds": 0.005367784760892391,
+        "received_at": "2026-12-28T05:12:52.961551+08:00"
+      },
+      {
+        "code": "000099.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.363067+00:00",
+        "seconds": 0.0030841610860079527,
+        "received_at": "2026-12-28T05:12:52.964513+08:00"
+      },
+      {
+        "code": "000409.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.408619+00:00",
+        "seconds": 0.00857335515320301,
+        "received_at": "2026-12-28T05:12:41.590802+08:00"
+      },
+      {
+        "code": "000501.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.120308+00:00",
+        "seconds": 0.004600870001013391,
+        "received_at": "2026-12-28T05:12:46.956355+08:00"
+      },
+      {
+        "code": "000529.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.378173+00:00",
+        "seconds": 0.004330561030656099,
+        "received_at": "2026-12-28T05:12:52.968897+08:00"
+      },
+      {
+        "code": "000547.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.396212+00:00",
+        "seconds": 0.004770271014422178,
+        "received_at": "2026-12-28T05:12:52.968344+08:00"
+      },
+      {
+        "code": "000548.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.380583+00:00",
+        "seconds": 0.0023423490347340703,
+        "received_at": "2026-12-28T05:12:52.969999+08:00"
+      },
+      {
+        "code": "000557.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.134842+00:00",
+        "seconds": 0.0035589300096035004,
+        "received_at": "2026-12-28T05:12:46.960492+08:00"
+      },
+      {
+        "code": "000568.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.447117+00:00",
+        "seconds": 0.007238400634378195,
+        "received_at": "2026-12-28T05:12:41.597424+08:00"
+      },
+      {
+        "code": "000607.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.387783+00:00",
+        "seconds": 0.0035100500099360943,
+        "received_at": "2026-12-28T05:12:52.972185+08:00"
+      },
+      {
+        "code": "000612.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.095754+00:00",
+        "seconds": 0.0038146750011947006,
+        "received_at": "2026-12-28T05:12:46.949520+08:00"
+      },
+      {
+        "code": "000619.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.455567+00:00",
+        "seconds": 0.008313097059726715,
+        "received_at": "2026-12-28T05:12:41.598697+08:00"
+      },
+      {
+        "code": "000623.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.145488+00:00",
+        "seconds": 0.0055183229997055605,
+        "received_at": "2026-12-28T05:12:46.963151+08:00"
+      },
+      {
+        "code": "000631.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.412566+00:00",
+        "seconds": 0.005802368279546499,
+        "received_at": "2026-12-28T05:12:52.971587+08:00"
+      },
+      {
+        "code": "000650.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.391855+00:00",
+        "seconds": 0.004005945986136794,
+        "received_at": "2026-12-28T05:12:52.973392+08:00"
+      },
+      {
+        "code": "000655.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.461589+00:00",
+        "seconds": 0.005877937655895948,
+        "received_at": "2026-12-28T05:12:41.599902+08:00"
+      },
+      {
+        "code": "000661.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.150251+00:00",
+        "seconds": 0.004636610989109613,
+        "received_at": "2026-12-28T05:12:46.964706+08:00"
+      },
+      {
+        "code": "000682.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.355866+00:00",
+        "seconds": 0.0030719080241397023,
+        "received_at": "2026-12-28T05:12:52.962317+08:00"
+      },
+      {
+        "code": "000688.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.419355+00:00",
+        "seconds": 0.006718463730067015,
+        "received_at": "2026-12-28T05:12:52.972749+08:00"
+      },
+      {
+        "code": "000705.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.395298+00:00",
+        "seconds": 0.003380454028956592,
+        "received_at": "2026-12-28T05:12:52.974460+08:00"
+      },
+      {
+        "code": "000713.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.381907+00:00",
+        "seconds": 0.008299245033413172,
+        "received_at": "2026-12-28T05:12:41.586982+08:00"
+      },
+      {
+        "code": "000719.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.469886+00:00",
+        "seconds": 0.008160690777003765,
+        "received_at": "2026-12-28T05:12:41.601017+08:00"
+      },
+      {
+        "code": "000722.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.101336+00:00",
+        "seconds": 0.005488633003551513,
+        "received_at": "2026-12-28T05:12:46.951026+08:00"
+      },
+      {
+        "code": "000733.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.154569+00:00",
+        "seconds": 0.004207182995742187,
+        "received_at": "2026-12-28T05:12:46.966281+08:00"
+      },
+      {
+        "code": "000737.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.423301+00:00",
+        "seconds": 0.0038924850523471832,
+        "received_at": "2026-12-28T05:12:52.973913+08:00"
+      },
+      {
+        "code": "000778.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.398812+00:00",
+        "seconds": 0.0034652509493753314,
+        "received_at": "2026-12-28T05:12:52.975566+08:00"
+      },
+      {
+        "code": "000779.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.477695+00:00",
+        "seconds": 0.007702067960053682,
+        "received_at": "2026-12-28T05:12:41.602346+08:00"
+      },
+      {
+        "code": "000823.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.105598+00:00",
+        "seconds": 0.0041697499982547015,
+        "received_at": "2026-12-28T05:12:46.952461+08:00"
+      },
+      {
+        "code": "000829.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.160546+00:00",
+        "seconds": 0.005899559997487813,
+        "received_at": "2026-12-28T05:12:46.967685+08:00"
+      },
+      {
+        "code": "000830.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.427770+00:00",
+        "seconds": 0.004422418307512999,
+        "received_at": "2026-12-28T05:12:52.975022+08:00"
+      },
+      {
+        "code": "000852.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.402913+00:00",
+        "seconds": 0.00403318100143224,
+        "received_at": "2026-12-28T05:12:52.976688+08:00"
+      },
+      {
+        "code": "000856.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.484087+00:00",
+        "seconds": 0.006237678695470095,
+        "received_at": "2026-12-28T05:12:41.603797+08:00"
+      },
+      {
+        "code": "000858.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.354976+00:00",
+        "seconds": 0.004138006828725338,
+        "received_at": "2026-12-28T05:12:52.958796+08:00"
+      },
+      {
+        "code": "000887.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.399925+00:00",
+        "seconds": 0.01070871902629733,
+        "received_at": "2026-12-28T05:12:41.589524+08:00"
+      },
+      {
+        "code": "002004.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.165281+00:00",
+        "seconds": 0.004618075006874278,
+        "received_at": "2026-12-28T05:12:46.968911+08:00"
+      },
+      {
+        "code": "002028.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.110698+00:00",
+        "seconds": 0.004987924010492861,
+        "received_at": "2026-12-28T05:12:46.953686+08:00"
+      },
+      {
+        "code": "002241.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.373487+00:00",
+        "seconds": 0.00806675897911191,
+        "received_at": "2026-12-28T05:12:41.585901+08:00"
+      },
+      {
+        "code": "002337.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.432488+00:00",
+        "seconds": 0.004654580261558294,
+        "received_at": "2026-12-28T05:12:52.976145+08:00"
+      },
+      {
+        "code": "002379.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.360961+00:00",
+        "seconds": 0.005896377842873335,
+        "received_at": "2026-12-28T05:12:52.959964+08:00"
+      },
+      {
+        "code": "002404.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.359913+00:00",
+        "seconds": 0.003992924001067877,
+        "received_at": "2026-12-28T05:12:52.963436+08:00"
+      },
+      {
+        "code": "002468.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.366443+00:00",
+        "seconds": 0.0033128400100395083,
+        "received_at": "2026-12-28T05:12:52.965598+08:00"
+      },
+      {
+        "code": "002947.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.381458+00:00",
+        "seconds": 0.005087092984467745,
+        "received_at": "2026-12-28T05:12:52.965066+08:00"
+      },
+      {
+        "code": "002949.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.405936+00:00",
+        "seconds": 0.0029713900294154882,
+        "received_at": "2026-12-28T05:12:52.977771+08:00"
+      },
+      {
+        "code": "002981.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.490754+00:00",
+        "seconds": 0.006530230864882469,
+        "received_at": "2026-12-28T05:12:41.605198+08:00"
+      },
+      {
+        "code": "300009.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.169998+00:00",
+        "seconds": 0.00460541999200359,
+        "received_at": "2026-12-28T05:12:46.970097+08:00"
+      },
+      {
+        "code": "300030.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.436564+00:00",
+        "seconds": 0.004016675986349583,
+        "received_at": "2026-12-28T05:12:52.977266+08:00"
+      },
+      {
+        "code": "300083.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.410195+00:00",
+        "seconds": 0.004211175953969359,
+        "received_at": "2026-12-28T05:12:52.978928+08:00"
+      },
+      {
+        "code": "300136.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.370522+00:00",
+        "seconds": 0.004027792019769549,
+        "received_at": "2026-12-28T05:12:52.966708+08:00"
+      },
+      {
+        "code": "300298.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.501513+00:00",
+        "seconds": 0.010611126199364662,
+        "received_at": "2026-12-28T05:12:41.606437+08:00"
+      },
+      {
+        "code": "300487.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.416420+00:00",
+        "seconds": 0.0076899100095033646,
+        "received_at": "2026-12-28T05:12:41.592047+08:00"
+      },
+      {
+        "code": "300514.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.174447+00:00",
+        "seconds": 0.0043528740061447024,
+        "received_at": "2026-12-28T05:12:46.971256+08:00"
+      },
+      {
+        "code": "300620.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.389091+00:00",
+        "seconds": 0.007092986721545458,
+        "received_at": "2026-12-28T05:12:41.588246+08:00"
+      },
+      {
+        "code": "300660.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.441281+00:00",
+        "seconds": 0.004660801030695438,
+        "received_at": "2026-12-28T05:12:52.978382+08:00"
+      },
+      {
+        "code": "300673.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.414453+00:00",
+        "seconds": 0.004192147054709494,
+        "received_at": "2026-12-28T05:12:52.980030+08:00"
+      },
+      {
+        "code": "300747.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.372390+00:00",
+        "seconds": 0.005893468391150236,
+        "received_at": "2026-12-28T05:12:52.962880+08:00"
+      },
+      {
+        "code": "300795.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.508403+00:00",
+        "seconds": 0.006773705128580332,
+        "received_at": "2026-12-28T05:12:41.607601+08:00"
+      },
+      {
+        "code": "300851.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.178537+00:00",
+        "seconds": 0.00399515000754036,
+        "received_at": "2026-12-28T05:12:46.972401+08:00"
+      },
+      {
+        "code": "300873.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.445764+00:00",
+        "seconds": 0.004441878758370876,
+        "received_at": "2026-12-28T05:12:52.979450+08:00"
+      },
+      {
+        "code": "300905.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.385956+00:00",
+        "seconds": 0.00442389864474535,
+        "received_at": "2026-12-28T05:12:52.966160+08:00"
+      },
+      {
+        "code": "300936.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.417506+00:00",
+        "seconds": 0.002986456034705043,
+        "received_at": "2026-12-28T05:12:52.981138+08:00"
+      },
+      {
+        "code": "301158.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.424316+00:00",
+        "seconds": 0.007761400192975998,
+        "received_at": "2026-12-28T05:12:41.593355+08:00"
+      },
+      {
+        "code": "301299.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.515633+00:00",
+        "seconds": 0.007057882845401764,
+        "received_at": "2026-12-28T05:12:41.608855+08:00"
+      },
+      {
+        "code": "301563.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.182865+00:00",
+        "seconds": 0.0042317620100220665,
+        "received_at": "2026-12-28T05:12:46.973599+08:00"
+      },
+      {
+        "code": "301633.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.449657+00:00",
+        "seconds": 0.0038339546881616116,
+        "received_at": "2026-12-28T05:12:52.980549+08:00"
+      },
+      {
+        "code": "301658.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.421230+00:00",
+        "seconds": 0.0036650820402428508,
+        "received_at": "2026-12-28T05:12:52.982227+08:00"
+      },
+      {
+        "code": "301667.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.522878+00:00",
+        "seconds": 0.007078641094267368,
+        "received_at": "2026-12-28T05:12:41.610251+08:00"
+      },
+      {
+        "code": "600097.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.186254+00:00",
+        "seconds": 0.0032973990018945187,
+        "received_at": "2026-12-28T05:12:46.974801+08:00"
+      },
+      {
+        "code": "600132.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.453129+00:00",
+        "seconds": 0.0034186821430921555,
+        "received_at": "2026-12-28T05:12:52.981651+08:00"
+      },
+      {
+        "code": "600276.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.432775+00:00",
+        "seconds": 0.008339845109730959,
+        "received_at": "2026-12-28T05:12:41.594711+08:00"
+      },
+      {
+        "code": "600305.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.131169+00:00",
+        "seconds": 0.004616791004082188,
+        "received_at": "2026-12-28T05:12:46.959246+08:00"
+      },
+      {
+        "code": "600420.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.424573+00:00",
+        "seconds": 0.0032777850283309817,
+        "received_at": "2026-12-28T05:12:52.983315+08:00"
+      },
+      {
+        "code": "600519.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.376318+00:00",
+        "seconds": 0.0038534454070031643,
+        "received_at": "2026-12-28T05:12:52.963954+08:00"
+      },
+      {
+        "code": "600630.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.529483+00:00",
+        "seconds": 0.0064628878608345985,
+        "received_at": "2026-12-28T05:12:41.611507+08:00"
+      },
+      {
+        "code": "600794.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.189493+00:00",
+        "seconds": 0.0031488999957218766,
+        "received_at": "2026-12-28T05:12:46.976246+08:00"
+      },
+      {
+        "code": "600866.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.457063+00:00",
+        "seconds": 0.003894534893333912,
+        "received_at": "2026-12-28T05:12:52.982780+08:00"
+      },
+      {
+        "code": "600916.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.427967+00:00",
+        "seconds": 0.0033312670420855284,
+        "received_at": "2026-12-28T05:12:52.984440+08:00"
+      },
+      {
+        "code": "600967.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.535722+00:00",
+        "seconds": 0.006123774219304323,
+        "received_at": "2026-12-28T05:12:41.612521+08:00"
+      },
+      {
+        "code": "601798.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.193920+00:00",
+        "seconds": 0.004323093002312817,
+        "received_at": "2026-12-28T05:12:46.977430+08:00"
+      },
+      {
+        "code": "601808.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.439765+00:00",
+        "seconds": 0.0068549783900380135,
+        "received_at": "2026-12-28T05:12:41.596074+08:00"
+      },
+      {
+        "code": "601928.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.460530+00:00",
+        "seconds": 0.0034069931134581566,
+        "received_at": "2026-12-28T05:12:52.983883+08:00"
+      },
+      {
+        "code": "603000.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.431369+00:00",
+        "seconds": 0.0033403770066797733,
+        "received_at": "2026-12-28T05:12:52.985532+08:00"
+      },
+      {
+        "code": "603097.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.544430+00:00",
+        "seconds": 0.008567615877836943,
+        "received_at": "2026-12-28T05:12:41.613767+08:00"
+      },
+      {
+        "code": "603116.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.197747+00:00",
+        "seconds": 0.003692493002745323,
+        "received_at": "2026-12-28T05:12:46.978589+08:00"
+      },
+      {
+        "code": "603127.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.464299+00:00",
+        "seconds": 0.003712194040417671,
+        "received_at": "2026-12-28T05:12:52.984980+08:00"
+      },
+      {
+        "code": "603167.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.434482+00:00",
+        "seconds": 0.0030514589743688703,
+        "received_at": "2026-12-28T05:12:52.986690+08:00"
+      },
+      {
+        "code": "603210.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.551532+00:00",
+        "seconds": 0.006950729060918093,
+        "received_at": "2026-12-28T05:12:41.614874+08:00"
+      },
+      {
+        "code": "603223.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.202524+00:00",
+        "seconds": 0.004702532998635434,
+        "received_at": "2026-12-28T05:12:46.979694+08:00"
+      },
+      {
+        "code": "603228.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.468291+00:00",
+        "seconds": 0.003938456065952778,
+        "received_at": "2026-12-28T05:12:52.986142+08:00"
+      },
+      {
+        "code": "603383.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.437143+00:00",
+        "seconds": 0.0026017450727522373,
+        "received_at": "2026-12-28T05:12:52.987776+08:00"
+      },
+      {
+        "code": "603607.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.558178+00:00",
+        "seconds": 0.006542785093188286,
+        "received_at": "2026-12-28T05:12:41.616067+08:00"
+      },
+      {
+        "code": "603678.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.207219+00:00",
+        "seconds": 0.0045962940057506785,
+        "received_at": "2026-12-28T05:12:46.980768+08:00"
+      },
+      {
+        "code": "603726.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.471548+00:00",
+        "seconds": 0.003200370818376541,
+        "received_at": "2026-12-28T05:12:52.987246+08:00"
+      },
+      {
+        "code": "603861.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.441003+00:00",
+        "seconds": 0.003821545047685504,
+        "received_at": "2026-12-28T05:12:52.988867+08:00"
+      },
+      {
+        "code": "603966.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.400985+00:00",
+        "seconds": 0.004714640788733959,
+        "received_at": "2026-12-28T05:12:52.969422+08:00"
+      },
+      {
+        "code": "605056.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.384210+00:00",
+        "seconds": 0.0035663889721035957,
+        "received_at": "2026-12-28T05:12:52.971078+08:00"
+      },
+      {
+        "code": "605169.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.565229+00:00",
+        "seconds": 0.006920039188116789,
+        "received_at": "2026-12-28T05:12:41.617647+08:00"
+      },
+      {
+        "code": "605337.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.211809+00:00",
+        "seconds": 0.004464519006432965,
+        "received_at": "2026-12-28T05:12:46.981993+08:00"
+      },
+      {
+        "code": "688002.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.139872+00:00",
+        "seconds": 0.004939239996019751,
+        "received_at": "2026-12-28T05:12:46.961649+08:00"
+      },
+      {
+        "code": "688101.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.476196+00:00",
+        "seconds": 0.0045914300717413425,
+        "received_at": "2026-12-28T05:12:52.988340+08:00"
+      },
+      {
+        "code": "688192.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.373780+00:00",
+        "seconds": 0.0031908759847283363,
+        "received_at": "2026-12-28T05:12:52.967784+08:00"
+      },
+      {
+        "code": "688206.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.126456+00:00",
+        "seconds": 0.006051663003745489,
+        "received_at": "2026-12-28T05:12:46.957552+08:00"
+      },
+      {
+        "code": "688330.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.445040+00:00",
+        "seconds": 0.003971144091337919,
+        "received_at": "2026-12-28T05:12:52.989983+08:00"
+      },
+      {
+        "code": "688386.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.391364+00:00",
+        "seconds": 0.005337554030120373,
+        "received_at": "2026-12-28T05:12:52.967266+08:00"
+      },
+      {
+        "code": "688472.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:12:41.574875+00:00",
+        "seconds": 0.009511714801192284,
+        "received_at": "2026-12-28T05:12:41.619180+08:00"
+      },
+      {
+        "code": "688525.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.217731+00:00",
+        "seconds": 0.005821193990414031,
+        "received_at": "2026-12-28T05:12:46.983179+08:00"
+      },
+      {
+        "code": "688613.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.479651+00:00",
+        "seconds": 0.0033980216830968857,
+        "received_at": "2026-12-28T05:12:52.989408+08:00"
+      },
+      {
+        "code": "688692.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:12:52.406695+00:00",
+        "seconds": 0.005636397283524275,
+        "received_at": "2026-12-28T05:12:52.970540+08:00"
+      },
+      {
+        "code": "688766.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:12:44.115586+00:00",
+        "seconds": 0.0047890109999570996,
+        "received_at": "2026-12-28T05:12:46.955047+08:00"
+      },
+      {
+        "code": "688818.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:12:52.448852+00:00",
+        "seconds": 0.0037476499564945698,
+        "received_at": "2026-12-28T05:12:52.991665+08:00"
+      }
+    ]
+  },
+  "assets": {
+    "hosts": [
+      {
+        "local": {
+          "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 52178172,
+          "load": 9.04248046875,
+          "cores": 20,
+          "eligible": true,
+          "leases": "2482063 /home/emox/work/data/resource-manager/leases/scene-indoor-cpu.lock\n 231212 /home/emox/work/data/market-tools/value-82e7/assets/.lock\n  51949 /home/emox/work/data/resource-manager/leases/model-provision.lock\n 231212 /home/emox/work/data/market-tools/value-82e7/.lock\n3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n2476551 /home/emox/work/data/resource-manager/leases/asr-gpu0.lock\n2476551 /home/emox/work/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "wsl": {
+          "host": "DESKTOP-OAE94K7",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 47853232,
+          "load": 0.0556640625,
+          "cores": 16,
+          "eligible": true,
+          "leases": ""
+        },
+        "5090": {
+          "host": "aaa-System-Product-Name",
+          "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+          "available_kib": 115225808,
+          "load": 8.05419921875,
+          "cores": 32,
+          "eligible": true,
+          "leases": "3688365 /home/aaa/sry/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "Dual5090": {
+          "host": "s-Z890-AERO-G",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 118394080,
+          "load": 2.40966796875,
+          "cores": 24,
+          "eligible": true,
+          "leases": "2469870 /home/s/sry/data/resource-manager/leases/gpu1.lock\n"
+        }
+      }
+    ],
+    "runs": [
+      {
+        "started": "2026-12-28T04:59:21.208445+08:00",
+        "finished": "2026-12-28T04:59:41.196006+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+          "DESKTOP-OAE94K7": 2,
+          "aaa-System-Product-Name": 2,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 8
+      }
+    ],
+    "errors": [],
+    "items": [
+      {
+        "code": "000419.SZ-3Y-全窗",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:59:33.810724+00:00",
+        "seconds": 0.0015027448534965515,
+        "received_at": "2026-12-28T04:59:33.858738+08:00"
+      },
+      {
+        "code": "000419.SZ-3Y-周频",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:59:35.018909+00:00",
+        "seconds": 0.0007461939967470244,
+        "received_at": "2026-12-28T04:59:38.321666+08:00"
+      },
+      {
+        "code": "000419.SZ-5Y-全窗",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:59:39.802427+00:00",
+        "seconds": 0.0005913837812840939,
+        "received_at": "2026-12-28T04:59:41.109217+08:00"
+      },
+      {
+        "code": "000419.SZ-5Y-周频",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:59:39.449325+00:00",
+        "seconds": 0.0007511450676247478,
+        "received_at": "2026-12-28T04:59:40.659634+08:00"
+      },
+      {
+        "code": "600210.SH-3Y-全窗",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T20:59:33.835832+00:00",
+        "seconds": 0.02427060715854168,
+        "received_at": "2026-12-28T04:59:33.870758+08:00"
+      },
+      {
+        "code": "600210.SH-3Y-周频",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T20:59:35.030515+00:00",
+        "seconds": 0.01134716800879687,
+        "received_at": "2026-12-28T04:59:38.331843+08:00"
+      },
+      {
+        "code": "600210.SH-5Y-全窗",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T20:59:39.810617+00:00",
+        "seconds": 0.007971912156790495,
+        "received_at": "2026-12-28T04:59:41.119938+08:00"
+      },
+      {
+        "code": "600210.SH-5Y-周频",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T20:59:39.459667+00:00",
+        "seconds": 0.010062148910947144,
+        "received_at": "2026-12-28T04:59:40.674821+08:00"
+      }
+    ]
+  },
+  "cycle": {
+    "hosts": [
+      {
+        "local": {
+          "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 51700820,
+          "load": 12.357421875,
+          "cores": 20,
+          "eligible": true,
+          "leases": "2482063 /home/emox/work/data/resource-manager/leases/scene-indoor-cpu.lock\n 482206 /home/emox/work/data/market-tools/value-82e7/.lock\n 482206 /home/emox/work/data/market-tools/value-82e7/cycle/.lock\n  51949 /home/emox/work/data/resource-manager/leases/model-provision.lock\n3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n2476551 /home/emox/work/data/resource-manager/leases/asr-gpu0.lock\n2476551 /home/emox/work/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "wsl": {
+          "host": "DESKTOP-OAE94K7",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 47854476,
+          "load": 0.12451171875,
+          "cores": 16,
+          "eligible": true,
+          "leases": ""
+        },
+        "5090": {
+          "host": "aaa-System-Product-Name",
+          "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+          "available_kib": 117139336,
+          "load": 6.61962890625,
+          "cores": 32,
+          "eligible": true,
+          "leases": "3688365 /home/aaa/sry/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "Dual5090": {
+          "host": "s-Z890-AERO-G",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 118386128,
+          "load": 2.51318359375,
+          "cores": 24,
+          "eligible": true,
+          "leases": "2469870 /home/s/sry/data/resource-manager/leases/gpu1.lock\n"
+        }
+      }
+    ],
+    "runs": [
+      {
+        "started": "2026-12-28T05:02:57.141886+08:00",
+        "finished": "2026-12-28T05:03:23.392438+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 15,
+          "DESKTOP-OAE94K7": 15,
+          "aaa-System-Product-Name": 15,
+          "s-Z890-AERO-G": 15
+        },
+        "new": 60
+      }
+    ],
+    "errors": [],
+    "items": [
+      {
+        "code": "000025.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.869833+00:00",
+        "seconds": 0.00022125709801912308,
+        "received_at": "2026-12-28T05:03:12.892964+08:00"
+      },
+      {
+        "code": "000028.SZ-0",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.183800+00:00",
+        "seconds": 4.7239940613508224e-05,
+        "received_at": "2026-12-28T05:03:23.367195+08:00"
+      },
+      {
+        "code": "000028.SZ-1",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.883234+00:00",
+        "seconds": 6.618699990212917e-05,
+        "received_at": "2026-12-28T05:03:22.882435+08:00"
+      },
+      {
+        "code": "000411.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.795201+00:00",
+        "seconds": 0.00012618199980352074,
+        "received_at": "2026-12-28T05:03:17.422268+08:00"
+      },
+      {
+        "code": "000419.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.180626+00:00",
+        "seconds": 0.0002287016250193119,
+        "received_at": "2026-12-28T05:03:23.341408+08:00"
+      },
+      {
+        "code": "000529.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.883065+00:00",
+        "seconds": 2.490798942744732e-05,
+        "received_at": "2026-12-28T05:03:22.880758+08:00"
+      },
+      {
+        "code": "000568.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.183999+00:00",
+        "seconds": 4.675006493926048e-05,
+        "received_at": "2026-12-28T05:03:23.368912+08:00"
+      },
+      {
+        "code": "000677.SZ-0-0",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.879680+00:00",
+        "seconds": 0.00011116103269159794,
+        "received_at": "2026-12-28T05:03:22.853787+08:00"
+      },
+      {
+        "code": "000680.SZ-0-0",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.870576+00:00",
+        "seconds": 0.00021209800615906715,
+        "received_at": "2026-12-28T05:03:12.895751+08:00"
+      },
+      {
+        "code": "000680.SZ-1-0",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.795538+00:00",
+        "seconds": 9.59759927354753e-05,
+        "received_at": "2026-12-28T05:03:17.424166+08:00"
+      },
+      {
+        "code": "000715.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.181325+00:00",
+        "seconds": 0.0002060718834400177,
+        "received_at": "2026-12-28T05:03:23.346080+08:00"
+      },
+      {
+        "code": "000729.SZ-0-0",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.879982+00:00",
+        "seconds": 7.891596760600805e-05,
+        "received_at": "2026-12-28T05:03:22.856881+08:00"
+      },
+      {
+        "code": "000729.SZ-1-0",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.871301+00:00",
+        "seconds": 0.00023811496794223785,
+        "received_at": "2026-12-28T05:03:12.897718+08:00"
+      },
+      {
+        "code": "000729.SZ-2-0",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.795817+00:00",
+        "seconds": 8.84260080056265e-05,
+        "received_at": "2026-12-28T05:03:17.425918+08:00"
+      },
+      {
+        "code": "000729.SZ-3-0",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.181743+00:00",
+        "seconds": 7.13597983121872e-05,
+        "received_at": "2026-12-28T05:03:23.348660+08:00"
+      },
+      {
+        "code": "000737.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.883515+00:00",
+        "seconds": 0.0001220720587298274,
+        "received_at": "2026-12-28T05:03:22.884484+08:00"
+      },
+      {
+        "code": "000788.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.880231+00:00",
+        "seconds": 6.7864079028368e-05,
+        "received_at": "2026-12-28T05:03:22.859061+08:00"
+      },
+      {
+        "code": "000810.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.872106+00:00",
+        "seconds": 0.0003033820539712906,
+        "received_at": "2026-12-28T05:03:12.899550+08:00"
+      },
+      {
+        "code": "000852.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.880365+00:00",
+        "seconds": 0.000180819071829319,
+        "received_at": "2026-12-28T05:03:12.920425+08:00"
+      },
+      {
+        "code": "001216.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.796178+00:00",
+        "seconds": 8.721800986677408e-05,
+        "received_at": "2026-12-28T05:03:17.428019+08:00"
+      },
+      {
+        "code": "001339.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.181963+00:00",
+        "seconds": 4.0661077946424484e-05,
+        "received_at": "2026-12-28T05:03:23.351072+08:00"
+      },
+      {
+        "code": "001359.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.880440+00:00",
+        "seconds": 2.4731969460844994e-05,
+        "received_at": "2026-12-28T05:03:22.861008+08:00"
+      },
+      {
+        "code": "002139.SZ-0-0",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.872776+00:00",
+        "seconds": 0.00019479310140013695,
+        "received_at": "2026-12-28T05:03:12.901287+08:00"
+      },
+      {
+        "code": "002139.SZ-1-0",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.796450+00:00",
+        "seconds": 8.134701056405902e-05,
+        "received_at": "2026-12-28T05:03:17.430072+08:00"
+      },
+      {
+        "code": "002241.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.879712+00:00",
+        "seconds": 0.0001871129497885704,
+        "received_at": "2026-12-28T05:03:12.918619+08:00"
+      },
+      {
+        "code": "002304.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.182139+00:00",
+        "seconds": 5.168002098798752e-05,
+        "received_at": "2026-12-28T05:03:23.353117+08:00"
+      },
+      {
+        "code": "002415.SZ-mix-0",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.880642+00:00",
+        "seconds": 0.00010778708383440971,
+        "received_at": "2026-12-28T05:03:22.862850+08:00"
+      },
+      {
+        "code": "002415.SZ-mix-1",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.873482+00:00",
+        "seconds": 0.00020669680088758469,
+        "received_at": "2026-12-28T05:03:12.903023+08:00"
+      },
+      {
+        "code": "002415.SZ-mix-2",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.796736+00:00",
+        "seconds": 8.307601092383265e-05,
+        "received_at": "2026-12-28T05:03:17.431811+08:00"
+      },
+      {
+        "code": "002531.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.182375+00:00",
+        "seconds": 4.9999915063381195e-05,
+        "received_at": "2026-12-28T05:03:23.355052+08:00"
+      },
+      {
+        "code": "002562.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.880883+00:00",
+        "seconds": 6.698700599372387e-05,
+        "received_at": "2026-12-28T05:03:22.865187+08:00"
+      },
+      {
+        "code": "002999.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.874194+00:00",
+        "seconds": 0.00021295901387929916,
+        "received_at": "2026-12-28T05:03:12.904808+08:00"
+      },
+      {
+        "code": "300017.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.796995+00:00",
+        "seconds": 7.68690078984946e-05,
+        "received_at": "2026-12-28T05:03:17.433446+08:00"
+      },
+      {
+        "code": "300740.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.182584+00:00",
+        "seconds": 4.8461370170116425e-05,
+        "received_at": "2026-12-28T05:03:23.356808+08:00"
+      },
+      {
+        "code": "300832.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.881261+00:00",
+        "seconds": 0.0001858690520748496,
+        "received_at": "2026-12-28T05:03:22.867627+08:00"
+      },
+      {
+        "code": "300851.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.879217+00:00",
+        "seconds": 6.892811506986618e-05,
+        "received_at": "2026-12-28T05:03:12.916747+08:00"
+      },
+      {
+        "code": "301181.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.874778+00:00",
+        "seconds": 0.00014122063294053078,
+        "received_at": "2026-12-28T05:03:12.906412+08:00"
+      },
+      {
+        "code": "301563.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.799141+00:00",
+        "seconds": 3.1180999940261245e-05,
+        "received_at": "2026-12-28T05:03:17.445479+08:00"
+      },
+      {
+        "code": "600132.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.799629+00:00",
+        "seconds": 7.767599890939891e-05,
+        "received_at": "2026-12-28T05:03:17.448569+08:00"
+      },
+      {
+        "code": "600143.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.797299+00:00",
+        "seconds": 0.0001240779965883121,
+        "received_at": "2026-12-28T05:03:17.435266+08:00"
+      },
+      {
+        "code": "600210.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.182805+00:00",
+        "seconds": 4.9309805035591125e-05,
+        "received_at": "2026-12-28T05:03:23.358684+08:00"
+      },
+      {
+        "code": "600276.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.799321+00:00",
+        "seconds": 7.649199687875807e-05,
+        "received_at": "2026-12-28T05:03:17.446882+08:00"
+      },
+      {
+        "code": "600309.SH-mix-0",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.881904+00:00",
+        "seconds": 0.00018022896256297827,
+        "received_at": "2026-12-28T05:03:22.871558+08:00"
+      },
+      {
+        "code": "600309.SH-mix-1",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.875713+00:00",
+        "seconds": 0.0005363649688661098,
+        "received_at": "2026-12-28T05:03:12.908322+08:00"
+      },
+      {
+        "code": "600309.SH-mix-2",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.797754+00:00",
+        "seconds": 0.0002343359956284985,
+        "received_at": "2026-12-28T05:03:17.437424+08:00"
+      },
+      {
+        "code": "600630.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.184168+00:00",
+        "seconds": 1.9599683582782745e-05,
+        "received_at": "2026-12-28T05:03:23.370555+08:00"
+      },
+      {
+        "code": "600699.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.183038+00:00",
+        "seconds": 5.0321221351623535e-05,
+        "received_at": "2026-12-28T05:03:23.360656+08:00"
+      },
+      {
+        "code": "601579.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.882426+00:00",
+        "seconds": 7.928605191409588e-05,
+        "received_at": "2026-12-28T05:03:22.875066+08:00"
+      },
+      {
+        "code": "601999.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.877219+00:00",
+        "seconds": 0.0002158740535378456,
+        "received_at": "2026-12-28T05:03:12.911274+08:00"
+      },
+      {
+        "code": "603015.SH-0-0",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.798301+00:00",
+        "seconds": 8.084998989943415e-05,
+        "received_at": "2026-12-28T05:03:17.440294+08:00"
+      },
+      {
+        "code": "603015.SH-0-1",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.183270+00:00",
+        "seconds": 4.5439694076776505e-05,
+        "received_at": "2026-12-28T05:03:23.362444+08:00"
+      },
+      {
+        "code": "603611.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.882686+00:00",
+        "seconds": 6.753706838935614e-05,
+        "received_at": "2026-12-28T05:03:22.877153+08:00"
+      },
+      {
+        "code": "605060.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.877935+00:00",
+        "seconds": 0.0001948080025613308,
+        "received_at": "2026-12-28T05:03:12.913210+08:00"
+      },
+      {
+        "code": "688029.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.798574+00:00",
+        "seconds": 8.400599472224712e-05,
+        "received_at": "2026-12-28T05:03:17.441971+08:00"
+      },
+      {
+        "code": "688041.SH-0-0",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.183460+00:00",
+        "seconds": 3.484077751636505e-05,
+        "received_at": "2026-12-28T05:03:23.364078+08:00"
+      },
+      {
+        "code": "688041.SH-1-0",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.882909+00:00",
+        "seconds": 4.68910438939929e-05,
+        "received_at": "2026-12-28T05:03:22.879094+08:00"
+      },
+      {
+        "code": "688183.SH",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:03:12.878662+00:00",
+        "seconds": 0.00018731271848082542,
+        "received_at": "2026-12-28T05:03:12.915005+08:00"
+      },
+      {
+        "code": "688580.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:03:13.798899+00:00",
+        "seconds": 8.482100383844227e-05,
+        "received_at": "2026-12-28T05:03:17.443871+08:00"
+      },
+      {
+        "code": "688612.SH",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:03:22.183617+00:00",
+        "seconds": 3.3781398087739944e-05,
+        "received_at": "2026-12-28T05:03:23.365557+08:00"
+      },
+      {
+        "code": "688818.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:03:21.883820+00:00",
+        "seconds": 2.4867011234164238e-05,
+        "received_at": "2026-12-28T05:03:22.886966+08:00"
+      }
+    ]
+  },
+  "joint": {
+    "hosts": [
+      {
+        "local": {
+          "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 52169944,
+          "load": 10.3671875,
+          "cores": 20,
+          "eligible": true,
+          "leases": " 963599 /home/emox/work/data/market-tools/value-82e7/.lock\n 963599 /home/emox/work/data/market-tools/value-82e7/joint/.lock\n2482063 /home/emox/work/data/resource-manager/leases/scene-indoor-cpu.lock\n3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n2476551 /home/emox/work/data/resource-manager/leases/asr-gpu0.lock\n2476551 /home/emox/work/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "wsl": {
+          "host": "DESKTOP-OAE94K7",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 47930192,
+          "load": 0.3828125,
+          "cores": 16,
+          "eligible": true,
+          "leases": ""
+        },
+        "5090": {
+          "host": "aaa-System-Product-Name",
+          "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+          "available_kib": 117074920,
+          "load": 5.154296875,
+          "cores": 32,
+          "eligible": true,
+          "leases": "3688365 /home/aaa/sry/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "Dual5090": {
+          "host": "s-Z890-AERO-G",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 118380048,
+          "load": 1.65576171875,
+          "cores": 24,
+          "eligible": true,
+          "leases": "2469870 /home/s/sry/data/resource-manager/leases/gpu1.lock\n"
+        }
+      }
+    ],
+    "runs": [
+      {
+        "started": "2026-12-28T05:09:46.735901+08:00",
+        "finished": "2026-12-28T05:10:07.277894+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+          "DESKTOP-OAE94K7": 2,
+          "aaa-System-Product-Name": 2,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 8
+      }
+    ],
+    "errors": [],
+    "items": [
+      {
+        "code": "000419.SZ-3Y全窗",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:09:58.494360+00:00",
+        "seconds": 0.0003128768876194954,
+        "received_at": "2026-12-28T05:09:58.510776+08:00"
+      },
+      {
+        "code": "000419.SZ-3Y周频",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:10:06.753573+00:00",
+        "seconds": 0.0001746821217238903,
+        "received_at": "2026-12-28T05:10:07.229333+08:00"
+      },
+      {
+        "code": "000419.SZ-5Y全窗",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:10:01.488964+00:00",
+        "seconds": 0.00016595900524407625,
+        "received_at": "2026-12-28T05:10:02.401311+08:00"
+      },
+      {
+        "code": "000419.SZ-5Y周频",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:10:05.853298+00:00",
+        "seconds": 0.00020515790674835443,
+        "received_at": "2026-12-28T05:10:06.858748+08:00"
+      },
+      {
+        "code": "600210.SH-3Y全窗",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:09:58.497751+00:00",
+        "seconds": 0.0025561642833054066,
+        "received_at": "2026-12-28T05:09:58.518048+08:00"
+      },
+      {
+        "code": "600210.SH-3Y周频",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:10:06.755713+00:00",
+        "seconds": 0.001651320606470108,
+        "received_at": "2026-12-28T05:10:07.239646+08:00"
+      },
+      {
+        "code": "600210.SH-5Y全窗",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:10:01.491855+00:00",
+        "seconds": 0.0024214919976657256,
+        "received_at": "2026-12-28T05:10:02.411383+08:00"
+      },
+      {
+        "code": "600210.SH-5Y周频",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:10:05.855609+00:00",
+        "seconds": 0.0017867189599201083,
+        "received_at": "2026-12-28T05:10:06.869540+08:00"
+      }
+    ]
+  },
+  "supplement": {
+    "hosts": [
+      {
+        "local": {
+          "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 53817488,
+          "load": 10.091796875,
+          "cores": 20,
+          "eligible": true,
+          "leases": "1577230 /home/emox/work/data/market-tools/value-82e7/.lock\n1577230 /home/emox/work/data/market-tools/value-82e7/supplement/.lock\n2482063 /home/emox/work/data/resource-manager/leases/scene-indoor-cpu.lock\n3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n1533031 /home/emox/work/projects/visual-memory/run/locks/scene-ecapa-cpu.lock\n"
+        },
+        "wsl": {
+          "host": "DESKTOP-OAE94K7",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 45845420,
+          "load": 0.96142578125,
+          "cores": 16,
+          "eligible": true,
+          "leases": "120413 /home/emox/work/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "5090": {
+          "host": "aaa-System-Product-Name",
+          "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+          "available_kib": 117160468,
+          "load": 4.873046875,
+          "cores": 32,
+          "eligible": true,
+          "leases": "3688365 /home/aaa/sry/data/resource-manager/leases/gpu0.lock\n"
+        },
+        "Dual5090": {
+          "host": "s-Z890-AERO-G",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 118062376,
+          "load": 2.3603515625,
+          "cores": 24,
+          "eligible": true,
+          "leases": "2469870 /home/s/sry/data/resource-manager/leases/gpu1.lock\n"
+        }
+      }
+    ],
+    "runs": [
+      {
+        "started": "2026-12-28T05:18:42.067134+08:00",
+        "finished": "2026-12-28T05:19:00.956257+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "DESKTOP-OAE94K7": 2,
+          "aaa-System-Product-Name": 2,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 9
+      }
+    ],
+    "errors": [],
+    "items": [
+      {
+        "code": "000419.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:18:53.880791+00:00",
+        "seconds": 0.00012672599405050278,
+        "received_at": "2026-12-28T05:18:53.887050+08:00"
+      },
+      {
+        "code": "000529.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:18:53.880953+00:00",
+        "seconds": 4.408182576298714e-05,
+        "received_at": "2026-12-28T05:18:53.889059+08:00"
+      },
+      {
+        "code": "000715.SZ",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:18:56.575248+00:00",
+        "seconds": 0.00013435800792649388,
+        "received_at": "2026-12-28T05:18:56.871074+08:00"
+      },
+      {
+        "code": "000737.SZ",
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "computed_at": "2026-12-27T21:18:53.880881+00:00",
+        "seconds": 2.7449801564216614e-05,
+        "received_at": "2026-12-28T05:18:53.888239+08:00"
+      },
+      {
+        "code": "000852.SZ",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:19:00.624817+00:00",
+        "seconds": 0.00014028104487806559,
+        "received_at": "2026-12-28T05:19:00.953147+08:00"
+      },
+      {
+        "code": "002999.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:18:59.721817+00:00",
+        "seconds": 0.00010565994307398796,
+        "received_at": "2026-12-28T05:19:00.059039+08:00"
+      },
+      {
+        "code": "300832.SZ",
+        "host": "aaa-System-Product-Name",
+        "computed_at": "2026-12-27T21:18:59.721664+00:00",
+        "seconds": 8.971989154815674e-05,
+        "received_at": "2026-12-28T05:19:00.057394+08:00"
+      },
+      {
+        "code": "600210.SH",
+        "host": "DESKTOP-OAE94K7",
+        "computed_at": "2026-12-27T21:18:56.575049+00:00",
+        "seconds": 0.00012364699796307832,
+        "received_at": "2026-12-28T05:18:56.869524+08:00"
+      },
+      {
+        "code": "600309.SH",
+        "host": "s-Z890-AERO-G",
+        "computed_at": "2026-12-27T21:19:00.624627+00:00",
+        "seconds": 8.71740048751235e-05,
+        "received_at": "2026-12-28T05:19:00.951861+08:00"
+      }
+    ]
+  }
+}

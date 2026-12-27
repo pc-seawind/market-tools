@@ -1,0 +1,184 @@
+{
+  "code": "3fb05a1a1254e5157702e0ab4ac294ef30e5400d",
+  "run": "/home/emox/work/data/market-tools/value-82e7",
+  "proof_at": "2026-12-28T05:25:15.972344+08:00",
+  "origin": "work_82e7fb874923f62cfb90",
+  "tests": "62 passed (4.82 s), ruff check + format 15",
+  "published": "2026-12-28T05:20:00.827214+08:00",
+  "coverage": {
+    "450": {
+      "n": 450,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 112,
+        "不可估": 302,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 43,
+      "protected": 16
+    },
+    "431": {
+      "n": 431,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 108,
+        "不可估": 287,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 39,
+      "protected": 16
+    }
+  },
+  "rates": {
+    "day": "2026-12-28",
+    "count": 449,
+    "next": 1798404420.1968882
+  },
+  "new_requests": 0,
+  "runs": {
+    "finance": {
+      "new": 112,
+      "wall": 30.486,
+      "per_host": {
+        "DESKTOP-OAE94K7": 28,
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 28,
+        "s-Z890-AERO-G": 28,
+        "aaa-System-Product-Name": 28
+      }
+    },
+    "leases": {
+      "new": 112,
+      "wall": 25.08,
+      "per_host": {
+        "DESKTOP-OAE94K7": 28,
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 28,
+        "s-Z890-AERO-G": 28,
+        "aaa-System-Product-Name": 28
+      }
+    },
+    "assets": {
+      "new": 8,
+      "wall": 19.988,
+      "per_host": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "DESKTOP-OAE94K7": 2,
+        "aaa-System-Product-Name": 2,
+        "s-Z890-AERO-G": 2
+      }
+    },
+    "cycle": {
+      "new": 60,
+      "wall": 26.251,
+      "per_host": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 15,
+        "aaa-System-Product-Name": 15,
+        "s-Z890-AERO-G": 15,
+        "DESKTOP-OAE94K7": 15
+      }
+    },
+    "joint": {
+      "new": 8,
+      "wall": 20.542,
+      "per_host": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "aaa-System-Product-Name": 2,
+        "DESKTOP-OAE94K7": 2,
+        "s-Z890-AERO-G": 2
+      }
+    },
+    "supplement": {
+      "new": 9,
+      "wall": 18.889,
+      "per_host": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+        "DESKTOP-OAE94K7": 2,
+        "s-Z890-AERO-G": 2,
+        "aaa-System-Product-Name": 2
+      }
+    }
+  },
+  "readers": {
+    "cut": {
+      "stamp": "2026-12-28T04:26:38.939969+08:00",
+      "companies": 11,
+      "not_published": true,
+      "source": "/home/emox/work/data/market-tools/value-82e7/replay-cut"
+    },
+    "first": {
+      "stamp": "2026-12-28T05:16:11.349949+08:00",
+      "companies": 31,
+      "not_published": true,
+      "source": "/home/emox/work/data/market-tools/value-82e7/replay-first",
+      "layers": {
+        "outlook": 6,
+        "recheck": 31,
+        "capital": 16,
+        "observation": 31,
+        "condition": 3
+      },
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ]
+    },
+    "next": {
+      "stamp": "2026-12-28T05:16:47.988499+08:00",
+      "companies": 31,
+      "not_published": true,
+      "source": "/home/emox/work/data/market-tools/value-82e7/replay-next",
+      "layers": {
+        "outlook": 6,
+        "recheck": 31,
+        "capital": 16,
+        "observation": 31,
+        "condition": 3
+      },
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ]
+    },
+    "close": {
+      "stamp": "2026-12-28T05:20:00.827214+08:00",
+      "companies": 31,
+      "not_published": true,
+      "source": "/home/emox/work/data/market-tools/value-82e7/replay-close",
+      "layers": {
+        "outlook": 6,
+        "recheck": 31,
+        "capital": 16,
+        "observation": 31,
+        "condition": 3
+      },
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ]
+    }
+  },
+  "assignments": 23,
+  "before_after_equal": 792,
+  "old_proof": "/home/emox/work/data/market-tools/value-82e7/before.json",
+  "reverse_max": 0.0,
+  "effect_max": 1.7819079545233762e-14,
+  "new_comparable": [],
+  "development_open": [],
+  "execution_open": [],
+  "external": [
+    "对手净价、转让批准、税基、银行与上划凭证",
+    "同控抵销、稀释、借金、租赁及AP分类明细",
+    "同行完整可比、上市及同日样本缺格"
+  ],
+  "not_due": {
+    "未到期": 1702,
+    "期末已过缺披露": 0,
+    "失效": 0,
+    "已兑现": 0
+  },
+  "external_delivery": false
+}

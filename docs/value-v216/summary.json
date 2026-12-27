@@ -1,0 +1,231 @@
+{
+  "start": "2026-12-28T04:56:35.980456+08:00",
+  "version": "mt1.v2.16.0",
+  "base": "074f5cc4f18d9322b79a59c03f2063f57569db4c",
+  "gate": {
+    "day": "2026-12-28",
+    "count": 449,
+    "next": 1798404420.1968882
+  },
+  "requests": 0,
+  "after": {
+    "450": {
+      "n": 450,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 112,
+        "不可估": 302,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 43,
+      "protected": 16
+    },
+    "431": {
+      "n": 431,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 108,
+        "不可估": 287,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 39,
+      "protected": 16
+    }
+  },
+  "finance": {
+    "current": {
+      "缺桥": 10,
+      "仅桥条件历史": 46,
+      "仅桥待解": 40,
+      "双齐": 10,
+      "仅桥保护": 5
+    },
+    "prior": {
+      "合并表": 37,
+      "本轮未增季报": 74
+    },
+    "periods": 335,
+    "ap": 14,
+    "q3_conflict": 5,
+    "lease": {
+      "缺格": 76,
+      "相等": 146,
+      "有差": 2
+    },
+    "due": {
+      "相等": 219,
+      "缺格": 5
+    }
+  },
+  "capital": {
+    "issuers": 48,
+    "groups": 60,
+    "slots": {
+      "完整": 200,
+      "同日有缺": 18,
+      "上市不足": 22
+    },
+    "values": 206,
+    "scenarios": {
+      "有值": 204,
+      "非正": 8,
+      "冲击后利润率不适用": 8
+    },
+    "low": {
+      "有值": 46,
+      "沿用失败": 36,
+      "非正": 30,
+      "冲击后利润率不适用": 12
+    }
+  },
+  "exits": {
+    "000419.SZ": 192,
+    "600210.SH": 3840
+  },
+  "joint": {
+    "唯一": 4224
+  },
+  "end_gate": {
+    "day": "2026-12-28",
+    "count": 449,
+    "next": 1798404420.1968882
+  },
+  "compiled_at": "2026-12-28T05:15:12.875660+08:00",
+  "new_comparable": [],
+  "external_delivery": false,
+  "published_at": "2026-12-28T05:20:00.827214+08:00",
+  "observation": {
+    "version": "mt1.v2.16.0",
+    "asof": "2026-12-28T05:20:00.750291+08:00",
+    "visible_at": "2026-12-27T16:30:56.983010+08:00",
+    "targets": 1702,
+    "counts": {
+      "未到期": 1702,
+      "期末已过缺披露": 0,
+      "失效": 0,
+      "已兑现": 0
+    },
+    "basis": {
+      "FY": 1426,
+      "Q4": 276
+    },
+    "companies": 450,
+    "issuers": 35,
+    "metrics": [],
+    "events": 0,
+    "anchors": 0,
+    "latest_session": null,
+    "cache_tail": "2026-12-25",
+    "horizons": {
+      "20d": {
+        "not_matured": 450
+      },
+      "40d": {
+        "not_matured": 450
+      },
+      "60d": {
+        "not_matured": 450
+      },
+      "6m": {
+        "not_matured": 450
+      },
+      "12m": {
+        "not_matured": 450
+      }
+    },
+    "request": "close",
+    "supplement": {
+      "catalog": "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/catalog.json",
+      "pages": {
+        "income": 454,
+        "cashflow": 454,
+        "balancesheet": 454
+      },
+      "by_period": {
+        "20260930": 1359,
+        "20260630": 3
+      },
+      "page_more": 0,
+      "target_rows": 0,
+      "seller_db": "/home/emox/work/data/market-tools/value-v2/evidence/forecasts.db",
+      "reports": 604,
+      "latest_report": "20261224",
+      "reports_since": 0,
+      "read_at": "2026-12-28T05:19:58.912409+08:00"
+    },
+    "disclosures": {
+      "income": {
+        "source": "/home/emox/.homespace/data/market-tools/income/income.parquet",
+        "rows": 0,
+        "issuers": 0,
+        "period": null,
+        "announced": null,
+        "target": [],
+        "read_at": "2026-12-28T05:20:00.720811+08:00"
+      },
+      "balancesheet": {
+        "source": "/home/emox/.homespace/data/market-tools/balancesheet/balancesheet.parquet",
+        "rows": 0,
+        "issuers": 0,
+        "period": null,
+        "announced": null,
+        "target": [],
+        "read_at": "2026-12-28T05:20:00.721281+08:00"
+      },
+      "cashflow": {
+        "source": "/home/emox/.homespace/data/market-tools/cashflow/cashflow.parquet",
+        "rows": 0,
+        "issuers": 0,
+        "period": null,
+        "announced": null,
+        "target": [],
+        "read_at": "2026-12-28T05:20:00.721589+08:00"
+      },
+      "fina_indicator": {
+        "source": "/home/emox/.homespace/data/market-tools/fina_indicator/fina_indicator.parquet",
+        "rows": 2162,
+        "issuers": 40,
+        "period": "20260930",
+        "announced": "20261031",
+        "target": [],
+        "read_at": "2026-12-28T05:20:00.749127+08:00"
+      },
+      "forecast": {
+        "source": "/home/emox/.homespace/data/market-tools/forecast/forecast.parquet",
+        "rows": 31,
+        "issuers": 1,
+        "period": "20260630",
+        "announced": "20260709",
+        "target": [],
+        "read_at": "2026-12-28T05:20:00.750244+08:00"
+      }
+    },
+    "quotes": {
+      "daily": {
+        "source": "/home/emox/.homespace/data/market-tools/daily/daily.parquet",
+        "read_at": "2026-12-28T05:19:59.128730+08:00",
+        "dates": {
+          "20261225": 450
+        },
+        "absent": []
+      },
+      "daily_basic": {
+        "source": "/home/emox/.homespace/data/market-tools/daily_basic/daily_basic.parquet",
+        "read_at": "2026-12-28T05:20:00.717491+08:00",
+        "dates": {
+          "20261127": 449
+        },
+        "absent": [
+          "301661.SZ"
+        ]
+      }
+    },
+    "metrics_n": 0,
+    "mape_n": 0,
+    "vintage": {},
+    "published_at": "2026-12-28T05:20:00.827214+08:00"
+  },
+  "parent_at": "2026-12-28T05:16:47.988499+08:00"
+}
