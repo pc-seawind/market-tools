@@ -181,18 +181,22 @@ def price(root, parent, study, reviews):
     dest = root / "model"
     with lock(dest, blocking=False):
         jobs = prepare(root, parent, study, read(reviews))
-        compute(
-            dest,
-            jobs,
-            extension=value_panel_model,
-            layers=(
-                value_joint_model,
-                value_v211_model,
-                value_v212_model,
-                value_v213_model,
-                value_v214_model,
-            ),
-        )
+        run_models(dest, jobs)
+
+
+def run_models(dest, jobs):
+    compute(
+        dest,
+        jobs,
+        extension=value_panel_model,
+        layers=(
+            value_joint_model,
+            value_v211_model,
+            value_v212_model,
+            value_v213_model,
+            value_v214_model,
+        ),
+    )
 
 
 if __name__ == "__main__":

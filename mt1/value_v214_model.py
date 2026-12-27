@@ -57,7 +57,7 @@ def calculate(job, flow, perpetuity):
         issuer=x["code"],
         price=x["price"],
         windows=windows,
-        relative=relative(x),
+        relative=job["relative"] if "relative" in job else relative(x),
         assumptions=a,
         specific=job["stress"],
         driver=driver,

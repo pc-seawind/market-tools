@@ -74,7 +74,7 @@ def portfolio(patterns):
     return rows
 
 
-def windows(root, parent, cohort):
+def windows(root, parent, cohort, *, replacements=()):
     sources = {
         i["key"]: Path(i["source"]) for i in table(parent / "annex/profiles.csv")
     }
@@ -83,7 +83,9 @@ def windows(root, parent, cohort):
     patterns = []
     grids = []
     models = {}
-    for path in [*sources.values(), *sorted((root / "model/results").glob("*.json"))]:
+    trials = {p.stem: p for p in sorted((root / "model/results").glob("*.json"))}
+    trials.update((p.stem, p) for p in replacements)
+    for path in [*sources.values(), *trials.values()]:
         model = read(path)
         c, key, price = model["issuer"], model["code"], model["price"]
         old = key in sources

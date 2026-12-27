@@ -10,9 +10,12 @@ from .value_note_source import now
 from .value_v213 import table
 from .value_v213_forward import attach, snapshot
 from .value_v214_notes import VERSION
+from .value_v214_projection import project
+from .value_v214_r2 import VERSION as R2
 
 
 def decorate(view, folder, summary):
+    version = summary["version"]
     groups = defaultdict(list)
     trials = defaultdict(list)
     for p in table(folder / "patterns.csv"):
@@ -23,7 +26,7 @@ def decorate(view, folder, summary):
             trials[p["code"]].append(p)
     finance = {p["code"]: p for p in table(folder / "finance.csv")}
     cross = defaultdict(list)
-    for p in table(folder / "asset-cross.csv"):
+    for p in table(folder / "asset-cross.csv") if version != R2 else ():
         if (
             p["window"] == "3Y"
             and p["cost"] == "全窗"
@@ -34,19 +37,19 @@ def decorate(view, folder, summary):
             cross[p["code"]].append(p)
     count = summary["status"]
     msg = (
-        f"{VERSION} 12/25冻结价事后研究｜112家补查，独立迁移{count['独立迁移']}家、"
+        f"{version} 12/25冻结价事后研究｜112家补查，独立迁移{count['独立迁移']}家、"
         f"新增条件试算{count['新增条件试算']}家，不并入完整组。原分层、排名和指派不动。"
         "联合顺序3年日/5年日/3年周/5年周，1覆盖、0未盖、负为非正、×无效、缺为缺样本。"
     )
-    view.update(text=msg, summary=summary, version=VERSION, model_version=VERSION)
+    view.update(text=msg, summary=summary, version=version, model_version=version)
     for name in ("capital", "condition", "recheck"):
-        view[name].update(version=VERSION, text=msg)
+        view[name].update(version=version, text=msg)
     for section in (view, view["condition"], view["capital"]):
         for obj in section["items"].values():
-            obj.update(version=VERSION, text=f"{VERSION} 沿用｜" + obj["text"])
+            obj.update(version=version, text=f"{version} 沿用｜" + obj["text"])
     for c, obj in view["recheck"]["items"].items():
         review = obj["review"]
-        text = f"{VERSION} {review['name']} {review['layer']}｜"
+        text = f"{version} {review['name']} {review['layer']}｜"
         if c in finance:
             r = finance[c]
             review["evidence_v214"] = r
@@ -58,24 +61,24 @@ def decorate(view, folder, summary):
             )
         else:
             text += review["reason"]
-        obj.update(version=VERSION, text=text + "；下查" + review["next"])
+        obj.update(version=version, text=text + "；下查" + review["next"])
         if c in groups:
             cap = view["capital"]
             if c not in cap["items"]:
                 cap["codes"].append(c)
                 cap["items"][c] = dict(
                     code=c,
-                    version=VERSION,
+                    version=version,
                     note_at=view["note_at"],
                     source=str(folder / "windows.csv"),
-                    text=VERSION + " " + finance[c]["stage"],
+                    text=version + " " + finance[c]["stage"],
                 )
             row = cap["items"][c]
             row["joint"] = groups[c]
             row["text"] += "；联合 " + " / ".join(p["sequence"] for p in groups[c])
             if c in trials:
                 row["trial"] = trials[c]
-                for t in trials[c]:
+                for t in trials[c] if version != R2 else ():
                     if (
                         t["period"] not in ("3Y", "缓存短段")
                         or t["method"] != "全窗"
@@ -93,6 +96,8 @@ def decorate(view, folder, summary):
                     row["text"] += (
                         f"；3年日联合{label}余现需净值{float(t['required_net']) / 1e8:.4f}亿"
                     )
+    if version == R2:
+        project(view, folder)
     return view
 
 
@@ -104,7 +109,7 @@ def publish(root, *, initial=False, append=(), clearances=()):
         target = root / "published.json"
         if initial:
             manifest = read(root / "annex/summary.json")
-            if manifest["version"] != VERSION or target.exists():
+            if manifest["version"] not in (VERSION, R2) or target.exists():
                 raise ValueError("初版只建一次，请在V2.14独立目录续读")
             src = Path(manifest["parent"])
             view = decorate(read(src), root / "annex", manifest)
@@ -112,11 +117,16 @@ def publish(root, *, initial=False, append=(), clearances=()):
             src = target
             target = folder / "reader/published.json"
             view = read(src)
-            if view["version"] != VERSION:
+            if view["version"] not in (VERSION, R2):
                 raise ValueError("仅续接V2.14独立读本")
         view.update(reader=True, parent=str(src), parent_at=view["published_at"])
+        version = view["version"]
         extra = root / "supplement/review.json"
-        if not initial and extra.exists():
+        if version == R2:
+            extra = Path(view["summary"]["supplement"])
+        if (initial and version == R2) or (
+            not initial and version == VERSION and extra.exists()
+        ):
             evidence = read(extra)
             for code, entry in evidence["items"].items():
                 line = view["recheck"]["items"][code]
@@ -126,7 +136,7 @@ def publish(root, *, initial=False, append=(), clearances=()):
         progress = snapshot(view, folder, append, clearances=clearances)
         s = progress["summary"]
         s.update(
-            version=VERSION,
+            version=version,
             metrics_n=sum(m["n"] for m in s["metrics"]),
             mape_n=sum(m["mape_n"] for m in s["metrics"]),
             vintage=Counter(
@@ -135,13 +145,13 @@ def publish(root, *, initial=False, append=(), clearances=()):
         )
         attach(view, progress)
         obs = view["observation"]
-        obs["version"] = VERSION
+        obs["version"] = version
         for item in obs["items"].values():
             item.update(
-                version=VERSION, text=item["text"].replace("mt1.v2.13.0", VERSION, 1)
+                version=version, text=item["text"].replace("mt1.v2.13.0", version, 1)
             )
         view["recheck"]["text"] = view["recheck"]["text"].replace(
-            "mt1.v2.13.0", VERSION
+            "mt1.v2.13.0", version
         )
         stamp = now()
         s["published_at"] = stamp
