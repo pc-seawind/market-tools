@@ -101,9 +101,32 @@ def denominators(items):
     }, errors
 
 
+def visible_reviews(actions, cutoff):
+    """按核查时刻倒序供 interval 逐窗选首条重叠记录；入账时刻只管可见性。"""
+    groups = defaultdict(list)
+    for entry in actions.values():
+        row = entry["row"]
+        checked = instant(row["checked_at"])
+        if checked > cutoff or instant(entry["seen"]) > cutoff:
+            continue
+        # 同刻冲突时，未决或证据不全优先于无行动证明；同类以 ID 稳定选件。
+        blocked = (
+            row["actions_status"] != "none_verified"
+            or row.get("listing_status") != "listed"
+            or row.get("suspension_status") != "none_verified"
+            or not row["sources"]
+        )
+        groups[row["code"]].append((checked, blocked, row["id"], row))
+    return {
+        code: [row for _, _, _, row in sorted(items, reverse=True)]
+        for code, items in groups.items()
+    }
+
+
 def snapshot(parent, folder, append=(), sessions_dir=None, clearances=()):
     start = parent["observation_start"]
     cut = now()
+    cutoff = instant(cut)
     obs = parent["observation"]
     journal = folder / "events.json"
     events = read(journal) if journal.exists() else {}
@@ -113,38 +136,41 @@ def snapshot(parent, folder, append=(), sessions_dir=None, clearances=()):
     action_file = folder / "actions.json"
     actions = read(action_file) if action_file.exists() else {}
     for r in clearances:
-        if instant(r["checked_at"]) > instant(cut) or r["code"] not in obs["items"]:
+        if instant(r["checked_at"]) > cutoff or r["code"] not in obs["items"]:
             raise ValueError("行动核对需本批且已可见")
         if r["id"] in actions and r != actions[r["id"]]["row"]:
             raise ValueError("行动更正需新ID")
         actions.setdefault(r["id"], dict(row=r, seen=cut))
     if clearances:
         atomic_json(action_file, actions)
+    reviews = visible_reviews(actions, cutoff)
     by = defaultdict(list)
     for e in events.values():
         by[e["row"]["code"]].append(e)
     folder_in = sessions_dir or ROOT / "sessions"
     if not folder_in.is_dir():
         raise FileNotFoundError(folder_in)
-    paths = sorted(folder_in.glob("????-??-??.json"))
+    paths = sorted(
+        p
+        for p in folder_in.glob("????-??-??.json")
+        if instant(p.stem + "T15:00:00+08:00") <= cutoff
+    )
     since = instant(start).astimezone(CN).date().isoformat()
     for path in paths:
-        if path.stem <= since or instant(path.stem + "T15:00:00+08:00") > instant(cut):
+        if path.stem <= since:
             continue
         stored = folder / "sessions" / path.name
         if not stored.exists():
             atomic_json(stored, dict(source=str(path), seen=cut, session=read(path)))
     # 上游滚动移走早期切片，首见锚仍属于独立观察册。
     sessions = [
-        read(p)["session"]
-        for p in sorted((folder / "sessions").glob("????-??-??.json"))
+        entry["session"]
+        for entry in map(read, sorted((folder / "sessions").glob("????-??-??.json")))
+        if instant(entry["seen"]) <= cutoff
     ]
     rows = {}
     for c, ref in obs["items"].items():
         f = read(Path(ref["source"]))
-        marks = [
-            a["row"] for a in reversed(list(actions.values())) if a["row"]["code"] == c
-        ]
         market = observe(
             c,
             start,
@@ -153,7 +179,7 @@ def snapshot(parent, folder, append=(), sessions_dir=None, clearances=()):
             peers=f["peers"],
             peer_since=start,
             sw=f["sw"],
-            clearance=marks,
+            clearance=reviews.get(c),
         )
         rows[c] = dict(market=market, **measure(f, ref["source"], by[c], start, cut))
     counts, metrics = denominators(rows)
