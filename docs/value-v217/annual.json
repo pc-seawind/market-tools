@@ -1,0 +1,4303 @@
+{
+  "000025.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220408",
+        "cashflow": "20220408",
+        "fina_indicator": "20220408",
+        "income": "20220408"
+      },
+      "revenue": 508520026.18,
+      "n_cashflow_act": 126611734.9,
+      "grossprofit_margin": 30.5967,
+      "profit_dedt": 71731038.87,
+      "capex": 138364122.34
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230427",
+        "cashflow": "20230427",
+        "fina_indicator": "20230427",
+        "income": "20230427"
+      },
+      "revenue": 837656274.51,
+      "n_cashflow_act": -51967764.29,
+      "grossprofit_margin": 16.399,
+      "profit_dedt": 63268802.52,
+      "capex": 152045278.38
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240328",
+        "cashflow": "20240328",
+        "fina_indicator": "20240328",
+        "income": "20240328"
+      },
+      "revenue": 1846738841.89,
+      "n_cashflow_act": -60140006.46,
+      "grossprofit_margin": 10.7434,
+      "profit_dedt": 90386717.21,
+      "capex": 84887465.21
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250328",
+        "cashflow": "20250328",
+        "fina_indicator": "20250328",
+        "income": "20250328"
+      },
+      "revenue": 2613678204.37,
+      "n_cashflow_act": 390288813.85,
+      "grossprofit_margin": 9.0644,
+      "profit_dedt": 126470887.4,
+      "capex": 34257817.98
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260422",
+        "cashflow": "20260422",
+        "fina_indicator": "20260422",
+        "income": "20260422"
+      },
+      "revenue": 1461603400.53,
+      "n_cashflow_act": 327753897.88,
+      "grossprofit_margin": 17.0749,
+      "profit_dedt": 138403760.4,
+      "capex": 23923091.8
+    }
+  },
+  "000028.SZ-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220330",
+        "cashflow": "20220330",
+        "fina_indicator": "20220330",
+        "income": "20220330"
+      },
+      "revenue": 68357809571.99,
+      "n_cashflow_act": 1655180976.87,
+      "grossprofit_margin": 11.7302,
+      "profit_dedt": 1286305975.28,
+      "capex": 370430625.89
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230413",
+        "cashflow": "20230413",
+        "fina_indicator": "20230413",
+        "income": "20230413"
+      },
+      "revenue": 73443136988.14,
+      "n_cashflow_act": 2560430612.77,
+      "grossprofit_margin": 12.1539,
+      "profit_dedt": 1424880489.08,
+      "capex": 322192955.24
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240408",
+        "cashflow": "20240408",
+        "fina_indicator": "20240408",
+        "income": "20240408"
+      },
+      "revenue": 75477484620.31,
+      "n_cashflow_act": 2937138679.68,
+      "grossprofit_margin": 11.9931,
+      "profit_dedt": 1532823526.34,
+      "capex": 322208246.68
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250408",
+        "cashflow": "20250408",
+        "fina_indicator": "20250408",
+        "income": "20250408"
+      },
+      "revenue": 74378494389.57,
+      "n_cashflow_act": 3271468297.03,
+      "grossprofit_margin": 11.091,
+      "profit_dedt": 581177195.97,
+      "capex": 282695594.62
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260402",
+        "cashflow": "20260402",
+        "fina_indicator": "20260402",
+        "income": "20260402"
+      },
+      "revenue": 73415858423.13,
+      "n_cashflow_act": 1638588925.27,
+      "grossprofit_margin": 10.6795,
+      "profit_dedt": 1095695722.62,
+      "capex": 217347683.01
+    }
+  },
+  "000028.SZ-1": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220330",
+        "cashflow": "20220330",
+        "fina_indicator": "20220330",
+        "income": "20220330"
+      },
+      "revenue": 68357809571.99,
+      "n_cashflow_act": 1655180976.87,
+      "grossprofit_margin": 11.7302,
+      "profit_dedt": 1286305975.28,
+      "capex": 370430625.89
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230413",
+        "cashflow": "20230413",
+        "fina_indicator": "20230413",
+        "income": "20230413"
+      },
+      "revenue": 73443136988.14,
+      "n_cashflow_act": 2560430612.77,
+      "grossprofit_margin": 12.1539,
+      "profit_dedt": 1424880489.08,
+      "capex": 322192955.24
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240408",
+        "cashflow": "20240408",
+        "fina_indicator": "20240408",
+        "income": "20240408"
+      },
+      "revenue": 75477484620.31,
+      "n_cashflow_act": 2937138679.68,
+      "grossprofit_margin": 11.9931,
+      "profit_dedt": 1532823526.34,
+      "capex": 322208246.68
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250408",
+        "cashflow": "20250408",
+        "fina_indicator": "20250408",
+        "income": "20250408"
+      },
+      "revenue": 74378494389.57,
+      "n_cashflow_act": 3271468297.03,
+      "grossprofit_margin": 11.091,
+      "profit_dedt": 581177195.97,
+      "capex": 282695594.62
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260402",
+        "cashflow": "20260402",
+        "fina_indicator": "20260402",
+        "income": "20260402"
+      },
+      "revenue": 73415858423.13,
+      "n_cashflow_act": 1638588925.27,
+      "grossprofit_margin": 10.6795,
+      "profit_dedt": 1095695722.62,
+      "capex": 217347683.01
+    }
+  },
+  "000411.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220420",
+        "cashflow": "20220420",
+        "fina_indicator": "20220420",
+        "income": "20220420"
+      },
+      "revenue": 26730979470.5,
+      "n_cashflow_act": 326023869.96,
+      "grossprofit_margin": 6.5281,
+      "profit_dedt": 153120580.84,
+      "capex": 189092889.64
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230429",
+        "cashflow": "20230429",
+        "fina_indicator": "20230429",
+        "income": "20230429"
+      },
+      "revenue": 30619257331.72,
+      "n_cashflow_act": 391167270.63,
+      "grossprofit_margin": 6.4673,
+      "profit_dedt": 200389762.63,
+      "capex": 107359340.07
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240420",
+        "cashflow": "20240420",
+        "fina_indicator": "20240420",
+        "income": "20240420"
+      },
+      "revenue": 32052121586.44,
+      "n_cashflow_act": 425313727.37,
+      "grossprofit_margin": 6.8427,
+      "profit_dedt": 405498097.75,
+      "capex": 168363310.12
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250425",
+        "cashflow": "20250425",
+        "fina_indicator": "20250425",
+        "income": "20250425"
+      },
+      "revenue": 33351653828.95,
+      "n_cashflow_act": 410324781.82,
+      "grossprofit_margin": 6.8929,
+      "profit_dedt": 509880346.81,
+      "capex": 279908959.53
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260423",
+        "cashflow": "20260423",
+        "fina_indicator": "20260423",
+        "income": "20260423"
+      },
+      "revenue": 33679107221.15,
+      "n_cashflow_act": 355669607.74,
+      "grossprofit_margin": 6.9947,
+      "profit_dedt": 498156304.52,
+      "capex": 237148859.11
+    }
+  },
+  "000419.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220423",
+        "cashflow": "20220423",
+        "fina_indicator": "20220423",
+        "income": "20220423"
+      },
+      "revenue": 2154385212.34,
+      "n_cashflow_act": 342392421.94,
+      "grossprofit_margin": 25.6378,
+      "profit_dedt": 113257413.19,
+      "capex": 24049613.17
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230408",
+        "cashflow": "20230408",
+        "fina_indicator": "20230408",
+        "income": "20230408"
+      },
+      "revenue": 1985326638.27,
+      "n_cashflow_act": 27990172.27,
+      "grossprofit_margin": 24.8362,
+      "profit_dedt": 91821414.88,
+      "capex": 14743672.28
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240420",
+        "cashflow": "20240420",
+        "fina_indicator": "20240420",
+        "income": "20240420"
+      },
+      "revenue": 1997214384.24,
+      "n_cashflow_act": 253676863.36,
+      "grossprofit_margin": 25.5786,
+      "profit_dedt": 119839044.49,
+      "capex": 10505285.33
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250419",
+        "cashflow": "20250419",
+        "fina_indicator": "20250419",
+        "income": "20250419"
+      },
+      "revenue": 1918799249.25,
+      "n_cashflow_act": 160361478.28,
+      "grossprofit_margin": 22.9323,
+      "profit_dedt": 104225869.71,
+      "capex": 9314972.54
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260418",
+        "cashflow": "20260418",
+        "fina_indicator": "20260418",
+        "income": "20260418"
+      },
+      "revenue": 1788319053.3,
+      "n_cashflow_act": 65144062.75,
+      "grossprofit_margin": 22.5909,
+      "profit_dedt": 112910498.37,
+      "capex": 6703831.41
+    }
+  },
+  "000529.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 3637711649.08,
+      "n_cashflow_act": 199305207.08,
+      "grossprofit_margin": 18.2021,
+      "profit_dedt": 292335492.94,
+      "capex": 147643615.76
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230428",
+        "cashflow": "20230428",
+        "fina_indicator": "20230428",
+        "income": "20230428"
+      },
+      "revenue": 3417904153.34,
+      "n_cashflow_act": 245029284.81,
+      "grossprofit_margin": 10.1745,
+      "profit_dedt": 162930928.11,
+      "capex": 306807585.24
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240425",
+        "cashflow": "20240425",
+        "fina_indicator": "20240425",
+        "income": "20240425"
+      },
+      "revenue": 2790359035.26,
+      "n_cashflow_act": 42040633.18,
+      "grossprofit_margin": 4.045,
+      "profit_dedt": 162463548.37,
+      "capex": 351465932.54
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250428",
+        "cashflow": "20250428",
+        "fina_indicator": "20250428",
+        "income": "20250428"
+      },
+      "revenue": 2335678319.1,
+      "n_cashflow_act": 291126653.38,
+      "grossprofit_margin": 4.6611,
+      "profit_dedt": 80613690.6,
+      "capex": 472785648.38
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260427",
+        "cashflow": "20260427",
+        "fina_indicator": "20260427",
+        "income": "20260427"
+      },
+      "revenue": 2064304941.53,
+      "n_cashflow_act": -189247819.67,
+      "grossprofit_margin": 3.9231,
+      "profit_dedt": -11240818.1,
+      "capex": 341474158.94
+    }
+  },
+  "000568.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220429",
+        "cashflow": "20220429",
+        "fina_indicator": "20220429",
+        "income": "20220429"
+      },
+      "revenue": 20642261724.37,
+      "n_cashflow_act": 7698648104.51,
+      "grossprofit_margin": 85.6972,
+      "profit_dedt": 7884384055.6,
+      "capex": 1979399942.51
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230429",
+        "cashflow": "20230429",
+        "fina_indicator": "20230429",
+        "income": "20230429"
+      },
+      "revenue": 25123563271.62,
+      "n_cashflow_act": 8262648269.72,
+      "grossprofit_margin": 86.5882,
+      "profit_dedt": 10321481236.93,
+      "capex": 1035165351.11
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240427",
+        "cashflow": "20240427",
+        "fina_indicator": "20240427",
+        "income": "20240427"
+      },
+      "revenue": 30233301388.26,
+      "n_cashflow_act": 10648364935.46,
+      "grossprofit_margin": 88.3005,
+      "profit_dedt": 13150392806.65,
+      "capex": 1501625135.45
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250428",
+        "cashflow": "20250428",
+        "fina_indicator": "20250428",
+        "income": "20250428"
+      },
+      "revenue": 31196248208.33,
+      "n_cashflow_act": 19181768363.65,
+      "grossprofit_margin": 87.5366,
+      "profit_dedt": 13399514669.49,
+      "capex": 1188370866.64
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260429",
+        "cashflow": "20260429",
+        "fina_indicator": "20260429",
+        "income": "20260429"
+      },
+      "revenue": 25731010647.32,
+      "n_cashflow_act": 7123218677.88,
+      "grossprofit_margin": 86.6241,
+      "profit_dedt": 10760038787.76,
+      "capex": 1932762969.97
+    }
+  },
+  "000677.SZ-0-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220422",
+        "cashflow": "20220422",
+        "fina_indicator": "20220422",
+        "income": "20220422"
+      },
+      "revenue": 1067515305.58,
+      "n_cashflow_act": 81396872.48,
+      "grossprofit_margin": 29.5604,
+      "profit_dedt": 78761315.64,
+      "capex": 11607201.34
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230426",
+        "cashflow": "20230426",
+        "fina_indicator": "20230426",
+        "income": "20230426"
+      },
+      "revenue": 990957786.1,
+      "n_cashflow_act": 97697138.4,
+      "grossprofit_margin": 23.4942,
+      "profit_dedt": 48769660.13,
+      "capex": 6042344.03
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240412",
+        "cashflow": "20240412",
+        "fina_indicator": "20240412",
+        "income": "20240412"
+      },
+      "revenue": 1029977930.49,
+      "n_cashflow_act": 103348132.54,
+      "grossprofit_margin": 20.9458,
+      "profit_dedt": 46003193.11,
+      "capex": 2392711.16
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250418",
+        "cashflow": "20250418",
+        "fina_indicator": "20250418",
+        "income": "20250418"
+      },
+      "revenue": 1055021919.14,
+      "n_cashflow_act": 175705018.16,
+      "grossprofit_margin": 21.326,
+      "profit_dedt": 42894077.74,
+      "capex": 43152197.04
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260430",
+        "cashflow": "20260430",
+        "fina_indicator": "20260430",
+        "income": "20260430"
+      },
+      "revenue": 1145520395.23,
+      "n_cashflow_act": 100158820.46,
+      "grossprofit_margin": 21.7526,
+      "profit_dedt": 1179571.72,
+      "capex": 96865411.52
+    }
+  },
+  "000680.SZ-0-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220329",
+        "cashflow": "20220329",
+        "fina_indicator": "20220329",
+        "income": "20220329"
+      },
+      "revenue": 9159943043.64,
+      "n_cashflow_act": 426511421.72,
+      "grossprofit_margin": 14.3524,
+      "profit_dedt": 217894066.12,
+      "capex": 61016442.42
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230429",
+        "cashflow": "20230429",
+        "fina_indicator": "20230429",
+        "income": "20230429"
+      },
+      "revenue": 9997834858.99,
+      "n_cashflow_act": 380172965.08,
+      "grossprofit_margin": 14.6911,
+      "profit_dedt": 253882101.56,
+      "capex": 100377846.78
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240326",
+        "cashflow": "20240326",
+        "fina_indicator": "20240326",
+        "income": "20240326"
+      },
+      "revenue": 10540862569.13,
+      "n_cashflow_act": 349454225.78,
+      "grossprofit_margin": 18.4428,
+      "profit_dedt": 702063491.79,
+      "capex": 61892903.01
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250423",
+        "cashflow": "20250423",
+        "fina_indicator": "20250423",
+        "income": "20250423"
+      },
+      "revenue": 14218639331.87,
+      "n_cashflow_act": 515125524.49,
+      "grossprofit_margin": 20.0513,
+      "profit_dedt": 986689847.26,
+      "capex": 49462806.45
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260316",
+        "cashflow": "20260316",
+        "fina_indicator": "20260316",
+        "income": "20260316"
+      },
+      "revenue": 14620170066.18,
+      "n_cashflow_act": 781122357.31,
+      "grossprofit_margin": 21.4787,
+      "profit_dedt": 1186818428.72,
+      "capex": 66821516.14
+    }
+  },
+  "000680.SZ-1-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220329",
+        "cashflow": "20220329",
+        "fina_indicator": "20220329",
+        "income": "20220329"
+      },
+      "revenue": 9159943043.64,
+      "n_cashflow_act": 426511421.72,
+      "grossprofit_margin": 14.3524,
+      "profit_dedt": 217894066.12,
+      "capex": 61016442.42
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230429",
+        "cashflow": "20230429",
+        "fina_indicator": "20230429",
+        "income": "20230429"
+      },
+      "revenue": 9997834858.99,
+      "n_cashflow_act": 380172965.08,
+      "grossprofit_margin": 14.6911,
+      "profit_dedt": 253882101.56,
+      "capex": 100377846.78
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240326",
+        "cashflow": "20240326",
+        "fina_indicator": "20240326",
+        "income": "20240326"
+      },
+      "revenue": 10540862569.13,
+      "n_cashflow_act": 349454225.78,
+      "grossprofit_margin": 18.4428,
+      "profit_dedt": 702063491.79,
+      "capex": 61892903.01
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250423",
+        "cashflow": "20250423",
+        "fina_indicator": "20250423",
+        "income": "20250423"
+      },
+      "revenue": 14218639331.87,
+      "n_cashflow_act": 515125524.49,
+      "grossprofit_margin": 20.0513,
+      "profit_dedt": 986689847.26,
+      "capex": 49462806.45
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260316",
+        "cashflow": "20260316",
+        "fina_indicator": "20260316",
+        "income": "20260316"
+      },
+      "revenue": 14620170066.18,
+      "n_cashflow_act": 781122357.31,
+      "grossprofit_margin": 21.4787,
+      "profit_dedt": 1186818428.72,
+      "capex": 66821516.14
+    }
+  },
+  "000715.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220331",
+        "cashflow": "20220331",
+        "fina_indicator": "20220331",
+        "income": "20220331"
+      },
+      "revenue": 867994832.46,
+      "n_cashflow_act": 158764771.83,
+      "grossprofit_margin": 55.1402,
+      "profit_dedt": 116067025.71,
+      "capex": 3443722.44
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230330",
+        "cashflow": "20230330",
+        "fina_indicator": "20230330",
+        "income": "20230330"
+      },
+      "revenue": 693300673.64,
+      "n_cashflow_act": 58727264.64,
+      "grossprofit_margin": 55.148,
+      "profit_dedt": 84038387.59,
+      "capex": 31055680.21
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240330",
+        "cashflow": "20240330",
+        "fina_indicator": "20240330",
+        "income": "20240330"
+      },
+      "revenue": 809946661.11,
+      "n_cashflow_act": 263262560.44,
+      "grossprofit_margin": 55.8779,
+      "profit_dedt": 132308391.97,
+      "capex": 1077002.08
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250329",
+        "cashflow": "20250329",
+        "fina_indicator": "20250329",
+        "income": "20250329"
+      },
+      "revenue": 763318326.38,
+      "n_cashflow_act": 108759233.24,
+      "grossprofit_margin": 56.6327,
+      "profit_dedt": 84197546.0,
+      "capex": 14088680.89
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260331",
+        "cashflow": "20260331",
+        "fina_indicator": "20260331",
+        "income": "20260331"
+      },
+      "revenue": 746091716.45,
+      "n_cashflow_act": 104608607.0,
+      "grossprofit_margin": 56.6146,
+      "profit_dedt": 100478494.13,
+      "capex": 746691.6
+    }
+  },
+  "000729.SZ-0-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 11960988475.47,
+      "n_cashflow_act": 1625095304.82,
+      "grossprofit_margin": 38.4422,
+      "profit_dedt": 171517238.08,
+      "capex": 396516594.81
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230418",
+        "cashflow": "20230418",
+        "fina_indicator": "20230418",
+        "income": "20230418"
+      },
+      "revenue": 13202069536.17,
+      "n_cashflow_act": 1717908588.15,
+      "grossprofit_margin": 37.4382,
+      "profit_dedt": 271550965.78,
+      "capex": 508730075.54
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240416",
+        "cashflow": "20240416",
+        "fina_indicator": "20240416",
+        "income": "20240416"
+      },
+      "revenue": 14212857297.0,
+      "n_cashflow_act": 1407868568.33,
+      "grossprofit_margin": 37.6277,
+      "profit_dedt": 500225523.73,
+      "capex": 533085300.11
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250422",
+        "cashflow": "20250422",
+        "fina_indicator": "20250422",
+        "income": "20250422"
+      },
+      "revenue": 14667016921.5,
+      "n_cashflow_act": 2548966185.5,
+      "grossprofit_margin": 40.7183,
+      "profit_dedt": 1040637380.31,
+      "capex": 962443830.68
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260415",
+        "cashflow": "20260415",
+        "fina_indicator": "20260415",
+        "income": "20260415"
+      },
+      "revenue": 15332979766.4,
+      "n_cashflow_act": 2721833054.44,
+      "grossprofit_margin": 43.5604,
+      "profit_dedt": 1522409276.24,
+      "capex": 1271821622.82
+    }
+  },
+  "000729.SZ-1-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 11960988475.47,
+      "n_cashflow_act": 1625095304.82,
+      "grossprofit_margin": 38.4422,
+      "profit_dedt": 171517238.08,
+      "capex": 396516594.81
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230418",
+        "cashflow": "20230418",
+        "fina_indicator": "20230418",
+        "income": "20230418"
+      },
+      "revenue": 13202069536.17,
+      "n_cashflow_act": 1717908588.15,
+      "grossprofit_margin": 37.4382,
+      "profit_dedt": 271550965.78,
+      "capex": 508730075.54
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240416",
+        "cashflow": "20240416",
+        "fina_indicator": "20240416",
+        "income": "20240416"
+      },
+      "revenue": 14212857297.0,
+      "n_cashflow_act": 1407868568.33,
+      "grossprofit_margin": 37.6277,
+      "profit_dedt": 500225523.73,
+      "capex": 533085300.11
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250422",
+        "cashflow": "20250422",
+        "fina_indicator": "20250422",
+        "income": "20250422"
+      },
+      "revenue": 14667016921.5,
+      "n_cashflow_act": 2548966185.5,
+      "grossprofit_margin": 40.7183,
+      "profit_dedt": 1040637380.31,
+      "capex": 962443830.68
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260415",
+        "cashflow": "20260415",
+        "fina_indicator": "20260415",
+        "income": "20260415"
+      },
+      "revenue": 15332979766.4,
+      "n_cashflow_act": 2721833054.44,
+      "grossprofit_margin": 43.5604,
+      "profit_dedt": 1522409276.24,
+      "capex": 1271821622.82
+    }
+  },
+  "000729.SZ-2-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 11960988475.47,
+      "n_cashflow_act": 1625095304.82,
+      "grossprofit_margin": 38.4422,
+      "profit_dedt": 171517238.08,
+      "capex": 396516594.81
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230418",
+        "cashflow": "20230418",
+        "fina_indicator": "20230418",
+        "income": "20230418"
+      },
+      "revenue": 13202069536.17,
+      "n_cashflow_act": 1717908588.15,
+      "grossprofit_margin": 37.4382,
+      "profit_dedt": 271550965.78,
+      "capex": 508730075.54
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240416",
+        "cashflow": "20240416",
+        "fina_indicator": "20240416",
+        "income": "20240416"
+      },
+      "revenue": 14212857297.0,
+      "n_cashflow_act": 1407868568.33,
+      "grossprofit_margin": 37.6277,
+      "profit_dedt": 500225523.73,
+      "capex": 533085300.11
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250422",
+        "cashflow": "20250422",
+        "fina_indicator": "20250422",
+        "income": "20250422"
+      },
+      "revenue": 14667016921.5,
+      "n_cashflow_act": 2548966185.5,
+      "grossprofit_margin": 40.7183,
+      "profit_dedt": 1040637380.31,
+      "capex": 962443830.68
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260415",
+        "cashflow": "20260415",
+        "fina_indicator": "20260415",
+        "income": "20260415"
+      },
+      "revenue": 15332979766.4,
+      "n_cashflow_act": 2721833054.44,
+      "grossprofit_margin": 43.5604,
+      "profit_dedt": 1522409276.24,
+      "capex": 1271821622.82
+    }
+  },
+  "000729.SZ-3-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 11960988475.47,
+      "n_cashflow_act": 1625095304.82,
+      "grossprofit_margin": 38.4422,
+      "profit_dedt": 171517238.08,
+      "capex": 396516594.81
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230418",
+        "cashflow": "20230418",
+        "fina_indicator": "20230418",
+        "income": "20230418"
+      },
+      "revenue": 13202069536.17,
+      "n_cashflow_act": 1717908588.15,
+      "grossprofit_margin": 37.4382,
+      "profit_dedt": 271550965.78,
+      "capex": 508730075.54
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240416",
+        "cashflow": "20240416",
+        "fina_indicator": "20240416",
+        "income": "20240416"
+      },
+      "revenue": 14212857297.0,
+      "n_cashflow_act": 1407868568.33,
+      "grossprofit_margin": 37.6277,
+      "profit_dedt": 500225523.73,
+      "capex": 533085300.11
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250422",
+        "cashflow": "20250422",
+        "fina_indicator": "20250422",
+        "income": "20250422"
+      },
+      "revenue": 14667016921.5,
+      "n_cashflow_act": 2548966185.5,
+      "grossprofit_margin": 40.7183,
+      "profit_dedt": 1040637380.31,
+      "capex": 962443830.68
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260415",
+        "cashflow": "20260415",
+        "fina_indicator": "20260415",
+        "income": "20260415"
+      },
+      "revenue": 15332979766.4,
+      "n_cashflow_act": 2721833054.44,
+      "grossprofit_margin": 43.5604,
+      "profit_dedt": 1522409276.24,
+      "capex": 1271821622.82
+    }
+  },
+  "000737.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220421",
+        "cashflow": "20220421",
+        "fina_indicator": "20220421",
+        "income": "20220421"
+      },
+      "revenue": 9964580514.59,
+      "n_cashflow_act": 694696697.82,
+      "grossprofit_margin": 18.354,
+      "profit_dedt": 52835152.09,
+      "capex": 232195257.98
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230412",
+        "cashflow": "20230412",
+        "fina_indicator": "20230412",
+        "income": "20230412"
+      },
+      "revenue": 10679852085.88,
+      "n_cashflow_act": 2128189246.1,
+      "grossprofit_margin": 11.9025,
+      "profit_dedt": 615066668.38,
+      "capex": 599747185.62
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240426",
+        "cashflow": "20240426",
+        "fina_indicator": "20240426",
+        "income": "20240426"
+      },
+      "revenue": 9322532406.6,
+      "n_cashflow_act": -1304115828.06,
+      "grossprofit_margin": 14.4815,
+      "profit_dedt": 618731522.7,
+      "capex": 1627350446.47
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250425",
+        "cashflow": "20250425",
+        "fina_indicator": "20250425",
+        "income": "20250425"
+      },
+      "revenue": 24106974254.9,
+      "n_cashflow_act": 361319400.11,
+      "grossprofit_margin": 7.124,
+      "profit_dedt": 596702361.42,
+      "capex": 1007969422.0
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260425",
+        "cashflow": "20260425",
+        "fina_indicator": "20260425",
+        "income": "20260425"
+      },
+      "revenue": 27916109130.32,
+      "n_cashflow_act": 1888050453.53,
+      "grossprofit_margin": 10.2797,
+      "profit_dedt": 777893864.4,
+      "capex": 770249615.95
+    }
+  },
+  "000788.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220429",
+        "cashflow": "20220429",
+        "fina_indicator": "20220429",
+        "income": "20220429"
+      },
+      "revenue": 2236776376.12,
+      "n_cashflow_act": 59142996.49,
+      "grossprofit_margin": 41.0927,
+      "profit_dedt": 44032931.58,
+      "capex": 45400729.17
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230428",
+        "cashflow": "20230428",
+        "fina_indicator": "20230428",
+        "income": "20230428"
+      },
+      "revenue": 2077355184.2,
+      "n_cashflow_act": 278896753.47,
+      "grossprofit_margin": 37.1695,
+      "profit_dedt": 54257721.48,
+      "capex": 35324476.93
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240426",
+        "cashflow": "20240426",
+        "fina_indicator": "20240426",
+        "income": "20240426"
+      },
+      "revenue": 2193796738.18,
+      "n_cashflow_act": 121843415.44,
+      "grossprofit_margin": 32.4524,
+      "profit_dedt": 39637905.22,
+      "capex": 63196946.26
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250425",
+        "cashflow": "20250425",
+        "fina_indicator": "20250425",
+        "income": "20250425"
+      },
+      "revenue": 2060014642.65,
+      "n_cashflow_act": 347753789.63,
+      "grossprofit_margin": 26.8189,
+      "profit_dedt": 127259270.95,
+      "capex": 39370788.68
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260428",
+        "cashflow": "20260428",
+        "fina_indicator": "20260428",
+        "income": "20260428"
+      },
+      "revenue": 1482371745.21,
+      "n_cashflow_act": 387291557.29,
+      "grossprofit_margin": 28.0333,
+      "profit_dedt": 100844196.13,
+      "capex": 48766517.83
+    }
+  },
+  "000810.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220322",
+        "cashflow": "20220322",
+        "fina_indicator": "20220322",
+        "income": "20220322"
+      },
+      "revenue": 10846559580.07,
+      "n_cashflow_act": 189963544.91,
+      "grossprofit_margin": 16.2379,
+      "profit_dedt": 249440236.91,
+      "capex": 266644708.26
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230321",
+        "cashflow": "20230321",
+        "fina_indicator": "20230321",
+        "income": "20230321"
+      },
+      "revenue": 12008581541.31,
+      "n_cashflow_act": 1610404079.41,
+      "grossprofit_margin": 17.6657,
+      "profit_dedt": 739128449.52,
+      "capex": 194054621.76
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240322",
+        "cashflow": "20240322",
+        "fina_indicator": "20240322",
+        "income": "20240322"
+      },
+      "revenue": 10627451359.55,
+      "n_cashflow_act": 475251923.52,
+      "grossprofit_margin": 16.7468,
+      "profit_dedt": 558485720.7,
+      "capex": 483641576.15
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250325",
+        "cashflow": "20250325",
+        "fina_indicator": "20250325",
+        "income": "20250325"
+      },
+      "revenue": 8693269232.49,
+      "n_cashflow_act": 333642287.58,
+      "grossprofit_margin": 14.5587,
+      "profit_dedt": 201886115.52,
+      "capex": 447649185.68
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260328",
+        "cashflow": "20260328",
+        "fina_indicator": "20260328",
+        "income": "20260328"
+      },
+      "revenue": 8808870375.97,
+      "n_cashflow_act": -256686049.76,
+      "grossprofit_margin": 13.2902,
+      "profit_dedt": -12009262.32,
+      "capex": 357588813.34
+    }
+  },
+  "000852.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220429",
+        "cashflow": "20220429",
+        "fina_indicator": "20220429",
+        "income": "20220429"
+      },
+      "revenue": 6951472812.03,
+      "n_cashflow_act": 275644516.99,
+      "grossprofit_margin": 16.9955,
+      "profit_dedt": 4279917.72,
+      "capex": 188695992.18
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230428",
+        "cashflow": "20230428",
+        "fina_indicator": "20230428",
+        "income": "20230428"
+      },
+      "revenue": 7751912950.94,
+      "n_cashflow_act": 477127087.9,
+      "grossprofit_margin": 15.5416,
+      "profit_dedt": 24304004.97,
+      "capex": 157376790.56
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240426",
+        "cashflow": "20240426",
+        "fina_indicator": "20240426",
+        "income": "20240426"
+      },
+      "revenue": 8398011729.95,
+      "n_cashflow_act": 686279066.42,
+      "grossprofit_margin": 15.8984,
+      "profit_dedt": 52264572.19,
+      "capex": 114661895.26
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250424",
+        "cashflow": "20250424",
+        "fina_indicator": "20250424",
+        "income": "20250424"
+      },
+      "revenue": 8036797787.29,
+      "n_cashflow_act": -390807975.7,
+      "grossprofit_margin": 16.4332,
+      "profit_dedt": 76940253.71,
+      "capex": 154431673.04
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260424",
+        "cashflow": "20260424",
+        "fina_indicator": "20260424",
+        "income": "20260424"
+      },
+      "revenue": 7203677806.46,
+      "n_cashflow_act": 591141237.03,
+      "grossprofit_margin": 14.0906,
+      "profit_dedt": -26286898.8,
+      "capex": 217773521.26
+    }
+  },
+  "001216.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220319",
+        "cashflow": "20220319",
+        "fina_indicator": "20220319",
+        "income": "20220319"
+      },
+      "revenue": 1203747607.83,
+      "n_cashflow_act": 162788793.64,
+      "grossprofit_margin": 29.9573,
+      "profit_dedt": 126636496.8,
+      "capex": 210699878.98
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230418",
+        "cashflow": "20230418",
+        "fina_indicator": "20230418",
+        "income": "20230418"
+      },
+      "revenue": 1379900122.78,
+      "n_cashflow_act": 301410140.67,
+      "grossprofit_margin": 32.4152,
+      "profit_dedt": 153013658.76,
+      "capex": 145498014.13
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240329",
+        "cashflow": "20240329",
+        "fina_indicator": "20240329",
+        "income": "20240329"
+      },
+      "revenue": 1231540497.32,
+      "n_cashflow_act": 233706999.73,
+      "grossprofit_margin": 32.3612,
+      "profit_dedt": 157715899.67,
+      "capex": 88225287.52
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250403",
+        "cashflow": "20250403",
+        "fina_indicator": "20250403",
+        "income": "20250403"
+      },
+      "revenue": 1339780814.09,
+      "n_cashflow_act": 213099148.37,
+      "grossprofit_margin": 33.2458,
+      "profit_dedt": 185690653.85,
+      "capex": 128010583.1
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260429",
+        "cashflow": "20260429",
+        "fina_indicator": "20260429",
+        "income": "20260429"
+      },
+      "revenue": 1471543483.29,
+      "n_cashflow_act": 348816332.57,
+      "grossprofit_margin": 33.4581,
+      "profit_dedt": 210498598.48,
+      "capex": 257918122.0
+    }
+  },
+  "001339.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220727",
+        "cashflow": "20220727",
+        "fina_indicator": "20220727",
+        "income": "20220727"
+      },
+      "revenue": 2699961388.32,
+      "n_cashflow_act": -42929603.29,
+      "grossprofit_margin": 16.6328,
+      "profit_dedt": 181117366.72,
+      "capex": 103998618.06
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230428",
+        "cashflow": "20230428",
+        "fina_indicator": "20230428",
+        "income": "20230428"
+      },
+      "revenue": 3032687027.37,
+      "n_cashflow_act": 159541184.73,
+      "grossprofit_margin": 15.3002,
+      "profit_dedt": 116746238.19,
+      "capex": 328620458.73
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240426",
+        "cashflow": "20240426",
+        "fina_indicator": "20240426",
+        "income": "20240426"
+      },
+      "revenue": 3665445473.82,
+      "n_cashflow_act": -26278167.77,
+      "grossprofit_margin": 11.8621,
+      "profit_dedt": 26242950.81,
+      "capex": 268364220.24
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250426",
+        "cashflow": "20250426",
+        "fina_indicator": "20250426",
+        "income": "20250426"
+      },
+      "revenue": 4034141912.15,
+      "n_cashflow_act": 1147923995.73,
+      "grossprofit_margin": 16.8844,
+      "profit_dedt": 107511463.91,
+      "capex": 86863987.36
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260424",
+        "cashflow": "20260424",
+        "fina_indicator": "20260424",
+        "income": "20260424"
+      },
+      "revenue": 4086757920.43,
+      "n_cashflow_act": -675611330.93,
+      "grossprofit_margin": 20.1427,
+      "profit_dedt": 127280132.9,
+      "capex": 81733217.94
+    }
+  },
+  "001359.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20240307",
+        "fina_indicator": "20240307"
+      },
+      "revenue": null,
+      "n_cashflow_act": null,
+      "grossprofit_margin": 32.3521,
+      "profit_dedt": 121072569.73,
+      "capex": null
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20240307",
+        "cashflow": "20240307",
+        "fina_indicator": "20240307",
+        "income": "20240307"
+      },
+      "revenue": 842095695.81,
+      "n_cashflow_act": 156265480.38,
+      "grossprofit_margin": 29.058,
+      "profit_dedt": 124668357.31,
+      "capex": 46567084.52
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240425",
+        "cashflow": "20240425",
+        "fina_indicator": "20240425",
+        "income": "20240425"
+      },
+      "revenue": 926857732.07,
+      "n_cashflow_act": 126631580.22,
+      "grossprofit_margin": 33.786,
+      "profit_dedt": 160227899.2,
+      "capex": 62910556.41
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250418",
+        "cashflow": "20250418",
+        "fina_indicator": "20250418",
+        "income": "20250418"
+      },
+      "revenue": 1057032634.01,
+      "n_cashflow_act": 68292066.41,
+      "grossprofit_margin": 35.6279,
+      "profit_dedt": 204460286.28,
+      "capex": 101611122.6
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260429",
+        "cashflow": "20260429",
+        "fina_indicator": "20260429",
+        "income": "20260429"
+      },
+      "revenue": 1189401696.18,
+      "n_cashflow_act": 155615618.71,
+      "grossprofit_margin": 35.4268,
+      "profit_dedt": 224315009.06,
+      "capex": 168746843.0
+    }
+  },
+  "002139.SZ-0-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220322",
+        "cashflow": "20220322",
+        "fina_indicator": "20220322",
+        "income": "20220322"
+      },
+      "revenue": 7767034835.03,
+      "n_cashflow_act": -224562545.86,
+      "grossprofit_margin": 21.2759,
+      "profit_dedt": 432038218.88,
+      "capex": 854193345.35
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230331",
+        "cashflow": "20230331",
+        "fina_indicator": "20230331",
+        "income": "20230331"
+      },
+      "revenue": 8875099137.06,
+      "n_cashflow_act": 491055076.33,
+      "grossprofit_margin": 20.1448,
+      "profit_dedt": 483703060.8,
+      "capex": 734670701.34
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240327",
+        "cashflow": "20240327",
+        "fina_indicator": "20240327",
+        "income": "20240327"
+      },
+      "revenue": 8992342169.08,
+      "n_cashflow_act": 1465948499.18,
+      "grossprofit_margin": 22.3081,
+      "profit_dedt": 511919208.82,
+      "capex": 796916014.71
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250328",
+        "cashflow": "20250328",
+        "fina_indicator": "20250328",
+        "income": "20250328"
+      },
+      "revenue": 10501219821.54,
+      "n_cashflow_act": 1091950718.25,
+      "grossprofit_margin": 22.9718,
+      "profit_dedt": 642049717.52,
+      "capex": 748083364.73
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260402",
+        "cashflow": "20260402",
+        "fina_indicator": "20260402",
+        "income": "20260402"
+      },
+      "revenue": 11082209741.52,
+      "n_cashflow_act": 678366940.29,
+      "grossprofit_margin": 21.5356,
+      "profit_dedt": 372855020.82,
+      "capex": 726995083.85
+    }
+  },
+  "002139.SZ-1-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220322",
+        "cashflow": "20220322",
+        "fina_indicator": "20220322",
+        "income": "20220322"
+      },
+      "revenue": 7767034835.03,
+      "n_cashflow_act": -224562545.86,
+      "grossprofit_margin": 21.2759,
+      "profit_dedt": 432038218.88,
+      "capex": 854193345.35
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230331",
+        "cashflow": "20230331",
+        "fina_indicator": "20230331",
+        "income": "20230331"
+      },
+      "revenue": 8875099137.06,
+      "n_cashflow_act": 491055076.33,
+      "grossprofit_margin": 20.1448,
+      "profit_dedt": 483703060.8,
+      "capex": 734670701.34
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240327",
+        "cashflow": "20240327",
+        "fina_indicator": "20240327",
+        "income": "20240327"
+      },
+      "revenue": 8992342169.08,
+      "n_cashflow_act": 1465948499.18,
+      "grossprofit_margin": 22.3081,
+      "profit_dedt": 511919208.82,
+      "capex": 796916014.71
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250328",
+        "cashflow": "20250328",
+        "fina_indicator": "20250328",
+        "income": "20250328"
+      },
+      "revenue": 10501219821.54,
+      "n_cashflow_act": 1091950718.25,
+      "grossprofit_margin": 22.9718,
+      "profit_dedt": 642049717.52,
+      "capex": 748083364.73
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260402",
+        "cashflow": "20260402",
+        "fina_indicator": "20260402",
+        "income": "20260402"
+      },
+      "revenue": 11082209741.52,
+      "n_cashflow_act": 678366940.29,
+      "grossprofit_margin": 21.5356,
+      "profit_dedt": 372855020.82,
+      "capex": 726995083.85
+    }
+  },
+  "002241.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220330",
+        "cashflow": "20220330",
+        "fina_indicator": "20220330",
+        "income": "20220330"
+      },
+      "revenue": 78221418618.02,
+      "n_cashflow_act": 8598475527.88,
+      "grossprofit_margin": 14.1314,
+      "profit_dedt": 3832421177.27,
+      "capex": 6961607745.79
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230418",
+        "cashflow": "20230418",
+        "fina_indicator": "20230418",
+        "income": "20230418"
+      },
+      "revenue": 104894324162.26,
+      "n_cashflow_act": 8317113364.68,
+      "grossprofit_margin": 11.1168,
+      "profit_dedt": 1627378630.73,
+      "capex": 8090107306.38
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240328",
+        "cashflow": "20240328",
+        "fina_indicator": "20240328",
+        "income": "20240328"
+      },
+      "revenue": 98573902273.14,
+      "n_cashflow_act": 8151888243.38,
+      "grossprofit_margin": 8.9485,
+      "profit_dedt": 859926918.87,
+      "capex": 6949791208.28
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250327",
+        "cashflow": "20250327",
+        "fina_indicator": "20250327",
+        "income": "20250327"
+      },
+      "revenue": 100953848156.08,
+      "n_cashflow_act": 6200452181.84,
+      "grossprofit_margin": 11.0887,
+      "profit_dedt": 2393206176.65,
+      "capex": 3634412755.75
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260424",
+        "cashflow": "20260424",
+        "fina_indicator": "20260424",
+        "income": "20260424"
+      },
+      "revenue": 96550169615.26,
+      "n_cashflow_act": 6848877206.4,
+      "grossprofit_margin": 11.802,
+      "profit_dedt": 1479790943.48,
+      "capex": 7129436142.38
+    }
+  },
+  "002304.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220429",
+        "cashflow": "20220429",
+        "fina_indicator": "20220429",
+        "income": "20220429"
+      },
+      "revenue": 25350178204.45,
+      "n_cashflow_act": 15318165480.53,
+      "grossprofit_margin": 75.324,
+      "profit_dedt": 7372758257.29,
+      "capex": 423524255.39
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230426",
+        "cashflow": "20230426",
+        "fina_indicator": "20230426",
+        "income": "20230426"
+      },
+      "revenue": 30104896186.7,
+      "n_cashflow_act": 3647623952.19,
+      "grossprofit_margin": 74.6037,
+      "profit_dedt": 9276644831.29,
+      "capex": 539153153.61
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240427",
+        "cashflow": "20240427",
+        "fina_indicator": "20240427",
+        "income": "20240427"
+      },
+      "revenue": 33126277551.51,
+      "n_cashflow_act": 6130220867.96,
+      "grossprofit_margin": 75.2455,
+      "profit_dedt": 9842844980.49,
+      "capex": 1111629485.17
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250429",
+        "cashflow": "20250429",
+        "fina_indicator": "20250429",
+        "income": "20250429"
+      },
+      "revenue": 28876296993.56,
+      "n_cashflow_act": 4628711237.28,
+      "grossprofit_margin": 73.1572,
+      "profit_dedt": 6835235643.35,
+      "capex": 1454019811.57
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260428",
+        "cashflow": "20260428",
+        "fina_indicator": "20260428",
+        "income": "20260428"
+      },
+      "revenue": 19211057613.05,
+      "n_cashflow_act": -763040326.79,
+      "grossprofit_margin": 71.6022,
+      "profit_dedt": 2134729412.3,
+      "capex": 678481688.46
+    }
+  },
+  "002415.SZ-mix-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220416",
+        "cashflow": "20220416",
+        "fina_indicator": "20220416",
+        "income": "20220416"
+      },
+      "revenue": 81420053539.27,
+      "n_cashflow_act": 12708524686.99,
+      "grossprofit_margin": 44.3265,
+      "profit_dedt": 16444723630.97,
+      "capex": 3098310855.39
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230415",
+        "cashflow": "20230415",
+        "fina_indicator": "20230415",
+        "income": "20230415"
+      },
+      "revenue": 83166321681.14,
+      "n_cashflow_act": 10164135382.38,
+      "grossprofit_margin": 42.2888,
+      "profit_dedt": 12330695878.62,
+      "capex": 3755680900.22
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240420",
+        "cashflow": "20240420",
+        "fina_indicator": "20240420",
+        "income": "20240420"
+      },
+      "revenue": 89339856855.68,
+      "n_cashflow_act": 16623254305.92,
+      "grossprofit_margin": 44.4402,
+      "profit_dedt": 13665962325.65,
+      "capex": 4047816024.05
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250419",
+        "cashflow": "20250419",
+        "fina_indicator": "20250419",
+        "income": "20250419"
+      },
+      "revenue": 92495525118.3,
+      "n_cashflow_act": 13264092022.73,
+      "grossprofit_margin": 43.8309,
+      "profit_dedt": 11814861641.16,
+      "capex": 4665742203.72
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260418",
+        "cashflow": "20260418",
+        "fina_indicator": "20260418",
+        "income": "20260418"
+      },
+      "revenue": 92507796069.94,
+      "n_cashflow_act": 25339411083.1,
+      "grossprofit_margin": 45.8776,
+      "profit_dedt": 13703158053.2,
+      "capex": 3622046664.67
+    }
+  },
+  "002415.SZ-mix-1": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220416",
+        "cashflow": "20220416",
+        "fina_indicator": "20220416",
+        "income": "20220416"
+      },
+      "revenue": 81420053539.27,
+      "n_cashflow_act": 12708524686.99,
+      "grossprofit_margin": 44.3265,
+      "profit_dedt": 16444723630.97,
+      "capex": 3098310855.39
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230415",
+        "cashflow": "20230415",
+        "fina_indicator": "20230415",
+        "income": "20230415"
+      },
+      "revenue": 83166321681.14,
+      "n_cashflow_act": 10164135382.38,
+      "grossprofit_margin": 42.2888,
+      "profit_dedt": 12330695878.62,
+      "capex": 3755680900.22
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240420",
+        "cashflow": "20240420",
+        "fina_indicator": "20240420",
+        "income": "20240420"
+      },
+      "revenue": 89339856855.68,
+      "n_cashflow_act": 16623254305.92,
+      "grossprofit_margin": 44.4402,
+      "profit_dedt": 13665962325.65,
+      "capex": 4047816024.05
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250419",
+        "cashflow": "20250419",
+        "fina_indicator": "20250419",
+        "income": "20250419"
+      },
+      "revenue": 92495525118.3,
+      "n_cashflow_act": 13264092022.73,
+      "grossprofit_margin": 43.8309,
+      "profit_dedt": 11814861641.16,
+      "capex": 4665742203.72
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260418",
+        "cashflow": "20260418",
+        "fina_indicator": "20260418",
+        "income": "20260418"
+      },
+      "revenue": 92507796069.94,
+      "n_cashflow_act": 25339411083.1,
+      "grossprofit_margin": 45.8776,
+      "profit_dedt": 13703158053.2,
+      "capex": 3622046664.67
+    }
+  },
+  "002415.SZ-mix-2": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220416",
+        "cashflow": "20220416",
+        "fina_indicator": "20220416",
+        "income": "20220416"
+      },
+      "revenue": 81420053539.27,
+      "n_cashflow_act": 12708524686.99,
+      "grossprofit_margin": 44.3265,
+      "profit_dedt": 16444723630.97,
+      "capex": 3098310855.39
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230415",
+        "cashflow": "20230415",
+        "fina_indicator": "20230415",
+        "income": "20230415"
+      },
+      "revenue": 83166321681.14,
+      "n_cashflow_act": 10164135382.38,
+      "grossprofit_margin": 42.2888,
+      "profit_dedt": 12330695878.62,
+      "capex": 3755680900.22
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240420",
+        "cashflow": "20240420",
+        "fina_indicator": "20240420",
+        "income": "20240420"
+      },
+      "revenue": 89339856855.68,
+      "n_cashflow_act": 16623254305.92,
+      "grossprofit_margin": 44.4402,
+      "profit_dedt": 13665962325.65,
+      "capex": 4047816024.05
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250419",
+        "cashflow": "20250419",
+        "fina_indicator": "20250419",
+        "income": "20250419"
+      },
+      "revenue": 92495525118.3,
+      "n_cashflow_act": 13264092022.73,
+      "grossprofit_margin": 43.8309,
+      "profit_dedt": 11814861641.16,
+      "capex": 4665742203.72
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260418",
+        "cashflow": "20260418",
+        "fina_indicator": "20260418",
+        "income": "20260418"
+      },
+      "revenue": 92507796069.94,
+      "n_cashflow_act": 25339411083.1,
+      "grossprofit_margin": 45.8776,
+      "profit_dedt": 13703158053.2,
+      "capex": 3622046664.67
+    }
+  },
+  "002531.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220413",
+        "cashflow": "20220413",
+        "fina_indicator": "20220413",
+        "income": "20220413"
+      },
+      "revenue": 8166053666.83,
+      "n_cashflow_act": 775972031.36,
+      "grossprofit_margin": 21.5701,
+      "profit_dedt": 1074991261.86,
+      "capex": 958849984.2
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230429",
+        "cashflow": "20230429",
+        "fina_indicator": "20230429",
+        "income": "20230429"
+      },
+      "revenue": 6738058378.96,
+      "n_cashflow_act": 753731295.25,
+      "grossprofit_margin": 18.9816,
+      "profit_dedt": 634630251.67,
+      "capex": 1591788367.28
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240427",
+        "cashflow": "20240427",
+        "fina_indicator": "20240427",
+        "income": "20240427"
+      },
+      "revenue": 7726624801.21,
+      "n_cashflow_act": 1829052871.64,
+      "grossprofit_margin": 22.8122,
+      "profit_dedt": 764443374.51,
+      "capex": 1015503034.08
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250425",
+        "cashflow": "20250425",
+        "fina_indicator": "20250425",
+        "income": "20250425"
+      },
+      "revenue": 4860374590.41,
+      "n_cashflow_act": 598799944.88,
+      "grossprofit_margin": 19.5278,
+      "profit_dedt": 197343325.08,
+      "capex": 877549834.04
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260331",
+        "cashflow": "20260331",
+        "fina_indicator": "20260331",
+        "income": "20260331"
+      },
+      "revenue": 5387720042.03,
+      "n_cashflow_act": 837422408.29,
+      "grossprofit_margin": 18.9383,
+      "profit_dedt": -254130011.33,
+      "capex": 2667426030.86
+    }
+  },
+  "002562.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 2732994049.94,
+      "n_cashflow_act": -68964188.91,
+      "grossprofit_margin": 13.8006,
+      "profit_dedt": 9746867.99,
+      "capex": 113049031.84
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230331",
+        "cashflow": "20230331",
+        "fina_indicator": "20230331",
+        "income": "20230331"
+      },
+      "revenue": 3411357924.54,
+      "n_cashflow_act": 150996630.29,
+      "grossprofit_margin": 25.2653,
+      "profit_dedt": 291922506.77,
+      "capex": 165907336.13
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240420",
+        "cashflow": "20240420",
+        "fina_indicator": "20240420",
+        "income": "20240420"
+      },
+      "revenue": 2821165745.57,
+      "n_cashflow_act": 7892043.38,
+      "grossprofit_margin": 10.9963,
+      "profit_dedt": -233422695.64,
+      "capex": 368091185.29
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250426",
+        "cashflow": "20250426",
+        "fina_indicator": "20250426",
+        "income": "20250426"
+      },
+      "revenue": 3441405206.38,
+      "n_cashflow_act": 124903334.53,
+      "grossprofit_margin": 15.3026,
+      "profit_dedt": 31977133.9,
+      "capex": 226733200.86
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260427",
+        "cashflow": "20260427",
+        "fina_indicator": "20260427",
+        "income": "20260427"
+      },
+      "revenue": 3611780999.31,
+      "n_cashflow_act": 7098716.46,
+      "grossprofit_margin": 17.0448,
+      "profit_dedt": 86083093.49,
+      "capex": 73804459.75
+    }
+  },
+  "002999.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 13000274393.18,
+      "n_cashflow_act": 618434776.35,
+      "grossprofit_margin": 7.6611,
+      "profit_dedt": 88331906.3,
+      "capex": 278647131.12
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230429",
+        "cashflow": "20230429",
+        "fina_indicator": "20230429",
+        "income": "20230429"
+      },
+      "revenue": 14503838569.13,
+      "n_cashflow_act": 213165052.67,
+      "grossprofit_margin": 7.1098,
+      "profit_dedt": 90305732.32,
+      "capex": 302835035.43
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240416",
+        "cashflow": "20240416",
+        "fina_indicator": "20240416",
+        "income": "20240416"
+      },
+      "revenue": 15511472446.93,
+      "n_cashflow_act": -177386343.53,
+      "grossprofit_margin": 5.9924,
+      "profit_dedt": 92403799.64,
+      "capex": 138453016.75
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250422",
+        "cashflow": "20250422",
+        "fina_indicator": "20250422",
+        "income": "20250422"
+      },
+      "revenue": 14454695195.47,
+      "n_cashflow_act": -515851350.15,
+      "grossprofit_margin": 5.5661,
+      "profit_dedt": 17732829.29,
+      "capex": 220425937.61
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260428",
+        "cashflow": "20260428",
+        "fina_indicator": "20260428",
+        "income": "20260428"
+      },
+      "revenue": 13590141627.69,
+      "n_cashflow_act": 309488221.72,
+      "grossprofit_margin": 7.3768,
+      "profit_dedt": 46259069.97,
+      "capex": 138643069.69
+    }
+  },
+  "300017.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220423",
+        "cashflow": "20220423",
+        "fina_indicator": "20220423",
+        "income": "20220423"
+      },
+      "revenue": 4575014681.2,
+      "n_cashflow_act": 835709940.91,
+      "grossprofit_margin": 25.3045,
+      "profit_dedt": -15361414.31,
+      "capex": 255019916.05
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230420",
+        "cashflow": "20230420",
+        "fina_indicator": "20230420",
+        "income": "20230420"
+      },
+      "revenue": 5084227334.89,
+      "n_cashflow_act": 931747375.8,
+      "grossprofit_margin": 26.2041,
+      "profit_dedt": 175753602.03,
+      "capex": 188734643.88
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240413",
+        "cashflow": "20240413",
+        "fina_indicator": "20240413",
+        "income": "20240413"
+      },
+      "revenue": 4705495948.99,
+      "n_cashflow_act": 791705758.75,
+      "grossprofit_margin": 32.1769,
+      "profit_dedt": 407883718.87,
+      "capex": 86665447.72
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250415",
+        "cashflow": "20250415",
+        "fina_indicator": "20250415",
+        "income": "20250415"
+      },
+      "revenue": 4931991466.62,
+      "n_cashflow_act": 869176606.44,
+      "grossprofit_margin": 31.3647,
+      "profit_dedt": 519879320.7,
+      "capex": 137869837.3
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260415",
+        "cashflow": "20260415",
+        "fina_indicator": "20260415",
+        "income": "20260415"
+      },
+      "revenue": 4660792565.47,
+      "n_cashflow_act": 985032974.76,
+      "grossprofit_margin": 35.538,
+      "profit_dedt": 469350396.54,
+      "capex": 163740736.37
+    }
+  },
+  "300740.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 5010121537.14,
+      "n_cashflow_act": 199344969.03,
+      "grossprofit_margin": 52.0661,
+      "profit_dedt": 215127899.27,
+      "capex": 550424788.93
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230428",
+        "cashflow": "20230428",
+        "fina_indicator": "20230428",
+        "income": "20230428"
+      },
+      "revenue": 4722386308.54,
+      "n_cashflow_act": 17700252.28,
+      "grossprofit_margin": 53.1166,
+      "profit_dedt": 96690672.7,
+      "capex": 292738737.51
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240424",
+        "cashflow": "20240424",
+        "fina_indicator": "20240424",
+        "income": "20240424"
+      },
+      "revenue": 4493106430.4,
+      "n_cashflow_act": 261903105.27,
+      "grossprofit_margin": 58.4353,
+      "profit_dedt": 272612850.28,
+      "capex": 178461672.2
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250429",
+        "cashflow": "20250429",
+        "fina_indicator": "20250429",
+        "income": "20250429"
+      },
+      "revenue": 4237228933.3,
+      "n_cashflow_act": 265655682.59,
+      "grossprofit_margin": 63.0117,
+      "profit_dedt": 117940901.3,
+      "capex": 278211252.53
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260424",
+        "cashflow": "20260424",
+        "fina_indicator": "20260424",
+        "income": "20260424"
+      },
+      "revenue": 4977276457.17,
+      "n_cashflow_act": 571004858.24,
+      "grossprofit_margin": 65.5325,
+      "profit_dedt": 136637229.14,
+      "capex": 69352054.78
+    }
+  },
+  "300832.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220422",
+        "cashflow": "20220422",
+        "fina_indicator": "20220422",
+        "income": "20220422"
+      },
+      "revenue": 2545415315.72,
+      "n_cashflow_act": 773218330.43,
+      "grossprofit_margin": 71.1519,
+      "profit_dedt": 882878837.06,
+      "capex": 342939134.29
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230407",
+        "cashflow": "20230407",
+        "fina_indicator": "20230407",
+        "income": "20230407"
+      },
+      "revenue": 3046955734.5,
+      "n_cashflow_act": 962391435.81,
+      "grossprofit_margin": 70.2587,
+      "profit_dedt": 1240605226.6,
+      "capex": 403218021.11
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240412",
+        "cashflow": "20240412",
+        "fina_indicator": "20240412",
+        "income": "20240412"
+      },
+      "revenue": 3929655726.27,
+      "n_cashflow_act": 1418292417.91,
+      "grossprofit_margin": 72.9626,
+      "profit_dedt": 1547315497.48,
+      "capex": 322195693.7
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250426",
+        "cashflow": "20250426",
+        "fina_indicator": "20250426",
+        "income": "20250426"
+      },
+      "revenue": 4535404459.13,
+      "n_cashflow_act": 1356439053.53,
+      "grossprofit_margin": 72.0745,
+      "profit_dedt": 1720490659.23,
+      "capex": 439197982.33
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260428",
+        "cashflow": "20260428",
+        "fina_indicator": "20260428",
+        "income": "20260428"
+      },
+      "revenue": 4576759483.11,
+      "n_cashflow_act": 1522397398.33,
+      "grossprofit_margin": 69.2524,
+      "profit_dedt": 1563616709.44,
+      "capex": 311440605.01
+    }
+  },
+  "300851.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220331",
+        "cashflow": "20220331",
+        "fina_indicator": "20220331",
+        "income": "20220331"
+      },
+      "revenue": 362276798.41,
+      "n_cashflow_act": 34446401.2,
+      "grossprofit_margin": 70.8257,
+      "profit_dedt": 76588936.09,
+      "capex": 44840630.45
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230426",
+        "cashflow": "20230426",
+        "fina_indicator": "20230426",
+        "income": "20230426"
+      },
+      "revenue": 292833349.83,
+      "n_cashflow_act": 2120930.72,
+      "grossprofit_margin": 69.3336,
+      "profit_dedt": 23719607.85,
+      "capex": 37677256.63
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240425",
+        "cashflow": "20240425",
+        "fina_indicator": "20240425",
+        "income": "20240425"
+      },
+      "revenue": 359723789.21,
+      "n_cashflow_act": 28260892.79,
+      "grossprofit_margin": 69.9704,
+      "profit_dedt": 72216677.26,
+      "capex": 13523551.39
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250422",
+        "cashflow": "20250422",
+        "fina_indicator": "20250422",
+        "income": "20250422"
+      },
+      "revenue": 337322219.96,
+      "n_cashflow_act": 31278549.54,
+      "grossprofit_margin": 67.9215,
+      "profit_dedt": 42279045.08,
+      "capex": 3426374.74
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260427",
+        "cashflow": "20260427",
+        "fina_indicator": "20260427",
+        "income": "20260427"
+      },
+      "revenue": 402953848.13,
+      "n_cashflow_act": -245737.73,
+      "grossprofit_margin": 66.2168,
+      "profit_dedt": 70885100.59,
+      "capex": 6679799.64
+    }
+  },
+  "301181.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220331",
+        "cashflow": "20220331",
+        "fina_indicator": "20220331",
+        "income": "20220331"
+      },
+      "revenue": 478722736.79,
+      "n_cashflow_act": 102250386.1,
+      "grossprofit_margin": 31.5325,
+      "profit_dedt": 97903513.06,
+      "capex": 30266515.88
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230411",
+        "cashflow": "20230411",
+        "fina_indicator": "20230411",
+        "income": "20230411"
+      },
+      "revenue": 517839811.21,
+      "n_cashflow_act": 143322934.86,
+      "grossprofit_margin": 32.898,
+      "profit_dedt": 110013316.92,
+      "capex": 42957990.84
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240410",
+        "cashflow": "20240410",
+        "fina_indicator": "20240410",
+        "income": "20240410"
+      },
+      "revenue": 570951643.63,
+      "n_cashflow_act": 163628505.89,
+      "grossprofit_margin": 34.8919,
+      "profit_dedt": 125910278.03,
+      "capex": 50410526.96
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250417",
+        "cashflow": "20250417",
+        "fina_indicator": "20250417",
+        "income": "20250417"
+      },
+      "revenue": 513709442.63,
+      "n_cashflow_act": 123029294.27,
+      "grossprofit_margin": 33.2428,
+      "profit_dedt": 93428297.03,
+      "capex": 37139210.96
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260417",
+        "cashflow": "20260417",
+        "fina_indicator": "20260417",
+        "income": "20260417"
+      },
+      "revenue": 549455423.54,
+      "n_cashflow_act": 115805384.46,
+      "grossprofit_margin": 32.2205,
+      "profit_dedt": 96960882.87,
+      "capex": 37553183.48
+    }
+  },
+  "301563.SZ": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "fina_indicator": "20230927"
+      },
+      "revenue": null,
+      "n_cashflow_act": null,
+      "grossprofit_margin": 12.1607,
+      "profit_dedt": 153166798.65,
+      "capex": null
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20250911",
+        "cashflow": "20250911",
+        "fina_indicator": "20250911",
+        "income": "20250911"
+      },
+      "revenue": 4333198286.2,
+      "n_cashflow_act": 188172043.42,
+      "grossprofit_margin": 12.1571,
+      "profit_dedt": 124305943.37,
+      "capex": 77701993.98
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20250911",
+        "cashflow": "20250911",
+        "fina_indicator": "20250911",
+        "income": "20250911"
+      },
+      "revenue": 2637090412.2,
+      "n_cashflow_act": 75172441.68,
+      "grossprofit_margin": 14.783,
+      "profit_dedt": 70200807.15,
+      "capex": 12057732.61
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250911",
+        "cashflow": "20250911",
+        "fina_indicator": "20250911",
+        "income": "20250911"
+      },
+      "revenue": 2577269899.86,
+      "n_cashflow_act": 20443903.53,
+      "grossprofit_margin": 16.2772,
+      "profit_dedt": 84076842.09,
+      "capex": 9189777.86
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260415",
+        "cashflow": "20260415",
+        "fina_indicator": "20260415",
+        "income": "20260415"
+      },
+      "revenue": 3237655408.63,
+      "n_cashflow_act": -212353214.7,
+      "grossprofit_margin": 15.9184,
+      "profit_dedt": 92353923.21,
+      "capex": 14796777.81
+    }
+  },
+  "600132.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220402",
+        "cashflow": "20220402",
+        "fina_indicator": "20220402",
+        "income": "20220402"
+      },
+      "revenue": 13119310688.3,
+      "n_cashflow_act": 3564787113.4,
+      "grossprofit_margin": 50.9398,
+      "profit_dedt": 1142853438.97,
+      "capex": 725336585.84
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230428",
+        "cashflow": "20230428",
+        "fina_indicator": "20230428",
+        "income": "20230428"
+      },
+      "revenue": 14039040539.45,
+      "n_cashflow_act": 3752648258.54,
+      "grossprofit_margin": 50.4779,
+      "profit_dedt": 1234338183.95,
+      "capex": 912818007.38
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240330",
+        "cashflow": "20240330",
+        "fina_indicator": "20240330",
+        "income": "20240330"
+      },
+      "revenue": 14814836410.26,
+      "n_cashflow_act": 3096948816.62,
+      "grossprofit_margin": 49.1457,
+      "profit_dedt": 1313987214.02,
+      "capex": 919404420.08
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250403",
+        "cashflow": "20250403",
+        "fina_indicator": "20250403",
+        "income": "20250403"
+      },
+      "revenue": 14644597842.46,
+      "n_cashflow_act": 2542046725.49,
+      "grossprofit_margin": 48.5723,
+      "profit_dedt": 1221624723.92,
+      "capex": 1073248166.32
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260311",
+        "cashflow": "20260311",
+        "fina_indicator": "20260311",
+        "income": "20260311"
+      },
+      "revenue": 14721871107.45,
+      "n_cashflow_act": 2624190299.49,
+      "grossprofit_margin": 50.8755,
+      "profit_dedt": 1187723571.58,
+      "capex": 419524022.63
+    }
+  },
+  "600143.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220426",
+        "cashflow": "20220426",
+        "fina_indicator": "20220426",
+        "income": "20220426"
+      },
+      "revenue": 40198623226.92,
+      "n_cashflow_act": 2215003094.22,
+      "grossprofit_margin": 16.6203,
+      "profit_dedt": 1536200705.77,
+      "capex": 6299289770.36
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230425",
+        "cashflow": "20230425",
+        "fina_indicator": "20230425",
+        "income": "20230425"
+      },
+      "revenue": 40412331204.19,
+      "n_cashflow_act": 3431624947.26,
+      "grossprofit_margin": 15.2007,
+      "profit_dedt": 1340922896.09,
+      "capex": 7081984214.87
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240430",
+        "cashflow": "20240430",
+        "fina_indicator": "20240430",
+        "income": "20240430"
+      },
+      "revenue": 47940590896.29,
+      "n_cashflow_act": 2406296907.89,
+      "grossprofit_margin": 12.0032,
+      "profit_dedt": 198492860.42,
+      "capex": 4323495618.95
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250422",
+        "cashflow": "20250422",
+        "fina_indicator": "20250422",
+        "income": "20250422"
+      },
+      "revenue": 60514242141.65,
+      "n_cashflow_act": 2845272641.5,
+      "grossprofit_margin": 11.3128,
+      "profit_dedt": 675134454.26,
+      "capex": 2383701457.57
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260421",
+        "cashflow": "20260421",
+        "fina_indicator": "20260421",
+        "income": "20260421"
+      },
+      "revenue": 65396217598.6,
+      "n_cashflow_act": 5904461474.19,
+      "grossprofit_margin": 13.3281,
+      "profit_dedt": 1065195457.31,
+      "capex": 2328154529.16
+    }
+  },
+  "600210.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220319",
+        "cashflow": "20220319",
+        "fina_indicator": "20220319",
+        "income": "20220319"
+      },
+      "revenue": 9528593024.57,
+      "n_cashflow_act": 1032726193.45,
+      "grossprofit_margin": 21.1953,
+      "profit_dedt": 533284963.68,
+      "capex": 613163621.01
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230322",
+        "cashflow": "20230322",
+        "fina_indicator": "20230322",
+        "income": "20230322"
+      },
+      "revenue": 9607942223.58,
+      "n_cashflow_act": 762943901.36,
+      "grossprofit_margin": 20.5786,
+      "profit_dedt": 524319638.1,
+      "capex": 600996972.56
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240330",
+        "cashflow": "20240330",
+        "fina_indicator": "20240330",
+        "income": "20240330"
+      },
+      "revenue": 9115509048.31,
+      "n_cashflow_act": 2695782084.69,
+      "grossprofit_margin": 21.3803,
+      "profit_dedt": 564520735.75,
+      "capex": 966345071.66
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250328",
+        "cashflow": "20250328",
+        "fina_indicator": "20250328",
+        "income": "20250328"
+      },
+      "revenue": 10636949064.53,
+      "n_cashflow_act": 988840390.26,
+      "grossprofit_margin": 23.7962,
+      "profit_dedt": 787173979.45,
+      "capex": 1214190872.74
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260429",
+        "cashflow": "20260429",
+        "fina_indicator": "20260429",
+        "income": "20260429"
+      },
+      "revenue": 9604068814.21,
+      "n_cashflow_act": 1195616662.93,
+      "grossprofit_margin": 23.2132,
+      "profit_dedt": 780537492.94,
+      "capex": 1251277407.91
+    }
+  },
+  "600276.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220423",
+        "cashflow": "20220423",
+        "fina_indicator": "20220423",
+        "income": "20220423"
+      },
+      "revenue": 25905526375.8,
+      "n_cashflow_act": 4218816053.27,
+      "grossprofit_margin": 85.556,
+      "profit_dedt": 4200699248.35,
+      "capex": 1664635232.23
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230422",
+        "cashflow": "20230422",
+        "fina_indicator": "20230422",
+        "income": "20230422"
+      },
+      "revenue": 21275270681.52,
+      "n_cashflow_act": 1265264631.93,
+      "grossprofit_margin": 83.6118,
+      "profit_dedt": 3409557967.43,
+      "capex": 1992177711.16
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240418",
+        "cashflow": "20240418",
+        "fina_indicator": "20240418",
+        "income": "20240418"
+      },
+      "revenue": 22819784741.31,
+      "n_cashflow_act": 7643665074.52,
+      "grossprofit_margin": 84.5518,
+      "profit_dedt": 4141262764.05,
+      "capex": 1483791745.29
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250331",
+        "cashflow": "20250331",
+        "fina_indicator": "20250331",
+        "income": "20250331"
+      },
+      "revenue": 27984605342.06,
+      "n_cashflow_act": 7422753038.71,
+      "grossprofit_margin": 86.2489,
+      "profit_dedt": 6177966481.3,
+      "capex": 1969197487.86
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260326",
+        "cashflow": "20260326",
+        "fina_indicator": "20260326",
+        "income": "20260326"
+      },
+      "revenue": 31629416193.83,
+      "n_cashflow_act": 11235378130.63,
+      "grossprofit_margin": 86.207,
+      "profit_dedt": 7413405567.05,
+      "capex": 2961906284.58
+    }
+  },
+  "600309.SH-mix-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220315",
+        "cashflow": "20220315",
+        "fina_indicator": "20220315",
+        "income": "20220315"
+      },
+      "revenue": 145537817628.55,
+      "n_cashflow_act": 27922292184.74,
+      "grossprofit_margin": 26.2621,
+      "profit_dedt": 24356144091.02,
+      "capex": 26999582886.59
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230321",
+        "cashflow": "20230321",
+        "fina_indicator": "20230321",
+        "income": "20230321"
+      },
+      "revenue": 165565484373.69,
+      "n_cashflow_act": 36336824920.33,
+      "grossprofit_margin": 16.5694,
+      "profit_dedt": 15797326614.07,
+      "capex": 32656552625.92
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240319",
+        "cashflow": "20240319",
+        "fina_indicator": "20240319",
+        "income": "20240319"
+      },
+      "revenue": 175360935668.36,
+      "n_cashflow_act": 26796752552.51,
+      "grossprofit_margin": 16.7851,
+      "profit_dedt": 16438841961.03,
+      "capex": 43098415319.53
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250415",
+        "cashflow": "20250415",
+        "fina_indicator": "20250415",
+        "income": "20250415"
+      },
+      "revenue": 182069119160.94,
+      "n_cashflow_act": 30053435178.33,
+      "grossprofit_margin": 16.1623,
+      "profit_dedt": 13358861995.56,
+      "capex": 35830124773.82
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260421",
+        "cashflow": "20260421",
+        "fina_indicator": "20260421",
+        "income": "20260421"
+      },
+      "revenue": 203234573814.42,
+      "n_cashflow_act": 33105189455.82,
+      "grossprofit_margin": 13.6123,
+      "profit_dedt": 12143675765.0,
+      "capex": 30711201211.89
+    }
+  },
+  "600309.SH-mix-1": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220315",
+        "cashflow": "20220315",
+        "fina_indicator": "20220315",
+        "income": "20220315"
+      },
+      "revenue": 145537817628.55,
+      "n_cashflow_act": 27922292184.74,
+      "grossprofit_margin": 26.2621,
+      "profit_dedt": 24356144091.02,
+      "capex": 26999582886.59
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230321",
+        "cashflow": "20230321",
+        "fina_indicator": "20230321",
+        "income": "20230321"
+      },
+      "revenue": 165565484373.69,
+      "n_cashflow_act": 36336824920.33,
+      "grossprofit_margin": 16.5694,
+      "profit_dedt": 15797326614.07,
+      "capex": 32656552625.92
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240319",
+        "cashflow": "20240319",
+        "fina_indicator": "20240319",
+        "income": "20240319"
+      },
+      "revenue": 175360935668.36,
+      "n_cashflow_act": 26796752552.51,
+      "grossprofit_margin": 16.7851,
+      "profit_dedt": 16438841961.03,
+      "capex": 43098415319.53
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250415",
+        "cashflow": "20250415",
+        "fina_indicator": "20250415",
+        "income": "20250415"
+      },
+      "revenue": 182069119160.94,
+      "n_cashflow_act": 30053435178.33,
+      "grossprofit_margin": 16.1623,
+      "profit_dedt": 13358861995.56,
+      "capex": 35830124773.82
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260421",
+        "cashflow": "20260421",
+        "fina_indicator": "20260421",
+        "income": "20260421"
+      },
+      "revenue": 203234573814.42,
+      "n_cashflow_act": 33105189455.82,
+      "grossprofit_margin": 13.6123,
+      "profit_dedt": 12143675765.0,
+      "capex": 30711201211.89
+    }
+  },
+  "600309.SH-mix-2": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220315",
+        "cashflow": "20220315",
+        "fina_indicator": "20220315",
+        "income": "20220315"
+      },
+      "revenue": 145537817628.55,
+      "n_cashflow_act": 27922292184.74,
+      "grossprofit_margin": 26.2621,
+      "profit_dedt": 24356144091.02,
+      "capex": 26999582886.59
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230321",
+        "cashflow": "20230321",
+        "fina_indicator": "20230321",
+        "income": "20230321"
+      },
+      "revenue": 165565484373.69,
+      "n_cashflow_act": 36336824920.33,
+      "grossprofit_margin": 16.5694,
+      "profit_dedt": 15797326614.07,
+      "capex": 32656552625.92
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240319",
+        "cashflow": "20240319",
+        "fina_indicator": "20240319",
+        "income": "20240319"
+      },
+      "revenue": 175360935668.36,
+      "n_cashflow_act": 26796752552.51,
+      "grossprofit_margin": 16.7851,
+      "profit_dedt": 16438841961.03,
+      "capex": 43098415319.53
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250415",
+        "cashflow": "20250415",
+        "fina_indicator": "20250415",
+        "income": "20250415"
+      },
+      "revenue": 182069119160.94,
+      "n_cashflow_act": 30053435178.33,
+      "grossprofit_margin": 16.1623,
+      "profit_dedt": 13358861995.56,
+      "capex": 35830124773.82
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260421",
+        "cashflow": "20260421",
+        "fina_indicator": "20260421",
+        "income": "20260421"
+      },
+      "revenue": 203234573814.42,
+      "n_cashflow_act": 33105189455.82,
+      "grossprofit_margin": 13.6123,
+      "profit_dedt": 12143675765.0,
+      "capex": 30711201211.89
+    }
+  },
+  "600630.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 2949499275.48,
+      "n_cashflow_act": 75483811.28,
+      "grossprofit_margin": 20.7533,
+      "profit_dedt": -349180547.03,
+      "capex": 27608934.44
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230428",
+        "cashflow": "20230428",
+        "fina_indicator": "20230428",
+        "income": "20230428"
+      },
+      "revenue": 2194362212.92,
+      "n_cashflow_act": 103645104.52,
+      "grossprofit_margin": 19.7172,
+      "profit_dedt": -557746686.54,
+      "capex": 11826693.94
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240427",
+        "cashflow": "20240427",
+        "fina_indicator": "20240427",
+        "income": "20240427"
+      },
+      "revenue": 1777664193.05,
+      "n_cashflow_act": 203708833.96,
+      "grossprofit_margin": 34.9145,
+      "profit_dedt": -5043010.07,
+      "capex": 12569351.82
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250429",
+        "cashflow": "20250429",
+        "fina_indicator": "20250429",
+        "income": "20250429"
+      },
+      "revenue": 1770362318.86,
+      "n_cashflow_act": 203864897.39,
+      "grossprofit_margin": 33.9076,
+      "profit_dedt": 15553625.38,
+      "capex": 11221293.4
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260423",
+        "cashflow": "20260423",
+        "fina_indicator": "20260423",
+        "income": "20260423"
+      },
+      "revenue": 1829252047.04,
+      "n_cashflow_act": 115487184.06,
+      "grossprofit_margin": 33.8658,
+      "profit_dedt": 19718929.3,
+      "capex": 4020842.02
+    }
+  },
+  "600699.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220426",
+        "cashflow": "20220426",
+        "fina_indicator": "20220426",
+        "income": "20220426"
+      },
+      "revenue": 45670032383.16,
+      "n_cashflow_act": 1821489080.18,
+      "grossprofit_margin": 11.6263,
+      "profit_dedt": -3787150934.2,
+      "capex": 2805189755.49
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230331",
+        "cashflow": "20230331",
+        "fina_indicator": "20230331",
+        "income": "20230331"
+      },
+      "revenue": 49793351660.58,
+      "n_cashflow_act": 2169819571.27,
+      "grossprofit_margin": 11.9582,
+      "profit_dedt": 314350973.17,
+      "capex": 3303932232.09
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240328",
+        "cashflow": "20240328",
+        "fina_indicator": "20240328",
+        "income": "20240328"
+      },
+      "revenue": 55728475741.55,
+      "n_cashflow_act": 3929015824.86,
+      "grossprofit_margin": 15.0897,
+      "profit_dedt": 1003446778.09,
+      "capex": 3770427441.01
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250328",
+        "cashflow": "20250328",
+        "fina_indicator": "20250328",
+        "income": "20250328"
+      },
+      "revenue": 55863577384.67,
+      "n_cashflow_act": 4601804346.73,
+      "grossprofit_margin": 16.2248,
+      "profit_dedt": 1281831116.0,
+      "capex": 3212592815.75
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260331",
+        "cashflow": "20260331",
+        "fina_indicator": "20260331",
+        "income": "20260331"
+      },
+      "revenue": 61182688684.66,
+      "n_cashflow_act": 5398030186.86,
+      "grossprofit_margin": 18.2994,
+      "profit_dedt": 1496188129.1,
+      "capex": 4308139529.54
+    }
+  },
+  "601579.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220419",
+        "cashflow": "20220419",
+        "fina_indicator": "20220419",
+        "income": "20220419"
+      },
+      "revenue": 1250206872.04,
+      "n_cashflow_act": 276530133.67,
+      "grossprofit_margin": 41.4377,
+      "profit_dedt": 137955264.69,
+      "capex": 168670530.92
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230330",
+        "cashflow": "20230330",
+        "fina_indicator": "20230330",
+        "income": "20230330"
+      },
+      "revenue": 1227068366.4,
+      "n_cashflow_act": 267505599.57,
+      "grossprofit_margin": 42.8183,
+      "profit_dedt": 127564566.74,
+      "capex": 113974015.8
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240330",
+        "cashflow": "20240330",
+        "fina_indicator": "20240330",
+        "income": "20240330"
+      },
+      "revenue": 1411298529.78,
+      "n_cashflow_act": 383473796.27,
+      "grossprofit_margin": 46.9334,
+      "profit_dedt": 154636314.37,
+      "capex": 83517968.19
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250402",
+        "cashflow": "20250402",
+        "fina_indicator": "20250402",
+        "income": "20250402"
+      },
+      "revenue": 1631453620.53,
+      "n_cashflow_act": 329459064.25,
+      "grossprofit_margin": 52.0777,
+      "profit_dedt": 177570954.95,
+      "capex": 65375370.16
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260401",
+        "cashflow": "20260401",
+        "fina_indicator": "20260401",
+        "income": "20260401"
+      },
+      "revenue": 1822017463.45,
+      "n_cashflow_act": 238207023.86,
+      "grossprofit_margin": 56.6537,
+      "profit_dedt": 234507363.94,
+      "capex": 104960685.89
+    }
+  },
+  "601999.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220429",
+        "cashflow": "20220429",
+        "fina_indicator": "20220429",
+        "income": "20220429"
+      },
+      "revenue": 2868652078.67,
+      "n_cashflow_act": 135871114.85,
+      "grossprofit_margin": 18.519,
+      "profit_dedt": 40360295.37,
+      "capex": 36693296.48
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230429",
+        "cashflow": "20230429",
+        "fina_indicator": "20230429",
+        "income": "20230429"
+      },
+      "revenue": 2611157746.39,
+      "n_cashflow_act": 126382847.67,
+      "grossprofit_margin": 18.0728,
+      "profit_dedt": 2760296.53,
+      "capex": 16541948.93
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240427",
+        "cashflow": "20240427",
+        "fina_indicator": "20240427",
+        "income": "20240427"
+      },
+      "revenue": 2411769115.08,
+      "n_cashflow_act": 235770090.51,
+      "grossprofit_margin": 20.3669,
+      "profit_dedt": 14239405.49,
+      "capex": 14030111.11
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250410",
+        "cashflow": "20250410",
+        "fina_indicator": "20250410",
+        "income": "20250410"
+      },
+      "revenue": 2426254498.3,
+      "n_cashflow_act": 152423804.59,
+      "grossprofit_margin": 22.1506,
+      "profit_dedt": 86967908.96,
+      "capex": 39162078.18
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260410",
+        "cashflow": "20260410",
+        "fina_indicator": "20260410",
+        "income": "20260410"
+      },
+      "revenue": 2095623483.82,
+      "n_cashflow_act": 296956143.31,
+      "grossprofit_margin": 23.6305,
+      "profit_dedt": 69000855.73,
+      "capex": 26733623.36
+    }
+  },
+  "603015.SH-0-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220425",
+        "cashflow": "20220425",
+        "fina_indicator": "20220425",
+        "income": "20220425"
+      },
+      "revenue": 934971164.6,
+      "n_cashflow_act": 96458399.52,
+      "grossprofit_margin": 35.273,
+      "profit_dedt": 76427424.91,
+      "capex": 172752745.6
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230426",
+        "cashflow": "20230426",
+        "fina_indicator": "20230426",
+        "income": "20230426"
+      },
+      "revenue": 732958789.11,
+      "n_cashflow_act": 73167676.03,
+      "grossprofit_margin": 36.128,
+      "profit_dedt": 27849806.25,
+      "capex": 68288755.75
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240424",
+        "cashflow": "20240424",
+        "fina_indicator": "20240424",
+        "income": "20240424"
+      },
+      "revenue": 721421715.94,
+      "n_cashflow_act": 134894478.48,
+      "grossprofit_margin": 37.6566,
+      "profit_dedt": 48405539.34,
+      "capex": 14448328.16
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250423",
+        "cashflow": "20250423",
+        "fina_indicator": "20250423",
+        "income": "20250423"
+      },
+      "revenue": 843179160.46,
+      "n_cashflow_act": 96100728.1,
+      "grossprofit_margin": 37.6762,
+      "profit_dedt": 74546683.95,
+      "capex": 16188837.75
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260429",
+        "cashflow": "20260429",
+        "fina_indicator": "20260429",
+        "income": "20260429"
+      },
+      "revenue": 829002382.72,
+      "n_cashflow_act": 57689524.03,
+      "grossprofit_margin": 35.7688,
+      "profit_dedt": 29908949.67,
+      "capex": 13857183.65
+    }
+  },
+  "603015.SH-0-1": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220425",
+        "cashflow": "20220425",
+        "fina_indicator": "20220425",
+        "income": "20220425"
+      },
+      "revenue": 934971164.6,
+      "n_cashflow_act": 96458399.52,
+      "grossprofit_margin": 35.273,
+      "profit_dedt": 76427424.91,
+      "capex": 172752745.6
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230426",
+        "cashflow": "20230426",
+        "fina_indicator": "20230426",
+        "income": "20230426"
+      },
+      "revenue": 732958789.11,
+      "n_cashflow_act": 73167676.03,
+      "grossprofit_margin": 36.128,
+      "profit_dedt": 27849806.25,
+      "capex": 68288755.75
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240424",
+        "cashflow": "20240424",
+        "fina_indicator": "20240424",
+        "income": "20240424"
+      },
+      "revenue": 721421715.94,
+      "n_cashflow_act": 134894478.48,
+      "grossprofit_margin": 37.6566,
+      "profit_dedt": 48405539.34,
+      "capex": 14448328.16
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250423",
+        "cashflow": "20250423",
+        "fina_indicator": "20250423",
+        "income": "20250423"
+      },
+      "revenue": 843179160.46,
+      "n_cashflow_act": 96100728.1,
+      "grossprofit_margin": 37.6762,
+      "profit_dedt": 74546683.95,
+      "capex": 16188837.75
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260429",
+        "cashflow": "20260429",
+        "fina_indicator": "20260429",
+        "income": "20260429"
+      },
+      "revenue": 829002382.72,
+      "n_cashflow_act": 57689524.03,
+      "grossprofit_margin": 35.7688,
+      "profit_dedt": 29908949.67,
+      "capex": 13857183.65
+    }
+  },
+  "603611.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220415",
+        "cashflow": "20220415",
+        "fina_indicator": "20220415",
+        "income": "20220415"
+      },
+      "revenue": 5886978020.91,
+      "n_cashflow_act": 231827176.58,
+      "grossprofit_margin": 19.4521,
+      "profit_dedt": 265954983.68,
+      "capex": 141653050.96
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230418",
+        "cashflow": "20230418",
+        "fina_indicator": "20230418",
+        "income": "20230418"
+      },
+      "revenue": 6702217095.32,
+      "n_cashflow_act": 519817067.4,
+      "grossprofit_margin": 20.2413,
+      "profit_dedt": 382497519.38,
+      "capex": 122717693.58
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240418",
+        "cashflow": "20240418",
+        "fina_indicator": "20240418",
+        "income": "20240418"
+      },
+      "revenue": 6962773764.22,
+      "n_cashflow_act": 100193846.72,
+      "grossprofit_margin": 22.2182,
+      "profit_dedt": 422389998.85,
+      "capex": 326090092.0
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250428",
+        "cashflow": "20250428",
+        "fina_indicator": "20250428",
+        "income": "20250428"
+      },
+      "revenue": 6978632655.88,
+      "n_cashflow_act": 765598040.95,
+      "grossprofit_margin": 22.8145,
+      "profit_dedt": 396367944.98,
+      "capex": 293750690.85
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260326",
+        "cashflow": "20260326",
+        "fina_indicator": "20260326",
+        "income": "20260326"
+      },
+      "revenue": 6689464138.71,
+      "n_cashflow_act": 837461515.85,
+      "grossprofit_margin": 22.634,
+      "profit_dedt": 327800394.51,
+      "capex": 254963753.14
+    }
+  },
+  "605060.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 798785373.05,
+      "n_cashflow_act": 191490922.83,
+      "grossprofit_margin": 34.2642,
+      "profit_dedt": 137108740.2,
+      "capex": 182859466.32
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230330",
+        "cashflow": "20230330",
+        "fina_indicator": "20230330",
+        "income": "20230330"
+      },
+      "revenue": 1120618592.51,
+      "n_cashflow_act": 188812038.24,
+      "grossprofit_margin": 36.4722,
+      "profit_dedt": 231414820.75,
+      "capex": 232475509.84
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240403",
+        "cashflow": "20240403",
+        "fina_indicator": "20240403",
+        "income": "20240403"
+      },
+      "revenue": 1211295248.76,
+      "n_cashflow_act": 325205035.15,
+      "grossprofit_margin": 37.3677,
+      "profit_dedt": 238166132.55,
+      "capex": 337791237.35
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250422",
+        "cashflow": "20250422",
+        "fina_indicator": "20250422",
+        "income": "20250422"
+      },
+      "revenue": 1098439510.76,
+      "n_cashflow_act": 297797237.47,
+      "grossprofit_margin": 34.4087,
+      "profit_dedt": 184487061.6,
+      "capex": 211361291.35
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260331",
+        "cashflow": "20260331",
+        "fina_indicator": "20260331",
+        "income": "20260331"
+      },
+      "revenue": 1254274444.48,
+      "n_cashflow_act": 305220672.23,
+      "grossprofit_margin": 36.3484,
+      "profit_dedt": 221924091.02,
+      "capex": 195548269.6
+    }
+  },
+  "688029.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220426",
+        "cashflow": "20220426",
+        "fina_indicator": "20220426",
+        "income": "20220426"
+      },
+      "revenue": 1946723952.08,
+      "n_cashflow_act": 172886220.05,
+      "grossprofit_margin": 64.1813,
+      "profit_dedt": 275622748.7,
+      "capex": 164748646.56
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230426",
+        "cashflow": "20230426",
+        "fina_indicator": "20230426",
+        "income": "20230426"
+      },
+      "revenue": 1980143475.59,
+      "n_cashflow_act": 250139267.15,
+      "grossprofit_margin": 60.95,
+      "profit_dedt": 299437432.01,
+      "capex": 213377010.23
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240426",
+        "cashflow": "20240426",
+        "fina_indicator": "20240426",
+        "income": "20240426"
+      },
+      "revenue": 2411468385.36,
+      "n_cashflow_act": 545574760.97,
+      "grossprofit_margin": 64.5037,
+      "profit_dedt": 463141427.64,
+      "capex": 256092634.56
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250429",
+        "cashflow": "20250429",
+        "fina_indicator": "20250429",
+        "income": "20250429"
+      },
+      "revenue": 2755434907.16,
+      "n_cashflow_act": 613021888.08,
+      "grossprofit_margin": 67.6535,
+      "profit_dedt": 544079798.69,
+      "capex": 269619096.15
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260428",
+        "cashflow": "20260428",
+        "fina_indicator": "20260428",
+        "income": "20260428"
+      },
+      "revenue": 3183783900.37,
+      "n_cashflow_act": 687945753.63,
+      "grossprofit_margin": 64.0941,
+      "profit_dedt": 551895689.58,
+      "capex": 254930231.13
+    }
+  },
+  "688041.SH-0-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220726",
+        "cashflow": "20220726",
+        "fina_indicator": "20220726",
+        "income": "20220726"
+      },
+      "revenue": 2310415312.15,
+      "n_cashflow_act": 597981996.17,
+      "grossprofit_margin": 55.9513,
+      "profit_dedt": 265489800.0,
+      "capex": 752547313.13
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230418",
+        "cashflow": "20230418",
+        "fina_indicator": "20230418",
+        "income": "20230418"
+      },
+      "revenue": 5125266686.59,
+      "n_cashflow_act": -43255599.33,
+      "grossprofit_margin": 52.4158,
+      "profit_dedt": 748464787.52,
+      "capex": 1381401255.92
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240412",
+        "cashflow": "20240412",
+        "fina_indicator": "20240412",
+        "income": "20240412"
+      },
+      "revenue": 6011998991.03,
+      "n_cashflow_act": 813705258.76,
+      "grossprofit_margin": 59.6686,
+      "profit_dedt": 1136358033.6,
+      "capex": 918113300.67
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250301",
+        "cashflow": "20250301",
+        "fina_indicator": "20250301",
+        "income": "20250301"
+      },
+      "revenue": 9162148135.92,
+      "n_cashflow_act": 977081091.31,
+      "grossprofit_margin": 63.7202,
+      "profit_dedt": 1815777649.92,
+      "capex": 945249705.02
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260408",
+        "cashflow": "20260408",
+        "fina_indicator": "20260408",
+        "income": "20260408"
+      },
+      "revenue": 14376889476.95,
+      "n_cashflow_act": 2096939063.47,
+      "grossprofit_margin": 57.8284,
+      "profit_dedt": 2304668898.5,
+      "capex": 1169990765.56
+    }
+  },
+  "688041.SH-1-0": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220726",
+        "cashflow": "20220726",
+        "fina_indicator": "20220726",
+        "income": "20220726"
+      },
+      "revenue": 2310415312.15,
+      "n_cashflow_act": 597981996.17,
+      "grossprofit_margin": 55.9513,
+      "profit_dedt": 265489800.0,
+      "capex": 752547313.13
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230418",
+        "cashflow": "20230418",
+        "fina_indicator": "20230418",
+        "income": "20230418"
+      },
+      "revenue": 5125266686.59,
+      "n_cashflow_act": -43255599.33,
+      "grossprofit_margin": 52.4158,
+      "profit_dedt": 748464787.52,
+      "capex": 1381401255.92
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240412",
+        "cashflow": "20240412",
+        "fina_indicator": "20240412",
+        "income": "20240412"
+      },
+      "revenue": 6011998991.03,
+      "n_cashflow_act": 813705258.76,
+      "grossprofit_margin": 59.6686,
+      "profit_dedt": 1136358033.6,
+      "capex": 918113300.67
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250301",
+        "cashflow": "20250301",
+        "fina_indicator": "20250301",
+        "income": "20250301"
+      },
+      "revenue": 9162148135.92,
+      "n_cashflow_act": 977081091.31,
+      "grossprofit_margin": 63.7202,
+      "profit_dedt": 1815777649.92,
+      "capex": 945249705.02
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260408",
+        "cashflow": "20260408",
+        "fina_indicator": "20260408",
+        "income": "20260408"
+      },
+      "revenue": 14376889476.95,
+      "n_cashflow_act": 2096939063.47,
+      "grossprofit_margin": 57.8284,
+      "profit_dedt": 2304668898.5,
+      "capex": 1169990765.56
+    }
+  },
+  "688183.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220325",
+        "cashflow": "20220325",
+        "fina_indicator": "20220325",
+        "income": "20220325"
+      },
+      "revenue": 3647394627.95,
+      "n_cashflow_act": 421454567.51,
+      "grossprofit_margin": 20.2928,
+      "profit_dedt": 228277924.97,
+      "capex": 982994797.23
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230328",
+        "cashflow": "20230328",
+        "fina_indicator": "20230328",
+        "income": "20230328"
+      },
+      "revenue": 3534688853.21,
+      "n_cashflow_act": 741041313.7,
+      "grossprofit_margin": 23.8493,
+      "profit_dedt": 273270603.45,
+      "capex": 687251958.98
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240328",
+        "cashflow": "20240328",
+        "fina_indicator": "20240328",
+        "income": "20240328"
+      },
+      "revenue": 3273012827.91,
+      "n_cashflow_act": 431380829.09,
+      "grossprofit_margin": 14.5637,
+      "profit_dedt": -43664946.38,
+      "capex": 618861142.5
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250328",
+        "cashflow": "20250328",
+        "fina_indicator": "20250328",
+        "income": "20250328"
+      },
+      "revenue": 4686630826.09,
+      "n_cashflow_act": 350728705.7,
+      "grossprofit_margin": 22.7315,
+      "profit_dedt": 327049615.14,
+      "capex": 424646042.5
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260424",
+        "cashflow": "20260424",
+        "fina_indicator": "20260424",
+        "income": "20260424"
+      },
+      "revenue": 9493763839.18,
+      "n_cashflow_act": 1621124475.95,
+      "grossprofit_margin": 31.1639,
+      "profit_dedt": 1467541389.46,
+      "capex": 1639857362.12
+    }
+  },
+  "688580.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20220428",
+        "cashflow": "20220428",
+        "fina_indicator": "20220428",
+        "income": "20220428"
+      },
+      "revenue": 430044459.65,
+      "n_cashflow_act": 157367012.6,
+      "grossprofit_margin": 74.7809,
+      "profit_dedt": 150144023.66,
+      "capex": 87344491.76
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230426",
+        "cashflow": "20230426",
+        "fina_indicator": "20230426",
+        "income": "20230426"
+      },
+      "revenue": 321621418.85,
+      "n_cashflow_act": 86168338.86,
+      "grossprofit_margin": 72.4778,
+      "profit_dedt": 76590650.79,
+      "capex": 95614845.62
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240426",
+        "cashflow": "20240426",
+        "fina_indicator": "20240426",
+        "income": "20240426"
+      },
+      "revenue": 462223134.18,
+      "n_cashflow_act": 134199612.9,
+      "grossprofit_margin": 71.7638,
+      "profit_dedt": 121726312.07,
+      "capex": 133483181.77
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250425",
+        "cashflow": "20250425",
+        "fina_indicator": "20250425",
+        "income": "20250425"
+      },
+      "revenue": 400058923.31,
+      "n_cashflow_act": 118287630.55,
+      "grossprofit_margin": 65.4485,
+      "profit_dedt": 83115416.15,
+      "capex": 113075847.21
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260428",
+        "cashflow": "20260428",
+        "fina_indicator": "20260428",
+        "income": "20260428"
+      },
+      "revenue": 462725664.61,
+      "n_cashflow_act": 176744309.66,
+      "grossprofit_margin": 66.188,
+      "profit_dedt": 121384115.98,
+      "capex": 118117619.25
+    }
+  },
+  "688612.SH": {
+    "20211231": {
+      "end_date": "20211231",
+      "disclosures": {
+        "balancesheet": "20230707",
+        "cashflow": "20230707",
+        "fina_indicator": "20230707",
+        "income": "20230707"
+      },
+      "revenue": 1695103208.69,
+      "n_cashflow_act": 154600861.95,
+      "grossprofit_margin": 21.8896,
+      "profit_dedt": 64940498.23,
+      "capex": 132302751.22
+    },
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20230707",
+        "cashflow": "20230707",
+        "fina_indicator": "20230707",
+        "income": "20230707"
+      },
+      "revenue": 3832765501.06,
+      "n_cashflow_act": 96349960.09,
+      "grossprofit_margin": 19.7577,
+      "profit_dedt": 269073704.96,
+      "capex": 367049798.77
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20240426",
+        "cashflow": "20240426",
+        "fina_indicator": "20240426",
+        "income": "20240426"
+      },
+      "revenue": 5522663044.06,
+      "n_cashflow_act": 727390841.84,
+      "grossprofit_margin": 19.8443,
+      "profit_dedt": 477911300.0,
+      "capex": 517997883.39
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20250426",
+        "cashflow": "20250426",
+        "fina_indicator": "20250426",
+        "income": "20250426"
+      },
+      "revenue": 6372419581.56,
+      "n_cashflow_act": 1027335550.99,
+      "grossprofit_margin": 17.5662,
+      "profit_dedt": 355454800.0,
+      "capex": 268722821.71
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260416",
+        "cashflow": "20260416",
+        "fina_indicator": "20260416",
+        "income": "20260416"
+      },
+      "revenue": 6341768741.97,
+      "n_cashflow_act": 831253304.08,
+      "grossprofit_margin": 20.9424,
+      "profit_dedt": 524011543.01,
+      "capex": 422558529.1
+    }
+  },
+  "688818.SH": {
+    "20221231": {
+      "end_date": "20221231",
+      "disclosures": {
+        "balancesheet": "20260122",
+        "cashflow": "20260122",
+        "fina_indicator": "20260122",
+        "income": "20260122"
+      },
+      "revenue": 2521113790.38,
+      "n_cashflow_act": 564382379.98,
+      "grossprofit_margin": 24.7437,
+      "profit_dedt": 199437900.0,
+      "capex": 397763077.58
+    },
+    "20231231": {
+      "end_date": "20231231",
+      "disclosures": {
+        "balancesheet": "20260122",
+        "cashflow": "20260122",
+        "fina_indicator": "20260122",
+        "income": "20260122"
+      },
+      "revenue": 3524041072.77,
+      "n_cashflow_act": -569518274.51,
+      "grossprofit_margin": 21.1734,
+      "profit_dedt": 147423500.0,
+      "capex": 132766766.52
+    },
+    "20241231": {
+      "end_date": "20241231",
+      "disclosures": {
+        "balancesheet": "20260122",
+        "cashflow": "20260122",
+        "fina_indicator": "20260122",
+        "income": "20260122"
+      },
+      "revenue": 3127022746.5,
+      "n_cashflow_act": 106476004.92,
+      "grossprofit_margin": 26.082,
+      "profit_dedt": 289618700.0,
+      "capex": 151983440.97
+    },
+    "20251231": {
+      "end_date": "20251231",
+      "disclosures": {
+        "balancesheet": "20260423",
+        "cashflow": "20260423",
+        "fina_indicator": "20260423",
+        "income": "20260423"
+      },
+      "revenue": 3286469322.43,
+      "n_cashflow_act": 131733696.06,
+      "grossprofit_margin": 25.3334,
+      "profit_dedt": 268416116.27,
+      "capex": 207995647.31
+    }
+  }
+}

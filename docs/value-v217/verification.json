@@ -1,0 +1,203 @@
+{
+  "code": "e57a76c",
+  "version": "mt1.v2.17.0",
+  "computed_at": "2026-12-28T20:50:57.868693+08:00",
+  "devices": {
+    "emox-OMEN-30L-Desktop-GT13-0xxx": 44,
+    "DESKTOP-OAE94K7": 44,
+    "aaa-System-Product-Name": 43,
+    "s-Z890-AERO-G": 43
+  },
+  "cash": {
+    "同口径倒挤": 105,
+    "期初变化或追溯，暂不拼期": 6,
+    "季报缺列": 1
+  },
+  "session": "2026-12-28T20:46:28.575412+08:00",
+  "bank": 10.26,
+  "parent": "/home/emox/work/data/market-tools/value-82e7-r2/forward/reader/published.json",
+  "financial_source": "/home/emox/work/data/market-tools/value-82e7/annex/financial.csv",
+  "new_requests": 0,
+  "not_published": true,
+  "operation": {
+    "started": "2026-12-28T20:50:26.903633+08:00",
+    "finished": "2026-12-28T20:50:57.830169+08:00",
+    "results": {
+      "emox-OMEN-30L-Desktop-GT13-0xxx": 44,
+      "DESKTOP-OAE94K7": 44,
+      "aaa-System-Product-Name": 43,
+      "s-Z890-AERO-G": 43
+    },
+    "new": 174
+  },
+  "host_by_label": {
+    "local": "emox-OMEN-30L-Desktop-GT13-0xxx",
+    "wsl": "DESKTOP-OAE94K7",
+    "5090": "aaa-System-Product-Name",
+    "Dual5090": "s-Z890-AERO-G"
+  },
+  "observation": {
+    "version": "mt1.v2.17.0",
+    "asof": "2026-12-28T20:55:20.160174+08:00",
+    "visible_at": "2026-12-27T16:30:56.983010+08:00",
+    "targets": 1702,
+    "counts": {
+      "未到期": 1702,
+      "期末已过缺披露": 0,
+      "失效": 0,
+      "已兑现": 0
+    },
+    "basis": {
+      "FY": 1426,
+      "Q4": 276
+    },
+    "companies": 450,
+    "issuers": 35,
+    "metrics": [],
+    "events": 0,
+    "anchors": 449,
+    "latest_session": "2026-12-28",
+    "cache_tail": "2026-12-28",
+    "horizons": {
+      "20d": {
+        "not_matured": 449,
+        "anchor_missing": 1
+      },
+      "40d": {
+        "not_matured": 449,
+        "anchor_missing": 1
+      },
+      "60d": {
+        "not_matured": 449,
+        "anchor_missing": 1
+      },
+      "6m": {
+        "not_matured": 449,
+        "anchor_missing": 1
+      },
+      "12m": {
+        "not_matured": 449,
+        "anchor_missing": 1
+      }
+    },
+    "request": "next",
+    "supplement": {
+      "catalog": "/home/emox/work/data/market-tools/value-v2/financial/user-reset-20260911T120928Z/catalog.json",
+      "pages": {
+        "income": 454,
+        "cashflow": 454,
+        "balancesheet": 454
+      },
+      "by_period": {
+        "20260930": 1359,
+        "20260630": 3
+      },
+      "page_more": 0,
+      "target_rows": 0,
+      "seller_db": "/home/emox/work/data/market-tools/value-v2/evidence/forecasts.db",
+      "reports": 627,
+      "latest_report": "20261226",
+      "reports_since": 23,
+      "read_at": "2026-12-28T20:55:20.120979+08:00"
+    },
+    "metrics_n": 0,
+    "mape_n": 0,
+    "published_at": "2026-12-28T20:55:20.231518+08:00"
+  },
+  "study": {
+    "cash": {
+      "同口径倒挤": 103,
+      "期初变化或追溯，暂不拼期": 6,
+      "累计购建回落，单季差额待核": 2,
+      "季报缺列": 1
+    },
+    "leases": 61,
+    "matched": 7,
+    "stats": 120,
+    "paths": 960,
+    "values": 748,
+    "assets": 64
+  },
+  "states": {
+    "450": {
+      "n": 450,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 112,
+        "不可估": 302,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 43,
+      "protected": 16
+    },
+    "431": {
+      "n": 431,
+      "layers": {
+        "完整基档": 23,
+        "仅财务": 108,
+        "不可估": 287,
+        "每股条件": 13
+      },
+      "rankable": 22,
+      "both": 39,
+      "protected": 16
+    }
+  },
+  "replay": {
+    "first": {
+      "not_published": true,
+      "companies": [
+        "000826.SZ",
+        "000419.SZ",
+        "600210.SH",
+        "300832.SZ",
+        "600309.SH",
+        "601928.SH",
+        "601798.SH",
+        "600916.SH",
+        "000682.SZ",
+        "000028.SZ",
+        "603015.SH",
+        "603607.SH",
+        "603210.SH",
+        "688613.SH",
+        "000411.SZ"
+      ],
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "outlook_at": "2026-12-28T20:54:37.189243+08:00"
+    },
+    "next": {
+      "not_published": true,
+      "companies": [
+        "000826.SZ",
+        "000419.SZ",
+        "600210.SH",
+        "300832.SZ",
+        "600309.SH",
+        "601928.SH",
+        "601798.SH",
+        "600916.SH",
+        "000682.SZ",
+        "000028.SZ",
+        "603015.SH",
+        "603607.SH",
+        "603210.SH",
+        "688613.SH",
+        "000411.SZ"
+      ],
+      "readers": [
+        "value_shadow.company_pack",
+        "action_integration.value_material",
+        "action_report.report_sections"
+      ],
+      "outlook_at": "2026-12-28T20:55:20.231518+08:00"
+    }
+  },
+  "checks": "77 passed, 5 skipped in 12.87s",
+  "extra": "3 passed, 6 deselected in 1.03s"
+}
