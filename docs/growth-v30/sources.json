@@ -1,0 +1,463 @@
+{
+  "issuer": {
+    "1225061352": {
+      "first_seen_at": "2026-12-29T01:50:31.628331+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225061352.PDF",
+      "ann_date": "2026-03-31",
+      "locations": [
+        {
+          "pdf_pages": [
+            8,
+            8
+          ],
+          "lines": [
+            318,
+            318
+          ]
+        },
+        {
+          "pdf_pages": [
+            16,
+            16
+          ],
+          "lines": [
+            764,
+            765
+          ]
+        },
+        {
+          "pdf_pages": [
+            18,
+            18
+          ],
+          "lines": [
+            891,
+            901
+          ]
+        }
+      ],
+      "ticker": "603986.SH"
+    },
+    "1225480384": {
+      "first_seen_at": "2026-12-29T01:49:13.163316+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225480384.PDF",
+      "ann_date": "2026-08-19",
+      "locations": [
+        {
+          "pdf_pages": [
+            134,
+            134
+          ],
+          "lines": [
+            7203,
+            7219
+          ]
+        },
+        {
+          "pdf_pages": [
+            143,
+            143
+          ],
+          "lines": [
+            7704,
+            7708
+          ]
+        },
+        {
+          "pdf_pages": [
+            79,
+            79
+          ],
+          "lines": [
+            4150,
+            4150
+          ]
+        }
+      ],
+      "ticker": "603986.SH"
+    },
+    "1225641959": {
+      "first_seen_at": "2026-12-29T01:49:08.058738+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225641959.PDF",
+      "ann_date": "2026-10-30",
+      "locations": [
+        {
+          "pdf_pages": [
+            1,
+            1
+          ],
+          "lines": [
+            39,
+            43
+          ]
+        },
+        {
+          "pdf_pages": [
+            5,
+            7
+          ],
+          "lines": [
+            273,
+            379
+          ]
+        },
+        {
+          "pdf_pages": [
+            8,
+            9
+          ],
+          "lines": [
+            402,
+            468
+          ]
+        },
+        {
+          "pdf_pages": [
+            11,
+            11
+          ],
+          "lines": [
+            574,
+            577
+          ]
+        },
+        {
+          "pdf_pages": [
+            12,
+            12
+          ],
+          "lines": [
+            617,
+            624
+          ]
+        }
+      ],
+      "ticker": "603986.SH"
+    },
+    "1225597072": {
+      "first_seen_at": "2026-12-29T01:52:46.109312+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-09/1225597072.PDF",
+      "ann_date": "2026-10-09",
+      "locations": [
+        {
+          "pdf_pages": [
+            1,
+            3
+          ],
+          "lines": [
+            1,
+            75
+          ]
+        }
+      ],
+      "ticker": "603986.SH"
+    },
+    "1225702861": {
+      "first_seen_at": "2026-12-29T01:52:35.915658+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-03/1225702861.PDF",
+      "ann_date": "2026-12-03",
+      "locations": [
+        {
+          "pdf_pages": [
+            1,
+            3
+          ],
+          "lines": [
+            1,
+            75
+          ]
+        }
+      ],
+      "ticker": "603986.SH"
+    },
+    "1224989020": {
+      "first_seen_at": "2026-12-29T01:49:56.675525+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-02-28/1224989020.PDF",
+      "ann_date": "2026-02-28",
+      "locations": [
+        {
+          "pdf_pages": [
+            16,
+            16
+          ],
+          "lines": [
+            804,
+            804
+          ]
+        },
+        {
+          "pdf_pages": [
+            34,
+            34
+          ],
+          "lines": [
+            1661,
+            1661
+          ]
+        },
+        {
+          "pdf_pages": [
+            34,
+            34
+          ],
+          "lines": [
+            1681,
+            1692
+          ]
+        }
+      ],
+      "ticker": "001309.SZ"
+    },
+    "1225522456": {
+      "first_seen_at": "2026-12-29T01:49:19.226016+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522456.PDF",
+      "ann_date": "2026-08-28",
+      "locations": [
+        {
+          "pdf_pages": [
+            178,
+            178
+          ],
+          "lines": [
+            9937,
+            9943
+          ]
+        },
+        {
+          "pdf_pages": [
+            185,
+            185
+          ],
+          "lines": [
+            10369,
+            10373
+          ]
+        },
+        {
+          "pdf_pages": [
+            124,
+            124
+          ],
+          "lines": [
+            6454,
+            6454
+          ]
+        }
+      ],
+      "ticker": "001309.SZ"
+    },
+    "1225620615": {
+      "first_seen_at": "2026-12-29T01:49:03.238349+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-26/1225620615.PDF",
+      "ann_date": "2026-10-26",
+      "locations": [
+        {
+          "pdf_pages": [
+            7,
+            7
+          ],
+          "lines": [
+            396,
+            399
+          ]
+        },
+        {
+          "pdf_pages": [
+            15,
+            17
+          ],
+          "lines": [
+            828,
+            938
+          ]
+        },
+        {
+          "pdf_pages": [
+            17,
+            18
+          ],
+          "lines": [
+            947,
+            994
+          ]
+        },
+        {
+          "pdf_pages": [
+            19,
+            19
+          ],
+          "lines": [
+            1060,
+            1067
+          ]
+        },
+        {
+          "pdf_pages": [
+            19,
+            19
+          ],
+          "lines": [
+            1090,
+            1097
+          ]
+        }
+      ],
+      "ticker": "001309.SZ"
+    },
+    "1225683398": {
+      "first_seen_at": "2026-12-29T01:50:15.967291+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-11-24/1225683398.PDF",
+      "ann_date": "2026-11-24",
+      "locations": [
+        {
+          "pdf_pages": [
+            1,
+            4
+          ],
+          "lines": [
+            1,
+            104
+          ]
+        }
+      ],
+      "ticker": "001309.SZ"
+    },
+    "1225732501": {
+      "first_seen_at": "2026-12-29T01:52:25.922179+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732501.PDF",
+      "ann_date": "2026-12-18",
+      "locations": [
+        {
+          "pdf_pages": [
+            1,
+            12
+          ],
+          "lines": [
+            1,
+            424
+          ]
+        }
+      ],
+      "ticker": "001309.SZ"
+    },
+    "1225747887": {
+      "first_seen_at": "2026-12-29T01:52:21.300412+08:00",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-28/1225747887.PDF",
+      "ann_date": "2026-12-28",
+      "locations": [
+        {
+          "pdf_pages": [
+            1,
+            5
+          ],
+          "lines": [
+            1,
+            145
+          ]
+        }
+      ],
+      "ticker": "001309.SZ"
+    }
+  },
+  "prices": {
+    "api": "daily",
+    "params": {
+      "trade_date": "20261228",
+      "fields": "ts_code,trade_date,close,vol"
+    },
+    "rows": [
+      {
+        "ts_code": "001309.SZ",
+        "trade_date": "20261228",
+        "close": "144.75",
+        "vol": "108029.61"
+      },
+      {
+        "ts_code": "603986.SH",
+        "trade_date": "20261228",
+        "close": "196.2",
+        "vol": "178940.35"
+      }
+    ],
+    "fetched_at": "2026-12-28T08:45:36.797953+00:00"
+  },
+  "forecasts": [
+    {
+      "code": "603986.SH",
+      "org": "中邮证券",
+      "fy": 2026,
+      "report_date": "20261217",
+      "first_seen_at": "2026-12-18T16:45:22.641758+08:00",
+      "report_title": "兆易创新：智联万物，焕新终端",
+      "np": 1419815.0,
+      "op_rt": 2921300.0,
+      "eps": 20.17
+    },
+    {
+      "code": "603986.SH",
+      "org": "中邮证券",
+      "fy": 2027,
+      "report_date": "20261217",
+      "first_seen_at": "2026-12-18T16:45:22.641758+08:00",
+      "report_title": "兆易创新：智联万物，焕新终端",
+      "np": 1557365.0,
+      "op_rt": 3364500.0,
+      "eps": 22.12
+    },
+    {
+      "code": "603986.SH",
+      "org": "中邮证券",
+      "fy": 2028,
+      "report_date": "20261217",
+      "first_seen_at": "2026-12-18T16:45:22.641758+08:00",
+      "report_title": "兆易创新：智联万物，焕新终端",
+      "np": 1638289.0,
+      "op_rt": 3881700.0,
+      "eps": 23.27
+    },
+    {
+      "code": "603986.SH",
+      "org": "国信证券",
+      "fy": 2026,
+      "report_date": "20261215",
+      "first_seen_at": "2026-12-16T16:45:22.763695+08:00",
+      "report_title": "兆易创新：各产品线持续发力，定制化存储打开增长空间",
+      "np": 1505400.0,
+      "op_rt": 2922800.0,
+      "eps": 21.38
+    },
+    {
+      "code": "603986.SH",
+      "org": "国信证券",
+      "fy": 2027,
+      "report_date": "20261215",
+      "first_seen_at": "2026-12-16T16:45:22.763695+08:00",
+      "report_title": "兆易创新：各产品线持续发力，定制化存储打开增长空间",
+      "np": 1680700.0,
+      "op_rt": 3648200.0,
+      "eps": 23.87
+    },
+    {
+      "code": "603986.SH",
+      "org": "国信证券",
+      "fy": 2028,
+      "report_date": "20261215",
+      "first_seen_at": "2026-12-16T16:45:22.763695+08:00",
+      "report_title": "兆易创新：各产品线持续发力，定制化存储打开增长空间",
+      "np": 1779000.0,
+      "op_rt": 4172300.0,
+      "eps": 25.27
+    }
+  ],
+  "industry": [
+    "https://www.trendforce.com/presscenter/news/20261119-13314.html",
+    "https://www.trendforce.com/presscenter/news/20260914-13235.html"
+  ],
+  "fetch": {
+    "requests": 23,
+    "pdf": 15,
+    "seconds": 25.355083832982928,
+    "first": "2026-12-29T01:49:02.503040+08:00",
+    "last": "2026-12-29T01:52:46.106182+08:00"
+  }
+}
