@@ -1,0 +1,901 @@
+{
+  "688195.SH": {
+    "firm": {
+      "name": "腾景科技",
+      "unit": "CNY",
+      "nine": 743685658.76,
+      "nine_core": 160803154.59000003,
+      "q4": 314292917.9,
+      "q4_core": 84658657.49,
+      "run": 1257171671.6,
+      "cost": 687703708.64,
+      "variable": 30304628.799999997,
+      "fixed": 200528704.2,
+      "engine": 1180157547.3359814,
+      "engine_cost": 669980327.6626695,
+      "stock": 169089752.21,
+      "ar": 310157544.82,
+      "ap": 129290816.29,
+      "da_rate": 0.15962617875821905,
+      "capex_rate": 0.6712574169473151,
+      "tax": 0.2
+    },
+    "tests": {
+      "flat": {},
+      "order20": {
+        "demand": 0.2,
+        "capacity": 0.1
+      },
+      "realize20": {
+        "demand": 0.2,
+        "capacity": 0.2
+      },
+      "price3": {
+        "asp": -0.03
+      },
+      "cost3": {
+        "unit_cost": 0.03
+      },
+      "collect30": {
+        "delay": 30
+      },
+      "ramp": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1
+      },
+      "joint": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bear": {
+        "demand": -0.1,
+        "capacity": 0,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bull": {
+        "demand": 0.2,
+        "capacity": 0.2,
+        "unit_cost": -0.02,
+        "fixed_growth": 0.1
+      }
+    },
+    "meta": {
+      "driver": "精密光学元组件与光纤器件",
+      "source_ids": [
+        "1225531148",
+        "1225619065"
+      ],
+      "weights": [
+        403088214.08,
+        429392740.86,
+        253157074.36,
+        259853986.33
+      ],
+      "source": {
+        "income0630": {
+          "ts_code": "688195.SH",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260829",
+          "f_ann_date": "20260829",
+          "revenue": 429392740.86,
+          "oper_cost": 259853986.33,
+          "biz_tax_surchg": 2520051.96,
+          "sell_exp": 10810196.55,
+          "admin_exp": 31036196.1,
+          "rd_exp": 49027812.82,
+          "operate_profit": 67171035.1,
+          "n_income_attr_p": 50082054.93,
+          "total_profit": 66413441.01,
+          "income_tax": 4546639.43,
+          "fetched_at": "2026-12-29T03:06:42.183996+08:00"
+        },
+        "income0930": {
+          "ts_code": "688195.SH",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261024",
+          "f_ann_date": "20261024",
+          "revenue": 743685658.76,
+          "oper_cost": 431779913.49,
+          "biz_tax_surchg": 4268419.49,
+          "sell_exp": 16637986.22,
+          "admin_exp": 49710082.24,
+          "rd_exp": 80486102.73,
+          "operate_profit": 146039606.76,
+          "n_income_attr_p": 96104230.88,
+          "total_profit": 145199808.69,
+          "income_tax": 20643144.69,
+          "fetched_at": "2026-12-29T03:06:42.183996+08:00"
+        },
+        "balancesheet0630": {
+          "ts_code": "688195.SH",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260829",
+          "f_ann_date": "20260829",
+          "inventories": 146298125.02,
+          "accounts_receiv": 279889645.29,
+          "notes_receiv": 8928097.68,
+          "acct_payable": 117800305.24,
+          "adv_receipts": 522716.04,
+          "contract_liab": 6756977.04,
+          "fetched_at": "2026-12-29T03:06:46.467387+08:00"
+        },
+        "balancesheet0930": {
+          "ts_code": "688195.SH",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261024",
+          "f_ann_date": "20261024",
+          "inventories": 169089752.21,
+          "accounts_receiv": 310157544.82,
+          "notes_receiv": 10496693.75,
+          "acct_payable": 129290816.29,
+          "adv_receipts": 294096.69,
+          "contract_liab": 8423046.71,
+          "fetched_at": "2026-12-29T03:06:46.467387+08:00"
+        },
+        "cashflow0630": {
+          "ts_code": "688195.SH",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260829",
+          "f_ann_date": "20260829",
+          "n_cashflow_act": 67381185.18,
+          "c_pay_acq_const_fiolta": 418591471.96,
+          "depr_fa_coga_dpba": 62176902.92,
+          "amort_intang_assets": 993232.94,
+          "lt_amort_deferred_exp": 5372186.55,
+          "fetched_at": "2026-12-29T03:06:45.428792+08:00"
+        },
+        "cashflow0930": {
+          "ts_code": "688195.SH",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261024",
+          "f_ann_date": "20261024",
+          "n_cashflow_act": 177009856.84,
+          "c_pay_acq_const_fiolta": 499204514.32,
+          "depr_fa_coga_dpba": null,
+          "amort_intang_assets": null,
+          "lt_amort_deferred_exp": null,
+          "fetched_at": "2026-12-29T03:06:45.428792+08:00"
+        }
+      }
+    }
+  },
+  "301511.SZ": {
+    "firm": {
+      "name": "德福科技",
+      "unit": "CNY",
+      "nine": 14583133446.89,
+      "nine_core": 939341170.1999989,
+      "q4": 5386571640.019999,
+      "q4_core": 396685310.03999853,
+      "run": 21546286560.079994,
+      "cost": 19094950238.84,
+      "variable": 137632217.12,
+      "fixed": 726962863.96,
+      "engine": 21011800948.23044,
+      "engine_cost": 18687323214.719463,
+      "stock": 3028584283.95,
+      "ar": 3606098485.14,
+      "ap": 1749334555.56,
+      "da_rate": 0.02442844696614517,
+      "capex_rate": 0.05266549972041775,
+      "tax": 0.2
+    },
+    "tests": {
+      "flat": {},
+      "order20": {
+        "demand": 0.2,
+        "capacity": 0.1
+      },
+      "realize20": {
+        "demand": 0.2,
+        "capacity": 0.2
+      },
+      "price3": {
+        "asp": -0.03
+      },
+      "cost3": {
+        "unit_cost": 0.03
+      },
+      "collect30": {
+        "delay": 30
+      },
+      "ramp": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1
+      },
+      "joint": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bear": {
+        "demand": -0.1,
+        "capacity": 0,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bull": {
+        "demand": 0.2,
+        "capacity": 0.2,
+        "unit_cost": -0.02,
+        "fixed_growth": 0.1
+      },
+      "pass_through": {
+        "asp": 0.1,
+        "unit_cost": 0.11243879450685614
+      },
+      "processing": {
+        "asp": 0.01
+      }
+    },
+    "meta": {
+      "driver": "两类铜箔合计",
+      "source_ids": [
+        "1225491029",
+        "1225622911"
+      ],
+      "weights": [
+        8968428297.62,
+        9196561806.87,
+        8179192761.92,
+        8357605687.46
+      ],
+      "source": {
+        "income0630": {
+          "ts_code": "301511.SZ",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260822",
+          "f_ann_date": "20260822",
+          "revenue": 9196561806.87,
+          "oper_cost": 8357605687.46,
+          "biz_tax_surchg": 28499872.23,
+          "sell_exp": 27463587.21,
+          "admin_exp": 116207964.9,
+          "rd_exp": 124128834.91,
+          "operate_profit": 453721064.23,
+          "n_income_attr_p": 263458191.26,
+          "total_profit": 439365208.41,
+          "income_tax": 60209559.6,
+          "fetched_at": "2026-12-29T03:06:47.520249+08:00"
+        },
+        "income0930": {
+          "ts_code": "301511.SZ",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261027",
+          "f_ann_date": "20261027",
+          "revenue": 14583133446.89,
+          "oper_cost": 13131343247.17,
+          "biz_tax_surchg": 43812610.33,
+          "sell_exp": 46558903.39,
+          "admin_exp": 200602896.71,
+          "rd_exp": 221474619.09,
+          "operate_profit": 777396012.71,
+          "n_income_attr_p": 467325036.96,
+          "total_profit": 762932630.31,
+          "income_tax": 110035805.82,
+          "fetched_at": "2026-12-29T03:06:47.520249+08:00"
+        },
+        "balancesheet0630": {
+          "ts_code": "301511.SZ",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260822",
+          "f_ann_date": "20260822",
+          "inventories": 2679839823.78,
+          "accounts_receiv": 3584416184.8,
+          "notes_receiv": 1354383716.64,
+          "acct_payable": 1904169181.22,
+          "adv_receipts": null,
+          "contract_liab": 11552822.42,
+          "fetched_at": "2026-12-29T03:06:49.696246+08:00"
+        },
+        "balancesheet0930": {
+          "ts_code": "301511.SZ",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261027",
+          "f_ann_date": "20261027",
+          "inventories": 3028584283.95,
+          "accounts_receiv": 3606098485.14,
+          "notes_receiv": 1339360388.8,
+          "acct_payable": 1749334555.56,
+          "adv_receipts": null,
+          "contract_liab": 40339936.23,
+          "fetched_at": "2026-12-29T03:06:49.696246+08:00"
+        },
+        "cashflow0630": {
+          "ts_code": "301511.SZ",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260822",
+          "f_ann_date": "20260822",
+          "n_cashflow_act": -612863178.56,
+          "c_pay_acq_const_fiolta": 392884842.82,
+          "depr_fa_coga_dpba": 217178316.48,
+          "amort_intang_assets": 6384275.16,
+          "lt_amort_deferred_exp": 1095130.73,
+          "fetched_at": "2026-12-29T03:06:48.568143+08:00"
+        },
+        "cashflow0930": {
+          "ts_code": "301511.SZ",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261027",
+          "f_ann_date": "20261027",
+          "n_cashflow_act": -1022454551.1,
+          "c_pay_acq_const_fiolta": 768028010.47,
+          "depr_fa_coga_dpba": null,
+          "amort_intang_assets": null,
+          "lt_amort_deferred_exp": null,
+          "fetched_at": "2026-12-29T03:06:48.568143+08:00"
+        }
+      }
+    }
+  },
+  "601138.SH": {
+    "firm": {
+      "name": "工业富联",
+      "unit": "CNY",
+      "nine": 941414498000.0,
+      "nine_core": 51856527000.0,
+      "q4": 383553853000.0,
+      "q4_core": 20862333000.0,
+      "run": 1534215412000.0,
+      "cost": 1426938140000.0,
+      "variable": 2957400000.0,
+      "fixed": 20870540000.0,
+      "engine": 1025981279431.9816,
+      "engine_cost": 966604772197.7843,
+      "stock": 188940311000.0,
+      "ar": 197454569000.0,
+      "ap": 220655866000.0,
+      "da_rate": 0.007242003959608945,
+      "capex_rate": 0.01496451460002903,
+      "tax": 0.2
+    },
+    "tests": {
+      "flat": {},
+      "order20": {
+        "demand": 0.2,
+        "capacity": 0.1
+      },
+      "realize20": {
+        "demand": 0.2,
+        "capacity": 0.2
+      },
+      "price3": {
+        "asp": -0.03
+      },
+      "cost3": {
+        "unit_cost": 0.03
+      },
+      "collect30": {
+        "delay": 30
+      },
+      "ramp": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1
+      },
+      "joint": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bear": {
+        "demand": -0.1,
+        "capacity": 0,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bull": {
+        "demand": 0.2,
+        "capacity": 0.2,
+        "unit_cost": -0.02,
+        "fixed_growth": 0.1
+      }
+    },
+    "meta": {
+      "driver": "云计算",
+      "source_ids": [
+        "1225004420",
+        "1225468066",
+        "1225639532"
+      ],
+      "weights": [
+        602678703,
+        901224002,
+        568145437,
+        838717557
+      ],
+      "source": {
+        "income0630": {
+          "ts_code": "601138.SH",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260812",
+          "f_ann_date": "20260812",
+          "revenue": 557860645000.0,
+          "oper_cost": 517969798000.0,
+          "biz_tax_surchg": 374299000.0,
+          "sell_exp": 662860000.0,
+          "admin_exp": 2861405000.0,
+          "rd_exp": 4998089000.0,
+          "operate_profit": 27807828000.0,
+          "n_income_attr_p": 23740458000.0,
+          "total_profit": 27816953000.0,
+          "income_tax": 4067872000.0,
+          "fetched_at": "2026-12-29T03:06:50.730639+08:00"
+        },
+        "income0930": {
+          "ts_code": "601138.SH",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261030",
+          "f_ann_date": "20261030",
+          "revenue": 941414498000.0,
+          "oper_cost": 874704333000.0,
+          "biz_tax_surchg": 500843000.0,
+          "sell_exp": 1275666000.0,
+          "admin_exp": 4904544000.0,
+          "rd_exp": 8172585000.0,
+          "operate_profit": 47230993000.0,
+          "n_income_attr_p": 40374611000.0,
+          "total_profit": 47247792000.0,
+          "income_tax": 6851098000.0,
+          "fetched_at": "2026-12-29T03:06:50.730639+08:00"
+        },
+        "balancesheet0630": {
+          "ts_code": "601138.SH",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260812",
+          "f_ann_date": "20260812",
+          "inventories": 192109117000.0,
+          "accounts_receiv": 127522458000.0,
+          "notes_receiv": 817000.0,
+          "acct_payable": 178458973000.0,
+          "adv_receipts": null,
+          "contract_liab": 2128384000.0,
+          "fetched_at": "2026-12-29T03:06:52.797997+08:00"
+        },
+        "balancesheet0930": {
+          "ts_code": "601138.SH",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261030",
+          "f_ann_date": "20261030",
+          "inventories": 188940311000.0,
+          "accounts_receiv": 197454569000.0,
+          "notes_receiv": 1257000.0,
+          "acct_payable": 220655866000.0,
+          "adv_receipts": null,
+          "contract_liab": 2914027000.0,
+          "fetched_at": "2026-12-29T03:06:52.797997+08:00"
+        },
+        "cashflow0630": {
+          "ts_code": "601138.SH",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260812",
+          "f_ann_date": "20260812",
+          "n_cashflow_act": 7391463000.0,
+          "c_pay_acq_const_fiolta": 9091884000.0,
+          "depr_fa_coga_dpba": 4040029000.0,
+          "amort_intang_assets": null,
+          "lt_amort_deferred_exp": null,
+          "fetched_at": "2026-12-29T03:06:51.794660+08:00"
+        },
+        "cashflow0930": {
+          "ts_code": "601138.SH",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261030",
+          "f_ann_date": "20261030",
+          "n_cashflow_act": 3215590000.0,
+          "c_pay_acq_const_fiolta": 14087811000.0,
+          "depr_fa_coga_dpba": null,
+          "amort_intang_assets": null,
+          "lt_amort_deferred_exp": null,
+          "fetched_at": "2026-12-29T03:06:51.794660+08:00"
+        }
+      }
+    }
+  },
+  "688256.SH": {
+    "firm": {
+      "name": "寒武纪",
+      "unit": "CNY",
+      "nine": 9526401914.25,
+      "nine_core": 3883356005.8999996,
+      "q4": 3530828294.6400003,
+      "q4_core": 1452655157.2200003,
+      "run": 14123313178.560001,
+      "cost": 5833714451.24,
+      "variable": 120756489.52000004,
+      "fixed": 2358221608.9199996,
+      "engine": 14120121204.71621,
+      "engine_cost": 5832355812.057318,
+      "stock": 11664658998.55,
+      "ar": 938187585.81,
+      "ap": 1826545966.75,
+      "da_rate": 0.028226172210859816,
+      "capex_rate": 0.08273127682247788,
+      "tax": 0.2
+    },
+    "tests": {
+      "flat": {},
+      "order20": {
+        "demand": 0.2,
+        "capacity": 0.1
+      },
+      "realize20": {
+        "demand": 0.2,
+        "capacity": 0.2
+      },
+      "price3": {
+        "asp": -0.03
+      },
+      "cost3": {
+        "unit_cost": 0.03
+      },
+      "collect30": {
+        "delay": 30
+      },
+      "ramp": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1
+      },
+      "joint": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bear": {
+        "demand": -0.1,
+        "capacity": 0,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bull": {
+        "demand": 0.2,
+        "capacity": 0.2,
+        "unit_cost": -0.02,
+        "fixed_growth": 0.1
+      },
+      "stock_release": {
+        "inventory_days": -60
+      }
+    },
+    "meta": {
+      "driver": "云端产品",
+      "source_ids": [
+        "1225464969",
+        "1225620944"
+      ],
+      "weights": [
+        5994218575.37,
+        5995573619.61,
+        2682359978.5,
+        2682984830.53
+      ],
+      "source": {
+        "income0630": {
+          "ts_code": "688256.SH",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260808",
+          "f_ann_date": "20260808",
+          "revenue": 5995573619.61,
+          "oper_cost": 2682984830.53,
+          "biz_tax_surchg": 70727385.27,
+          "sell_exp": 26239834.75,
+          "admin_exp": 82454649.12,
+          "rd_exp": 702466071.26,
+          "operate_profit": 2301201400.18,
+          "n_income_attr_p": 2310912080.33,
+          "total_profit": 2301212175.32,
+          "income_tax": -9539131.21,
+          "fetched_at": "2026-12-29T03:06:53.842183+08:00"
+        },
+        "income0930": {
+          "ts_code": "688256.SH",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261024",
+          "f_ann_date": "20261024",
+          "revenue": 9526401914.25,
+          "oper_cost": 4141413443.34,
+          "biz_tax_surchg": 81698793.72,
+          "sell_exp": 45457548.68,
+          "admin_exp": 149423555.05,
+          "rd_exp": 1225052567.56,
+          "operate_profit": 3708086377.2,
+          "n_income_attr_p": 3714522759.8,
+          "total_profit": 3705641538.93,
+          "income_tax": -8658204.43,
+          "fetched_at": "2026-12-29T03:06:53.842183+08:00"
+        },
+        "balancesheet0630": {
+          "ts_code": "688256.SH",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260808",
+          "f_ann_date": "20260808",
+          "inventories": 8247509484.0,
+          "accounts_receiv": 222016836.34,
+          "notes_receiv": null,
+          "acct_payable": 1075547961.85,
+          "adv_receipts": null,
+          "contract_liab": 187590707.97,
+          "fetched_at": "2026-12-29T03:06:55.991795+08:00"
+        },
+        "balancesheet0930": {
+          "ts_code": "688256.SH",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261024",
+          "f_ann_date": "20261024",
+          "inventories": 11664658998.55,
+          "accounts_receiv": 938187585.81,
+          "notes_receiv": null,
+          "acct_payable": 1826545966.75,
+          "adv_receipts": null,
+          "contract_liab": 141244389.38,
+          "fetched_at": "2026-12-29T03:06:55.991795+08:00"
+        },
+        "cashflow0630": {
+          "ts_code": "688256.SH",
+          "end_date": "20260630",
+          "report_type": "1",
+          "ann_date": "20260808",
+          "f_ann_date": "20260808",
+          "n_cashflow_act": 311314642.46,
+          "c_pay_acq_const_fiolta": 439828512.96,
+          "depr_fa_coga_dpba": 80454572.38,
+          "amort_intang_assets": 79321928.82,
+          "lt_amort_deferred_exp": 9455592.29,
+          "fetched_at": "2026-12-29T03:06:54.855979+08:00"
+        },
+        "cashflow0930": {
+          "ts_code": "688256.SH",
+          "end_date": "20260930",
+          "report_type": "1",
+          "ann_date": "20261024",
+          "f_ann_date": "20261024",
+          "n_cashflow_act": 227636767.5,
+          "c_pay_acq_const_fiolta": 788131393.89,
+          "depr_fa_coga_dpba": null,
+          "amort_intang_assets": null,
+          "lt_amort_deferred_exp": null,
+          "fetched_at": "2026-12-29T03:06:54.855979+08:00"
+        }
+      }
+    }
+  },
+  "01810.HK": {
+    "firm": {
+      "name": "小米集团",
+      "unit": "CNY",
+      "nine": 315302752000,
+      "nine_core": 7332674000,
+      "q4": 118260743123.29785,
+      "q4_core": 3370130422.9903965,
+      "run": 428958100000,
+      "cost": 342500072000,
+      "variable": 34329240000,
+      "fixed": 43583388000,
+      "engine": 90800000000,
+      "engine_cost": 73368644873.57729,
+      "stock": 108304061000,
+      "ar": 19088825000,
+      "ap": 113588776000,
+      "da_rate": 0.024394119465217988,
+      "capex_rate": 0.03338974132904822,
+      "tax": 0.2
+    },
+    "tests": {
+      "flat": {},
+      "order20": {
+        "demand": 0.2,
+        "capacity": 0.1
+      },
+      "realize20": {
+        "demand": 0.2,
+        "capacity": 0.2
+      },
+      "price3": {
+        "asp": -0.03
+      },
+      "cost3": {
+        "unit_cost": 0.03
+      },
+      "collect30": {
+        "delay": 30
+      },
+      "ramp": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1
+      },
+      "joint": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bear": {
+        "demand": -0.1,
+        "capacity": 0,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bull": {
+        "demand": 0.2,
+        "capacity": 0.2,
+        "unit_cost": -0.02,
+        "fixed_growth": 0.1
+      },
+      "ev_500000": {
+        "demand": 0.23793018073780647,
+        "capacity": 0.23793018073780647
+      },
+      "ev_600000": {
+        "demand": 0.4855162168853677,
+        "capacity": 0.4855162168853677
+      },
+      "ev_700000": {
+        "demand": 0.733102253032929,
+        "capacity": 0.733102253032929
+      }
+    },
+    "meta": {
+      "driver": "整车",
+      "source_ids": [
+        "mi26"
+      ],
+      "deliveries": 100975,
+      "q4_scenario": 150000,
+      "segment_ratio": [
+        19298511,
+        23883565
+      ]
+    }
+  },
+  "00992.HK": {
+    "firm": {
+      "name": "联想集团",
+      "unit": "USD",
+      "nine": 78768653000,
+      "nine_core": 4753810000,
+      "q4": 30237557000,
+      "q4_core": 2051363000.0,
+      "run": 120950228000,
+      "cost": 101586736000,
+      "variable": 4537176000,
+      "fixed": 6620864000,
+      "engine": 43167992498.893456,
+      "engine_cost": 36257025142.896545,
+      "stock": 20591289000,
+      "ar": 19411993000,
+      "ap": 20861808000,
+      "da_rate": 0.004687836408339282,
+      "capex_rate": 0.013702458448861858,
+      "tax": 0.2
+    },
+    "tests": {
+      "flat": {},
+      "order20": {
+        "demand": 0.2,
+        "capacity": 0.1
+      },
+      "realize20": {
+        "demand": 0.2,
+        "capacity": 0.2
+      },
+      "price3": {
+        "asp": -0.03
+      },
+      "cost3": {
+        "unit_cost": 0.03
+      },
+      "collect30": {
+        "delay": 30
+      },
+      "ramp": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1
+      },
+      "joint": {
+        "demand": 0.2,
+        "capacity": 0.1,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bear": {
+        "demand": -0.1,
+        "capacity": 0,
+        "asp": -0.03,
+        "fixed_growth": 0.1,
+        "delay": 30,
+        "inventory_days": 15
+      },
+      "bull": {
+        "demand": 0.2,
+        "capacity": 0.2,
+        "unit_cost": -0.02,
+        "fixed_growth": 0.1
+      },
+      "pipeline_0.05": {
+        "demand": 0.09266124664246395,
+        "capacity": 0.09266124664246395
+      },
+      "pipeline_0.1": {
+        "demand": 0.1853224932849279,
+        "capacity": 0.1853224932849279
+      },
+      "pipeline_0.15": {
+        "demand": 0.27798373992739184,
+        "capacity": 0.27798373992739184
+      }
+    },
+    "meta": {
+      "driver": "ISG抵销后代理",
+      "source_ids": [
+        "ln25",
+        "ln26"
+      ],
+      "segment_ratio": [
+        11344809,
+        31786450
+      ],
+      "sales_opportunity_USD": 80000000000
+    }
+  }
+}
