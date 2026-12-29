@@ -1,0 +1,15 @@
+{
+  "about":"单位归一为元。原表正负号保留；资本支出按支出额取绝对值。仅用列头明确的合并或财务汇总表，不拿投资活动净额当资本开支。",
+  "reports":{
+    "AP202411061640737906":{"cost":713819,"reason":"营业成本百万元，p3 第11/13行上下接合：末列71381及9"},
+    "AP202010301424849182":{"cash_exclude":true,"reason":"p1年标定位收入，p2多一列取与p1收入对应的成本；p3现金多一年不取尾二列"},
+    "AP202211071580008031":{"reason":"p3利润表末年误重23E，p2年标及逐项四个收入与p3一一对应，末列按24E；另列剔除该行的对照"},
+    "AP202610311831271790":{"cash_header":"2:84→3:4","reason":"现金流表从p2延到p3，按前页四列到28年"},
+    "AP202111021526552869":{"cash_header":"FY23E","reason":"英文表简年"},
+    "AP202111021526581234":{"cash_header":"FY23E","reason":"英文表简年"}
+  },
+  "hk":{
+    "01810.HK":{"file":"mi26","rows":[1498],"cols":[29490004],"name":"Property, plant and equipment","fop1":27164,"fop2":40738,"field":"EBIT","unit":"人民币"},
+    "00992.HK":{"file":"ln26","rows":[1081,1083],"cols":[2493243,485028],"name":"Property, plant and equipment + Construction-in-progress","fop0":3777,"fop1":9325,"fop2":10075,"field":"Operating profit","unit":"美元"}
+  }
+}

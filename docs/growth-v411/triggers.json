@@ -1,0 +1,22 @@
+{
+  "688256.SH": {
+    "name": "寒武纪",
+    "scope": "限制性股票激励计划的营业收入目标值。触发值是另一口径。",
+    "metric": "cumulative",
+    "end": 2028,
+    "unit": "CNY 100m",
+    "thresholds": [135, 405, 1000],
+    "date": "2026-10-24",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-10-24/1225621664.PDF#page=2"
+  },
+  "688195.SH": {
+    "name": "腾景科技",
+    "scope": "股票期权激励计划草案列示的经审计营业收入年度目标。",
+    "metric": "single",
+    "end": 2029,
+    "unit": "CNY 100m",
+    "thresholds": [18, 27, 40],
+    "date": "2026-12-02",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699725.PDF#page=3"
+  }
+}

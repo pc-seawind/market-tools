@@ -1,0 +1,235 @@
+{
+  "queries": 72,
+  "requested_rows": 4403,
+  "series_completed": "2026-12-30T02:25:41.799698+08:00",
+  "hk_prior": 2,
+  "hk_new": 14,
+  "base_dates": "财报与卖方截面20261228；价格、换汇20261229；研究20261230",
+  "preexisting": "V4.10的221份报告登记、2027经营假设与权益桥。该目录不包含原报告全文或账户资料。",
+  "work": {
+    "facts": {
+      "version": "mt1.growth.4.11",
+      "at": "2026-12-30T02:31:54.881264+08:00",
+      "reg": 189,
+      "actual": 1022,
+      "reports": 221,
+      "status": {
+        "收入成本三年齐": 215,
+        "缺第三年收入": 2,
+        "缺第三年成本": 1,
+        "前表收入对未取得": 3
+      },
+      "cash": 156
+    },
+    "check": {
+      "version": "mt1.growth.4.11",
+      "at": "2026-12-30T02:34:02.581942+08:00",
+      "hosts": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 10,
+        "DESKTOP-OAE94K7": 10,
+        "aaa-System-Product-Name": 10,
+        "s-Z890-AERO-G": 9
+      },
+      "rows": {
+        "fits": 39,
+        "back": 2718,
+        "multi": 1512,
+        "scores": 1984
+      },
+      "runs": [
+        {
+          "started": "2026-12-30T02:33:36.990192+08:00",
+          "finished": "2026-12-30T02:34:01.283758+08:00",
+          "results": {
+            "emox-OMEN-30L-Desktop-GT13-0xxx": 10,
+            "DESKTOP-OAE94K7": 10,
+            "aaa-System-Product-Name": 10,
+            "s-Z890-AERO-G": 9
+          },
+          "new": 39
+        }
+      ]
+    },
+    "path": {
+      "version": "mt1.growth.4.12",
+      "closed": "2026-12-30T02:44:14.477606+08:00",
+      "hosts": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "DESKTOP-OAE94K7": 2,
+        "aaa-System-Product-Name": 2,
+        "s-Z890-AERO-G": 2
+      },
+      "counts": {
+        "annual": 623,
+        "values": 315,
+        "duration": 48,
+        "required": 96,
+        "cycle": 73,
+        "replay": 149,
+        "expect": 78,
+        "reference": 8
+      },
+      "runs": [
+        {
+          "started": "2026-12-30T02:43:45.198074+08:00",
+          "finished": "2026-12-30T02:44:03.854875+08:00",
+          "results": {
+            "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+            "DESKTOP-OAE94K7": 2,
+            "aaa-System-Product-Name": 2,
+            "s-Z890-AERO-G": 2
+          },
+          "new": 8
+        },
+        {
+          "started": "2026-12-30T02:44:14.444078+08:00",
+          "finished": "2026-12-30T02:44:14.454143+08:00",
+          "results": {
+            "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+            "DESKTOP-OAE94K7": 2,
+            "aaa-System-Product-Name": 2,
+            "s-Z890-AERO-G": 2
+          },
+          "new": 0
+        }
+      ]
+    },
+    "frontier": {
+      "version": "mt1.growth.4.13",
+      "at": "2026-12-30T02:47:54.258071+08:00",
+      "counts": {
+        "valid": 464,
+        "efficiency": 18,
+        "history": 190,
+        "runs": 72,
+        "projections": 24,
+        "comp": 14,
+        "component": 108,
+        "boundary": 84,
+        "strength": 18,
+        "scores": 54
+      },
+      "hosts": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 10,
+        "DESKTOP-OAE94K7": 9,
+        "aaa-System-Product-Name": 9,
+        "s-Z890-AERO-G": 9
+      },
+      "runs": [
+        {
+          "started": "2026-12-30T02:47:32.273854+08:00",
+          "finished": "2026-12-30T02:47:54.195303+08:00",
+          "results": {
+            "emox-OMEN-30L-Desktop-GT13-0xxx": 10,
+            "DESKTOP-OAE94K7": 9,
+            "aaa-System-Product-Name": 9,
+            "s-Z890-AERO-G": 9
+          },
+          "new": 37
+        }
+      ]
+    },
+    "joint": {
+      "version": "mt1.growth.4.14",
+      "finished": "2026-12-30T02:52:26.300681+08:00",
+      "counts": {
+        "fit": 36,
+        "blocks": 1218,
+        "forecast": 42,
+        "errors": 438,
+        "omit": 246,
+        "funding": 8,
+        "scores": 48
+      },
+      "hosts": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 8,
+        "DESKTOP-OAE94K7": 8,
+        "aaa-System-Product-Name": 7,
+        "s-Z890-AERO-G": 7
+      },
+      "runs": [
+        {
+          "started": "2026-12-30T02:52:04.356538+08:00",
+          "finished": "2026-12-30T02:52:26.259885+08:00",
+          "results": {
+            "emox-OMEN-30L-Desktop-GT13-0xxx": 8,
+            "DESKTOP-OAE94K7": 8,
+            "aaa-System-Product-Name": 7,
+            "s-Z890-AERO-G": 7
+          },
+          "new": 30
+        }
+      ]
+    },
+    "duration": {
+      "version": "mt1.growth.4.15",
+      "closed": "2026-12-30T02:55:51.261762+08:00",
+      "hosts": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+        "DESKTOP-OAE94K7": 2,
+        "s-Z890-AERO-G": 1
+      },
+      "counts": {
+        "linked": 114,
+        "means": 108,
+        "fade": 54,
+        "memory": 12,
+        "omit": 98,
+        "goals": 2
+      },
+      "runs": [
+        {
+          "started": "2026-12-30T02:55:39.239392+08:00",
+          "finished": "2026-12-30T02:55:51.255704+08:00",
+          "results": {
+            "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+            "DESKTOP-OAE94K7": 2,
+            "s-Z890-AERO-G": 1
+          },
+          "new": 1
+        }
+      ]
+    },
+    "rent": {
+      "closed": "2026-12-30T03:07:55.822348+08:00",
+      "version": "mt1.growth.4.16",
+      "n": 37,
+      "hosts": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 10,
+        "DESKTOP-OAE94K7": 9,
+        "aaa-System-Product-Name": 9,
+        "s-Z890-AERO-G": 9
+      },
+      "rows": {
+        "tests": 524,
+        "stress": 80,
+        "paths": 355
+      },
+      "runs": [
+        {
+          "started": "2026-12-30T03:07:33.821307+08:00",
+          "finished": "2026-12-30T03:07:55.795808+08:00",
+          "results": {
+            "emox-OMEN-30L-Desktop-GT13-0xxx": 10,
+            "DESKTOP-OAE94K7": 9,
+            "aaa-System-Product-Name": 9,
+            "s-Z890-AERO-G": 9
+          },
+          "new": 37
+        }
+      ]
+    }
+  },
+  "notes": [
+    "4.12初次分片均已返回；首轮汇总访问了非存储股不适用的周期表，修正汇总后直接用原8份结果。没有重算。",
+    "4.15首次5090经跳转握手超时，未开始计算；只补688195.SH的一件，保留首次错误回执。",
+    "4.16首轮返回缺少分片公司代码，收割失败，无一组已接收；补返回字段和测试，只续这批未入库项。任务表只计有效交回件。"
+  ],
+  "hosts": {
+    "emox-OMEN-30L-Desktop-GT13-0xxx": 43,
+    "aaa-System-Product-Name": 37,
+    "s-Z890-AERO-G": 37,
+    "DESKTOP-OAE94K7": 40
+  },
+  "completed": 157
+}

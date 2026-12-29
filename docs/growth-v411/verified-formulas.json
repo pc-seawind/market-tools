@@ -1,0 +1,12 @@
+{
+  "engine": "HyperFormula 3.1.0",
+  "sheets": 12,
+  "formulas": 1614,
+  "errors": 0,
+  "valuationChecks": 72,
+  "cashRootChecks": 42,
+  "terminalLossChecks": 8,
+  "memoryBoundaries": 4,
+  "cohortBoundaries": 2,
+  "restored": true
+}
