@@ -1,0 +1,28 @@
+{
+  "688256.SH":{
+    "company":"寒武纪","source":"1225620944","scope":"2026年9月合并；人民币元","table_lines":"310–324,345–346,366–369","ppe":646707615.78,"cip":191415607.70,"prepaid":3044359094.99,"advance":141244389.38,"pay_bills":4966114890.12,"recv_bills":null,"trading":3810568071.90,
+    "units":[{"label":"智能芯片及板卡等效篮子","revenue25":6476855244.59,"sales25":117436,"production25":127673,"share26":1,"unit":"等效片"}],
+    "history":"1225007336 p27–28：云端收入含组合产品，销量为智能芯片及板卡口径，除法不是芯片单价或确定产能。",
+    "goal":"https://static.cninfo.com.cn/finalpage/2026-10-24/1225621664.PDF",
+    "exposure27":1.285,"cumulative":[13500000000,40500000000,100000000000]
+  },
+  "688195.SH":{
+    "company":"腾景科技","source":"1225619065","scope":"2026年9月合并；人民币元","table_lines":"314–333,349–350,370–373","ppe":1071666058.88,"cip":17122529.45,"prepaid":4413436.89,"advance":8423046.71,"pay_bills":106824726.46,"recv_bills":10496693.75,"trading":100267285.01,
+    "units":[{"label":"精密光学元组件","revenue25":459115827.08,"sales25":87217475.29,"production25":84672780.55,"share26":334448698.40,"unit":"件"},{"label":"光纤器件","revenue25":96088005.31,"sales25":2515691,"production25":2510551,"share26":68639515.68,"unit":"件"},{"label":"光测试仪器","revenue25":28472319.25,"sales25":972,"production25":923,"share26":22541014.91,"unit":"台"},{"label":"其他","share26":3763511.87}],
+    "history":"1225177429 p43–44 分产品产销量、收入；1225531148 2026H1 合同收入及成本，其他保留不推件数。",
+    "goal":"https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12759116&stockid=688195",
+    "exposure27":1.8409613909486064,"goals":[1800000000,2700000000,4000000000]
+  },
+  "601138.SH":{
+    "company":"工业富联","source":"1225639532","scope":"2026年9月合并；人民币千元×1000，表内此处已转元","table_lines":"356–369,385–386,411–414","ppe":24804536000,"cip":13429672000,"prepaid":461142000,"advance":2914027000,"pay_bills":null,"recv_bills":1257000,"trading":232151000,
+    "history":"三季报第75–85行的云计算、AI-ASIC、AI-GPU与交换机不是可相加的计量单位。",
+    "exposure27":1.285
+  },
+  "301511.SZ":{
+    "company":"德福科技","source":"1225622911","scope":"2026年9月合并；人民币元","table_lines":"293–306,326–327,347–350","ppe":6847582476.80,"cip":650562863.35,"prepaid":373664224.62,"advance":40339936.23,"pay_bills":1651813997.84,"recv_bills":1339360388.80,"trading":null,
+    "history":"1225491029 第426、465、526行：5万吨项目、铜价加加工费、已建成19.5万吨；下列4.6万吨仅是研报拆分，非公司销量。",
+    "quarter_tons":46000,"capacity":195000,"project":50000,
+    "estimate":"https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849965741221/index.phtml",
+    "ir":"https://static.cninfo.com.cn/finalpage/2026-10-30/1225649166.PDF"
+  }
+}

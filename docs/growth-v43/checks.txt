@@ -1,0 +1,15 @@
+开发验证｜2026-12-30 北京时间。与原模型运行隔离。
+python -m pytest -q tests/test_growth*.py
+Running as unit: growth410-tests-1798564629.service
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 0.45s
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 739ms
+CPU time consumed: 722ms
+Memory peak: 3.2M
+Memory swap peak: 0B
+工作簿独立重算，HyperFormula 3.1.0，未调用证券数据源
+{"checked":728,"errors":0,"examples":[]}
+八股基准及逐股延收、增长、资本变动、正根回代、亏损共六类场景正常。

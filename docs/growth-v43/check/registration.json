@@ -1,0 +1,1 @@
+{"at": "2026-12-29T23:47:39.618035+08:00", "v": "mt1.growth.4.3", "training": "33 peers minus test firm; FY and 9M prior verified issuer years, no held firms", "mapping": "keep group 0/1; divide 2/3 by expected CFO after capex, no extension outside support", "tests": ["Brier versus sector and V4.1", "growth mean and median absolute errors"]}

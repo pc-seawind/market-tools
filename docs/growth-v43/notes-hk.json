@@ -1,0 +1,4 @@
+{
+  "01810.HK":{"broker":"UOB Kay Hian","date":"2026-11-25","read_bj":"2026-12-30 00:49:35","url":"https://uobkh.com.sg/strapi-uploads/2_Xiaomi_Corp_1810_HK_7de1df2b07.pdf","period":"12月31日截止自然年","origin":433704,"next":458592,"later":513479,"unit":"人民币百万元","location":"p1 Key Financials / Net turnover；2026F、2027F、2028F"},
+  "00992.HK":{"broker":"UOB Kay Hian","date":"2026-11-20","read_bj":"2026-12-30 00:49:49","url":"https://uobkh.com.hk/strapi-uploads/Lenovo_Group_992_HK_0c2edd3f68.pdf","period":"3月31日截止财年，非自然年","origin":114819,"next":130909,"later":137500,"unit":"美元百万元","location":"p1 Key Financials / Net turnover；2027F、2028F、2029F"}
+}
