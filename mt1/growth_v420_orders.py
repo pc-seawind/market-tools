@@ -60,4 +60,25 @@ def calculate(x, flow=None, perpetuity=None):
         )
         u += buy - q
         inv, ar, ap, pre, last = stock, recv, due, deposit, q
+    # delay15 保留作旧接口单季值，不可相加。
+    for r, extended in zip(rows, delay_path(rows, [0] + [15] * 8), strict=True):
+        r.update(extended)
     return dict(code=x["code"], rows=rows)
+
+
+def delay_path(rows, days):
+    """独立冲击不能累计。连续延收只扣应收存量变化，解除时释放。"""
+    previous = 0
+    for r, d in zip(rows, days, strict=True):
+        balance = r["sales"] * d / 91.25
+        yield dict(
+            period=r["period"],
+            sales=r["sales"],
+            net=r["net"],
+            isolated15_nonadditive=r["net"] - r["sales"] * 15 / 91.25,
+            days=d,
+            extra_ar=balance,
+            delta_ar=balance - previous,
+            sustained=r["net"] - balance + previous,
+        )
+        previous = balance
