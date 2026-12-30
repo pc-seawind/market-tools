@@ -1,0 +1,124 @@
+{
+  "hosts": [
+    {
+      "local": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 58965692,
+        "load": 0.64501953125,
+        "cores": 20,
+        "eligible": true,
+        "leases": "2818045 /home/emox/work/data/market-tools/growth-v421/.lock\n2818045 /home/emox/work/data/market-tools/growth-v421/terminal36/.lock\n3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n"
+      },
+      "wsl": {
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 48184636,
+        "load": 0.0,
+        "cores": 16,
+        "eligible": true,
+        "leases": ""
+      },
+      "5090": {
+        "host": "aaa-System-Product-Name",
+        "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+        "available_kib": 117654892,
+        "load": 4.91845703125,
+        "cores": 32,
+        "eligible": true,
+        "leases": ""
+      },
+      "Dual5090": {
+        "host": "s-Z890-AERO-G",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 120763676,
+        "load": 2.31591796875,
+        "cores": 24,
+        "eligible": true,
+        "leases": ""
+      }
+    }
+  ],
+  "runs": [
+    {
+      "started": "2026-12-31T06:49:19.385397+08:00",
+      "finished": "2026-12-31T06:49:37.272550+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "DESKTOP-OAE94K7": 2,
+        "aaa-System-Product-Name": 2,
+        "s-Z890-AERO-G": 2
+      },
+      "new": 8
+    },
+    {
+      "started": "2026-12-31T06:49:57.505707+08:00",
+      "finished": "2026-12-31T06:49:57.537406+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "DESKTOP-OAE94K7": 2,
+        "aaa-System-Product-Name": 2,
+        "s-Z890-AERO-G": 2
+      },
+      "new": 0
+    }
+  ],
+  "items": {
+    "688256.SH": {
+      "computed_at": "2026-12-30T22:49:30.966121+00:00",
+      "received_at": "2026-12-31T06:49:30.975992+08:00",
+      "version": "mt1.growth.4.21.1",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "seconds": 0.0016477406024932861
+    },
+    "688195.SH": {
+      "computed_at": "2026-12-30T22:49:33.271224+00:00",
+      "received_at": "2026-12-31T06:49:35.923699+08:00",
+      "version": "mt1.growth.4.21.1",
+      "host": "DESKTOP-OAE94K7",
+      "seconds": 0.0009444870011066087
+    },
+    "01810.HK": {
+      "computed_at": "2026-12-30T22:49:36.454575+00:00",
+      "received_at": "2026-12-31T06:49:37.222521+08:00",
+      "version": "mt1.growth.4.21.1",
+      "host": "aaa-System-Product-Name",
+      "seconds": 0.001237659715116024
+    },
+    "001309.SZ": {
+      "computed_at": "2026-12-30T22:49:36.098371+00:00",
+      "received_at": "2026-12-31T06:49:36.939721+08:00",
+      "version": "mt1.growth.4.21.1",
+      "host": "s-Z890-AERO-G",
+      "seconds": 0.0017240649976884015
+    },
+    "603986.SH": {
+      "computed_at": "2026-12-30T22:49:30.969046+00:00",
+      "received_at": "2026-12-31T06:49:30.981135+08:00",
+      "version": "mt1.growth.4.21.1",
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "seconds": 0.001700425986200571
+    },
+    "601138.SH": {
+      "computed_at": "2026-12-30T22:49:33.273657+00:00",
+      "received_at": "2026-12-31T06:49:35.931427+08:00",
+      "version": "mt1.growth.4.21.1",
+      "host": "DESKTOP-OAE94K7",
+      "seconds": 0.001216361999468063
+    },
+    "301511.SZ": {
+      "computed_at": "2026-12-30T22:49:36.456740+00:00",
+      "received_at": "2026-12-31T06:49:37.248369+08:00",
+      "version": "mt1.growth.4.21.1",
+      "host": "aaa-System-Product-Name",
+      "seconds": 0.0010819490998983383
+    },
+    "00992.HK": {
+      "computed_at": "2026-12-30T22:49:36.101178+00:00",
+      "received_at": "2026-12-31T06:49:36.947147+08:00",
+      "version": "mt1.growth.4.21.1",
+      "host": "s-Z890-AERO-G",
+      "seconds": 0.0013851740004611202
+    }
+  }
+}
