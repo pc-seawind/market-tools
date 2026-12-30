@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312522000048/mu-20220901.htm",
+    "fy": 2022,
+    "visible": "2022-12-01",
+    "dram": 11,
+    "nand": 8
+  },
+  {
+    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312523000054/mu-20230831.htm",
+    "fy": 2023,
+    "visible": "2023-12-01",
+    "dram": -8,
+    "nand": 8
+  },
+  {
+    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312524000027/mu-20240829.htm",
+    "fy": 2024,
+    "visible": "2024-12-01",
+    "dram": 45,
+    "nand": 32
+  },
+  {
+    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm",
+    "fy": 2025,
+    "visible": "2025-12-01",
+    "dram": 15,
+    "nand": 18
+  },
+  {
+    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+    "fy": 2026,
+    "visible": "2026-12-01",
+    "dram": 25,
+    "nand": 25
+  }
+]

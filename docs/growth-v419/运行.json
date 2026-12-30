@@ -1,0 +1,140 @@
+{
+  "six-hosts": [
+    {
+      "local": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 56420068,
+        "load": 0.9384765625,
+        "cores": 20,
+        "eligible": true,
+        "leases": "3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n1819233 /home/emox/work/data/market-tools/growth-v419/six/.lock\n"
+      },
+      "wsl": {
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 48222756,
+        "load": 0.0732421875,
+        "cores": 16,
+        "eligible": true,
+        "leases": ""
+      },
+      "5090": {
+        "host": "aaa-System-Product-Name",
+        "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+        "available_kib": 114214360,
+        "load": 4.9931640625,
+        "cores": 32,
+        "eligible": true,
+        "leases": "4017297 /home/aaa/sry/data/resource-manager/leases/gpu0.lock\n"
+      },
+      "Dual5090": {
+        "host": "s-Z890-AERO-G",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 113526336,
+        "load": 2.8984375,
+        "cores": 24,
+        "eligible": true,
+        "leases": "838928 /home/s/sry/data/resource-manager/leases/gpu1.lock\n"
+      }
+    }
+  ],
+  "six-runs": [
+    {
+      "started": "2026-12-31T04:10:24.435421+08:00",
+      "finished": "2026-12-31T04:10:43.894407+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "DESKTOP-OAE94K7": 2,
+        "aaa-System-Product-Name": 1,
+        "s-Z890-AERO-G": 1
+      },
+      "new": 6
+    },
+    {
+      "started": "2026-12-31T04:11:46.385967+08:00",
+      "finished": "2026-12-31T04:11:46.446763+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "DESKTOP-OAE94K7": 2,
+        "aaa-System-Product-Name": 1,
+        "s-Z890-AERO-G": 1
+      },
+      "new": 0
+    },
+    {
+      "started": "2026-12-31T04:12:59.276602+08:00",
+      "finished": "2026-12-31T04:12:59.341178+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "DESKTOP-OAE94K7": 2,
+        "aaa-System-Product-Name": 1,
+        "s-Z890-AERO-G": 1
+      },
+      "new": 0
+    },
+    {
+      "started": "2026-12-31T04:14:16.665574+08:00",
+      "finished": "2026-12-31T04:14:16.725256+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "DESKTOP-OAE94K7": 2,
+        "aaa-System-Product-Name": 1,
+        "s-Z890-AERO-G": 1
+      },
+      "new": 0
+    }
+  ],
+  "cases-hosts": [
+    {
+      "local": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 56053340,
+        "load": 2.72998046875,
+        "cores": 20,
+        "eligible": true,
+        "leases": "1836045 /home/emox/work/data/market-tools/growth-v419/cases/.lock\n3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n"
+      },
+      "wsl": {
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 48218480,
+        "load": 0.00341796875,
+        "cores": 16,
+        "eligible": true,
+        "leases": ""
+      },
+      "5090": {
+        "eligible": false,
+        "error": "Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6', 'office', 'ssh -o BatchMode=yes -o ConnectTimeout=6 5090 \\'python3 -I -c \\'\"\\'\"\\'import os,socket,sys,shutil,json\\nmem=int(open(\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'/proc/meminfo\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\').read().split(\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'MemAvailable:\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\')[1].split()[0])\\nprint(json.dumps(dict(host=socket.gethostname(), python=sys.version, available_kib=mem,\\n                      load=os.getloadavg()[0],cores=os.cpu_count(),\\n                      eligible=sys.version_info[:2]>=(3,10) and mem>512*1024 and\\n                      os.getloadavg()[0]<os.cpu_count() and bool(shutil.which(\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'flock\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\')))))\\'\"\\'\"\\'\\'']' returned non-zero exit status 255.",
+        "stderr": "Connection timed out during banner exchange\r\nConnection to UNKNOWN port 65535 timed out\r\n"
+      },
+      "Dual5090": {
+        "eligible": false,
+        "error": "Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6', 'office', 'ssh -o BatchMode=yes -o ConnectTimeout=6 Dual5090 \\'python3 -I -c \\'\"\\'\"\\'import os,socket,sys,shutil,json\\nmem=int(open(\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'/proc/meminfo\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\').read().split(\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'MemAvailable:\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\')[1].split()[0])\\nprint(json.dumps(dict(host=socket.gethostname(), python=sys.version, available_kib=mem,\\n                      load=os.getloadavg()[0],cores=os.cpu_count(),\\n                      eligible=sys.version_info[:2]>=(3,10) and mem>512*1024 and\\n                      os.getloadavg()[0]<os.cpu_count() and bool(shutil.which(\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'flock\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\'\"\\')))))\\'\"\\'\"\\'\\'']' returned non-zero exit status 255.",
+        "stderr": "Connection timed out during banner exchange\r\nConnection to UNKNOWN port 65535 timed out\r\n"
+      }
+    }
+  ],
+  "cases-runs": [
+    {
+      "started": "2026-12-31T04:12:59.343198+08:00",
+      "finished": "2026-12-31T04:13:08.474542+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+        "DESKTOP-OAE94K7": 3
+      },
+      "new": 6
+    },
+    {
+      "started": "2026-12-31T04:14:16.727237+08:00",
+      "finished": "2026-12-31T04:14:16.744161+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+        "DESKTOP-OAE94K7": 3
+      },
+      "new": 0
+    }
+  ]
+}
