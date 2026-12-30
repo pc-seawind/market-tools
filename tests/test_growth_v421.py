@@ -146,3 +146,64 @@ class Long(unittest.TestCase):
             )
             self.assertEqual(s["A46"].value, 2035)
         wb.close()
+
+
+class WorkbookRevision(unittest.TestCase):
+    def test_fee_increment_has_one_path(self):
+        from mt1.growth_v421_sheet import evaluator
+
+        wb = load_workbook(DOC / "长期421.xlsx")
+        for s in wb:
+            cells = {
+                a.coordinate: a.value for row in s for a in row if a.value is not None
+            }
+            cells["B26"] = None
+            default = evaluator(cells)
+            self.assertEqual(cells["B34"], cells["D34"])
+            # 另取半个百分点，收入、成本、资本和摊薄固定，直接折税后费用差
+            raised = evaluator({**cells, "B34": cells["B34"] + 0.005})
+            hit = 0
+            for i in range(40, 47):
+                amount = default(f"L{i}") * 0.005
+                self.assertAlmostEqual(raised(f"W{i}") - default(f"W{i}"), amount)
+                self.assertAlmostEqual(default(f"O{i}") - raised(f"O{i}"), amount)
+                self.assertAlmostEqual(
+                    default(f"AA{i}") - raised(f"AA{i}"), amount * cells["B17"]
+                )
+                delta = amount * (1 - cells["B17"])
+                self.assertAlmostEqual(default(f"U{i}") - raised(f"U{i}"), delta)
+                hit += delta / 1.1 ** (i - 37)
+            hit += delta * (1 - 0.02 / cells["B24"]) / 0.08 / 1.1**9
+            self.assertAlmostEqual(
+                default("B38") - raised("B38"), hit / cells["B22"] / cells["B23"]
+            )
+        wb.close()
+
+    def test_sheet_receipt(self):
+        checks = rows("副本求值")
+        self.assertEqual(len({(r["公司"], r["情景"]) for r in checks}), 96)
+        self.assertEqual(sum(r["情景"] == "回代" for r in checks), 7)
+        self.assertEqual(sum(r["B38"] == "#N/A" for r in checks), 32)
+        for r in checks:
+            if r["B38"] == "#N/A":
+                self.assertEqual(r["B37"], "#N/A")
+            else:
+                self.assertLess(float(r["每股绝对差"]), 1e-9)
+                self.assertLess(float(r["台账最大绝对差"]), 1e-7)
+
+    def test_market_anchor_and_delivery(self):
+        inputs_by_name = {
+            a["name"]: a for a in json.loads((DOC / "输入.json").read_text()).values()
+        }
+        for a in rows("年度"):
+            if a["case"] != "正推" or a["year"] != "2030":
+                continue
+            x = inputs_by_name[a["name"]]
+            year, _, demand, _ = x["market"]
+            sam = (
+                demand * x["usage"] * (1 + x["density"]) ** (2030 - year) * x["access"]
+            )
+            cap = x["q"] * (1 + x["ramp"]) ** 2
+            self.assertAlmostEqual(float(a["sam"]), sam)
+            self.assertAlmostEqual(float(a["cap"]), cap)
+            self.assertAlmostEqual(float(a["qty"]), min(cap, sam * x["share30"]))

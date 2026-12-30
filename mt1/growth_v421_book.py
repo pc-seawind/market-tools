@@ -28,13 +28,16 @@ def book(path, inputs):
                 "30量",
                 "35量",
                 "延收天",
-                "费用率",
+                "费用率（可调）",
                 "28累计现金",
                 "已需融资",
             ],
             [None, 0.1, 0.02, *x["market"], 0, x["expense"], x["cash28"], x["gap28"]],
         ):
             s.append([label, val])
+        s["C34"] = "冻结费用率 →"
+        s["D34"] = x["expense"]
+        s["E34"] = "B34 增加 0.01 即费用率上升1个百分点；D34固定，规模摊薄仅计一次"
         s.append(
             [
                 "终值PV",
@@ -45,7 +48,7 @@ def book(path, inputs):
             ["每股", "=(B20+SUM(V40:V46)+B37+B21)/B22/B23", "对冻结价", "=B38-B25"]
         )
         s.append(
-            "年 周期 下游 SAM 份额 产能 计划量 实际量 单价 主收入 余部 收入 不变价 经营率 EBIT NOPAT WC 扩张 折旧 资本开支 FCFF PV 费用 累计 峰缺 超限".split()
+            "年 周期 下游 SAM 份额 产能 计划量 实际量 单价 主收入 余部 收入 不变价 经营率 EBIT NOPAT WC 扩张 折旧 资本开支 FCFF PV 费用 累计 峰缺 超限 税额".split()
         )
         for i in range(40, 47):
             t = i - 39
@@ -80,9 +83,9 @@ def book(path, inputs):
                     "=" + priced,
                     f"=J{i}+K{i}",
                     f"=H{i}*B4+{other}",
-                    f"=B15+B13*MIN({t}/2,1)-B14*MAX({t}-2,0)/5+B16*(B{i}-1)",
+                    f"=B15+B13*MIN({t}/2,1)-B14*MAX({t}-2,0)/5+B16*(B{i}-1)-(B34-D34)",
                     f"=L{i}*N{i}",
-                    f"=O{i}-MAX(0,O{i})*B17",
+                    f"=O{i}-AA{i}",
                     f"=L{i}*(B19+B33/365)",
                     f"=MAX(0,M{i}-{high})*B18",
                     f"={high}*B18/10",
@@ -93,6 +96,7 @@ def book(path, inputs):
                     f"=B35+SUM(U40:U{i})",
                     f"=MAX(B36,-MIN(X40:X{i}))",
                     f"=MAX(0,H{i}-MIN(D{i},F{i}))",
+                    f"=MAX(0,O{i})*B17",
                 ]
             )
         s.append([])
@@ -100,13 +104,15 @@ def book(path, inputs):
         for k, v in x["rest"].items():
             s.append([k, v, x["legacy"].get(k, 0.02), int(k in x["linked"])])
         s.freeze_panes = "B2"
-        for j in range(1, 27):
+        for j in range(1, 28):
             s.column_dimensions[get_column_letter(j)].width = 23 if j == 1 else 16
         for row in s:
             for cell in row:
                 if cell.row in (1, 39, 48) and cell.value is not None:
                     cell.fill = PatternFill("solid", fgColor="174460")
                     cell.font = Font(color="FFFFFF", bold=True)
+                elif cell.coordinate == "D34" or (cell.column == 1 and cell.row >= 40):
+                    cell.font = Font(color="555555")
                 elif cell.data_type == "n" and cell.value is not None:
                     cell.font = Font(color="006ADD")
                 if cell.row != 39 and cell.column != 1:
