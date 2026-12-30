@@ -1,0 +1,204 @@
+{
+  "000807.SZ": [
+    {
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "version": "growth.v4.18.r2",
+      "computed_at": "2026-12-30T19:28:05.215697+00:00",
+      "received_at": "2026-12-31T03:28:05.280781+08:00",
+      "seconds": 0.042540083173662424
+    },
+    {
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "version": "growth.v4.18.r2-check",
+      "computed_at": "2026-12-30T19:29:09.350680+00:00",
+      "received_at": "2026-12-31T03:29:09.358855+08:00",
+      "seconds": 0.01117365201935172
+    }
+  ],
+  "000933.SZ": [
+    {
+      "host": "DESKTOP-OAE94K7",
+      "version": "growth.v4.18.r2",
+      "computed_at": "2026-12-30T19:28:07.361685+00:00",
+      "received_at": "2026-12-31T03:28:08.477877+08:00",
+      "seconds": 0.028523944999960804
+    },
+    {
+      "host": "DESKTOP-OAE94K7",
+      "version": "growth.v4.18.r2-check",
+      "computed_at": "2026-12-30T19:29:11.742277+00:00",
+      "received_at": "2026-12-31T03:29:12.433425+08:00",
+      "seconds": 0.007579204000194295
+    }
+  ],
+  "002379.SZ": [
+    {
+      "host": "aaa-System-Product-Name",
+      "version": "growth.v4.18.r2",
+      "computed_at": "2026-12-30T19:28:11.382774+00:00",
+      "received_at": "2026-12-31T03:28:12.356227+08:00",
+      "seconds": 0.00044544367119669914
+    },
+    {
+      "host": "aaa-System-Product-Name",
+      "version": "growth.v4.18.r2-check",
+      "computed_at": "2026-12-30T19:29:15.406422+00:00",
+      "received_at": "2026-12-31T03:29:15.536643+08:00",
+      "seconds": 0.0002620820887386799
+    }
+  ],
+  "601600.SH": [
+    {
+      "host": "s-Z890-AERO-G",
+      "version": "growth.v4.18.r2",
+      "computed_at": "2026-12-30T19:28:10.693968+00:00",
+      "received_at": "2026-12-31T03:28:12.372526+08:00",
+      "seconds": 0.02835662000143202
+    },
+    {
+      "host": "s-Z890-AERO-G",
+      "version": "growth.v4.18.r2-check",
+      "computed_at": "2026-12-30T19:29:14.742403+00:00",
+      "received_at": "2026-12-31T03:29:14.985806+08:00",
+      "seconds": 0.007058241997583536
+    }
+  ],
+  "603986.SH": [
+    {
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "version": "growth.v4.18.r2",
+      "computed_at": "2026-12-30T19:28:05.250713+00:00",
+      "received_at": "2026-12-31T03:28:05.339287+08:00",
+      "seconds": 0.01683785207569599
+    },
+    {
+      "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+      "version": "growth.v4.18.r2-check",
+      "computed_at": "2026-12-30T19:29:09.353859+00:00",
+      "received_at": "2026-12-31T03:29:09.362016+08:00",
+      "seconds": 0.002471866086125374
+    }
+  ],
+  "001309.SZ": [
+    {
+      "host": "DESKTOP-OAE94K7",
+      "version": "growth.v4.18.r2",
+      "computed_at": "2026-12-30T19:28:07.382627+00:00",
+      "received_at": "2026-12-31T03:28:08.528838+08:00",
+      "seconds": 0.0021409119999589166
+    },
+    {
+      "host": "DESKTOP-OAE94K7",
+      "version": "growth.v4.18.r2-check",
+      "computed_at": "2026-12-30T19:29:11.742931+00:00",
+      "received_at": "2026-12-31T03:29:12.436352+08:00",
+      "seconds": 0.00016373200014641043
+    }
+  ],
+  "r2_hosts": [
+    {
+      "local": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 56764796,
+        "load": 1.04736328125,
+        "cores": 20,
+        "eligible": true,
+        "leases": "3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n1327198 /home/emox/work/data/market-tools/growth-v418/r2-control/.lock\n1327198 /home/emox/work/data/market-tools/growth-v418/r2/.lock\n"
+      },
+      "wsl": {
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 48224928,
+        "load": 0.0,
+        "cores": 16,
+        "eligible": true,
+        "leases": ""
+      },
+      "5090": {
+        "host": "aaa-System-Product-Name",
+        "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+        "available_kib": 114207104,
+        "load": 4.74169921875,
+        "cores": 32,
+        "eligible": true,
+        "leases": "4017297 /home/aaa/sry/data/resource-manager/leases/gpu0.lock\n"
+      },
+      "Dual5090": {
+        "host": "s-Z890-AERO-G",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 116200360,
+        "load": 5.41845703125,
+        "cores": 24,
+        "eligible": true,
+        "leases": ""
+      }
+    }
+  ],
+  "r2_runs": [
+    {
+      "started": "2026-12-31T03:27:51.677376+08:00",
+      "finished": "2026-12-31T03:28:12.467057+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "DESKTOP-OAE94K7": 2,
+        "aaa-System-Product-Name": 1,
+        "s-Z890-AERO-G": 1
+      },
+      "new": 6
+    }
+  ],
+  "r2-check_hosts": [
+    {
+      "local": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 58570344,
+        "load": 0.98828125,
+        "cores": 20,
+        "eligible": true,
+        "leases": "3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n1341500 /home/emox/work/data/market-tools/growth-v418/r2-control/.lock\n1341500 /home/emox/work/data/market-tools/growth-v418/r2-check/.lock\n"
+      },
+      "wsl": {
+        "host": "DESKTOP-OAE94K7",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 48226728,
+        "load": 0.0,
+        "cores": 16,
+        "eligible": true,
+        "leases": ""
+      },
+      "5090": {
+        "host": "aaa-System-Product-Name",
+        "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+        "available_kib": 114217176,
+        "load": 5.07666015625,
+        "cores": 32,
+        "eligible": true,
+        "leases": "4017297 /home/aaa/sry/data/resource-manager/leases/gpu0.lock\n"
+      },
+      "Dual5090": {
+        "host": "s-Z890-AERO-G",
+        "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+        "available_kib": 116313980,
+        "load": 5.5048828125,
+        "cores": 24,
+        "eligible": true,
+        "leases": ""
+      }
+    }
+  ],
+  "r2-check_runs": [
+    {
+      "started": "2026-12-31T03:28:57.496090+08:00",
+      "finished": "2026-12-31T03:29:15.540206+08:00",
+      "results": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 2,
+        "DESKTOP-OAE94K7": 2,
+        "aaa-System-Product-Name": 1,
+        "s-Z890-AERO-G": 1
+      },
+      "new": 6
+    }
+  ]
+}
