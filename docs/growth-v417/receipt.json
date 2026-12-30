@@ -1,0 +1,51 @@
+{
+  "phase": "growth.v4.17.2",
+  "market_day": "2026-12-30",
+  "market_fetch": "2026-12-30T16:45:28.979975+08:00",
+  "preparation": "2026-12-30T23:19:56.877744+08:00",
+  "tasks": {
+    "batch": {
+      "batches": 115,
+      "by_host": {
+        "aaa-System-Product-Name": 19,
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 63,
+        "DESKTOP-OAE94K7": 14,
+        "s-Z890-AERO-G": 19
+      },
+      "last": "2026-12-30T23:22:12.631046+08:00"
+    },
+    "stable": {
+      "batches": 46,
+      "by_host": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 16,
+        "DESKTOP-OAE94K7": 15,
+        "aaa-System-Product-Name": 15
+      },
+      "last": "2026-12-30T23:23:27.004318+08:00"
+    },
+    "reverse": {
+      "batches": 47,
+      "by_host": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 17,
+        "DESKTOP-OAE94K7": 16,
+        "s-Z890-AERO-G": 7,
+        "aaa-System-Product-Name": 7
+      },
+      "last": "2026-12-30T23:34:25.167912+08:00"
+    },
+    "owner": {
+      "batches": 47,
+      "by_host": {
+        "emox-OMEN-30L-Desktop-GT13-0xxx": 17,
+        "DESKTOP-OAE94K7": 14,
+        "s-Z890-AERO-G": 3,
+        "aaa-System-Product-Name": 13
+      },
+      "last": "2026-12-30T23:34:54.972484+08:00"
+    }
+  },
+  "backcheck": {
+    "comparisons": 94,
+    "original_19_unchanged": true
+  }
+}
