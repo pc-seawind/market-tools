@@ -1,0 +1,429 @@
+{
+  "r1": {
+    "runs": [
+      {
+        "started": "2026-12-31T17:59:41.492885+08:00",
+        "finished": "2026-12-31T18:00:05.166458+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 8
+      },
+      {
+        "started": "2026-12-31T18:02:17.728731+08:00",
+        "finished": "2026-12-31T18:02:17.842020+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 0
+      },
+      {
+        "started": "2026-12-31T18:02:40.757938+08:00",
+        "finished": "2026-12-31T18:02:40.854907+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 0
+      },
+      {
+        "started": "2026-12-31T18:03:36.147046+08:00",
+        "finished": "2026-12-31T18:03:36.249324+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 0
+      },
+      {
+        "started": "2026-12-31T18:04:23.883008+08:00",
+        "finished": "2026-12-31T18:04:23.983946+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 0
+      }
+    ],
+    "hosts": [
+      {
+        "local": {
+          "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 59711328,
+          "load": 1.0771484375,
+          "cores": 20,
+          "eligible": true,
+          "leases": "2597956 /home/emox/work/data/market-tools/growth-v422/.lock\n2597956 /home/emox/work/data/market-tools/growth-v422/r1/.lock\n3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n"
+        },
+        "wsl": {
+          "eligible": false,
+          "error": "Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6', 'wsl', 'python3 -I -c \\'import os,socket,sys,shutil,json\\nmem=int(open(\\'\"\\'\"\\'/proc/meminfo\\'\"\\'\"\\').read().split(\\'\"\\'\"\\'MemAvailable:\\'\"\\'\"\\')[1].split()[0])\\nprint(json.dumps(dict(host=socket.gethostname(), python=sys.version, available_kib=mem,\\n                      load=os.getloadavg()[0],cores=os.cpu_count(),\\n                      eligible=sys.version_info[:2]>=(3,10) and mem>512*1024 and\\n                      os.getloadavg()[0]<os.cpu_count() and bool(shutil.which(\\'\"\\'\"\\'flock\\'\"\\'\"\\')))))\\'']' returned non-zero exit status 255.",
+          "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+        },
+        "5090": {
+          "host": "aaa-System-Product-Name",
+          "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+          "available_kib": 118607912,
+          "load": 1.4951171875,
+          "cores": 32,
+          "eligible": true,
+          "leases": ""
+        },
+        "Dual5090": {
+          "host": "s-Z890-AERO-G",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 117454008,
+          "load": 3.29150390625,
+          "cores": 24,
+          "eligible": true,
+          "leases": ""
+        }
+      }
+    ],
+    "errors": [],
+    "items": {
+      "688256.SH": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "version": "mt1.growth.4.22.0",
+        "computed_at": "2026-12-31T09:59:54.944790+00:00",
+        "received_at": "2026-12-31T17:59:56.136310+08:00",
+        "seconds": 0.6021156022325158
+      },
+      "688195.SH": {
+        "host": "aaa-System-Product-Name",
+        "version": "mt1.growth.4.22.0",
+        "computed_at": "2026-12-31T10:00:01.041529+00:00",
+        "received_at": "2026-12-31T18:00:05.102098+08:00",
+        "seconds": 0.25146607495844364
+      },
+      "01810.HK": {
+        "host": "s-Z890-AERO-G",
+        "version": "mt1.growth.4.22.0",
+        "computed_at": "2026-12-31T10:00:00.603566+00:00",
+        "received_at": "2026-12-31T18:00:03.648329+08:00",
+        "seconds": 0.2954898179996235
+      },
+      "001309.SZ": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "version": "mt1.growth.4.22.0",
+        "computed_at": "2026-12-31T09:59:55.544622+00:00",
+        "received_at": "2026-12-31T17:59:56.147926+08:00",
+        "seconds": 0.5967822717502713
+      },
+      "603986.SH": {
+        "host": "aaa-System-Product-Name",
+        "version": "mt1.growth.4.22.0",
+        "computed_at": "2026-12-31T10:00:01.291364+00:00",
+        "received_at": "2026-12-31T18:00:05.113614+08:00",
+        "seconds": 0.24807200767099857
+      },
+      "601138.SH": {
+        "host": "s-Z890-AERO-G",
+        "version": "mt1.growth.4.22.0",
+        "computed_at": "2026-12-31T10:00:00.887689+00:00",
+        "received_at": "2026-12-31T18:00:03.659725+08:00",
+        "seconds": 0.2812248299997009
+      },
+      "301511.SZ": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "version": "mt1.growth.4.22.0",
+        "computed_at": "2026-12-31T09:59:56.126253+00:00",
+        "received_at": "2026-12-31T17:59:56.158509+08:00",
+        "seconds": 0.5779708521440625
+      },
+      "00992.HK": {
+        "host": "aaa-System-Product-Name",
+        "version": "mt1.growth.4.22.0",
+        "computed_at": "2026-12-31T10:00:01.544664+00:00",
+        "received_at": "2026-12-31T18:00:05.125208+08:00",
+        "seconds": 0.25137717416509986
+      }
+    }
+  },
+  "audit": {
+    "runs": [
+      {
+        "started": "2026-12-31T18:00:38.822576+08:00",
+        "finished": "2026-12-31T18:00:59.871767+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 8
+      },
+      {
+        "started": "2026-12-31T18:02:17.846451+08:00",
+        "finished": "2026-12-31T18:02:17.955531+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 0
+      },
+      {
+        "started": "2026-12-31T18:02:40.858564+08:00",
+        "finished": "2026-12-31T18:02:40.970266+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 0
+      },
+      {
+        "started": "2026-12-31T18:03:36.250807+08:00",
+        "finished": "2026-12-31T18:03:36.366393+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 0
+      },
+      {
+        "started": "2026-12-31T18:04:23.988263+08:00",
+        "finished": "2026-12-31T18:04:24.103218+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 0
+      }
+    ],
+    "hosts": [
+      {
+        "local": {
+          "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 58856964,
+          "load": 1.41796875,
+          "cores": 20,
+          "eligible": true,
+          "leases": "3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n2604698 /home/emox/work/data/market-tools/growth-v422/.lock\n2604698 /home/emox/work/data/market-tools/growth-v422/audit/.lock\n"
+        },
+        "wsl": {
+          "eligible": false,
+          "error": "Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6', 'wsl', 'python3 -I -c \\'import os,socket,sys,shutil,json\\nmem=int(open(\\'\"\\'\"\\'/proc/meminfo\\'\"\\'\"\\').read().split(\\'\"\\'\"\\'MemAvailable:\\'\"\\'\"\\')[1].split()[0])\\nprint(json.dumps(dict(host=socket.gethostname(), python=sys.version, available_kib=mem,\\n                      load=os.getloadavg()[0],cores=os.cpu_count(),\\n                      eligible=sys.version_info[:2]>=(3,10) and mem>512*1024 and\\n                      os.getloadavg()[0]<os.cpu_count() and bool(shutil.which(\\'\"\\'\"\\'flock\\'\"\\'\"\\')))))\\'']' returned non-zero exit status 255.",
+          "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+        },
+        "5090": {
+          "host": "aaa-System-Product-Name",
+          "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+          "available_kib": 118967280,
+          "load": 0.97216796875,
+          "cores": 32,
+          "eligible": true,
+          "leases": ""
+        },
+        "Dual5090": {
+          "host": "s-Z890-AERO-G",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 117600632,
+          "load": 2.716796875,
+          "cores": 24,
+          "eligible": true,
+          "leases": ""
+        }
+      }
+    ],
+    "errors": [],
+    "items": {
+      "688256.SH": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "version": "mt1.growth.4.22.0.audit",
+        "computed_at": "2026-12-31T10:00:52.096620+00:00",
+        "received_at": "2026-12-31T18:00:52.355530+08:00",
+        "seconds": 0.11110745370388031
+      },
+      "688195.SH": {
+        "host": "aaa-System-Product-Name",
+        "version": "mt1.growth.4.22.0.audit",
+        "computed_at": "2026-12-31T10:00:58.349392+00:00",
+        "received_at": "2026-12-31T18:00:59.800468+08:00",
+        "seconds": 0.057395344134420156
+      },
+      "01810.HK": {
+        "host": "s-Z890-AERO-G",
+        "version": "mt1.growth.4.22.0.audit",
+        "computed_at": "2026-12-31T10:00:57.863098+00:00",
+        "received_at": "2026-12-31T18:00:59.081693+08:00",
+        "seconds": 0.06835298800069722
+      },
+      "001309.SZ": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "version": "mt1.growth.4.22.0.audit",
+        "computed_at": "2026-12-31T10:00:52.217234+00:00",
+        "received_at": "2026-12-31T18:00:52.369852+08:00",
+        "seconds": 0.11574154533445835
+      },
+      "603986.SH": {
+        "host": "aaa-System-Product-Name",
+        "version": "mt1.growth.4.22.0.audit",
+        "computed_at": "2026-12-31T10:00:58.399262+00:00",
+        "received_at": "2026-12-31T18:00:59.815379+08:00",
+        "seconds": 0.04730046121403575
+      },
+      "601138.SH": {
+        "host": "s-Z890-AERO-G",
+        "version": "mt1.growth.4.22.0.audit",
+        "computed_at": "2026-12-31T10:00:57.920412+00:00",
+        "received_at": "2026-12-31T18:00:59.096016+08:00",
+        "seconds": 0.053948204000334954
+      },
+      "301511.SZ": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "version": "mt1.growth.4.22.0.audit",
+        "computed_at": "2026-12-31T10:00:52.341616+00:00",
+        "received_at": "2026-12-31T18:00:52.384112+08:00",
+        "seconds": 0.1190417604520917
+      },
+      "00992.HK": {
+        "host": "aaa-System-Product-Name",
+        "version": "mt1.growth.4.22.0.audit",
+        "computed_at": "2026-12-31T10:00:58.448971+00:00",
+        "received_at": "2026-12-31T18:00:59.833197+08:00",
+        "seconds": 0.047220520209521055
+      }
+    }
+  },
+  "mix": {
+    "runs": [
+      {
+        "started": "2026-12-31T18:02:40.971470+08:00",
+        "finished": "2026-12-31T18:02:59.982790+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 8
+      },
+      {
+        "started": "2026-12-31T18:03:36.367734+08:00",
+        "finished": "2026-12-31T18:03:36.441327+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 0
+      },
+      {
+        "started": "2026-12-31T18:04:24.104263+08:00",
+        "finished": "2026-12-31T18:04:24.173715+08:00",
+        "results": {
+          "emox-OMEN-30L-Desktop-GT13-0xxx": 3,
+          "aaa-System-Product-Name": 3,
+          "s-Z890-AERO-G": 2
+        },
+        "new": 0
+      }
+    ],
+    "hosts": [
+      {
+        "local": {
+          "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 59484040,
+          "load": 0.771484375,
+          "cores": 20,
+          "eligible": true,
+          "leases": "2617942 /home/emox/work/data/market-tools/growth-v422/.lock\n2617942 /home/emox/work/data/market-tools/growth-v422/mix/.lock\n3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock\n"
+        },
+        "wsl": {
+          "eligible": false,
+          "error": "Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6', 'wsl', 'python3 -I -c \\'import os,socket,sys,shutil,json\\nmem=int(open(\\'\"\\'\"\\'/proc/meminfo\\'\"\\'\"\\').read().split(\\'\"\\'\"\\'MemAvailable:\\'\"\\'\"\\')[1].split()[0])\\nprint(json.dumps(dict(host=socket.gethostname(), python=sys.version, available_kib=mem,\\n                      load=os.getloadavg()[0],cores=os.cpu_count(),\\n                      eligible=sys.version_info[:2]>=(3,10) and mem>512*1024 and\\n                      os.getloadavg()[0]<os.cpu_count() and bool(shutil.which(\\'\"\\'\"\\'flock\\'\"\\'\"\\')))))\\'']' returned non-zero exit status 255.",
+          "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed\r\nConnection closed by UNKNOWN port 65535\r\n"
+        },
+        "5090": {
+          "host": "aaa-System-Product-Name",
+          "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+          "available_kib": 117277668,
+          "load": 1.45654296875,
+          "cores": 32,
+          "eligible": true,
+          "leases": ""
+        },
+        "Dual5090": {
+          "host": "s-Z890-AERO-G",
+          "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+          "available_kib": 117811976,
+          "load": 2.88623046875,
+          "cores": 24,
+          "eligible": true,
+          "leases": ""
+        }
+      }
+    ],
+    "errors": [],
+    "items": {
+      "688256.SH": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "version": "mt1.growth.4.22.0.mix",
+        "computed_at": "2026-12-31T10:02:53.400706+00:00",
+        "received_at": "2026-12-31T18:02:53.682813+08:00",
+        "seconds": 0.13719361647963524
+      },
+      "688195.SH": {
+        "host": "aaa-System-Product-Name",
+        "version": "mt1.growth.4.22.0.mix",
+        "computed_at": "2026-12-31T10:02:59.265025+00:00",
+        "received_at": "2026-12-31T18:02:59.826294+08:00",
+        "seconds": 0.056505950167775154
+      },
+      "01810.HK": {
+        "host": "s-Z890-AERO-G",
+        "version": "mt1.growth.4.22.0.mix",
+        "computed_at": "2026-12-31T10:02:59.684562+00:00",
+        "received_at": "2026-12-31T18:02:59.976692+08:00",
+        "seconds": 0.07998822499939706
+      },
+      "001309.SZ": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "version": "mt1.growth.4.22.0.mix",
+        "computed_at": "2026-12-31T10:02:53.538846+00:00",
+        "received_at": "2026-12-31T18:02:53.684576+08:00",
+        "seconds": 0.1378802927210927
+      },
+      "603986.SH": {
+        "host": "aaa-System-Product-Name",
+        "version": "mt1.growth.4.22.0.mix",
+        "computed_at": "2026-12-31T10:02:59.321295+00:00",
+        "received_at": "2026-12-31T18:02:59.828128+08:00",
+        "seconds": 0.05609944835305214
+      },
+      "601138.SH": {
+        "host": "s-Z890-AERO-G",
+        "version": "mt1.growth.4.22.0.mix",
+        "computed_at": "2026-12-31T10:02:59.749254+00:00",
+        "received_at": "2026-12-31T18:02:59.978720+08:00",
+        "seconds": 0.06452323399935267
+      },
+      "301511.SZ": {
+        "host": "emox-OMEN-30L-Desktop-GT13-0xxx",
+        "version": "mt1.growth.4.22.0.mix",
+        "computed_at": "2026-12-31T10:02:53.677643+00:00",
+        "received_at": "2026-12-31T18:02:53.686263+08:00",
+        "seconds": 0.13841534964740276
+      },
+      "00992.HK": {
+        "host": "aaa-System-Product-Name",
+        "version": "mt1.growth.4.22.0.mix",
+        "computed_at": "2026-12-31T10:02:59.378343+00:00",
+        "received_at": "2026-12-31T18:02:59.829944+08:00",
+        "seconds": 0.05691488180309534
+      }
+    }
+  }
+}
