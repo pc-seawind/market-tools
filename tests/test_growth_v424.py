@@ -249,7 +249,7 @@ class Published(unittest.TestCase):
                 "--exit-code",
                 "098e654",
                 "--",
-                "docs/growth-v42[0123]",
+                "docs/growth-v42[0123]/*",
                 "mt1/growth_v42[0123]*",
                 "tests/test_growth_v42[0123]*",
             ],
@@ -288,3 +288,56 @@ class Published(unittest.TestCase):
                     places=7,
                 )
         self.assertEqual(len(table(DOC / "八股.csv")), 8)
+
+    def test_replay_and_independent_cash(self):
+        replay = table(DOC / "旧主复核.csv")
+        for r in replay:
+            if r["state"]:
+                self.assertEqual(r["state"], r["old_state"])
+                for k, v in r.items():
+                    if k.endswith("_diff"):
+                        self.assertAlmostEqual(float(v), 0)
+        groups = table(DOC / "独算汇总.csv")
+        self.assertGreaterEqual(len(groups), 2)
+        audit = table(DOC / "独算逐年.csv")
+        self.assertEqual(len(audit), 4 * sum(int(i["n"]) for i in groups))
+        self.assertLess(max(abs(float(r["delta"])) for r in audit), 1e-7)
+        rows = [
+            r
+            for r in table(DOC / "逐笔.csv")
+            if r["paired"] == "1"
+            and r["split"] == "新增晚"
+            and r["window"] == "完整"
+            and r["model"] == "近邻"
+            and r["h"] == "3"
+        ]
+        self.assertTrue(rows)
+        for g in groups:
+            sub = [r for r in rows if r["group"] == g["group"]]
+            self.assertEqual(len(sub), int(g["n"]))
+            for label in ("high", "positive", "joint", "funded", "persist"):
+                for k in ("tp", "fp", "tn", "fn"):
+                    cnt = sum(
+                        r["p_" + label] == str(int(k[1] == "p"))
+                        and ((r["a_" + label] == r["p_" + label]) == (k[0] == "t"))
+                        for r in sub
+                    )
+                    self.assertEqual(int(g[label + "_" + k]), cnt)
+
+    def test_revision_and_delayed_raw(self):
+        raw = table(DOC / "原始版本.csv")
+        self.assertTrue(any(r["actual"] > r["ann"] and r["ann"] for r in raw))
+        for r in raw:
+            self.assertEqual(r["clock"], max(r["actual"], r["ann"]) if r["ann"] else "")
+        anchors = table(DOC / "可见截面.csv")
+        self.assertTrue(all(i["at"] <= i["cut"] for i in anchors))
+        self.assertTrue(
+            all(i["latest"] < i["cut"] for i in table(DOC / "经验频率.csv"))
+        )
+        old = [
+            i
+            for i in table(DOC / "覆盖敏感性.csv")
+            if i["band"] == "423严格交集" and i["h"] == "3"
+        ]
+        self.assertEqual({i["model"] for i in old}, set(MODELS))
+        self.assertEqual(len({i["n"] for i in old}), 1)

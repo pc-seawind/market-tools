@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from statistics import fmean
 from .growth_v423_history import groupby, interval
-from .growth_v424_sources import OLD, table, save
+from .growth_v424_sources import OLD, DOC, table, save
 from .growth_v424_model import Fit, features, MODELS, BASE, bridge, summary
 from .growth_v424_worker import stage24
 
@@ -427,3 +427,73 @@ def report(cases, manifest, detail):
         ),
     )
     save("旧主复核", regression(detail))
+    save("覆盖敏感性", supplementary())
+
+
+def supplementary():
+    """揭盲后的覆盖敏感性。只读逐笔结果，不重新择邻、调参或改主分母。"""
+    keys = {
+        (r["code"], r["year"], r["h"])
+        for r in table(OLD / "历史逐笔.csv")
+        if r["layer"] == "主" and r["model"] == "外推"
+    }
+    groups = defaultdict(list)
+    for row in table(DOC / "逐笔.csv"):
+        code = row["code"]
+        r = {k: float(row[k]) for k in ("loss", "s0")}
+        for k in (
+            *AMOUNT,
+            "g",
+            "duration",
+            "cum",
+            "gap",
+            *LABELS,
+            "s_up",
+            "op_up",
+            "cash_up",
+            "accel_at",
+            "brake_at",
+        ):
+            for prefix in ("a_", "p_"):
+                v = row[prefix + k]
+                r[prefix + k] = float(v) if v else None
+        r.update(code=code, year=row["year"], model=row["model"])
+        if (
+            row["window"] == "年报"
+            and row["paired"] == "1"
+            and (code, row["year"], row["h"]) in keys
+        ):
+            groups["423严格交集", row["h"]].append(r)
+        if (row["split"], row["window"], row["h"]) == ("新增晚", "完整", "3") and row[
+            "model"
+        ] != "生命周期":
+            groups["不要求阶段均值", "3"].append(r)
+            if row["stage"] == "技术验证":
+                groups["技术验证", "3"].append(r)
+    for (band, h), rows in groups.items():
+        models = (
+            MODELS
+            if band == "423严格交集"
+            else tuple(k for k in MODELS if k != "生命周期")
+        )
+        cells = groupby(rows, "code", "year")
+        pools = [
+            {r["model"]: r for r in group}
+            for group in cells.values()
+            if len(group) == len(models)
+        ]
+        for model in models:
+            sub = [cell[model] for cell in pools]
+            out = dict(band=band, h=h, model=model, **stats(sub))
+            for label in LABELS:
+                out.update({label + "_" + k: v for k, v in binary(sub, label).items()})
+            if model != "近邻":
+                out.update(
+                    {
+                        "vs_" + k: v
+                        for k, v in cluster_diff(
+                            [cell["近邻"] for cell in pools], sub
+                        ).items()
+                    }
+                )
+            yield out
