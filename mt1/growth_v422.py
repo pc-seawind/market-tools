@@ -32,6 +32,10 @@ def read(p):
         return list(csv.DictReader(f))
 
 
+# 分片原字段保持不变；只在读者表头澄清合并口径。
+HEADERS = {"余部毛利调节": "集团锚差（含余部）"}
+
+
 def make(s, x, annual, parts):
     anchor = next(
         a
@@ -161,7 +165,7 @@ def make(s, x, annual, parts):
     ]
     cols = {k: get_column_letter(i) for i, k in enumerate(head + list(formulas), 1)}
     for k, c in cols.items():
-        s[c + "49"] = k
+        s[c + "49"] = HEADERS.get(k, k)
     for i, (k, v) in enumerate(
         [
             ("每股", "=(B21+B20+SUM({disc}50:{disc}56)+B41)/B19/B18"),
@@ -220,10 +224,24 @@ def make(s, x, annual, parts):
 
         for k, f in formulas.items():
             s[cols[k] + str(i)] = "=" + pattern.sub(sub, f.replace("@", str(i)))
+    # 仅为展示勾稽，不把降本二次传给成本、利润或反解。
+    saving, check = (get_column_letter(len(cols) + j) for j in (1, 2))
+    s[saving + "49"] = "反解降本额"
+    s[check + "49"] = "毛利勾稽差"
+    s["D47"] = (
+        "集团锚差含余部及集团与核心成本口径差，并非实际余部毛利。反解降本已计入成本。"
+    )
+    for i in range(50, 57):
+        s[f"{saving}{i}"] = f"=B16*{cols['收入']}{i}"
+        s[f"{check}{i}"] = (
+            f"={cols['核心毛利']}{i}+{cols['余部毛利调节']}{i}+{saving}{i}"
+            f"-({cols['收入']}{i}-{cols['成本']}{i})"
+        )
     s.freeze_panes = "B2"
     s.column_dimensions["A"].width = 24
-    for c in list(cols.values())[1:]:
+    for c in [*list(cols.values())[1:], saving, check]:
         s.column_dimensions[c].width = 17
+    s.column_dimensions[cols["余部毛利调节"]].width = 24
     for row in s:
         for cell in row:
             if cell.value is not None:

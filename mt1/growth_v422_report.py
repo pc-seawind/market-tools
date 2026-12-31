@@ -4,7 +4,7 @@ import csv
 import json
 from shutil import copyfile
 from statistics import mean
-from .growth_v422 import DATA, DOC, OLD, read, PARAM, worker
+from .growth_v422 import DATA, DOC, OLD, read, PARAM, worker, HEADERS
 
 NOTES = {
     "寒武纪": (
@@ -53,7 +53,7 @@ NOTES = {
 def save(name, rows):
     with (DOC / (name + ".csv")).open("w", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
-        w.writeheader()
+        w.writerow({key: HEADERS.get(key, key) for key in rows[0]})
         w.writerows(rows)
 
 
@@ -130,8 +130,7 @@ def industry(name, r):
 def publish(xs, results, audits, cols, extra):
     DOC.mkdir(exist_ok=True)
     book = DOC / "代际422.xlsx"
-    if not book.exists():
-        copyfile(DATA / "副本.xlsx", book)
+    copyfile(DATA / "副本.xlsx", book)
     dump(
         "运行",
         dict(
@@ -177,9 +176,12 @@ def publish(xs, results, audits, cols, extra):
                 交互=main - base - sum(effect.values()),
             )
         )
+        end = cases["演进"]["rows"][-1]
         lines = [
             f"# {name}｜{unit} · 价格万报表币 · 金额亿报表币",
             note,
+            f"\n2035演进：余收{end['余收']:.2f}亿，核心毛利{end['核心毛利']:.2f}亿，集团锚差（含余部）{end['余部毛利调节']:+.2f}亿。"
+            "锚差含集团与核心成本口径差，并非实际余部毛利。核心毛利＋集团锚差＋反解降本额＝收入−成本；降本已计入成本，不重复扣减。",
             f"\n12/29 {price:.2f}，V421 {base:.2f} → 演进 {main:.2f}（覆盖{main / price:.1%}）。价差贡献："
             + "、".join(f"{k}{d:+.2f}" for k, d in effect.items())
             + f"、交互{summary[-1]['交互']:+.2f}。各项为每股增减，不是概率。\n",

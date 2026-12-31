@@ -199,7 +199,7 @@ class Test422(unittest.TestCase):
                     )
             self.assertAlmostEqual(
                 float(r["核心毛利"])
-                + float(r["余部毛利调节"])
+                + float(r["集团锚差（含余部）"])
                 + float(r["反解降本额"])
                 - float(r["费用"]),
                 float(r["经营"]),
@@ -213,3 +213,73 @@ class Test422(unittest.TestCase):
                     for k in ["原值", "代际", "市场", "竞争", "投入", "终值", "交互"]
                 ),
             )
+
+    def test_original_receipts(self):
+        from collections import Counter
+
+        xs = json.loads((OLD / "输入.json").read_text())
+        stages = json.loads((D / "运行.json").read_text())
+        self.assertEqual(set(stages), {"r1", "audit", "mix"})
+        for stage in stages.values():
+            self.assertEqual(stage["errors"], [])
+            self.assertEqual(set(stage["items"]), set(xs))
+            self.assertEqual(sum(r["new"] for r in stage["runs"]), 8)
+            probes = stage["hosts"][0]
+            self.assertFalse(probes["wsl"]["eligible"])
+            hosts = Counter(a["host"] for a in stage["items"].values())
+            self.assertEqual(hosts, stage["runs"][0]["results"])
+            self.assertEqual(sorted(hosts.values()), [2, 3, 3])
+            self.assertEqual(
+                set(hosts), {r["host"] for r in probes.values() if r["eligible"]}
+            )
+
+    def test_revised_copy(self):
+        from shutil import copyfile
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp) / "副本.xlsx"
+            copyfile(D / "代际422.xlsx", p)
+            wb = load_workbook(p)
+        refs = {(r["公司"], r["路径"]): float(r["每股"]) for r in read(D / "稳态.csv")}
+        years = {(r["公司"], r["路径"], int(r["年"])): r for r in read(D / "年度.csv")}
+        paths = read(D / "反解.csv")
+        seen = set()
+        for s in wb:
+            cols = {a.value: a.column_letter for a in s[49]}
+            cells = {
+                a.coordinate: a.value for row in s for a in row if a.value is not None
+            }
+            options = {"演进": {}}
+            for r in paths:
+                if r["公司"] == s.title:
+                    options[r["路径"]] = {
+                        "B14": float(r["份额倍"]),
+                        "B15": float(r["净价倍"]),
+                        "B16": float(r["率差"]),
+                    }
+            self.assertEqual(len(options), 6)
+            for path, patch in options.items():
+                get = evaluator({**cells, **patch})
+                self.assertAlmostEqual(get("B40"), refs[s.title, path], places=9)
+                for i in range(50, 57):
+                    key = (s.title, path, get("A" + str(i)))
+                    seen.add(key)
+
+                    def value(k):
+                        return get(cols[k] + str(i))
+
+                    self.assertAlmostEqual(value("毛利勾稽差"), 0, places=9)
+                    self.assertAlmostEqual(
+                        value("反解降本额"), get("B16") * value("收入"), places=9
+                    )
+                    self.assertAlmostEqual(
+                        value("核心毛利")
+                        + value("集团锚差（含余部）")
+                        + value("反解降本额"),
+                        value("收入") - value("成本"),
+                        places=9,
+                    )
+                    for k in ["反解降本额", "集团锚差（含余部）", "成本", "经营"]:
+                        self.assertAlmostEqual(value(k), float(years[key][k]), places=9)
+        self.assertEqual(len(seen), 336)
