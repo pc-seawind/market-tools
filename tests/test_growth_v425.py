@@ -245,3 +245,96 @@ class Test425(unittest.TestCase):
                     Path(tmp), "pit", None, [("a", {})], version="fixture"
                 )
             self.assertEqual(done["a"]["host"], "device")
+
+    def test_growth_to_turn_and_right_censoring(self):
+        from mt1.growth_v425_diagnostics import conversion
+
+        path = [
+            dict(s=s, op=v, cash=1)
+            for s, v in ((100, -2), (120, 0), (128, 2), (125, 1))
+        ]
+        d = conversion(path, "op")
+        self.assertEqual((d["first"], d["lag"], d["run"], d["censored"]), (2, 1, 2, 1))
+        self.assertEqual(conversion(path, "cash")["due"], 0)
+        path[-1]["op"] = 0
+        self.assertEqual(conversion(path, "op")["run"], 1)
+        self.assertEqual(conversion(path, "op")["censored"], 0)
+
+    def test_exported_splits_isolated(self):
+        held = {r["code"] for r in table(DOC / "名单.csv")}
+        train = table(DOC / "训练转移.csv")
+        for r in train:
+            self.assertNotIn(r["id"].split(":")[0], held)
+        for r in table(DOC / "训练切分.csv"):
+            wanted = [
+                x["id"] for x in train if x["t"] == r["t"] and x["label"] < r["cut"]
+            ]
+            self.assertEqual(";".join(wanted), r["ids"])
+            self.assertEqual(int(r["n"]), len(wanted))
+
+    def test_exported_keyed_loss_and_cluster(self):
+        # 独立于 report 的顺序：从逐笔原量重取交集、计算聚类和逐股影响。
+        from math import sqrt
+        from statistics import mean
+        from collections import defaultdict
+
+        results = defaultdict(dict)
+        for r in table(DOC / "逐笔.csv"):
+            if (r["split"], r["h"], r["common"]) != ("晚", "3", "1"):
+                continue
+            errors = [
+                abs(float(r["p_" + k]) - float(r["a_" + k]))
+                for k in ("s", "op", "cash")
+            ]
+            results[r["model"]][r["code"], r["year"]] = mean(errors) / float(r["s0"])
+        self.assertEqual(len(results), 11)
+        for r in table(DOC / "配对.csv"):
+            if (r["split"], r["h"], r["band"]) != ("晚", "3", "交集"):
+                continue
+            a, b = results[r["model"]], results[r["ref"]]
+            self.assertEqual(a.keys(), b.keys())
+            self.assertEqual(len(a), int(r["n"]))
+            diff = {i: a[i] - b[i] for i in a}
+            n = len(diff)
+            mu = mean(diff.values())
+            totals = defaultdict(list)
+            for (c, _), d in diff.items():
+                totals[c].append(d)
+            g = len(totals)
+            self.assertEqual(g, int(r["firms"]))
+            half = (
+                1.96
+                * sqrt(
+                    sum((sum(x) - mu * len(x)) ** 2 for x in totals.values())
+                    * g
+                    / (g - 1)
+                )
+                / n
+            )
+            loo = max(
+                mean(d for (code, _), d in diff.items() if code != c) for c in totals
+            )
+            for k, v in dict(
+                delta=mu, low=mu - half, high=mu + half, loo_max=loo
+            ).items():
+                self.assertAlmostEqual(float(r[k]), v)
+
+    def test_capitalized_rollforward_not_sales(self):
+        from decimal import Decimal
+
+        total, *parts = [
+            r for r in table(DOC / "资本化.csv") if r["code"] == "603986.SH"
+        ]
+        for k in ("opening", "capitalized", "to_intangible", "closing"):
+            self.assertEqual(Decimal(total[k]), sum(Decimal(p[k]) for p in parts))
+        for p in parts:
+            self.assertEqual(
+                Decimal(p["opening"])
+                + Decimal(p["capitalized"])
+                - Decimal(p["to_intangible"]),
+                Decimal(p["closing"]),
+            )
+            self.assertAlmostEqual(
+                float(p["asp_yoy"]),
+                (100 + float(p["s_yoy_pct"])) / (100 + float(p["q_yoy_pct"])) - 1,
+            )
