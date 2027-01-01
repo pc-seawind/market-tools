@@ -18,7 +18,7 @@ from .growth_v425_sources import (
     lock,
     now,
 )
-from .value_v216 import dispatch
+from .growth_v425_dispatch import dispatch
 from .growth_v424 import by_code, outcome, training, path_table
 from .growth_v424_model import Fit
 from . import growth_v424_worker, growth_v425_worker

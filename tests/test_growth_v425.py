@@ -216,3 +216,32 @@ class Test425(unittest.TestCase):
             self.assertEqual(run.project([], [item]), 1)
             with patch.object(run, "infer", side_effect=AssertionError):
                 self.assertEqual(run.project([], [item]), 0)
+
+    def test_partial_transport_and_reentry(self):
+        import base64
+        import json
+        import subprocess
+        import zlib
+        from mt1 import growth_v425_dispatch as dispatch
+
+        row = base64.b64encode(
+            zlib.compress(json.dumps({"code": "a", "host": "device"}).encode())
+        )
+        failure = subprocess.CalledProcessError(
+            124, "timeout", output=row + b"\n" + row[:5]
+        )
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(dispatch, "run", side_effect=failure),
+        ):
+            folder = Path(tmp) / "pit"
+            for c in ("a", "b"):
+                dispatch.atomic_json(folder / "inputs" / (c + ".json"), {"facts": {}})
+            dispatch.send(folder, "local", ["a", "b"], "", "fixture")
+            self.assertEqual(dispatch.pending(folder, ["a", "b"]), ["b"])
+            self.assertEqual(len(list((folder / "errors").glob("*.json"))), 1)
+            with patch.object(dispatch, "probe", side_effect=AssertionError):
+                done = dispatch.dispatch(
+                    Path(tmp), "pit", None, [("a", {})], version="fixture"
+                )
+            self.assertEqual(done["a"]["host"], "device")

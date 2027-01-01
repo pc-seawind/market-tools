@@ -133,7 +133,7 @@ def run():
     from .growth_v425 import receipt
     from .growth_v425_sources import ROOT, DOC, PREV, table, save, lock
     from .growth_v424_worker import REQUIRED, DETAIL, OPTIONAL
-    from .value_v216 import dispatch
+    from .growth_v425_dispatch import dispatch
     from . import growth_v425_audit as worker
 
     source = {r["id"]: r for d in [PREV, DOC] for r in table(d / "原始版本.csv")}
@@ -306,5 +306,5 @@ def run():
         save("独算汇总", summary)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and __package__:
     run()
