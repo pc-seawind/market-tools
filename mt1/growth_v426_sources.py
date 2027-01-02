@@ -123,3 +123,117 @@ def freeze():
         [k for k, n in Counter((r["code"], r["year"]) for r in live).items() if n > 1]
     )
     print(" ".join(sorted({r["code"][:6] + r["name"] for r in live})))
+
+
+def pages(online):
+    import json
+    import subprocess
+    from .growth_v425_sources import (
+        FIELDS,
+        EXTRA,
+        INC,
+        BAL,
+        FREEZE,
+        URL,
+        fetch,
+        now,
+        atomic_json,
+    )
+
+    codes = sorted({r["code"] for r in table(DOC / "名单.csv") if not r["reason"]})
+    for code in codes:
+        for typ in ("1", "4"):
+            for api, extra in EXTRA.items():
+                fields = [
+                    "ts_code,end_date,report_type,ann_date,f_ann_date",
+                    FIELDS[api],
+                    extra,
+                ]
+                if api != "cashflow":
+                    fields.append(INC if api == "income" else BAL)
+                params = dict(
+                    ts_code=code,
+                    report_type=typ,
+                    start_date="20110101",
+                    end_date=FREEZE,
+                    fields=",".join(fields),
+                )
+                for i in range(4):
+                    if i:
+                        params.update(offset=str(i * 100), limit="100")
+                    p = ROOT / "source" / f"{code}-{typ}-{api}-{i}.json"
+                    if online and not p.exists():
+                        try:
+                            data = fetch(p, api, **params)
+                        except (RuntimeError, subprocess.TimeoutExpired) as exc:
+                            atomic_json(
+                                ROOT / "errors" / (now() + ".json"),
+                                dict(
+                                    page=p.name, error=type(exc).__name__, params=params
+                                ),
+                            )
+                            raise
+                        print(p.name, data["fetched_at"], flush=True)
+                    else:
+                        data = read(p)
+                    yield (
+                        dict(
+                            api=api,
+                            request=data["request_id"],
+                            seen=data["fetched_at"],
+                            url=f"https://tushare.pro/document/2?doc_id={URL[api]}",
+                        ),
+                        dict(
+                            page=p.name,
+                            params=json.dumps(params),
+                            fields=",".join(data["fields"]),
+                            n=len(data["rows"]),
+                            more=data["has_more"],
+                        ),
+                        data,
+                    )
+                    if not data["has_more"]:
+                        break
+                else:
+                    raise ValueError("分页超限:" + p.name)
+
+
+def register():
+    req, rows = [], []
+    for info, page, d in pages(False):
+        req.append(dict(**info, **page))
+        for i, r in enumerate(d["rows"], 1):
+            end = r["end_date"]
+            if end.endswith("1231") and "2011" <= end[:4] <= "2025":
+                ann, real = r["ann_date"], r["f_ann_date"]
+                rows.append(
+                    dict(
+                        id=f"426:{len(rows) + 2}",
+                        code=r["ts_code"],
+                        year=end[:4],
+                        end=end,
+                        typ=r["report_type"],
+                        ann=ann,
+                        actual=real,
+                        clock=max(ann, real or ann) if ann else None,
+                        row=i,
+                        unit="CNY",
+                        **info,
+                        **{k: r[k] for k in d["fields"][5:]},
+                    )
+                )
+    save("请求", req)
+    save("原始版本", rows)
+
+
+if __name__ == "__main__":
+    import argparse
+    from .research_work import lock
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action", choices=("collect", "register"))
+    with lock(ROOT, blocking=False):
+        if parser.parse_args().action == "collect":
+            print("登记页数", sum(1 for _ in pages(True)))
+        else:
+            register()
