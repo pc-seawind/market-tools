@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from .growth_v429_sources import save, ROOT, read
-from .growth_v429_signal import testing, owners
+from .growth_v429_signal import testing, owners, related
 from .growth_v429_results import enrich_results
 from .growth_v429_budget import by, freeze, join, contrast, metrics, uniform
 from .growth_v429_stats import paired, summary, cost, stress
@@ -88,6 +88,63 @@ def report(items, swaps):
     save("临界", costs)
 
 
+def coverage(rows):
+    for day, block in by(rows, "day").items():
+        for sector, group in {"全体": block, **by(block, "origin_sector")}.items():
+            ready = [r for r in group if r["common"]]
+            scored = [r for r in ready if r["status"] == "成熟"]
+            yield dict(
+                day=day,
+                horizon=block[0]["horizon"],
+                origin_sector=sector or "未开点",
+                total=len(group),
+                mature=sum(x["status"] == "成熟" for x in group),
+                positive=sum(x.get("hc") == 1 for x in group),
+                common=len(ready),
+                judged=len(scored),
+                winners=sum(x["hc"] for x in scored),
+                super30=sum(x["super30"] for x in scored),
+                sparse=sum(not r["problem"] and not r["common"] for r in group),
+                **Counter(r["problem"] for r in group if r["problem"]),
+            )
+
+
+def edges(items, ctrl):
+    """所有可能的单次等额替代；不可跨行相加。"""
+    for hset in by(items, "day").values():
+        for subset in by(hset, "mode").values():
+            for block in by(subset, "arm").values():
+                for pool in by(block, "sector").values():
+                    for a in (r for r in pool if r["pick"] == 1):
+                        for b in pool:
+                            if b["pick"] == 0 and not related(
+                                a["code"], b["code"], ctrl
+                            ):
+                                row = contrast(a, b)
+                                yield dict(
+                                    **{
+                                        k: row[k]
+                                        for k in (
+                                            "day",
+                                            "horizon",
+                                            "mode",
+                                            "arm",
+                                            "sector",
+                                            "selected",
+                                            "alternative",
+                                            "sel_cell",
+                                            "alt_cell",
+                                            "type",
+                                            "op_value",
+                                            "ret",
+                                            "ret_low",
+                                            "ret_high",
+                                        )
+                                    },
+                                    primary=int(a.get("peer") == b["code"]),
+                                )
+
+
 def main():
     cohort, rows = testing()
     ctrl = owners()
@@ -96,6 +153,8 @@ def main():
     join(items, rows)
     swaps = [contrast(a, b) for a, b in matched]
     save("分母", cohort)
+    save("覆盖", coverage(rows))
+    save("备选边", edges(items, ctrl))
     save("流失", flow(cohort))
     save("时点归因", rows)
     save("证券", quotes)
