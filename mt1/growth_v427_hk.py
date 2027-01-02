@@ -1,6 +1,8 @@
 """港股独立币种/财年。只接收公告明确的单季数，或有前序原值的累计量。"""
 
 import re
+from itertools import groupby
+from .growth_v427_batch import apply_batch
 from .growth_v427_clock import extrapolate, qend
 from .growth_v427_sources import ROOT, OLD, table, save, read
 from .growth_v427_dynamic import amounts, summary
@@ -71,87 +73,82 @@ def hk_quarter(events, c, q):
 
 
 def advance_hk(book, c, row):
-    if (
-        row["unit"] != UNITS[c]
-        or row["basis"] not in ("Q", "YTD")
-        or row["day"] < qend(row["i"])
-    ):
-        raise ValueError("币种、期间或现金累计口径不符")
-    book["events"].append(row)
+    advance_day(book, c, [row])
+
+
+def advance_day(book, c, rows):
+    day = rows[0]["day"]
+    for row in rows:
+        if (
+            row["unit"] != UNITS[c]
+            or row["basis"] not in ("Q", "YTD")
+            or day < qend(row["i"])
+        ):
+            raise ValueError("币种、期间或现金累计口径不符")
+    if len({r["i"] for r in rows}) != len(rows):
+        raise ValueError("同日同季须先合并为一份有效口径")
+    rows = sorted(rows, key=lambda r: r["i"])
+    book["events"].extend(rows)
     e = {v["i"]: v for v in book["events"]}
     obs = {i: hk_quarter(e, c, i) for i in e}
     i = max(e)
     x = obs[i]
     off = int(c == "00992.HK")
-    base = ((i - off) // 4) * 4 + off
-    data = dict(
-        code=c,
-        **row,
-        fq=(row["i"] - off) % 4 + 1,
-        fy_end=qend((row["i"] - off) // 4 * 4 + off + 3),
-        end=qend(base + 15),
-    )
-    if not x or not obs[row["i"]]:
-        data.update(status="缺累计前序")
-    else:
-        data.update(q_cfo=obs[row["i"]]["cfo"], q_net=obs[row["i"]]["net"])
-        path = extrapolate(obs, i, base + 15) if obs.get(i - 4) else {}
-        if path and all(obs.get(t) for t in range(base, i + 1)) and base + 15 in path:
+    base = (i - off) // 4 * 4 + off
+    rolling = {}
+    if x and obs.get(i - 4) and all(obs.get(t) for t in range(base, i + 1)):
+        path = extrapolate(obs, i, base + 15)
+        if base + 15 in path:
             current = [
                 amounts(obs[t] if t <= i else path[t]) for t in range(base, base + 16)
             ]
-            data.update(
+            rolling = dict(
                 rolling=summary(current),
                 yoy=x["s"] / obs[i - 4]["s"] - 1,
                 margin=x["op"] / x["s"],
             )
-            # 维护固定年度起点及后续版本，不用新终点替代上期路径。
             book["fixed"].setdefault(
                 str(base),
                 dict(base=base, path=current, known=list(range(i - base + 1))),
             )
-        for b, f in book["fixed"].items():
-            t = int(b)
-            if not t <= row["i"] < t + 16:
-                continue
-            surprises = []
-            for target in (row["i"], row["i"] + 1):
-                if not obs.get(target) or target >= t + 16:
-                    continue
-                j = target - t
-                actual = amounts(obs[target])
-                before = f["path"][j]
-                if before == actual:
-                    continue
-                delta = [a - z for a, z in zip(actual, before)]
-                surprises.append(
-                    dict(
-                        period=qend(target),
-                        expected=before,
-                        observed=actual,
-                        delta=delta,
-                    )
-                )
-                f["path"][j] = actual
-                if j not in f["known"]:
-                    f["known"].append(j)
-                for u in range(j + 1, 16):
-                    if u not in f["known"]:
-                        f["path"][u] = [
-                            a + 0.5 ** (1 + (u - j - 1) // 4) * d
-                            for a, d in zip(f["path"][u], delta)
-                        ]
-            book["versions"].append(
-                dict(
-                    code=c,
-                    day=row["day"],
-                    end=qend(t + 15),
-                    surprise=surprises,
-                    path=f["path"].copy(),
-                    **summary(f["path"]),
-                )
+    due = set()
+    for row in rows:
+        q = row["i"]
+        data = dict(
+            code=c,
+            **row,
+            fq=(q - off) % 4 + 1,
+            fy_end=qend((q - off) // 4 * 4 + off + 3),
+            end=qend(base + 15),
+        )
+        if obs[q]:
+            data.update(q_cfo=obs[q]["cfo"], q_net=obs[q]["net"], **rolling)
+        else:
+            data.update(status="缺累计前序")
+        book["rows"].append(data)
+        due.add(q)
+        if q + 1 in e and (q + 1) % 4 != off and e[q + 1]["basis"] == "YTD":
+            due.add(q + 1)
+    for b, f in book["fixed"].items():
+        t = int(b)
+        actual = {q - t: amounts(obs[q]) for q in due if t <= q < t + 16 and obs[q]}
+        if not actual:
+            continue
+        changes = apply_batch(f["path"], f["known"], actual)
+        surprises = [
+            dict(period=qend(t + j), expected=before, observed=value, delta=delta)
+            for j, _, before, value, delta in changes
+        ]
+        book["versions"].append(
+            dict(
+                code=c,
+                day=day,
+                end=qend(t + 15),
+                surprise=surprises,
+                path=f["path"].copy(),
+                **summary(f["path"]),
             )
-    book["rows"].append(data)
+        )
 
 
 def append_hk(c, batch, initial=False):
@@ -165,13 +162,19 @@ def append_hk(c, batch, initial=False):
         else read(base)
     )
     new = 0
-    for row in batch:
-        if any(e["id"] == row["id"] for e in book["events"]):
+    seen = {r["id"] for r in book["events"]}
+    for day, items in groupby(batch, key=lambda r: r["day"]):
+        rows = []
+        for r in items:
+            if r["id"] not in seen:
+                rows.append(r)
+                seen.add(r["id"])
+        if not rows:
             continue
-        if book["events"] and book["events"][-1]["day"] > row["day"]:
-            raise ValueError("不能回写已发布版本")
-        advance_hk(book, c, row)
-        new += 1
+        if book["events"] and book["events"][-1]["day"] >= day:
+            raise ValueError("同日须一次提交，迟到件使用实际到达日")
+        advance_day(book, c, rows)
+        new += len(rows)
         atomic_json(p, book)
     print(c, p, new)
     return book

@@ -340,3 +340,252 @@ class Test427(unittest.TestCase):
             self.assertAlmostEqual(float(src["cash"]) / 1e8, float(r["q_net"]))
             self.assertEqual(r["day"], src["ann"])
         self.assertFalse(old)
+
+
+class Test427Batch(unittest.TestCase):
+    def test_annual_and_q1_share_previous_version(self):
+        from mt1.growth_v427_dynamic import advance
+        import json
+
+        t = 4 * 2021
+        day = "20220430"
+
+        def run(batch):
+            state = {}
+            ingest(state, [raw(t + 2, 300e8)], "20211031")
+            path = [[100, -100, -100]] * 16
+            book = dict(
+                start="20210630",
+                known=[0, 1, 2],
+                季节=path,
+                冻结=path,
+                仅替换=path.copy(),
+                动态=path.copy(),
+            )
+            ledger = dict(books=[book], versions=[], rolling=[], state=state)
+            advance("x", ledger, day, batch, False, [], "")
+            v = ledger["versions"][-1]
+            return book, json.loads(v["surprise"])
+
+        rows = [raw(t + 3, 420e8, day), raw(t + 4, 90e8, day)]
+        book, news = run(rows)
+        self.assertEqual((book, news), run(rows[::-1]))
+        self.assertEqual([r["pred"][0] for r in news], [100, 100])
+        self.assertEqual([r["innovation"][0] for r in news], [20, -10])
+        self.assertEqual(
+            book["动态"][3:6], [[120, -120, -120], [90, -90, -90], [105, -105, -105]]
+        )
+        self.assertEqual(book["动态"][8][0], 100)  # 100 + 20/4 - 10/2
+        self.assertEqual(book["仅替换"][5][0], 100)
+        self.assertEqual(book["冻结"][3][0], 100)
+
+    def test_cumulative_revision_late_and_zero(self):
+        t = 4 * 2021
+        state = {}
+        book = dict(
+            start="20210630",
+            known=[0],
+            动态=[[100, -100, -100]] * 16,
+            仅替换=[[100, -100, -100]] * 16,
+        )
+        ingest(state, [raw(t, 100e8), raw(t + 2, 300e8)], "20211030")
+        self.assertFalse(update(book, state, [t + 2]))
+        ingest(state, [raw(t + 1, 200e8)], "20211101")
+        self.assertEqual(len(update(book, state, [t + 1])), 2)
+        self.assertEqual(book["known"], [0, 1, 2])
+        ingest(state, [raw(t, 110e8, typ="4")], "20211102")
+        diff = update(book, state, [t])
+        self.assertEqual([r["innovation"][0] for r in diff], [10, -10])
+        self.assertTrue(all(r["revision"] for r in diff))
+        self.assertEqual([v[0] for v in book["动态"][:4]], [110, 90, 100, 100])
+        self.assertEqual(book["动态"][5][0], 97.5)
+
+    @staticmethod
+    def ln(j, day, **kw):
+        r = dict(
+            id=day + str(j),
+            i=8101 + j,
+            day=day,
+            unit="USD",
+            basis="YTD",
+            s=100,
+            op=10,
+            cfo=10 * (j + 1),
+            buy=2 * (j + 1),
+        )
+        return r | kw
+
+    def ln_book(self):
+        return dict(
+            events=[self.ln(0, "20250801")],
+            fixed={"8101": dict(base=8101, known=[0], path=[[100, 10, 8]] * 16)},
+            versions=[],
+            rows=[],
+        )
+
+    def test_hk_zero_is_known_and_correction_respects_it(self):
+        from mt1.growth_v427_hk import advance_hk
+
+        b = self.ln_book()
+        f = b["fixed"]["8101"]
+        for j, day in [(1, "20251101"), (2, "20260201")]:
+            advance_hk(b, "00992.HK", self.ln(j, day))
+        self.assertEqual(f["known"], [0, 1, 2])
+        self.assertEqual(b["versions"][-1]["surprise"][0]["delta"], [0, 0, 0])
+        advance_hk(b, "00992.HK", self.ln(0, "20260301", s=110))
+        self.assertEqual(f["path"][2], [100, 10, 8])
+        self.assertEqual(f["path"][3], [105, 10, 8])
+        self.assertEqual(b["versions"][0]["path"][0], [100, 10, 8])
+        advance_hk(b, "00992.HK", self.ln(0, "20260302", s=110, cfo=14))
+        self.assertEqual([x[2] for x in f["path"][:4]], [12, 4, 8, 8])
+        self.assertEqual(f["path"][5][2], 7)
+
+    def test_hk_late_ytd_and_same_day_reentry(self):
+        from mt1 import growth_v427_hk as mod
+        from mt1.data import atomic_json
+
+        c = "00992.HK"
+
+        def run(rows):
+            with tempfile.TemporaryDirectory() as d, patch.object(mod, "ROOT", Path(d)):
+                atomic_json(Path(d) / "journals" / (c + ".json"), self.ln_book())
+                b = mod.append_hk(c, rows)
+                self.assertEqual(b, mod.append_hk(c, rows))
+                return b
+
+        # 先见累计Q3，迟到的H1使Q2和Q3同时可算；不可将Q2的意外先传给Q3。
+        late = run([self.ln(2, "20260201", cfo=36), self.ln(1, "20260202", cfo=30)])
+        self.assertEqual(late["rows"][0]["status"], "缺累计前序")
+        self.assertEqual(
+            [s["delta"][2] for s in late["versions"][-1]["surprise"]], [10, -4]
+        )
+        self.assertEqual(late["fixed"]["8101"]["path"][3][2], 11)
+        same = [self.ln(1, "20260202", s=130), self.ln(2, "20260202", s=90)]
+        b = run(same)
+        self.assertEqual(b, run(same[::-1]))
+        self.assertEqual(len(b["versions"]), 1)
+        self.assertEqual(b["fixed"]["8101"]["path"][3][0], 110)
+
+    def test_a_same_day_delivery_atomic(self):
+        from mt1 import growth_v427_dynamic as mod
+        from mt1.data import atomic_json
+
+        c, day = "688256.SH", "20270430"
+        with tempfile.TemporaryDirectory() as d, patch.object(mod, "ROOT", Path(d)):
+            src = Path(d) / "journals" / (c + ".json")
+            inbox = Path(d) / src.name
+            live = Path(d) / "live" / src.name
+            atomic_json(
+                src,
+                dict(cursor="20261229", state={}, books=[], versions=[], rolling=[]),
+            )
+            rows = [
+                dict(raw(i, 1e8, day), ts_code=c, ann_date=day, f_ann_date=day)
+                for i in (8108, 8107)
+            ]
+
+            def send():
+                atomic_json(
+                    inbox,
+                    [dict(id=str(i), day=day, rows=[r]) for i, r in enumerate(rows)],
+                )
+                mod.resume(inbox)
+
+            rows[1]["f_ann_date"] = "20270501"
+            with self.assertRaises(ValueError):
+                send()
+            self.assertEqual(live.read_bytes(), src.read_bytes())
+            rows[1]["f_ann_date"] = day
+            send()
+            self.assertEqual(set(mod.read(live)["state"]), {"8107", "8108"})
+            before = live.read_bytes()
+            send()
+            self.assertEqual(before, live.read_bytes())
+
+    def test_archived_prior_and_locked_actuals(self):
+        """不用更新器，按上版及仅替换账重建每个未知季，含末年收入非正版本。"""
+        import json
+        from mt1.growth_v427_readout import get
+
+        for name in ("动态", "六股续读"):
+            rows = get(name)
+            swaps = {
+                (r["id"], r["day"]): json.loads(r["path"])
+                for r in rows
+                if r["method"] == "仅替换"
+            }
+            latest = {}
+            known = {}
+            for r in rows:
+                if r["method"] != "动态":
+                    continue
+                k = r["id"]
+                path = json.loads(r["path"])
+                observed = swaps[k, r["day"]]
+                if k not in latest:
+                    self.assertEqual(path, observed)
+                    known[k] = {0}
+                else:
+                    prior = latest[k]
+                    ds = {}
+                    for u in json.loads(r["surprise"]):
+                        j = qi(u["q"]) - int(k.split(":")[1][:4]) * 4
+                        self.assertEqual(u["pred"], prior[j], (k, r["day"], j))
+                        self.assertEqual(u["obs"], observed[j])
+                        self.assertEqual(u["revision"], j in known[k])
+                        ds[j] = [a - b for a, b in zip(observed[j], prior[j])]
+                        self.assertEqual(u["innovation"], ds[j])
+                    known[k].update(ds)
+                    for t, v in enumerate(path):
+                        if t in known[k]:
+                            self.assertEqual(v, observed[t])
+                        else:
+                            for m, x in enumerate(v):
+                                change = sum(
+                                    d[m] / 2 ** ((t - i + 3) // 4)
+                                    for i, d in ds.items()
+                                    if i < t
+                                )
+                                self.assertAlmostEqual(
+                                    x, prior[t][m] + change, places=8
+                                )
+                latest[k] = path
+            self.assertEqual(len(latest), 433 if name == "动态" else 6)
+
+    def test_hk_archived_fixed_versions(self):
+        from ast import literal_eval
+        from mt1.growth_v427_hk import advance_hk
+        from mt1.growth_v427_readout import get
+
+        for c in ("00992.HK", "01810.HK"):
+            b = dict(events=[], fixed={}, versions=[], rows=[])
+            for r in get("港股原钟"):
+                if r["code"] == c:
+                    actual = {k: float(r[k]) for k in ("s", "op", "cfo", "buy")}
+                    advance_hk(
+                        b,
+                        c,
+                        dict(
+                            id=r["id"],
+                            day=r["day"],
+                            unit=r["unit"],
+                            basis=r["basis"],
+                            i=int(r["i"]),
+                            **actual,
+                        ),
+                    )
+            archive = [v for v in get("港股路径") if v["code"] == c]
+            self.assertEqual(len(archive), len(b["versions"]))
+            for old, new in zip(archive, b["versions"]):
+                self.assertEqual((old["day"], old["end"]), (new["day"], new["end"]))
+                for k in ("path", "surprise"):
+                    self.assertEqual(literal_eval(old[k]), new[k])
+            for f in b["fixed"].values():
+                self.assertEqual(
+                    f["known"],
+                    [
+                        e["i"] - f["base"]
+                        for e in b["events"]
+                        if f["base"] <= e["i"] < f["base"] + 16
+                    ],
+                )

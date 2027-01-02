@@ -1,10 +1,12 @@
 """每股一个披露游标。固定桥年路径前向更新，滚动为另一条路径。无网络、无模型重训练。"""
 
 from collections import defaultdict
+from itertools import groupby
 import json
 import sys
 
 from .data import atomic_json
+from .growth_v427_batch import apply_batch
 from .growth_v425_sources import lock
 from .growth_v427_clock import events27, ingest, qi, qend, period, extrapolate, crossing
 from .growth_v427_sources import ROOT, DOC, read, save, table, CUT, OLD, PREV
@@ -59,39 +61,32 @@ def seed(state, day, q, season=False):
 
 def update(book, state, affected):
     base = int(book["start"][:4]) * 4
-    dynamic = book["动态"]
-    swap = book["仅替换"]
-    diff = []
-    due = sorted({q for i in affected for q in (i, i + 1) if base <= q < base + 16})
-    for q in due:
+    obs = {}
+    refs = {}
+    for q in sorted({q for i in affected for q in (i, i + 1) if base <= q < base + 16}):
         i = q - base
         actual = period(state, q)
         if not actual:
             if i in book["known"]:
                 book["inactive"] = "修订后缺版"
+                return []
             continue
-        obs = amounts(actual)
-        before = dynamic[i]
-        if i in book["known"] and before == obs:
-            continue
-        delta = [a - b for a, b in zip(obs, before)]
+        obs[i] = amounts(actual)
+        refs[i] = actual["refs"]
+    changes = apply_batch(book["动态"], book["known"], obs)
+    diff = []
+    for i, revision, before, actual, delta in changes:
+        book["仅替换"][i] = actual
         diff.append(
             dict(
-                q=qend(q),
-                revision=i in book["known"],
+                q=qend(base + i),
+                revision=revision,
                 pred=before,
-                obs=obs,
+                obs=actual,
                 innovation=delta,
-                refs=actual["refs"],
+                refs=refs[i],
             )
         )
-        dynamic[i] = swap[i] = obs
-        if i not in book["known"]:
-            book["known"].append(i)
-        for t in range(i + 1, 16):
-            if t not in book["known"]:
-                weight = 0.5 ** (1 + (t - i - 1) // 4)
-                dynamic[t] = [v + weight * d for v, d in zip(dynamic[t], delta)]
     return diff
 
 
@@ -268,7 +263,12 @@ def initial():
         nonlocal count
         batches = events27(rows, CUT)
         ledger, added = process(
-            ROOT / "journals" / (c + ".json"), c, batches, origins, changes, delist
+            ROOT / ("journals" if current else "journals-r2") / (c + ".json"),
+            c,
+            batches,
+            origins,
+            changes,
+            delist,
         )
         count += added
         if current:
@@ -317,13 +317,19 @@ def resume(path):
         atomic_json(p, read(ROOT / "journals" / (c + ".json")))
     ledger = read(p)
     new = 0
-    for item in raw:
-        day = item["day"]
-        if item["id"] in ledger.get("received", []):
+    seen = set(ledger.get("received", []))
+    for day, items in groupby(raw, key=lambda r: r["day"]):
+        batch = []
+        for item in items:
+            if item["id"] not in seen:
+                batch.append(item)
+                seen.add(item["id"])
+        if not batch:
             continue
+        rows = [r for item in batch for r in item["rows"]]
         if (
             day <= ledger["cursor"]
-            or not (item["rows"] or item.get("changes"))
+            or any(not (b["rows"] or b.get("changes")) for b in batch)
             or any(
                 r["ts_code"] != c
                 or r["clock"] != day
@@ -331,14 +337,16 @@ def resume(path):
                 or max(r["end_date"], r["ann_date"], r["f_ann_date"] or "") > day
                 or r["end_date"][4:] not in ("0331", "0630", "0930", "1231")
                 or r["report_type"] not in ("1", "4")
-                for r in item["rows"]
+                for r in rows
             )
         ):
             raise ValueError("按实际可见日合并同日事件；迟到件用实际到达日")
-        ledger.setdefault("changes", []).extend(item.get("changes", []))
-        advance(c, ledger, day, item["rows"], False, ledger["changes"], "")
-        ledger.setdefault("received", []).append(item["id"])
-        ledger.setdefault("events", []).append(item)
+        ledger.setdefault("changes", []).extend(
+            ch for b in batch for ch in b.get("changes", [])
+        )
+        advance(c, ledger, day, rows, False, ledger["changes"], "")
+        ledger.setdefault("received", []).extend(b["id"] for b in batch)
+        ledger.setdefault("events", []).extend(batch)
         atomic_json(p, ledger)
         new += 1
     print(c, p, new, ledger["cursor"])

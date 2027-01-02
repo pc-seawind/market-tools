@@ -1,0 +1,3 @@
+﻿task,request,state,host,unit,returncode,cleanup_pending
+v427-r2-test-01,bb7cfe8002c3589f4c15bee94800cc10514bc9cc2021532e39433e3f8c9b06f7,failed,emox-OMEN-30L-Desktop-GT13-0xxx,oc-bb7cfe8002c3589f4c15bee9.service,1,False
+v427-r2-test-02,1200359c0c8b906021aadebcba41fcca664f31ce76dd585d5e7fa649b7cc8e77,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-1200359c0c8b906021aadebc.service,0,False
