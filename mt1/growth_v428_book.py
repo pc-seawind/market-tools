@@ -39,7 +39,11 @@ def quarter(data, i, offset):
                 return None
             v -= p[k]
         values[k] = v
-    return dict(values, net=values["cfo"] - values["buy"], refs=str(x["id"] if "id" in x else x["ref"]))
+    return dict(
+        values,
+        net=values["cfo"] - values["buy"],
+        refs=str(x["id"] if "id" in x else x["ref"]),
+    )
 
 
 def seed(r, raw):
@@ -130,6 +134,11 @@ def freeze(b, name, at):
 
 def register():
     p = HOME / "opening.json"
+    ack = HOME / "published.json"
+    if not p.exists() and (DOC / "事前.json").exists():
+        opening = read(DOC / "事前.json")
+        atomic_json(p, opening["books"])
+        atomic_json(ack, opening["receipt"])
     if not p.exists():
         hk = {
             (r["code"], r["i"]): r
@@ -151,7 +160,6 @@ def register():
         atomic_json(p, books)
     else:
         books = read(p)
-    ack = HOME / "published.json"
     if not ack.exists():
         atomic_json(
             ack,
@@ -234,6 +242,10 @@ def append(book, batch, at):
             if str(i) in book["data"]:
                 # 迟到原版只补首次判卷，不冲掉先到更正。
                 continue
+        current = book["data"].get(str(i))
+        if current and current["ann"] > x["ann"]:
+            # 补到较早的修订，进事件账但不撤销较晚公告。
+            continue
         book["data"][str(i)] = x
         changed.add(i)
     book["cursor"] = d
@@ -284,6 +296,70 @@ def append(book, batch, at):
     return len(additions)
 
 
+def annual_result(b):
+    # A股年末YTD不依赖中报；小米和联想按登记的季收入、原币现金口径。
+    base = b["base"]
+    idx = range(
+        base + (0 if b["code"].endswith("HK") else 3),
+        base + 16,
+        1 if b["code"].endswith("HK") else 4,
+    )
+    missing = [str(i) for i in idx if str(i) not in b["first"]]
+    if missing:
+        return (
+            "缺版"
+            if any(k in b.get("gaps", {}) or k in b["data"] for k in missing)
+            else "未披露"
+        )
+    if b["code"].endswith("HK"):
+        return summary([amounts(quarter(b["first"], i, base % 4)) for i in idx])
+    years = [b["first"][str(i)] for i in idx]
+    start, last = years[0]["s"], years[-1]["s"]
+    if min(start, last) <= 0:
+        return "收入非正"
+    cash = sum(x["cfo"] - x["buy"] for x in years[1:])
+    return dict(
+        bridge=start,
+        sales=last,
+        profit=years[-1]["op"],
+        cash3=cash,
+        g3=(last / start) ** (1 / 3) - 1,
+        decision=int(last / start >= 1.15**3 and cash > 0),
+    )
+
+
+def scored_versions(b, publication, actual):
+    o = b["observation"]
+    end = date.fromisoformat(o["end"])
+    limit = (
+        str(end.year - 1) + "0630" if end.month == 12 else str(end.year - 2) + "0930"
+    )
+    rows = []
+    for x in [dict(o["original"], at=publication), *b["fixed"]]:
+        d = day(x["at"])
+        lead = (end - date.fromisoformat(d)).days
+        if lead <= 0:
+            continue
+        c = x.get("decision")
+        y = actual.get("decision")
+        rows.append(
+            dict(
+                at=x["at"],
+                lead=lead,
+                eligible365=lead >= 365,
+                eligible18=d <= limit,
+                forecast=c,
+                truth=y,
+                hit=None if c is None or y is None else c == y,
+            )
+        )
+    for key in ("eligible365", "eligible18"):
+        eligible = [x for x in rows if x[key]]
+        if eligible:
+            eligible[-1]["selected_" + key] = True
+    return rows
+
+
 def judge(b, publication, asof):
     o = b["observation"]
     if asof < publication or asof < o["generated"]:
@@ -320,20 +396,10 @@ def judge(b, publication, asof):
     if d >= (end + timedelta(days=1)).replace(
         month=6 if end.month == 12 else 9, day=30
     ).strftime("%Y%m%d"):
-        obs = [quarter(b["first"], i, base % 4) for i in range(base, base + 16)]
-        if all(obs):
-            result.update(three=summary([amounts(x) for x in obs]))
-        else:
-            result["three"] = (
-                "缺版"
-                if any(
-                    str(i) in b.get("gaps", {})
-                    or str(i) in b["data"]
-                    and not obs[i - base]
-                    for i in range(base, base + 16)
-                )
-                else "未披露"
-            )
+        actual3 = annual_result(b)
+        result["three"] = actual3
+        if isinstance(actual3, dict):
+            result["fixed_scores"] = scored_versions(b, publication, actual3)
     return result
 
 

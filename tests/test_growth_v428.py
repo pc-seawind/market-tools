@@ -163,3 +163,59 @@ class Test428(unittest.TestCase):
         z = dict(day="20230630", sector="汽车", code="A")
         enrich(z, [], [dict(series="auto", ann="20230701", pct=888)], defaultdict(list))
         self.assertNotIn("monthly", z)
+
+    def test_mature_and_late_version(self):
+        b = deepcopy(self.frozen["books"]["688256.SH"])
+        pub = self.frozen["receipt"]["published"]
+        for y in range(2026, 2030):
+            d = f"{y + 1}-04-28T09:00:00+08:00"
+            append(
+                b,
+                [
+                    self.event(
+                        str(y) + "1231",
+                        str(y),
+                        100 + 20 * (y - 2026),
+                        cfo=3,
+                        ann=str(y + 1) + "0427",
+                        seen=d,
+                    )
+                ],
+                d,
+            )
+        self.assertEqual(judge(b, pub, "2030-06-29")["three"], "未到期")
+        result = judge(b, pub, "2030-06-30")
+        self.assertEqual(result["three"]["cash3"], 6)
+        self.assertEqual(result["three"]["decision"], 1)
+        rows = result["fixed_scores"]
+        self.assertEqual(len(rows), 4)
+        self.assertFalse(rows[-1]["eligible365"])
+        self.assertEqual(sum(bool(x.get("selected_eligible18")) for x in rows), 1)
+        self.assertEqual(sum(bool(x.get("selected_eligible365")) for x in rows), 1)
+        for i, ann in enumerate(["20300502", "20300501"]):
+            append(
+                b,
+                [self.event("20291231", "rev" + ann, 90 + i, ann=ann, kind="修订")],
+                f"2030-05-0{3 + i}T08:00:00+08:00",
+            )
+        self.assertEqual(b["data"][str(b["base"] + 15)]["s"], 90)
+        self.assertEqual(judge(b, pub, "2030-06-30")["three"]["decision"], 1)
+
+    def test_real_split(self):
+        firms = defaultdict(set)
+        for x in table(DOC / "区间.csv"):
+            if not x["reason"]:
+                firms[x["role"]].add(x["code"])
+        for a in firms:
+            for b in firms:
+                if a != b:
+                    self.assertFalse(firms[a] & firms[b])
+        folds = {}
+        for r in table(DOC / "切分.csv"):
+            c = r["id"].split(":")[0]
+            self.assertIn(c, firms["训练"])
+            self.assertLess(r["mature"], r["day"])
+            key = r["day"], r["task"], r["horizon"], c
+            self.assertEqual(folds.setdefault(key, r["fold"]), r["fold"])
+        for stage in ("archive", "new"):
+            self.assertEqual(list(table(DOC / (stage + "runs.csv")))[-1]["new"], "0")

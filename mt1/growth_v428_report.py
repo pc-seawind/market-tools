@@ -75,7 +75,7 @@ def groups(rows):
     parts = defaultdict(list)
     first = {}
     for x in sorted(rows, key=lambda x: x["id"]):
-        first.setdefault((x["code"],x["arm"]), x)
+        first.setdefault((x["code"], x["arm"]), x)
         parts["总体"].append(x)
         parts[x["sector"]].append(x)
         parts[x["id"][-8:-4]].append(x)
