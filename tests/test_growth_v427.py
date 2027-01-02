@@ -205,3 +205,126 @@ class Test427(unittest.TestCase):
         self.assertIsNone(hk_quarter({2: r}, "00992.HK", 2))
         self.assertEqual(hk_quarter({1: dict(r, cfo=2), 2: r}, "00992.HK", 2)["cfo"], 3)
         self.assertEqual(hk_quarter({2: dict(r, basis="Q")}, "01810.HK", 2)["cfo"], 5)
+
+    def test_resume_once(self):
+        from mt1 import growth_v427_dynamic as mod
+        from mt1.data import atomic_json
+
+        c = "688256.SH"
+        with tempfile.TemporaryDirectory() as d, patch.object(mod, "ROOT", Path(d)):
+            src = Path(d) / "journals" / (c + ".json")
+            target = Path(d) / "live" / src.name
+            inbox = Path(d) / src.name
+            atomic_json(
+                src,
+                dict(cursor="20261229", state={}, books=[], versions=[], rolling=[]),
+            )
+            old = src.read_bytes()
+            r = dict(
+                raw(8107, 1e8, "20270325"),
+                ts_code=c,
+                ann_date="20270324",
+                f_ann_date="20270326",
+            )
+            batch = [dict(id="late", day="20270325", rows=[r])]
+            atomic_json(inbox, batch)
+            with self.assertRaises(ValueError):
+                mod.resume(inbox)
+            batch[0]["day"] = r["clock"] = "20270327"
+            atomic_json(inbox, batch)
+            mod.resume(inbox)
+            once = target.read_bytes()
+            mod.resume(inbox)
+            self.assertEqual(once, target.read_bytes())
+            self.assertEqual(old, src.read_bytes())
+            self.assertEqual(mod.read(target)["cursor"], "20270327")
+
+    def test_live_hk(self):
+        from mt1 import growth_v427_hk as mod
+        from mt1.data import atomic_json
+
+        c = "00992.HK"
+        with tempfile.TemporaryDirectory() as d, patch.object(mod, "ROOT", Path(d)):
+            src = Path(d) / "journals" / (c + ".json")
+            atomic_json(src, dict(events=[], fixed={}, versions=[], rows=[]))
+            old = src.read_bytes()
+            r = dict(
+                id="ln",
+                day="20260801",
+                unit="USD",
+                i=8105,
+                s=10,
+                op=-1,
+                basis="YTD",
+                cfo=3,
+                buy=1,
+            )
+            mod.append_hk(c, [r])
+            result = mod.append_hk(c, [r])
+            self.assertEqual(len(result["events"]), 1)
+            self.assertEqual(result["rows"][0]["fy_end"], "20270331")
+            with self.assertRaises(ValueError):
+                mod.append_hk(c, [dict(r, id="rn", unit="CNY")])
+            self.assertEqual(src.read_bytes(), old)
+
+    def test_frozen_split_and_timing(self):
+        from mt1.growth_v427_readout import get
+        from mt1.growth_v427_sources import OLD, table, exclude
+
+        seen = exclude() | {
+            r["code"] for f in ("名单", "原始版本") for r in table(OLD / (f + ".csv"))
+        }
+        roles = {}
+        for r in get("区间"):
+            if not r["reason"]:
+                self.assertEqual(roles.setdefault(r["code"], r["role"]), r["role"])
+        self.assertEqual(len(roles), 244)
+        self.assertFalse(seen & {c for c, label in roles.items() if label == "独立"})
+        self.assertFalse(set(roles) & {r["code"] for r in table(OLD / "八股.csv")})
+        y = {r["id"]: r["maturity"] for r in get("实绩年") if r["status"] == "成熟"}
+        q = {
+            (r["id"], r["h"]): r["maturity"]
+            for r in get("实绩季")
+            if r["status"] == "成熟"
+        }
+        folds = {}
+        for row in get("折外"):
+            k = row["key"], row["id"].split(":")[0]
+            self.assertEqual(folds.setdefault(k, row["fold"]), row["fold"])
+        for name in ("切分", "季切分", "行业切分", "消费补切分"):
+            for r in get(name):
+                day = r["key"][:8] if "key" in r else r["day"]
+                for key in filter(None, r["ids"].split(";")):
+                    self.assertEqual(roles[key.split(":")[0]], "训练")
+                    self.assertLess(
+                        y[key]
+                        if name == "切分"
+                        else q[key, r.get("h") or r["key"][-1]],
+                        day,
+                    )
+        for name in ("邻居", "补证邻居"):
+            used = set()
+            for r in get(name):
+                target, day = r["id"].split(":")
+                source = r["neighbor"].split(":")[0]
+                self.assertNotEqual(target, source)
+                self.assertEqual(roles[source], "训练")
+                self.assertLess(y[r["neighbor"]], day)
+                k = r["id"], r.get("old"), source
+                self.assertNotIn(k, used)
+                used.add(k)
+
+    def test_hk_archive_cash(self):
+        from mt1.growth_v427_readout import get
+        from mt1.growth_v427_sources import OLD, table
+
+        old = {
+            (r["code"], r["i"]): r
+            for r in table(OLD.parent / "growth-v420/r2/港股季度.csv")
+        }
+        for r in get("港股原钟"):
+            src = old.pop((r["code"], r["i"]))
+            self.assertAlmostEqual(float(src["cfo"]) / 1e8, float(r["q_cfo"]))
+            self.assertAlmostEqual(float(src["cash"]) / 1e8, float(r["q_net"]))
+            self.assertEqual(r["day"], src["ann"])
+        self.assertFalse(old)

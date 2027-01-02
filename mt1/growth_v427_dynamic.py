@@ -321,9 +321,18 @@ def resume(path):
         day = item["day"]
         if item["id"] in ledger.get("received", []):
             continue
-        if day <= ledger["cursor"] or any(
-            r["ts_code"] != c or r["clock"] != day or r["end_date"] > day
-            for r in item["rows"]
+        if (
+            day <= ledger["cursor"]
+            or not (item["rows"] or item.get("changes"))
+            or any(
+                r["ts_code"] != c
+                or r["clock"] != day
+                or not r["ann_date"]
+                or max(r["end_date"], r["ann_date"], r["f_ann_date"] or "") > day
+                or r["end_date"][4:] not in ("0331", "0630", "0930", "1231")
+                or r["report_type"] not in ("1", "4")
+                for r in item["rows"]
+            )
         ):
             raise ValueError("按实际可见日合并同日事件；迟到件用实际到达日")
         ledger.setdefault("changes", []).extend(item.get("changes", []))

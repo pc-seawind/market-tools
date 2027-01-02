@@ -100,6 +100,10 @@ def execute(action):
                 scipy.__version__,
                 flush=True,
             )
+            if action == "consumer":
+                from mt1.growth_v427_industry import fill_consumer
+
+                return fill_consumer()
             if action == "industry":
                 from mt1.growth_v427_industry import main
 

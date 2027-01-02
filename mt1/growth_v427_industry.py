@@ -109,3 +109,56 @@ def main():
                 )
     save("行业比较", analysis)
     print("新增行业", new, len(pred))
+
+
+def fill_consumer():
+    """揭盲后仅补原实证空格，保留原结果，非盲测。"""
+    x = {r["id"]: r for r in table(DOC / "可见.csv")}
+    more = {r["code"]: r["clock"] for r in table(DOC / "消费补证.csv")}
+    rows = defaultdict(list)
+    for r in table(DOC / "实绩季.csv"):
+        a = x[r["id"]]
+        if a["sector"] == "消费电子" and (
+            a["proof"] != "行业代理"
+            or (a["code"] in more and a["cut"] >= more[a["code"]])
+        ):
+            rows[r["h"]].append(a | r)
+    preds = []
+    train = []
+    for h, obs in rows.items():
+        for year in range(2021, 2026):
+            day = str(year) + "0101"
+            tr = [
+                r
+                for r in obs
+                if r["role"] == "训练" and r["status"] == "成熟" and r["maturity"] < day
+            ]
+            te = [r for r in obs if r["role"] == "独立" and r["cut"][:4] == str(year)]
+            if not te:
+                continue
+            dest = ROOT / "extra" / f"{day}-{h}.json"
+            if not dest.exists():
+                meta, scores = fit(tr, te, dict(h=h, day=day))
+                result = []
+                if scores is not None:
+                    for i, r in enumerate(te):
+                        result.append(
+                            dict(
+                                id=r["id"],
+                                h=h,
+                                day=day,
+                                status=r["status"],
+                                **{k: r[k] for k in TARGETS[:4]},
+                                **{
+                                    "industry_" + k: float(scores[i, j])
+                                    for j, k in enumerate(TARGETS[:4])
+                                },
+                            )
+                        )
+                atomic_json(dest, dict(meta=meta, result=result))
+            d = read(dest)
+            train.append(d["meta"])
+            preds.extend(d["result"])
+    save("消费补切分", train)
+    save("消费补预测", preds)
+    print("消费补证", len(preds))
