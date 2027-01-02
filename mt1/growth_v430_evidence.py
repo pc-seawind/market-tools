@@ -4,7 +4,7 @@ from collections import Counter
 from contextlib import closing
 from pathlib import Path
 import sqlite3
-from .growth_v430_sources import ROOT, DOC, codes, read, table, save
+from .growth_v430_sources import ROOT, codes, read, save
 from .growth_v430_collect import receipt
 from .growth_v428_sources import BASICS
 

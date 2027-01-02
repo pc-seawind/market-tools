@@ -89,7 +89,7 @@ def collect():
             fields = (
                 "SECUCODE ISSUE_DATE ISSUE_LISTING_DATE ISSUE_NUM ISSUE_PRICE NET_RAISE_FUNDS ISSUE_WAY ISSUE_SHARE_BEFORE ISSUE_SHARE_AFTER"
                 if name == "增发"
-                else "SECUCODE REPURPROGRESS DIM_DATE FINISHDATE UPD REPURNUM REPURAMOUNT REPUROBJECTIVE"
+                else "SECUCODE REPURPROGRESS DIM_DATE FINISHDATE UPD REPURNUM REPURAMOUNT"
             )
             records.extend(
                 dict(source=p.name, row=n, **{k: r[k] for k in fields.split()})
