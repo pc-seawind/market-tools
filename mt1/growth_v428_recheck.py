@@ -102,18 +102,25 @@ def calculate(item):
     return out
 
 
+def admissions(folder):
+    # 原准入记录保留在本机，只发布锁数及本任务的 CPU 占用。
+    for p in sorted((folder / "hosts").glob("*.json")):
+        for device, info in read(p).items():
+            locks = info.pop("leases").splitlines()
+            yield dict(
+                at=p.stem,
+                device=device,
+                **info,
+                visible_locks=len(locks),
+                mt1_cpu_busy=any(x.endswith("/.mt1-v25-cpu.lock") for x in locks),
+            )
+
+
 def main():
     stage = "r2-impact"
     rows = dispatch(ROOT, stage, verdict, jobs(), layers=(calculate,), version="428.R2")
     save("R2影响", rows.values())
-    save(
-        "R2准入",
-        (
-            dict(at=p.stem, device=k, **v)
-            for p in sorted((ROOT / stage / "hosts").glob("*.json"))
-            for k, v in read(p).items()
-        ),
-    )
+    save("R2准入", admissions(ROOT / stage))
     save("R2批次", (read(p) for p in sorted((ROOT / stage / "runs").glob("*.json"))))
     print(
         {

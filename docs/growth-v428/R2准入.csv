@@ -1,0 +1,5 @@
+﻿at,device,host,python,available_kib,load,cores,eligible,visible_locks,mt1_cpu_busy
+2027-01-02T16:59:23.827488+08:00,local,emox-OMEN-30L-Desktop-GT13-0xxx,"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",49905032,5.146484375,20,True,4,False
+2027-01-02T16:59:23.827488+08:00,wsl,DESKTOP-OAE94K7,"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",41000324,0.5703125,16,True,1,False
+2027-01-02T16:59:23.827488+08:00,5090,aaa-System-Product-Name,"3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",116103764,0.29150390625,32,True,1,False
+2027-01-02T16:59:23.827488+08:00,Dual5090,s-Z890-AERO-G,"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",109680540,7.3896484375,24,True,1,False
