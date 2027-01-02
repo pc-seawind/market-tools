@@ -8,6 +8,7 @@ from . import (
     growth_v427_batch as batch,
     growth_v427_dynamic as dyn,
     growth_v428_worker as worker,
+    growth_v428_verdict as verdict,
 )
 from .growth_v425_dispatch import dispatch
 from .growth_v426_panel import events
@@ -60,6 +61,7 @@ def main(new):
             dyn.seed,
             dyn.update,
             dyn.advance,
+            verdict,
             worker,
         ),
         version="428.1",

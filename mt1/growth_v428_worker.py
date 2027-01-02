@@ -7,6 +7,8 @@ if __package__:
     from .growth_v427_clock import (
         calculate as panel27,
         events27,
+        FLOW,
+        FIELDS27,
         ingest,
         period,
         qi,
@@ -15,6 +17,7 @@ if __package__:
         outcome27,
     )
     from .growth_v427_dynamic import amounts, totals, advance
+    from .growth_v428_verdict import path_result, reported_result
 else:
     panel27 = calculate  # noqa: F821 - 包前缀是未修改的427 worker
 
@@ -90,10 +93,25 @@ def targets(row, first, day, last, paths):
             row[tag + "_refs"] = ";".join(t["refs"] for t in true)
             for k, v in zip(KEYS, totals([amounts(t) for t in true])):
                 row[tag + "_" + k] = v
-        for m, r in paths.items():
-            p = json.loads(r["path"])[start - last - 1 :]
+        for m, path in paths.items():
+            p = path[start - last - 1 :]
             for k, v in zip(KEYS, totals(p[: stop - start + 1])):
                 row[m + "_" + tag + "_" + k] = v
+
+
+def outcome428(first, events, meta, freeze, sources):
+    # 沿用427的成熟、删失、首版及来源；只在428判卷出口按原金额重定双线。
+    r = outcome27(first, events, meta, freeze)
+    if "hc" in r:
+        y = int(meta["cut"][:4])
+        # 427 的 first 金额已转亿元，按同一首版引用取元值，避免换单位时先舍入。
+        years = [
+            {k: sources[first[t * 4 + 3][k][2]][FIELDS27[k]] for k in FLOW}
+            for t in range(y, y + 4)
+        ]
+        actual = reported_result(years, "YTD")
+        r.update(hc=actual["decision"], cash3=actual["cash3"] / 1e8, g3=actual["g3"])
+    return r
 
 
 def calculate(item):
@@ -113,6 +131,7 @@ def calculate(item):
         return dict(
             code=c, donors=[dict(code=c, day=d, **snapshot(batches, d)) for d in days]
         )
+    sources = {r["ref"]: r for r in item["rows"]}
     first = {}
     for d in sorted(batches):
         ingest(first, batches[d], d, True)
@@ -155,7 +174,7 @@ def calculate(item):
         if x["cut"] not in ok:
             audit.append(dict(base, status=x.get("problem") or x["year_problem"]))
             continue
-        actual = outcome27(first, [], x, freeze)
+        actual = outcome428(first, [], x, freeze, sources)
         stop = min(
             (
                 ch["public_by"]
@@ -188,12 +207,17 @@ def calculate(item):
             row.update(
                 version=paths["动态"]["day"], problem="", path=paths["动态"]["path"]
             )
-            for m, r in paths.items():
-                row[m] = r.get("decision")
-            dyn = paths["动态"]
+            # 旧路径只读，不能把427的开立方比较结果直接当428的预测。
+            decoded = {m: json.loads(r["path"]) for m, r in paths.items()}
+            verdicts = {m: path_result(p) for m, p in decoded.items()}
+            for m, v in verdicts.items():
+                row[m] = v.get("decision")
+            dyn = verdicts["动态"]
             if dyn.get("decision") is None:
                 row["problem"] = dyn["status"]
             else:
-                row.update(dyn_g=dyn["g3"], dyn_cash=dyn["cash3"] / x["scale"])
-            targets(row, first, day, y * 4 + 15, paths)
+                # 判卷不改模型输入，沿用当时保存的连续特征。
+                ref = paths["动态"]
+                row.update(dyn_g=ref["g3"], dyn_cash=ref["cash3"] / x["scale"])
+            targets(row, first, day, y * 4 + 15, decoded)
     return dict(code=c, obs=records, audit=audit)

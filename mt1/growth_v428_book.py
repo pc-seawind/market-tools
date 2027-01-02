@@ -4,7 +4,8 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from .growth_v427_clock import qi, qend, extrapolate
 from .growth_v427_batch import apply_batch
-from .growth_v427_dynamic import summary, amounts
+from .growth_v427_dynamic import amounts
+from .growth_v428_verdict import path_result as summary, reported_result
 from .growth_v425_sources import lock, now, atomic_json
 from .growth_v428_sources import DOC, R2, ROOT, LAST, CUT, read, save, table
 
@@ -315,21 +316,12 @@ def annual_result(b):
             if any(k in b.get("gaps", {}) or k in b["data"] for k in missing)
             else "未披露"
         )
-    if b["code"].endswith("HK"):
-        return summary([amounts(quarter(b["first"], i, base % 4)) for i in idx])
-    years = [b["first"][str(i)] for i in idx]
-    start, last = years[0]["s"], years[-1]["s"]
-    if min(start, last) <= 0:
-        return "收入非正"
-    cash = sum(x["cfo"] - x["buy"] for x in years[1:])
-    return dict(
-        bridge=start,
-        sales=last,
-        profit=years[-1]["op"],
-        cash3=cash,
-        g3=(last / start) ** (1 / 3) - 1,
-        decision=int(last / start >= 1.15**3 and cash > 0),
-    )
+    rows = [b["first"][str(i)] for i in idx]
+    if any(x[k] is None for x in rows for k in K):
+        return "缺版"
+    basis = rows[0]["basis"] if b["code"].endswith("HK") else "YTD"
+    result = reported_result(rows, basis)
+    return result if "decision" in result else "收入非正"
 
 
 def scored_versions(b, publication, actual):

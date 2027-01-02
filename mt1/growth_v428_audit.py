@@ -1,6 +1,7 @@
 """开发期独算：仅读原行、月表、模型参数与预测，不调用模型或427时序实现。"""
 
 from collections import defaultdict
+from decimal import Decimal
 import json
 from statistics import median
 from math import isclose
@@ -18,6 +19,7 @@ def quarter_index(d):
 
 
 def ledger(rows, day, first=False):
+    number = Decimal if first else float
     cells = defaultdict(lambda: defaultdict(dict))
     for x in rows:
         if (
@@ -36,7 +38,7 @@ def ledger(rows, day, first=False):
             "contract_liab",
         ]:
             if x[k]:
-                cells[i][k].setdefault(x["clock"], {})[float(x[k])] = x["ref"]
+                cells[i][k].setdefault(x["clock"], {})[number(x[k])] = x["ref"]
     result = {}
     refs = {}
     for i, cols in cells.items():
@@ -46,7 +48,7 @@ def ledger(rows, day, first=False):
             v = hist[(min if first else max)(hist)]
             if len(v) == 1:
                 val, key = next(iter(v.items()))
-                result[i][k] = val / 1e8
+                result[i][k] = val / 100_000_000
                 ref.append(key)
         refs[i] = ",".join(ref)
     return result, refs
@@ -187,8 +189,10 @@ def main():
         raw, loc = ledger(data[c], "20261229", True)
         annual = [raw[i]["revenue"] for i in (3, 7, 11, 15)]
         cash = [raw[i][FLOW[2]] - raw[i][FLOW[3]] for i in (7, 11, 15)]
-        g3 = (annual[-1] / annual[0]) ** (1 / 3) - 1
-        hc = int(g3 >= 0.15 and sum(cash) > 0)
+        assert min(annual) > 0
+        hc = int(annual[-1] >= annual[0] * Decimal("1.15") ** 3 and sum(cash) > 0)
+        g3 = float(annual[-1] / annual[0]) ** (1 / 3) - 1
+        q2 = list(map(float, single(raw, 13)))
         assert hc == int(official["hc"]) and int(score > cut) == int(official["call"])
         assert isclose(score, float(official["score"]), abs_tol=1e-9)
         assert all(isclose(f[k], float(record[k]), abs_tol=1e-9) for k in f)
@@ -214,13 +218,13 @@ def main():
                 cut=cut,
                 call=int(score > cut),
                 actual_refs=";".join(loc[i] for i in (3, 7, 11, 15)),
-                annual=annual,
+                annual=list(map(float, annual)),
                 g3=g3,
-                cash=cash,
-                cash3=sum(cash),
+                cash=list(map(float, cash)),
+                cash3=float(sum(cash)),
                 hc=hc,
-                q2=single(raw, 13),
-                q2_net_error=float(official["q_net"]) - single(raw, 13)[2],
+                q2=q2,
+                q2_net_error=float(official["q_net"]) - q2[2],
             )
         )
     save("独算", checked)
