@@ -1,0 +1,165 @@
+import unittest
+from copy import deepcopy
+from collections import defaultdict
+from mt1.growth_v428_sources import DOC, read, table
+from mt1.growth_v428_worker import snapshot, horizons
+from mt1.growth_v428_fit import enrich
+from mt1.growth_v428_book import append, judge, quarter
+from mt1.growth_v428_revision import revisions, revision_features
+from mt1.growth_v428_report import measures
+from mt1.growth_v427_clock import events27
+from mt1.growth_v427_fit import threshold
+
+
+class Test428(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.frozen = read(DOC / "事前.json")
+
+    def test_open(self):
+        pub = self.frozen["receipt"]["published"]
+        self.assertEqual(len(self.frozen["books"]), 8)
+        for b in self.frozen["books"].values():
+            self.assertEqual(judge(b, pub, "2026-12-29")["status"], "发布前不可见")
+            self.assertEqual(judge(b, pub, pub)["status"], "未到期")
+            self.assertEqual(b["observation"]["next"], "20270630")
+            self.assertEqual(b["observation"]["bridge"], ["20261231", "20270331"])
+            self.assertEqual(judge(b, pub, "2027-07-01")["status"], "未披露")
+        self.assertEqual(
+            horizons("20241231"),
+            {"18月": "20230630", "365日": "20240101", "180日": "20240704"},
+        )
+
+    def event(self, end, key, s, **more):
+        v = dict(
+            code="688256.SH",
+            unit="CNY亿",
+            end=end,
+            id=key,
+            url="https://example.org/f",
+            version=key,
+            kind="首报",
+            ann="20270801",
+            seen="2027-08-02T10:00:00+08:00",
+            basis="YTD",
+            s=s,
+            op=-1,
+            cfo=0,
+            buy=1,
+        )
+        v.update(more)
+        return v
+
+    def test_batch_and_late(self):
+        b = deepcopy(self.frozen["books"]["688256.SH"])
+        s0 = b["path"][4][0]
+        events = [
+            self.event("20270331", "Q1", s0),
+            self.event("20270630", "H1", s0 + 10),
+        ]
+        t = "2027-08-03T16:30:00+08:00"
+        other = deepcopy(b)
+        self.assertEqual(append(b, events, t), 2)
+        append(other, events[::-1], t)
+        self.assertEqual(b["path"], other["path"])
+        self.assertEqual(b["fixed"][0]["changes"][0][-1][0], 0)
+        self.assertIn(4, b["known"])
+        self.assertEqual(
+            b["fixed"][0]["changes"][1][2][0], b["observation"]["baseline"][0]
+        )
+        self.assertEqual(append(b, events, t), 0)
+        pub = self.frozen["receipt"]["published"]
+        with self.assertRaises(ValueError):
+            judge(b, pub, "2027-08-02T12:00:00+08:00")
+        self.assertEqual(judge(b, pub, t)["actual"], [10, 0, 0])
+        prior = deepcopy(b["fixed"][0])
+        append(
+            b,
+            [self.event("20270331", "fix", s0 + 3, kind="修订")],
+            "2027-08-05T19:00:00+08:00",
+        )
+        self.assertAlmostEqual(b["path"][5][0], 7)
+        self.assertEqual(b["fixed"][0], prior)
+        self.assertEqual(judge(b, pub, "2027-08-06")["actual"], [10, 0, 0])
+        self.assertTrue(b["fixed"][0]["eligible365"])
+
+    def test_no_future_and_missing(self):
+        b = deepcopy(self.frozen["books"]["688256.SH"])
+        with self.assertRaises(ValueError):
+            append(b, [self.event("20270630", "x", 0)], "2027-08-01T12:00:00+08:00")
+        pub = self.frozen["receipt"]["published"]
+        append(
+            b,
+            [self.event("20270630", "gap", 0, kind="缺版")],
+            "2027-08-04T12:00:00+08:00",
+        )
+        self.assertEqual(judge(b, pub, "2027-08-06")["status"], "缺版")
+        append(
+            b,
+            [self.event("20270630", "stop", 0, kind="失效")],
+            "2027-08-07T12:00:00+08:00",
+        )
+        self.assertEqual(judge(b, pub, "2027-08-09")["status"], "失效")
+
+    def test_hk(self):
+        b = self.frozen["books"]["00992.HK"]
+        self.assertAlmostEqual(quarter(b["data"], 8106, 1)["cfo"], 16.07767)
+        self.assertAlmostEqual(quarter(b["data"], 8105, 1)["cfo"], 3.82301)
+        self.assertIsNone(quarter({"8106": b["data"]["8106"]}, 8106, 1))
+
+    def test_revision(self):
+        def row(d, x, org="A", fy=2024):
+            return dict(
+                code="x",
+                id=d,
+                broker=org,
+                org=org,
+                unit="RMB",
+                metric="营业收入",
+                fy=fy,
+                date=d,
+                seen=d,
+                value=x,
+                problem="",
+                scope="模拟",
+            )
+
+        series = [
+            row("20230101", -2),
+            row("20230201", 3),
+            row("20230201", 3),
+            row("20230301", 4),
+            row("20230401", 4),
+            row("20230501", 9, "B"),
+            row("20230601", 9, fy=2025),
+        ]
+        a = list(revisions(series, defaultdict(set)))
+        self.assertEqual([x["streak"] for x in a], [1, 2, 0])
+        self.assertIsNone(a[0]["speed"])
+        self.assertEqual(a[0]["base"], "负转正")
+        self.assertEqual(revision_features(a, "20230402", 2024)["speed"], 0)
+        self.assertEqual(revision_features(a, "20230402", 2025), dict(pairs=0))
+
+    def test_threshold(self):
+        self.assertEqual(measures([], 12)["unresolved"], 12)
+        self.assertNotIn("TN", measures([], 12))
+        self.assertEqual(threshold([0] * 24, [0] * 24)["status"], "正负支持不足")
+        self.assertEqual(
+            threshold([0] * 24 + [1] * 8, [1] * 24 + [0] * 8)["status"], "非正斜率"
+        )
+
+    def test_future(self):
+        raw = [x for x in table(DOC / "原行.csv") if x["ts_code"] == "000725.SZ"]
+
+        def derive():
+            return snapshot(events27(raw, "20261229"), "20230630")
+
+        a = derive()
+        for r in raw:
+            if r["clock"] > "20230630":
+                r["revenue"] = 1e15
+        self.assertTrue(a)
+        self.assertEqual(a, derive())
+        z = dict(day="20230630", sector="汽车", code="A")
+        enrich(z, [], [dict(series="auto", ann="20230701", pct=888)], defaultdict(list))
+        self.assertNotIn("monthly", z)

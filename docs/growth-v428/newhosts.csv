@@ -1,0 +1,12 @@
+﻿at,device,host,python,available_kib,load,cores,eligible,leases
+2027-01-02T16:23:18.357771+08:00,local,emox-OMEN-30L-Desktop-GT13-0xxx,"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",54328976,4.97802734375,20,True,"3429309 /home/emox/work/data/market-tools/growth-v428/new/.lock
+3344615 /home/emox/work/data/market-tools/growth-v428/free/.lock
+3396579 /home/emox/work/projects/visual-memory/run/locks/scene-pipeline-online-cpu.lock
+1356184 /home/emox/work/data/resource-manager/leases/asr-gpu0.lock
+1356184 /home/emox/work/data/resource-manager/leases/gpu0.lock
+"
+2027-01-02T16:23:18.357771+08:00,wsl,DESKTOP-OAE94K7,"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",48066680,0.0,16,True,
+2027-01-02T16:23:18.357771+08:00,5090,aaa-System-Product-Name,"3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",116124048,0.29736328125,32,True,"4082728 /home/aaa/sry/data/resource-manager/leases/gpu0.lock
+"
+2027-01-02T16:23:18.357771+08:00,Dual5090,s-Z890-AERO-G,"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",108060240,8.69287109375,24,True,"2257728 /home/s/sry/data/resource-manager/leases/gpu1.lock
+"
