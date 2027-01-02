@@ -54,7 +54,10 @@ def schedule(stage, task):
     print(p.stderr[-1800:], p.stdout, flush=True)
     p.check_returncode()
     receipt = json.loads(p.stdout)
-    atomic_json(spec.with_suffix(".receipt.json"), receipt)
+    if receipt.get("reused"):
+        atomic_json(ROOT / "runs" / (task + "-reuse.json"), receipt)
+    else:
+        atomic_json(spec.with_suffix(".receipt.json"), receipt)
     if receipt.get("result", {}).get("returncode") != 0:
         raise SystemExit(1)
 
@@ -97,6 +100,14 @@ def execute(action):
                 scipy.__version__,
                 flush=True,
             )
+            if action == "verify":
+                from mt1.growth_v426_audit import independently
+
+                return independently()
+            if action == "export":
+                from mt1.growth_v426_audit import export
+
+                return export()
             if action != "env":
                 from mt1.growth_v426_model import train, predict
 
