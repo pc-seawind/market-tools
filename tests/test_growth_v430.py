@@ -289,3 +289,93 @@ class Test430(TestCase):
                 len(list(collect.pages([("page", "income", {})], True))), 1
             )
             f.assert_not_called()
+
+
+class Delivered430(TestCase):
+    def test_real_membership_and_reentry(self):
+        n = len(codes())
+        ledger = table(DOC / "分母.csv")
+        self.assertEqual(len({r["id"] for r in ledger}), 5 * n)
+        self.assertTrue(all(not r["hc"] for r in ledger if r["status"] != "成熟"))
+        self.assertEqual({r["code"] for r in table(DOC / "分片.csv")}, set(codes()))
+        receipt = table(DOC / "批次.csv")[-1]
+        self.assertEqual((receipt["new"], receipt["left"]), ("0", "[]"))
+        self.assertEqual(len(table(DOC / "逐笔.csv")), 8 * n)
+        self.assertEqual(len(table(DOC / "归因.csv")), 8 * n)
+
+    def test_every_price_grade_and_event(self):
+        for r in table(DOC / "情景.csv"):
+            if not r["issue"]:
+                self.assertAlmostEqual(float(r["ev"]), float(r["pv"]), places=6)
+                if r["scale"]:
+                    self.assertAlmostEqual(
+                        float(r["scale_back"]), float(r["ev"]), places=6
+                    )
+        for r in table(DOC / "判卷.csv"):
+            for k in ("s", "op", "net", "growth"):
+                if r["surprise_" + k]:
+                    self.assertAlmostEqual(
+                        float(r["error_" + k]) + float(r["exante_" + k]),
+                        float(r["surprise_" + k]),
+                        places=6,
+                    )
+        for r in table(DOC / "归因.csv"):
+            self.assertLess(r["day"], r["begin"])
+            if r["residual"]:
+                self.assertAlmostEqual(float(r["residual"]), 0)
+                self.assertAlmostEqual(
+                    float(r["share_effect"]),
+                    float(r["seo_effect"]) + float(r["other_share_effect"]),
+                )
+            if r["op_effect"]:
+                self.assertAlmostEqual(
+                    float(r["fundamental"]),
+                    float(r["op_effect"]) + float(r["conversion_effect"]),
+                )
+        for r in table(DOC / "时点质量.csv"):
+            self.assertLessEqual(r["at"], r["cutoff"])
+        for r in table(DOC / "首见实绩.csv"):
+            self.assertGreater(qi(r["period"]), qi(r["day"]))
+
+    def test_rolling_training_is_disjoint(self):
+        trained = set()
+        for r in table(DOC / "训练.csv"):
+            self.assertLess(r["at"], r["day"])
+            trained.add(r["id"].split(":")[0])
+        for r in table(DOC / "判定.csv"):
+            if r["formal"]:
+                self.assertNotIn(r["id"].split(":")[0], trained)
+        for r in table(DOC / "集合.csv"):
+            if r["mode"] == "K" and r["day"] != "合并":
+                self.assertEqual(int(r["calls"] or 0), int(r["eligible"]) // 10)
+                if r["fpr"]:
+                    self.assertAlmostEqual(
+                        float(r["fpr"]), int(r["FP"]) / (int(r["TN"]) + int(r["FP"]))
+                    )
+
+    def test_revealed_events_and_component_means(self):
+        original = {(r["id"], r["day"]): r for r in table(DOC / "归因.csv")}
+        supplement = table(DOC / "集智补证.csv")
+        self.assertEqual(len(supplement), 2)
+        for r in supplement:
+            old = original[r["id"], r["day"]]
+            self.assertEqual(old["basis"], "权益待拆")
+            self.assertEqual(float(r["ret"]), float(old["ret"]))
+            self.assertAlmostEqual(float(r["split"]), 1.3)
+            self.assertAlmostEqual(float(r["cash_return"]), 0)
+            self.assertGreater(float(r["economic_change"]), 0)
+        for r in table(DOC / "回报拆项.csv"):
+            if r["basis"] in ("PE", "PS"):
+                self.assertAlmostEqual(
+                    float(r["ret"]),
+                    sum(
+                        float(r[k])
+                        for k in (
+                            "fundamental",
+                            "multiple_effect",
+                            "share_effect",
+                            "cash_return",
+                            "other",
+                        )
+                    ),
+                )

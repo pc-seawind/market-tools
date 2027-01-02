@@ -161,7 +161,7 @@ def main():
                 prices[r["ts_code"], r["trade_date"]][k] = D(r[k])
     for r in table(DOC / "权益.csv"):
         if r["div_proc"] == "实施" and "20250102" < r["ex_date"] <= "20251231":
-            events[r["ts_code"]][r["ex_date"]] = D(r["stk_div"]), D(r["cash_div_tax"])
+            events[r["ts_code"]][r["ex_date"]] = r["stk_div"], r["cash_div_tax"]
     expected = defaultdict(dict)
     for name in ("时点质量", "情景", "判卷", "归因", "逐笔"):
         for r in table(DOC / (name + ".csv")):
@@ -184,7 +184,12 @@ def main():
         ):
             continue
         c = r["code"]
-        result = audit(c, data[c], prices, events[c])
+        result = audit(
+            c,
+            data[c],
+            prices,
+            {d: (D(b), D(cash)) for d, (b, cash) in events[c].items()},
+        )
         for k, v in result.items():
             if k == "refs":
                 continue
