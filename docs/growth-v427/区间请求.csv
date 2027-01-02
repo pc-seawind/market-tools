@@ -1,0 +1,6 @@
+﻿n,api,params,request_id,fetched_at,has_more,fields
+2,index_member_all,"{'is_new': 'N', 'l3_code': '850912.SI', 'fields': 'ts_code,l3_code,l3_name,in_date,out_date'}",92432b0c-ba30-43f8-b1c5-2a494fbb25b2,2027-01-02T14:48:36.569440+08:00,False,"['ts_code', 'l3_code', 'l3_name', 'in_date', 'out_date']"
+1,index_member_all,"{'is_new': 'N', 'l3_code': '850913.SI', 'fields': 'ts_code,l3_code,l3_name,in_date,out_date'}",bc711ee6-a45a-4c2a-84f6-79b7e1a2eaa8,2027-01-02T14:48:37.575177+08:00,False,"['ts_code', 'l3_code', 'l3_name', 'in_date', 'out_date']"
+2,index_member_all,"{'is_new': 'N', 'l3_code': '850926.SI', 'fields': 'ts_code,l3_code,l3_name,in_date,out_date'}",04ed325e-2429-4a50-a19d-d421cd9baa19,2027-01-02T14:48:38.602462+08:00,False,"['ts_code', 'l3_code', 'l3_name', 'in_date', 'out_date']"
+2,index_member_all,"{'is_new': 'N', 'l3_code': '851026.SI', 'fields': 'ts_code,l3_code,l3_name,in_date,out_date'}",87d04ed6-5874-4a00-9cad-6222598d4144,2027-01-02T14:48:40.618532+08:00,False,"['ts_code', 'l3_code', 'l3_name', 'in_date', 'out_date']"
+3,index_member_all,"{'is_new': 'N', 'l3_code': '851027.SI', 'fields': 'ts_code,l3_code,l3_name,in_date,out_date'}",e05f9e07-2745-48a4-9635-cfb616855643,2027-01-02T14:48:42.598380+08:00,False,"['ts_code', 'l3_code', 'l3_name', 'in_date', 'out_date']"
