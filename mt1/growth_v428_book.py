@@ -39,7 +39,7 @@ def quarter(data, i, offset):
                 return None
             v -= p[k]
         values[k] = v
-    return dict(values, net=values["cfo"] - values["buy"])
+    return dict(values, net=values["cfo"] - values["buy"], refs=str(x["id"] if "id" in x else x["ref"]))
 
 
 def seed(r, raw):
@@ -196,11 +196,9 @@ def append(book, batch, at):
         if (
             len(x["ann"]) != 8
             or not x["ann"].isdigit()
-            or not date.fromisoformat(x["ann"])
+            or date.fromisoformat(x["ann"]) > date.fromisoformat(d)
             or not datetime.fromisoformat(x["seen"]).tzinfo
             or datetime.fromisoformat(x["seen"]) > datetime.fromisoformat(at)
-            or x["ann"] > d
-            or not x["ann"]
         ):
             raise ValueError("尚未可见或无时区")
         if x["kind"] not in ("首报", "修订", "失效", "缺版"):
@@ -239,7 +237,7 @@ def append(book, batch, at):
         book["data"][str(i)] = x
         changed.add(i)
     book["cursor"] = d
-    if book.get("invalid"):
+    if book.get("invalid") or not changed:
         return len(additions)
     obs = {int(i): quarter(book["data"], int(i), base % 4) for i in book["data"]}
     affected = changed | {i + 1 for i in changed if (i + 1) % 4 != base % 4}
