@@ -23,6 +23,11 @@ FIELDS = {
     "credit": "credit_impa_loss",
     "fin": "fin_exp",
     "equity": "total_hldr_eqy_inc_min_int",
+    "amort": "amort_intang_assets",
+    "deferred": "lt_amort_deferred_exp",
+    "income_tax": "income_tax",
+    "surtax": "biz_tax_surchg",
+    "goodwill": "goodwill",
 }
 
 
@@ -63,6 +68,8 @@ def source(rows, y, cut, first=False):
     p = {}
     for key, dates in obs.items():
         amount = dates[(min if first else max)(dates)]
+        if len(amount) > 1 and key in FIELDS.values():
+            return None
         if len(amount) == 1:
             alias = next((k for k, f in FIELDS.items() if key == f), key)
             p[alias] = next(iter(amount)) / 1e8
@@ -117,7 +124,11 @@ def basis(z, a, b):
         stage = 4
     elif g >= 0.15 and (a["s"] < 10 or burden or (b["op"] < 0 and b["buy"] > 0.05 * s)):
         stage = 1
-    elif g >= 0.15 and eff and not (prev is not None and prev < -0.1):
+    elif (
+        g >= 0.15
+        and (eff or b["buy"] > 0.05 * s)
+        and not (prev is not None and prev < -0.1)
+    ):
         stage = 2
     else:
         stage = 3
@@ -158,9 +169,7 @@ def calculate(x):
     rows = x["rows"]
     for item in x["cases"]:
         y, cut = item["year"], item["cut"]
-        z, a, b = [source(rows, yr, cut) for yr in (y - 2, y - 1, y)]
-        if y - 1 in item["breaks"]:
-            z = None
+        a, b = [source(rows, yr, cut) for yr in (y - 1, y)]
         actual = [source(rows, yr, "20261229", True) for yr in range(y + 1, y + 5)]
         g = (actual[-1]["s"] / actual[0]["s"]) ** (1 / 3) - 1
         cash = sum(v["cash"] for v in actual[1:])
@@ -171,7 +180,6 @@ def calculate(x):
                 cut=cut,
                 a=a,
                 b=b,
-                x=basis(z, a, b),
                 actual=actual,
                 hc=int(g >= 0.15 and cash > 0),
                 stall=int(g < 0 or actual[-1]["op"] < 0),

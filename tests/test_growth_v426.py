@@ -334,3 +334,114 @@ class Test426(unittest.TestCase):
         self.assertEqual(eligible([status], "20261202"), [status])
         p[0]["s"] = 2
         self.assertAlmostEqual(point(p)["implied"], 5 ** (1 / 3) - 1)
+
+    def test_independent_reconstruction(self):
+        from mt1 import growth_v426_rebuild as audit
+
+        base = dict(raw(2019), end="20191231", ann="20200401", actual="20200401")
+        base = {k: str(v) if v is not None else "" for k, v in base.items()}
+        a = audit.source([base], 2019, "20200630")
+        self.assertEqual(a["cash"], -4)
+        b = dict(a, s=12, cost=5, cap=16, op=1, buy=1)
+        self.assertEqual(audit.basis(None, a, b)["B21"], 1)
+        self.assertEqual(audit.basis(None, a, dict(b, buy=0))["B22"], 1)
+        self.assertIsNone(
+            audit.source(
+                [
+                    dict(base, assets_impair_loss="1"),
+                    dict(base, assets_impair_loss="-1"),
+                ],
+                2019,
+                "20200630",
+            )
+        )
+        # 本次修正不依赖分片中原先附带的预计算向量。
+        from mt1.growth_v426_audit import jobs
+
+        _, job = next(jobs())
+        case = audit.calculate(dict(job, code="one"))["cases"][0]
+        self.assertEqual(len(case["actual"]), 4)
+        self.assertNotIn("x", case)
+
+    def test_published_denominators(self):
+        pending = table(DOC / "未计分类.csv")
+        actual = table(DOC / "分类逐笔.csv")
+        ids = {(r["id"], r["h"]) for r in actual}
+        self.assertTrue(pending)
+        self.assertFalse(ids & {(r["id"], r["h"]) for r in pending})
+        for r in table(DOC / "分类支持.csv"):
+            self.assertEqual(int(r["obs_pos"]) + int(r["obs_neg"]), int(r["observed"]))
+            self.assertLessEqual(int(r["n"]), int(r["scores"]))
+            self.assertLessEqual(int(r["scores"]), int(r["observed"]))
+            if r["status"] != "有阈值":
+                self.assertEqual(int(r["n"]), 0)
+            if not int(r["n"]):
+                self.assertFalse(r["fpr"] or r["recall"])
+
+    def test_release_ledgers(self):
+        point_rows = table(DOC / "点估逐笔.csv")
+        blind = [
+            r
+            for r in point_rows
+            if r["split"] == "晚" and r["h"] == "3" and r["common"] == "1"
+        ]
+        models = defaultdict(set)
+        for r in blind:
+            models[r["model"]].add(r["id"])
+            self.assertAlmostEqual(
+                float(r["implied"]),
+                (float(r["s"]) / float(r["s_bridge"])) ** (1 / 3) - 1,
+            )
+        self.assertEqual(len(models), 10)
+        self.assertTrue(all(v == models["BTOLA"] for v in models.values()))
+        self.assertGreater(len(models["RFX"]), 95)
+        old = [
+            r
+            for r in point_rows
+            if r["split"] == "已见" and r["h"] == "3" and r["model"] == "BTOLA"
+        ]
+        self.assertEqual(len(old), 95)
+        self.assertEqual(
+            sum(float(r["a_implied"]) >= 0.15 and float(r["a_cum"]) > 0 for r in old),
+            11,
+        )
+        for r in table(DOC / "分位逐笔.csv"):
+            self.assertLessEqual(float(r["q10"]), float(r["q50"]))
+            self.assertLessEqual(float(r["q50"]), float(r["q90"]))
+        for r in table(DOC / "分位校准.csv"):
+            self.assertAlmostEqual(
+                float(r["cover"]) + float(r["below"]) + float(r["above"]), 1
+            )
+        by = defaultdict(list)
+        for r in table(DOC / "影子逐笔.csv"):
+            if (
+                r["split"] == "晚"
+                and r["h"] == "3"
+                and r["common"] == "1"
+                and r["model"] == "RFX"
+            ):
+                by[r["task"]].append(r)
+        for r in table(DOC / "影子识别.csv"):
+            if (
+                r["split"] == "晚"
+                and r["h"] == "3"
+                and r["band"] == "交集"
+                and r["model"] == "RFX"
+            ):
+                sample = by[r["task"]]
+                tp = sum(int(s["actual"]) * int(s["decision"]) for s in sample)
+                fp = sum(int(s["decision"]) for s in sample) - tp
+                nneg = sum(s["actual"] == "0" for s in sample)
+                self.assertEqual((tp, fp), (int(r["tp"]), int(r["fp"])))
+                if nneg:
+                    self.assertAlmostEqual(fp / nneg, float(r["fpr"]))
+        self.assertGreaterEqual(
+            len(
+                {
+                    r["group"]
+                    for r in table(DOC / "独算汇总.csv")
+                    if r["group"] != "交集"
+                }
+            ),
+            2,
+        )

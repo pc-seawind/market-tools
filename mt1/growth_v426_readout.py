@@ -5,7 +5,7 @@ import math
 from statistics import fmean, pstdev
 from .growth_v426_sources import DOC, KNOWN, ROOT, save, table, read, SECTORS, BASICS
 from .growth_v425_report import groups
-from .growth_v426_report import diff_interval, pin
+from .growth_v426_report import diff_interval, pin, counts
 from .data import atomic_json
 from pathlib import Path
 
@@ -97,6 +97,80 @@ def quant_delta():
     save("分位配对", stats)
 
 
+def class_ledger():
+    # 评价表只计成熟实绩。另存未到期/删失时已封存的分类输出，不推定正负。
+    index = {(r["id"], r["h"]): r for r in table(DOC / "进出.csv")}
+    pending = []
+    for entry in table(DOC / "预测封存.csv"):
+        if entry["kind"] == "已见":
+            continue
+        key = entry["id"]
+        for r in read(ROOT / "predictions" / (key + ".json"))["classes"]:
+            m = index[key, str(r["h"])]
+            if m["status"] != "可比":
+                pending.append(
+                    dict(
+                        id=key,
+                        cut=m["cut"],
+                        maturity=m["maturity"],
+                        excluded=m["status"],
+                        **r,
+                    )
+                )
+    save("未计分类", pending)
+    rows = table(DOC / "分类逐笔.csv")
+    labels = {
+        (r["id"], r["h"], r["task"]): int(r["actual"])
+        for r in rows
+        if r["model"] == "外推"
+    }
+    scored = {(r["id"], r["h"], r["task"], r["model"]): r for r in rows if r["raw"]}
+    output = []
+    plans = table(DOC / "阈值.csv")
+    for (split, cut, h), members in groups(index.values(), "split", "cut", "h").items():
+        obs = [r for r in members if r["status"] == "可比"]
+        for plan in plans:
+            if (
+                cut != plan["cut"]
+                or int(plan["t"]) != int(h) + 1
+                or (split == "已见" and plan["pool"] != "A")
+            ):
+                continue
+            task, model = plan["task"], plan["algorithm"] + plan["pool"]
+            keys = [(r["id"], h, task) for r in obs]
+            active = [scored[k + (model,)] for k in keys if k + (model,) in scored]
+            decisions = [
+                dict(r, decision=int(r["decision"]), actual=int(r["actual"]))
+                for r in active
+                if r["decision"]
+            ]
+            pos = [r for r, k in zip(obs, keys, strict=True) if labels[k]]
+            diff = [
+                (float(r["raw"]) - int(r["actual"])) ** 2
+                - (float(r["rate"]) - int(r["actual"])) ** 2
+                for r in active
+            ]
+            output.append(
+                dict(
+                    split=split,
+                    cut=cut,
+                    h=h,
+                    task=task,
+                    model=model,
+                    status=plan["status"],
+                    origins=len(members),
+                    observed=len(obs),
+                    obs_pos=len(pos),
+                    obs_neg=len(obs) - len(pos),
+                    obs_pos_firms=len({r["code"] for r in pos}),
+                    scores=len(active),
+                    **counts(decisions),
+                    **diff_interval(active, diff, "raw_brier_minus_rate"),
+                )
+            )
+    save("分类支持", output)
+
+
 def provenance():
     from .growth_v426_sources import ARCH
 
@@ -180,4 +254,5 @@ if __name__ == "__main__":
     bridge()
     quant_delta()
     cohorts()
+    class_ledger()
     provenance()

@@ -23,7 +23,6 @@ def main_set():
 
 
 def jobs():
-    changes = events()
     raw = by_code(table(DOC / "原始版本.csv"))
     cases = by_code(main_set().values())
     for c, rows in cases.items():
@@ -37,11 +36,6 @@ def jobs():
                         group=r["group"],
                         year=int(r["year"]),
                         cut=r["cut"],
-                        breaks=[
-                            int(e["year"])
-                            for e in changes[c]
-                            if e["public_by"] <= r["cut"]
-                        ],
                     )
                     for r in rows
                 ],
@@ -133,7 +127,23 @@ def independently():
         for c in sorted({r["code"] for r in main_set().values()})
         for case in read(ROOT / "audit/results" / (c + ".json"))["cases"]
     ]
-    assert len(raw) == len(main_set())
+    expected = main_set()
+    assert len(raw) == len(expected)
+    # 分片交回 a、b 与逐年实绩。前史有同日冲突时整年不可用，不能只舍弃冲突列。
+    changes = events()
+    versions = by_code(table(DOC / "原始版本.csv"))
+    for o in raw:
+        m = expected[o["id"]]
+        c, year = m["code"], int(m["year"])
+        z = worker.source(versions[c], year - 2, o["cut"])
+        if any(
+            int(e["year"]) == year - 1 and e["public_by"] <= o["cut"]
+            for e in changes[c]
+        ):
+            z = None
+        o["x"] = worker.basis(z, o["a"], o["b"])
+        stages = ("技术验证", "商业化初期", "规模扩张", "成熟", "衰退")
+        assert o["x"]["B" + str(19 + stages.index(m["stage"]))] == 1, o["id"]
     qtable = {
         (r["id"], int(r["t"]), r["target"]): r
         for r in table(DOC / "分位逐笔.csv")
@@ -248,7 +258,7 @@ if __name__ == "__main__":
 
     with lock(ROOT, blocking=False):
         if sys.argv[1:] == ["raw"]:
-            data = dispatch(ROOT, "audit", worker, jobs(), version="426.audit.1")
+            data = dispatch(ROOT, "audit", worker, jobs(), version="426.audit.2")
             receipt("audit", data)
         else:
             raise SystemExit("raw；独立走树用 mt1.growth_v426_run verify")
