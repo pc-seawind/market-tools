@@ -7,6 +7,7 @@ from .growth_v427_sources import ROOT, DOC, save, read, table
 from .growth_v427_fit import scale, matrix, BASIC, TARGETS
 from .growth_v427_report import index, errors
 from .data import atomic_json
+from .growth_v427_withdraw import as_of
 
 
 def fit(tr, te, tag):
@@ -21,16 +22,28 @@ def fit(tr, te, tag):
     return info, model.predict(b)
 
 
-def estimate(rows, day, h):
+def estimate(rows, day, h, changed, previous):
     tr = [
         r
         for r in rows
         if r["role"] == "训练" and r["status"] == "成熟" and r["maturity"] < day
     ]
     te = [r for r in rows if r["role"] != "训练" and r["cut"][:4] == day[:4]]
-    splits = []
-    pred = []
-    for proof in (False, True):
+    # 纠正的两股均属消费电子、原代理层；已成功的证据层与其他行业独立拟合不重跑。
+    splits = (
+        [
+            r
+            for r in previous["splits"]
+            if r["dated"] or r["model"] == "行业" and r["sector"] not in changed
+        ]
+        if previous
+        else []
+    )
+    pred = [r for r in previous["pred"] if r["dated"]] if previous else []
+    existing = (
+        {r["id"]: r for r in previous["pred"] if not r["dated"]} if previous else {}
+    )
+    for proof in (False,) if previous else (False, True):
         pool = [r for r in tr if not proof or r["proof"] != "行业代理"]
         test = [r for r in te if not proof or r["proof"] != "行业代理"]
         for sector, subset in index(test, lambda r: r["sector"]).items():
@@ -39,6 +52,12 @@ def estimate(rows, day, h):
             tag = dict(day=day, h=h, sector=sector, dated=int(proof))
             output = {}
             for model, train in [("行业", local), ("合并", pool), ("等量", eq)]:
+                if previous and model == "行业" and sector not in changed:
+                    output[model] = matrix(
+                        [existing[r["id"]] for r in subset],
+                        ["行业" + k for k in TARGETS[:4]],
+                    )
+                    continue
                 meta, scores = fit(train, subset, dict(tag, model=model))
                 splits.append(meta)
                 if scores is not None:
@@ -74,10 +93,20 @@ def main():
         data.sort(key=lambda r: (r["cut"], r["code"]))
         for year in range(2021, 2026):
             p = ROOT / "sectors" / f"{year}-{h}.json"
+            inputs, changed = as_of(data, str(year) + "0101", h)
+            old = p
+            if changed:
+                p = p.with_name("asof-" + p.name)
             if p.exists():
                 out = read(p)
             else:
-                out = estimate(data, str(year) + "0101", h)
+                out = estimate(
+                    inputs,
+                    str(year) + "0101",
+                    h,
+                    changed,
+                    read(old) if changed and old.exists() else None,
+                )
                 atomic_json(p, out)
                 new += 1
             splits += out["splits"]
@@ -128,15 +157,18 @@ def fill_consumer():
     for h, obs in rows.items():
         for year in range(2021, 2026):
             day = str(year) + "0101"
+            inputs, changed = as_of(obs, day, h)
             tr = [
                 r
-                for r in obs
+                for r in inputs
                 if r["role"] == "训练" and r["status"] == "成熟" and r["maturity"] < day
             ]
             te = [r for r in obs if r["role"] == "独立" and r["cut"][:4] == str(year)]
             if not te:
                 continue
             dest = ROOT / "extra" / f"{day}-{h}.json"
+            if changed:
+                dest = dest.with_name("asof-" + dest.name)
             if not dest.exists():
                 meta, scores = fit(tr, te, dict(h=h, day=day))
                 result = []

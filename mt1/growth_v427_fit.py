@@ -8,6 +8,7 @@ from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.ensemble import RandomForestClassifier
 from .growth_v427_sources import ROOT, DOC, read, save, table
 from .data import atomic_json
+from .growth_v427_withdraw import as_of
 
 BASIC = (
     "log_s g op cfo net buy rd inv ar turn low turnprofit receipt age fv invest".split()
@@ -333,12 +334,15 @@ def main():
     for y in range(2021, 2026):
         for h in (0, 1, 2, 4):
             p = ROOT / "fits" / f"{y}-{h}.json"
+            inputs, changed = as_of(near, str(y) + "0101", h)
+            if changed:
+                p = p.with_name("asof-" + p.name)
             if p.exists():
                 out = read(p)
             else:
                 out = defaultdict(list)
                 if h:
-                    quarterly(near, str(y) + "0101", h, out)
+                    quarterly(inputs, str(y) + "0101", h, out)
                 else:
                     annual(year, str(y) + "0630", out)
                 atomic_json(p, out)

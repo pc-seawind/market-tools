@@ -287,6 +287,14 @@ class Test427(unittest.TestCase):
             for r in get("实绩季")
             if r["status"] == "成熟"
         }
+        restored = {}
+        for r in get("训练撤回"):
+            if r["status"] == "成熟":
+                pair = r["id"], r["h"]
+                self.assertLess(r["day"], r["withdraw"])
+                q[pair] = r["maturity"]
+                restored[pair] = r["day"]
+        self.assertEqual(len(restored), 10)
         folds = {}
         for row in get("折外"):
             k = row["key"], row["id"].split(":")[0]
@@ -296,6 +304,10 @@ class Test427(unittest.TestCase):
                 day = r["key"][:8] if "key" in r else r["day"]
                 for key in filter(None, r["ids"].split(";")):
                     self.assertEqual(roles[key.split(":")[0]], "训练")
+                    if name != "切分":
+                        pair = key, r.get("h") or r["key"][-1]
+                        if pair in restored:
+                            self.assertEqual(day, restored[pair])
                     self.assertLess(
                         y[key]
                         if name == "切分"

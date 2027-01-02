@@ -1,4 +1,7 @@
 ﻿task,request,state,host,unit,returncode,cleanup_pending
+v427-asof-consumer-01,7da35f681afdd50c600e43f9588dd68efd1df3acf687944cb697304946026802,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-7da35f681afdd50c600e43f9.service,0,False
+v427-asof-fit-01,9f4ce55b4d1fa1d160b17b92c5788ce32d9628220bae9dfa0a8d72f92c269aa4,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-9f4ce55b4d1fa1d160b17b92.service,0,False
+v427-asof-industry-01,ef24d80ce43e0597cae8895294751d5bb9503fdd84a577e923b176abdc1aba9d,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-ef24d80ce43e0597cae88952.service,0,False
 v427-consumer-01,b645bedf67944ea9e4d46f46bb76418c21376ff929fe3062ed92bd6fb98e2b9e,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-b645bedf67944ea9e4d46f46.service,0,False
 v427-env-01,818108461deef4071418227ed984ef831ea4f86988c37b6dc34aa5854b52fe61,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-818108461deef4071418227e.service,0,False
 v427-fit-01,d3b5023235b939fc9ba43027b9e8b684373c004e6b2173bc78420c54e67775e4,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-d3b5023235b939fc9ba43027.service,0,False
@@ -7,4 +10,5 @@ v427-reentry-01,8601d02987e50aca2836830ffd5a2370b2be3fe42c909fe8900117a2cbe062ef
 v427-test-01,b2c74b06adfe4519689194f3fef329c772ac29e8128aa04507573e6f3d3ef862,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-b2c74b06adfe4519689194f3.service,0,False
 v427-test-02,ee3e5398b862bd9018177086735e9d3e7defd2622ca210a65726deb6e84a2ce8,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-ee3e5398b862bd9018177086.service,0,False
 v427-test-03,11b2a7f254bf8f29abadfc227198619067a5b8fcc3b4dbf6a350b4598a7d6fae,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-11b2a7f254bf8f29abadfc22.service,0,False
+v427-test-04,149f97f4deb6b7f63a853fe2b36b3f98ce39676a6c9c0768ba8d3bf035c30e50,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-149f97f4deb6b7f63a853fe2.service,0,False
 v427-verify-01,10e500c0ed62bd5e1f01f44a9ff20483abdbb568d74a263d2eea43a88c032687,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-10e500c0ed62bd5e1f01f44a.service,0,False
