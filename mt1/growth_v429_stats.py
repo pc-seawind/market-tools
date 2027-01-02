@@ -202,6 +202,11 @@ def stress(rows, ctrl):
     yield run(earliest, "每股首窗", False)
     yield run([r for r in base if not r["short"]], "长史", False)
     yield run([r for r in base if r["code"] != "000541.SZ"], "剔后查并购", False)
+    yield run(
+        [r for r in rows if r["code"] not in {"000541.SZ", "300582.SZ"}],
+        "后查双并表",
+        True,
+    )
     yield run([r for r in base if r["sector"] != "其他电子Ⅲ"], "剔综合", False)
     yield run([dict(x, D=x["only_self"]) for x in base], "仅剔自身同池", False)
     for sector, group in by(base, "sector").items():

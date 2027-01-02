@@ -297,3 +297,84 @@ class Research(TestCase):
             self.assertEqual(
                 read(PRIOR / "prospective/published.json"), book["receipt"]
             )
+
+    def test_published_endpoints_and_vintage(self):
+        obs = table(DOC / "时点归因.csv")
+        self.assertEqual(len(obs), 170 * 2 * 3)
+        for r in obs:
+            if r["common"] == "1":
+                self.assertLessEqual(max(r["at"], r["release"], r["version"]), r["day"])
+                self.assertGreaterEqual(int(r["n_peer"]), 3)
+                self.assertNotIn(r["code"], r["peers"].split(";"))
+        # 英飞特2023Q3同为类型1的迟到更正，2024元旦不能使用。
+        r = next(x for x in obs if x["code"] == "300582.SZ" and x["day"] == "20240101")
+        self.assertIn("W32113", r["refs"])
+        self.assertNotIn("W32112", r["refs"])
+        self.assertNotIn("W32257", r["refs"])
+        self.assertIn("W32258", r["refs"])
+        for r in table(DOC / "端点.csv"):
+            self.assertLess(r["day"], r["begin"])
+            self.assertLessEqual(r["finish"], r["end"])
+        for r in table(DOC / "证券.csv"):
+            if r["gap"]:
+                self.assertEqual(r["ret"], "")
+            else:
+                self.assertAlmostEqual(
+                    float(r["ret"]),
+                    float(r["b_close"])
+                    * float(r["b_adj_factor"])
+                    / float(r["a_close"])
+                    / float(r["a_adj_factor"])
+                    - 1,
+                )
+
+    def test_every_slot_accounted_once(self):
+        a = table(DOC / "逐笔.csv")
+
+        def edge(r):
+            return r["day"], r["arm"], r["mode"], r["selected"], r["alternative"]
+
+        paired = table(DOC / "换位.csv")
+        self.assertEqual(len(paired), len(set(map(edge, paired))))
+        self.assertEqual(
+            set(map(edge, paired)),
+            {edge(r) for r in table(DOC / "备选边.csv") if r["primary"] == "1"},
+        )
+        for day in {r["day"] for r in a}:
+            block = [r for r in a if r["day"] == day]
+            for arm in {r["arm"] for r in block}:
+                k = [x for x in block if x["mode"] == "K" and x["arm"] == arm]
+                self.assertEqual(
+                    sum(x["pick"] == "1" for x in k),
+                    sum(int(x["common"]) for x in k) // 10,
+                )
+                swaps = [
+                    e
+                    for e in paired
+                    if e["day"] == day and e["mode"] == "K" and e["arm"] == arm
+                ]
+                self.assertEqual(
+                    len({c for x in swaps for c in (x["selected"], x["alternative"])}),
+                    2 * len(swaps),
+                )
+        self.assertTrue(
+            all(
+                not x["cell"] and not x["pick"]
+                for x in a
+                if x["arm"] == "D" and x["mode"] == "阈值" and x["horizon"] == "18月"
+            )
+        )
+
+    def test_reentry_and_independent_pairs(self):
+        first, last = table(DOC / "批次.csv")[:2]
+        self.assertEqual((first["new"], last["new"], last["left"]), ("170", "0", "[]"))
+        self.assertEqual(len(table(DOC / "分片.csv")), 170)
+        audit = table(DOC / "独算换位.csv")
+        self.assertEqual(len({x["sector"] for x in audit}), 8)
+        self.assertEqual(
+            len(audit),
+            sum(
+                x["mode"] == "K" and x["arm"] == "D" and x["horizon"] == "365日"
+                for x in table(DOC / "换位.csv")
+            ),
+        )

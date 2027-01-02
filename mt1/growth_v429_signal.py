@@ -18,10 +18,11 @@ MEASURES = ("g", "dm", "dc")
 
 
 def owners():
-    data = listings()
+    # 观察集直接用预注册身份，不在读表时重取上市档。
     return {
-        c: set((v["control"] or "").split(",")) - {"", "无实际控制人"}
-        for c, v in data.items()
+        v["code"]: set(v["control"].split(",")) - {"", "无实际控制人"}
+        for v in table(DOC / "区间.csv")
+        if not v["reason"]
     }
 
 
@@ -80,7 +81,13 @@ def calibrated(train):
 def calibrate():
     """只在 RM 下对新增两种固定标量校准，原模型不重拟合。"""
     obs = [r for r in table(PRE / "时点.csv") if r["role"] == "训练"]
-    components(obs, owners())
+    components(
+        obs,
+        {
+            c: set((v["control"] or "").split(",")) - {"", "无实际控制人"}
+            for c, v in listings().items()
+        },
+    )
     byid = {(r["id"], r["horizon"]): r for r in obs}
     splits = defaultdict(list)
     for s in table(PRE / "切分.csv"):

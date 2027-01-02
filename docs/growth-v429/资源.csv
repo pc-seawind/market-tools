@@ -1,0 +1,6 @@
+﻿task,request,state,host,unit,returncode,cleanup_pending
+v429-cal-01,73fa6b688b565c9af233d92fb220e1c66fb07e38662d8747beeef2d2a3b70374,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-73fa6b688b565c9af233d92f.service,0,False
+v429-test-01,72d6170550263c3cdfa81b938bd1c79ee6a0988a09dda2431c35143bf6cc0577,failed,emox-OMEN-30L-Desktop-GT13-0xxx,oc-72d6170550263c3cdfa81b93.service,1,False
+v429-test-02,bc541ce77218196521eea4ba5bb43c3e2726aa75d94c419b2438307edcfa99bb,failed,emox-OMEN-30L-Desktop-GT13-0xxx,oc-bc541ce77218196521eea4ba.service,1,False
+v429-test-03,11938b67b5b4ad4dff135049ff842acc2b87ad76d44544168cd396f0f5310b56,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-11938b67b5b4ad4dff135049.service,0,False
+v429-test-04,cfa13f72efce1685327ce6d1f4fd04ea0c9acf5e99c62c2891927fc9cb8f5872,complete,emox-OMEN-30L-Desktop-GT13-0xxx,oc-cfa13f72efce1685327ce6d1.service,0,False

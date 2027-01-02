@@ -177,7 +177,8 @@ def security(c, w, obs, events, delist, merger):
         **{"b_" + k: v for k, v in b.items()},
         idx0=obs[INDEX, start]["close"],
         idx1=obs[INDEX, stop]["close"],
-        ex=";".join(x["ex_date"] for x in action),
+        ex=";".join(sorted({x["ex_date"] for x in action})),
+        dividend_rows=len(action),
     )
     y["index_return"] = y["idx1"] / y["idx0"] - 1
     bad = []

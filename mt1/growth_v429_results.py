@@ -62,9 +62,10 @@ def enrich_results(cohort, rows):
     group = defaultdict(list)
     quotes = []
     ctrl = owners()
+    crossed = {x["ticker"] for x in table(DOC / "事件.csv") if x["treatment"] == "交割"}
     for r in rows:
         c = r["code"]
-        quote = security(c, win[r["day"]], obs, events, r["delist"], r.get("withdraw"))
+        quote = security(c, win[r["day"]], obs, events, r["delist"], c in crossed)
         quotes.append(dict(id=r["id"], **quote))
         r.update(
             {

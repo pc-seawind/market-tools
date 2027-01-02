@@ -80,7 +80,7 @@ def main():
     costs = {
         (r["day"], r["selected"]): r
         for r in table(DOC / "换位.csv")
-        if r["arm"] == "D" and r["mode"] == "K"
+        if r["arm"] == "D" and r["mode"] == "K" and r["horizon"] == "365日"
     }
     checked, exchanges = [], []
     for w in table(DOC / "端点.csv"):
