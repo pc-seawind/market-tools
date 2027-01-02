@@ -9,6 +9,18 @@ from .value_note_source import save_bytes
 
 
 def plan(stage):
+    if stage == "breadth":
+        # 开卷后独立核对：主窗同有CHR三股，目录顺序另两家、各末两版。不得入模。
+        for c, indices in (("300666", [7, 11, 8, 13]), ("600584", [8, 18, 10, 13])):
+            a = read(ROOT / "free" / (c + "-2023"))["data"]
+            for n in indices:
+                key = a[n - 1]["infoCode"]
+                yield key + ".pdf", "https://pdf.dfcfw.com/pdf/H3_" + key + "_1.pdf"
+    if stage == "client":
+        yield (
+            "1225002214.pdf",
+            "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF",
+        )
     if stage == "stats":
         yield from read(DOC / "月页.json").items()
     if stage == "catalog":

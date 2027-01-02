@@ -1,7 +1,7 @@
 """八股独立事件账；首发只写一次，显式输入一批，按实际到达封日。"""
 
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from .growth_v427_clock import qi, qend, extrapolate
 from .growth_v427_batch import apply_batch
 from .growth_v427_dynamic import summary, amounts
@@ -13,12 +13,16 @@ K = ("s", "op", "cfo", "buy")
 BASE = "da5ff92714e9eed13a7e5c58650bb01ad7151ad4"
 
 
+BJ = timezone(timedelta(hours=8))
+
+
+def stamp(t):
+    dt = datetime.fromisoformat(t)
+    return dt.astimezone(BJ) if dt.tzinfo else dt.replace(tzinfo=BJ)
+
+
 def day(t):
-    return (
-        datetime.fromisoformat(t)
-        .astimezone(datetime.fromisoformat("2027-01-01T00:00:00+08:00").tzinfo)
-        .strftime("%Y%m%d")
-    )
+    return stamp(t).strftime("%Y%m%d")
 
 
 def quarter(data, i, offset):
@@ -362,9 +366,9 @@ def scored_versions(b, publication, actual):
 
 def judge(b, publication, asof):
     o = b["observation"]
-    if asof < publication or asof < o["generated"]:
+    if stamp(asof) < max(stamp(publication), stamp(o["generated"])):
         return dict(status="发布前不可见")
-    if b["events"] and asof < b["events"][-1]["received"]:
+    if b["events"] and stamp(asof) < stamp(b["events"][-1]["received"]):
         raise ValueError("不可用未来游标回看；从opening按接收时序复原")
     if b.get("invalid"):
         return dict(status="失效")

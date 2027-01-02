@@ -219,3 +219,70 @@ class Test428(unittest.TestCase):
             self.assertEqual(folds.setdefault(key, r["fold"]), r["fold"])
         for stage in ("archive", "new"):
             self.assertEqual(list(table(DOC / (stage + "runs.csv")))[-1]["new"], "0")
+
+    def test_publication_clock(self):
+        b = self.frozen["books"]["00992.HK"]
+        pub = self.frozen["receipt"]["published"]
+        self.assertEqual(
+            judge(b, pub, "2027-01-02T08:22:54.380000Z")["status"], "发布前不可见"
+        )
+        self.assertEqual(judge(b, pub, "2027-01-02T08:22:55Z")["status"], "未到期")
+
+    def test_bridges(self):
+        from mt1.growth_v428_evidence import monthly, chains, flow
+
+        x = next(r for r in monthly() if r["series"] == "ic" and r["month"] == "202405")
+        self.assertEqual(
+            (x["visible"], x["diff"], float(x["printed"])), ("20240617", 349, 355)
+        )
+        ledger = list(chains())
+        for d in ("20220630", "20261229"):
+            rows = [r for r in ledger if r["day"] == d]
+            self.assertEqual(len(rows), len({(r["chain"], r["code"]) for r in rows}))
+            self.assertEqual(sum("收现" in r for r in rows), 1)
+        self.assertFalse(
+            any(
+                r["refs"]
+                for r in ledger
+                if r["day"] == "20220630" and r["chain"] == "南京二期"
+            )
+        )
+        rows = [x for x in flow() if x["group"] == "全体" and x["role"] == "新链"]
+        self.assertEqual(len(rows), 3)
+        for r in rows:
+            self.assertEqual(
+                (r["pool"], r["unresolved"], r["pos"], r["neg"]), (108, 7, 4, 97)
+            )
+
+    def test_r2_archive(self):
+        expected = {"365日": (8, 16), "180日": (10, 4)}
+        for r in table(DOC / "判卷.csv"):
+            if (
+                r["role"] == "427留出"
+                and r["mode"] == "正式"
+                and r["group"] == "总体"
+                and r["arm"] == "动态"
+                and r["horizon"] in expected
+            ):
+                self.assertEqual(
+                    (int(r["TP"]), int(r["FP"])), expected.pop(r["horizon"])
+                )
+        self.assertFalse(expected)
+
+    def test_side_evidence_not_reinserted(self):
+        from statistics import pstdev
+
+        extra = {x["id"] for x in table(DOC / "分歧补件.csv")}
+        self.assertEqual(len(extra), 8)
+        self.assertFalse(extra & {x["id"] for x in table(DOC / "预测原值.csv")})
+        for row in table(DOC / "时点.csv"):
+            self.assertFalse(extra & set(row["pair_ids"].split(";")))
+        a = {x["code"]: x for x in table(DOC / "分歧旁算.csv")}
+        self.assertEqual(a["688396.SH"]["dispersion"], "")
+        self.assertEqual(float(a["300666.SZ"]["dispersion"]), 0)
+        self.assertAlmostEqual(
+            float(a["600584.SH"]["dispersion"]),
+            pstdev(
+                [0, (39966 / 43799 - 1) * 30 / 18, (39954.40 / 36583.71 - 1) * 30 / 70]
+            ),
+        )
