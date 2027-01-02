@@ -1,0 +1,111 @@
+"""补记：连续标签单行业 vs 同层合并 vs 等行数同层合并，原季岭参数不变。"""
+
+from collections import defaultdict
+import numpy as np
+from sklearn.linear_model import Ridge
+from .growth_v427_sources import ROOT, DOC, save, read, table
+from .growth_v427_fit import scale, matrix, BASIC, TARGETS
+from .growth_v427_report import index, errors
+from .data import atomic_json
+
+
+def fit(tr, te, tag):
+    n = len(tr)
+    info = dict(
+        tag, n=n, firms=len({r["code"] for r in tr}), ids=";".join(r["id"] for r in tr)
+    )
+    if n < 12 or info["firms"] < 3:
+        return info, None
+    a, b, param = scale(tr, te, BASIC + ["acc", "dop", "dcfo", "dnet", "mom"])
+    model = Ridge(alpha=10).fit(a, matrix(tr, TARGETS[:4]))
+    return info, model.predict(b)
+
+
+def estimate(rows, day, h):
+    tr = [
+        r
+        for r in rows
+        if r["role"] == "训练" and r["status"] == "成熟" and r["maturity"] < day
+    ]
+    te = [r for r in rows if r["role"] != "训练" and r["cut"][:4] == day[:4]]
+    splits = []
+    pred = []
+    for proof in (False, True):
+        pool = [r for r in tr if not proof or r["proof"] != "行业代理"]
+        test = [r for r in te if not proof or r["proof"] != "行业代理"]
+        for sector, subset in index(test, lambda r: r["sector"]).items():
+            local = [r for r in pool if r["sector"] == sector]
+            eq = [pool[i] for i in np.linspace(0, len(pool) - 1, len(local), dtype=int)]
+            tag = dict(day=day, h=h, sector=sector, dated=int(proof))
+            output = {}
+            for model, train in [("行业", local), ("合并", pool), ("等量", eq)]:
+                meta, scores = fit(train, subset, dict(tag, model=model))
+                splits.append(meta)
+                if scores is not None:
+                    output[model] = scores
+            for i, r in enumerate(subset):
+                pred.append(
+                    dict(
+                        tag,
+                        role=r["role"],
+                        id=r["id"],
+                        code=r["code"],
+                        status=r["status"],
+                        **{k: r[k] for k in TARGETS[:4]},
+                        **{
+                            m + k: float(arr[i, j])
+                            for m, arr in output.items()
+                            for j, k in enumerate(TARGETS[:4])
+                        },
+                    )
+                )
+    return dict(splits=splits, pred=pred)
+
+
+def main():
+    x = {r["id"]: r for r in table(DOC / "可见.csv")}
+    rows = defaultdict(list)
+    for r in table(DOC / "实绩季.csv"):
+        rows[r["h"]].append(x[r["id"]] | r)
+    splits = []
+    pred = []
+    new = 0
+    for h, data in rows.items():
+        data.sort(key=lambda r: (r["cut"], r["code"]))
+        for year in range(2021, 2026):
+            p = ROOT / "sectors" / f"{year}-{h}.json"
+            if p.exists():
+                out = read(p)
+            else:
+                out = estimate(data, str(year) + "0101", h)
+                atomic_json(p, out)
+                new += 1
+            splits += out["splits"]
+            pred += out["pred"]
+    save("行业切分", splits)
+    save("行业逐季", pred)
+    analysis = []
+    for keys, part in index(
+        pred, lambda r: (r["sector"], r["role"], r["h"], r["dated"])
+    ).items():
+        sec, role, h, d = keys
+        matured = [r for r in part if r["status"] == "成熟"]
+        same = [
+            r for r in matured if all(m + "dg" in r for m in ("行业", "合并", "等量"))
+        ]
+        for k in TARGETS[:4]:
+            for m in ("行业", "合并", "等量"):
+                analysis.append(
+                    dict(
+                        role=role,
+                        sector=sec,
+                        h=h,
+                        dated=d,
+                        metric=k,
+                        model=m,
+                        total=len(matured),
+                        **errors(same, lambda r: r[m + k], lambda r: r["合并" + k], k),
+                    )
+                )
+    save("行业比较", analysis)
+    print("新增行业", new, len(pred))

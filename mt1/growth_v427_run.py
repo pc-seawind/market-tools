@@ -100,6 +100,10 @@ def execute(action):
                 scipy.__version__,
                 flush=True,
             )
+            if action == "industry":
+                from mt1.growth_v427_industry import main
+
+                return main()
             if action == "fit":
                 from mt1.growth_v427_fit import main
 
